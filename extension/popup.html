@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ethical Eye</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo-eye"></div>
+        <span class="brand-title">Ethical Eye</span>
+      </div>
+      <div class="header-right">
+        <button class="icon-btn" id="btn-clean-reload" title="Clean Reload: Reset tab cache & clear highlights">🔄</button>
+        <div class="backend-badge" id="backend-status" title="Local backend connectivity">
+          <span class="status-dot"></span>
+          <span id="backend-text">Connecting...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Website Origin & Timings -->
+    <div class="site-bar">
+      <span class="site-icon">🌐</span>
+      <span class="site-domain" id="site-domain">Inspecting page...</span>
+    </div>
+
+    <!-- Scan Duration & AI Timings -->
+    <div class="timings-bar" id="timings-bar">
+      <span class="timing-badge" id="timing-scan">⏱️ Scan: Not Started</span>
+      <span class="timing-badge" id="timing-ai">⚡ Deep Scan: Ready</span>
+    </div>
+
+    <!-- Risk Score Section -->
+    <div class="risk-card" id="risk-card">
+      <div class="gauge-container">
+        <svg class="gauge-svg" viewBox="0 0 100 50">
+          <path class="gauge-bg" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#1e293b" stroke-width="8" stroke-linecap="round" />
+          <path class="gauge-fill" id="gauge-fill" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round" stroke-dasharray="125.6" stroke-dashoffset="125.6" />
+        </svg>
+        <div class="gauge-center">
+          <span class="score-number" id="risk-score">--</span>
+          <span class="score-label">RISK SCORE</span>
+        </div>
+      </div>
+      <div class="risk-info">
+        <div class="risk-level-badge" id="risk-level-badge">READY TO SCAN</div>
+        <div class="risk-summary" id="risk-summary">Click 'Start Scan' to audit entire page (text, buttons, ads, banners, & footers).</div>
+      </div>
+    </div>
+
+    <!-- Executive Summary Section -->
+    <div class="executive-summary-card" id="executive-summary-section" style="display: none;">
+      <div class="exec-summary-header">
+        <span class="exec-icon">🛡️</span>
+        <span class="exec-title">Site Deceptive Pattern Summary</span>
+      </div>
+      <p class="exec-summary-text" id="executive-summary-text"></p>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="stats-row">
+      <div class="stat-box">
+        <span class="stat-val" id="findings-count">0</span>
+        <span class="stat-lbl">Findings</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-val" id="categories-count">0</span>
+        <span class="stat-lbl">Categories</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-val" id="confidence-val">--</span>
+        <span class="stat-lbl">Avg Confidence</span>
+      </div>
+    </div>
+
+    <!-- Findings Category Pills -->
+    <div class="categories-section" id="categories-section" style="display: none;">
+      <div class="section-title">Detected Categories</div>
+      <div class="category-pills" id="category-pills"></div>
+    </div>
+
+    <!-- Multi-Stage Pipeline Findings Preview -->
+    <div class="findings-preview-section">
+      <div class="section-header">
+        <span class="section-title">Multi-Stage Findings</span>
+        <label class="toggle-container" title="Toggle on-page highlight outlines">
+          <input type="checkbox" id="toggle-highlights" checked>
+          <span class="toggle-slider"></span>
+          <span class="toggle-text">Highlights</span>
+        </label>
+      </div>
+
+      <!-- Stage Selection Tabs -->
+      <div class="stage-tabs-container" id="stage-tabs-container">
+        <button class="stage-tab-btn active-stage-tab" data-tab="all" id="tab-all">
+          All <span class="tab-badge" id="tab-count-all">0</span>
+        </button>
+        <button class="stage-tab-btn" data-tab="stage1" id="tab-stage1" title="Stage 1: Textual NLP (DistilBERT INT8 + Semantic Rules)">
+          Stage 1: Text <span class="tab-badge" id="tab-count-stage1">0</span>
+        </button>
+        <button class="stage-tab-btn" data-tab="stage2" id="tab-stage2" title="Stage 2: UI & Ad Engine (DOM Structure, Ad Networks, GBT)">
+          Stage 2: UI &amp; Ads <span class="tab-badge" id="tab-count-stage2">0</span>
+        </button>
+        <button class="stage-tab-btn" data-tab="stage3" id="tab-stage3" title="Stage 3: Deep Vision AI (Llama 3.2 / Nemotron / Local)">
+          Stage 3: Vision <span class="tab-badge" id="tab-count-stage3">0</span>
+        </button>
+      </div>
+
+      <!-- Stage Details Banner -->
+      <div class="stage-info-banner" id="stage-info-banner" style="display:none;">
+        <span id="stage-banner-desc">Unified Multi-Stage View</span>
+        <span class="stage-model-chip" id="stage-banner-model">All Models</span>
+      </div>
+
+      <div class="findings-list" id="findings-list">
+        <div class="empty-state">Click "Start Scan" below to audit the entire webpage.</div>
+      </div>
+    </div>
+
+    <!-- Deep Scan AI Model Selector -->
+    <div class="model-select-bar">
+      <label class="model-select-label" for="deep-scan-model">Deep Model:</label>
+      <select class="model-select-dropdown" id="deep-scan-model" title="Select Deep Scan Visual AI Model">
+        <option value="nvidia_llama_11b" selected>⚡ NVIDIA Llama 3.2 11B Vision (Cloud Fast)</option>
+        <option value="openrouter_gemma_26b">🌟 Google Gemma 4 26B A4B (OpenRouter Free)</option>
+        <option value="nvidia_nemotron_30b">🧠 NVIDIA Nemotron 30B Omni (Cloud Reasoning)</option>
+        <option value="local_qwen">💻 Local Qwen SLM (Offline CPU)</option>
+      </select>
+      <button class="icon-btn-settings" id="btn-config-key" title="Configure Cloud Vision API Keys (OpenRouter &amp; NVIDIA NIM)">🔑</button>
+    </div>
+
+    <!-- Operating Mode Selector -->
+    <div class="mode-bar">
+      <label class="mode-label" for="operating-mode">Mode:</label>
+      <select class="mode-select" id="operating-mode" title="Adjust threshold strictness">
+        <option value="balanced" selected>Balanced Mode</option>
+        <option value="high_precision">High-Precision (Strict)</option>
+        <option value="high_recall">High-Recall (Deep Audit)</option>
+      </select>
+    </div>
+
+    <!-- Action Buttons -->
+    <footer class="footer-actions">
+      <button class="btn btn-start-scan" id="btn-rescan" title="Audit entire webpage (text, buttons, ads, & footers)">
+        <span class="btn-icon" id="scan-btn-icon">▶</span> <span id="scan-btn-text">Start Scan</span>
+      </button>
+      <button class="btn btn-accent" id="btn-multimodal-scan" title="Capture screenshot and run Deep AI Visual Analysis (Click again to cancel)">
+        <span class="btn-icon" id="multimodal-btn-icon">⚡</span> <span id="multimodal-btn-text">Deep Scan</span>
+      </button>
+      <button class="btn btn-primary" id="btn-dashboard" title="Open analytics dashboard">
+        <span class="btn-icon">📊</span> Dashboard
+      </button>
+    </footer>
+
+    <!-- Cloud Vision API Key Configuration Modal -->
+    <div class="api-modal-backdrop" id="api-key-modal" style="display: none;">
+      <div class="api-modal-card">
+        <div class="api-modal-header">
+          <span class="api-modal-title">🔑 Cloud Vision AI Settings</span>
+          <button class="api-modal-close" id="btn-close-api-modal">&times;</button>
+        </div>
+        <p class="api-modal-desc">
+          Accelerate Deep Scan with <strong>OpenRouter</strong> (Google Gemma 4 26B Free) or <strong>NVIDIA NIM</strong> (Llama 3.2 11B &amp; Nemotron 30B).
+        </p>
+        <div class="api-status-badge" id="api-status-badge">
+          <span class="status-indicator-dot" id="api-status-dot"></span>
+          <span id="api-status-text">Checking status...</span>
+        </div>
+        <div style="display:flex; gap:6px; margin-bottom:8px;">
+          <select id="select-key-provider" class="model-select-dropdown" style="font-size:11px; padding:4px 8px; flex:1;">
+            <option value="auto">Auto-Detect Key Type</option>
+            <option value="openrouter">OpenRouter (sk-or-...)</option>
+            <option value="nvidia_nim">NVIDIA NIM (nvapi-...)</option>
+          </select>
+        </div>
+        <div class="api-input-group">
+          <input type="password" id="input-nvidia-key" class="api-key-input" placeholder="Paste sk-or-... or nvapi-..." autocomplete="off" />
+          <button class="btn-save-key" id="btn-save-nvidia-key">Save Key</button>
+        </div>
+        <div id="key-save-feedback" style="font-size:11px; min-height:16px; margin-top:4px; display:none;"></div>
+        <div class="api-modal-note">
+          Saved directly into your local project <code>.env</code>. You can also run 100% offline using Local Qwen SLM on CPU without any keys.
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

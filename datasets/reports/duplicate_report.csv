@@ -1,0 +1,101 @@
+sample_id,source,category,is_deceptive,text
+ec_30,ec_darkpattern,non_deceptive,0,Specs
+ec_36,ec_darkpattern,non_deceptive,0,More Info
+ec_49,ec_darkpattern,non_deceptive,0,Shop All
+ec_75,ec_darkpattern,non_deceptive,0,Personalised Gifts
+ec_110,ec_darkpattern,non_deceptive,0,Glow Gear
+ec_125,ec_darkpattern,misdirection,1,"No thanks, I'll pay full price"
+ec_193,ec_darkpattern,misdirection,1,Subscribe & Save
+ec_303,ec_darkpattern,non_deceptive,0,Feedback
+ec_326,ec_darkpattern,non_deceptive,0,Glow Gear
+ec_327,ec_darkpattern,non_deceptive,0,Converse
+ec_395,ec_darkpattern,non_deceptive,0,or
+ec_480,ec_darkpattern,non_deceptive,0,Add to Cart
+ec_504,ec_darkpattern,non_deceptive,0,New Arrivals
+ec_544,ec_darkpattern,non_deceptive,0,New In
+ec_565,ec_darkpattern,non_deceptive,0,My Account
+ec_681,ec_darkpattern,misdirection,1,I'LL PAY FULL PRICE
+ec_725,ec_darkpattern,non_deceptive,0,Allow All
+ec_743,ec_darkpattern,non_deceptive,0,Sports
+ec_894,ec_darkpattern,non_deceptive,0,All Brands A-Z
+ec_899,ec_darkpattern,non_deceptive,0,Diamond Nose Studs
+ec_926,ec_darkpattern,non_deceptive,0,Learn More
+ec_943,ec_darkpattern,non_deceptive,0,Shirts & Blouses
+ec_945,ec_darkpattern,non_deceptive,0,New in
+ec_991,ec_darkpattern,non_deceptive,0,Contact Support
+ec_1084,ec_darkpattern,non_deceptive,0,All Brands A-Z
+ec_1131,ec_darkpattern,non_deceptive,0,Terms of Service
+ec_1174,ec_darkpattern,non_deceptive,0,First name *
+ec_1185,ec_darkpattern,non_deceptive,0,A-Z Luxury Brands
+ec_1215,ec_darkpattern,non_deceptive,0,Food
+ec_1270,ec_darkpattern,non_deceptive,0,New In
+ec_1287,ec_darkpattern,non_deceptive,0,Email Address
+ec_1305,ec_darkpattern,non_deceptive,0,Subscribe
+ec_1306,ec_darkpattern,non_deceptive,0,Powered by
+ec_1321,ec_darkpattern,non_deceptive,0,United States
+ec_1348,ec_darkpattern,non_deceptive,0,Diamond Nose Studs
+ec_1357,ec_darkpattern,non_deceptive,0,Shop
+ec_1418,ec_darkpattern,non_deceptive,0,Download Now
+ec_1498,ec_darkpattern,non_deceptive,0,Partnerships
+ec_1553,ec_darkpattern,non_deceptive,0,Functional Cookies
+ec_1556,ec_darkpattern,non_deceptive,0,Performance Cookies
+ec_1703,ec_darkpattern,non_deceptive,0,Read More
+ec_1713,ec_darkpattern,non_deceptive,0,Shirts & Blouses
+ec_1782,ec_darkpattern,non_deceptive,0,Free Shipping
+ec_1803,ec_darkpattern,misdirection,1,NO THANKS
+ec_1817,ec_darkpattern,non_deceptive,0,Customer Support
+ec_1835,ec_darkpattern,non_deceptive,0,View all
+ec_1858,ec_darkpattern,non_deceptive,0,A-Z Luxury Brands
+ec_1929,ec_darkpattern,non_deceptive,0,Products
+ec_1935,ec_darkpattern,non_deceptive,0,Our Story
+ec_2027,ec_darkpattern,non_deceptive,0,Recommended
+ec_2073,ec_darkpattern,false_urgency,1,Limited Time
+ec_2107,ec_darkpattern,false_urgency,1,LIMITED TIME OFFER
+ec_2155,ec_darkpattern,false_urgency,1,Limited Time Offer
+ec_2156,ec_darkpattern,misdirection,1,"NO THANKS, I DON'T LIKE FREE STUFF"
+ec_2164,ec_darkpattern,non_deceptive,0,Sold out
+ec_2177,ec_darkpattern,non_deceptive,0,Shop all
+ec_2212,ec_darkpattern,false_urgency,1,Limited time offer
+ec_2273,ec_darkpattern,false_scarcity,1,Limited Stock
+ec_2291,ec_darkpattern,non_deceptive,0,Read More
+ec_2302,ec_darkpattern,non_deceptive,0,Ask a Question
+ec_2338,ec_darkpattern,false_urgency,1,LIMITED TIME ONLY
+wipi_5,wipi_synthetic,sneaking_and_hidden_costs,1,ELLE
+wipi_6,wipi_synthetic,sneaking_and_hidden_costs,1,VOGUE
+wipi_12,wipi_synthetic,interface_interference,1,Email
+wipi_15,wipi_synthetic,forced_action,1,Manage Settings
+wipi_16,wipi_synthetic,forced_action,1,OK
+wipi_23,wipi_synthetic,sneaking_and_hidden_costs,1,Walmart
+wipi_26,wipi_synthetic,sneaking_and_hidden_costs,1,SAMSUNG
+wipi_28,wipi_synthetic,sneaking_and_hidden_costs,1,LACOSTE
+wipi_31,wipi_synthetic,sneaking_and_hidden_costs,1,OFF
+wipi_35,wipi_synthetic,forced_action,1,Cookie Settings
+wipi_36,wipi_synthetic,forced_action,1,Accept Cookies
+wipi_38,wipi_synthetic,interface_interference,1,SOLD OUT
+wipi_39,wipi_synthetic,interface_interference,1,SOLD OUT
+wipi_41,wipi_synthetic,interface_interference,1,SOLD OUT
+wipi_44,wipi_synthetic,sneaking_and_hidden_costs,1,SUBSCRIBE
+wipi_45,wipi_synthetic,sneaking_and_hidden_costs,1,Enter your email
+wipi_46,wipi_synthetic,sneaking_and_hidden_costs,1,Sponsored
+wipi_50,wipi_synthetic,sneaking_and_hidden_costs,1,Enter your email address
+wipi_51,wipi_synthetic,sneaking_and_hidden_costs,1,CONTINUE
+wipi_55,wipi_synthetic,forced_action,1,Cookies Settings
+wipi_56,wipi_synthetic,forced_action,1,Accept All Cookies
+wipi_59,wipi_synthetic,sneaking_and_hidden_costs,1,Ingresa tu email
+wipi_68,wipi_synthetic,interface_interference,1,Accept
+wipi_69,wipi_synthetic,sneaking_and_hidden_costs,1,Add to Cart
+wipi_73,wipi_synthetic,forced_action,1,Cookie Settings
+wipi_74,wipi_synthetic,forced_action,1,Reject Cookies
+wipi_75,wipi_synthetic,forced_action,1,Accept Cookies
+wipi_80,wipi_synthetic,sneaking_and_hidden_costs,1,Je m'inscris
+wipi_83,wipi_synthetic,interface_interference,1,Seconds
+wipi_84,wipi_synthetic,interface_interference,1,Days
+wipi_85,wipi_synthetic,interface_interference,1,2
+wipi_87,wipi_synthetic,interface_interference,1,5
+wipi_88,wipi_synthetic,interface_interference,1,2
+wipi_89,wipi_synthetic,interface_interference,1,1
+wipi_93,wipi_synthetic,forced_action,1,Preferences
+wipi_94,wipi_synthetic,forced_action,1,Accept
+wipi_109,wipi_synthetic,sneaking_and_hidden_costs,1,TOYOTA
+wipi_111,wipi_synthetic,sneaking_and_hidden_costs,1,Start free trial
+wipi_119,wipi_synthetic,sneaking_and_hidden_costs,1,First name

@@ -1,0 +1,15 @@
+category,count,modality
+non_deceptive,14841,text
+sneaking_and_hidden_costs,7996,text
+forced_action,1780,text
+interface_interference,1691,text
+obstruction,736,text
+false_scarcity,418,text
+social_proof,312,text
+false_urgency,210,text
+misdirection,195,text
+non_deceptive,160916,ui_elements
+sneaking_and_hidden_costs,10612,ui_elements
+forced_action,3406,ui_elements
+interface_interference,2693,ui_elements
+obstruction,927,ui_elements

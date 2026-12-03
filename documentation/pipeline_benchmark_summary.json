@@ -1,0 +1,83 @@
+{
+  "timestamp": "2026-10-13 14:17:29",
+  "system": {
+    "platform": "win32",
+    "cpu_cores": 16,
+    "total_ram_gb": 13.85,
+    "initial_rss_mb": 176.0,
+    "peak_rss_mb": 543.5
+  },
+  "storage_footprints_mb": {
+    "text_optimized_classical_mb": 3.6,
+    "ui_element_optimized_mb": 0.34,
+    "distilbert_fp32_mb": 256.1,
+    "distilbert_int8_quantized_mb": 132.97,
+    "qwen_vl_08b_mb": 1687.92,
+    "distilbert_compression_savings_pct": 48.1
+  },
+  "tier0_dom_rules": {
+    "tier": "Tier 0: Structural DOM & CSS Rules",
+    "elements_evaluated": 100,
+    "iterations": 50,
+    "mean_latency_ms": 2.67,
+    "p50_latency_ms": 2.62,
+    "p95_latency_ms": 3.02,
+    "min_latency_ms": 2.57,
+    "findings_detected": 30,
+    "throughput_elements_per_sec": 37465.8
+  },
+  "tier1a_classical_text": {
+    "tier": "Tier 1A: Classical ML Text Classifier (TF-IDF + SGD/LR)",
+    "queries_evaluated": 100,
+    "mean_latency_ms": 9.72,
+    "p50_latency_ms": 9.31,
+    "p95_latency_ms": 10.08,
+    "min_latency_ms": 8.45,
+    "dark_patterns_identified": 0,
+    "throughput_queries_per_sec": 102.9
+  },
+  "tier1b_ui_element": {
+    "tier": "Tier 1B: UI-Element Classifier (Geometry + Contrast)",
+    "elements_evaluated": 100,
+    "mean_latency_ms": 11.95,
+    "p50_latency_ms": 11.2,
+    "p95_latency_ms": 12.43,
+    "min_latency_ms": 10.57,
+    "dark_patterns_identified": 0,
+    "throughput_elements_per_sec": 83.7
+  },
+  "tier1c_transformer": {
+    "tier": "Tier 1C: DistilBERT Transformer Inference (CPU)",
+    "fp32_available": true,
+    "int8_available": true,
+    "fp32_mean_latency_ms": 46.09,
+    "int8_mean_latency_ms": 75.88,
+    "speedup_factor": 0.61
+  },
+  "tier2_qwen_multimodal": {
+    "tier": "Tier 2: Qwen Multimodal Deep-Scan SLM",
+    "model_available": true,
+    "device": "cpu",
+    "model_path": "Qwen/Qwen3.5-0.8B",
+    "latency_ms": 113624.87,
+    "inference_time_ms": 113624.84,
+    "detected_count": 1,
+    "page_assessment": "potential_dark_pattern",
+    "findings": [
+      {
+        "pattern_category": "false_urgency",
+        "title": "Vision Model Flagged False Urgency",
+        "evidence_text": "Visual UI element identified by Qwen Vision encoder.",
+        "visual_description": "Visually anomalous UI structure identified in screenshot.",
+        "reasoning_summary": "Qwen multimodal vision analysis identified false urgency in page layout.",
+        "severity": "high",
+        "confidence": 0.88,
+        "needs_review": false,
+        "associated_selector": null,
+        "bounding_box": null
+      }
+    ],
+    "is_genuine_multimodal": true,
+    "model_name": "Qwen/Qwen3.5-0.8B"
+  }
+}

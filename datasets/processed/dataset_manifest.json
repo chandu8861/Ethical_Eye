@@ -1,0 +1,51 @@
+{
+  "manifest_version": "1.0.0",
+  "created_at": "2026-10-12T21:20:00Z",
+  "sources": {
+    "ec_darkpattern": {
+      "source_path": "datasets/raw/ec_darkpattern/dataset.tsv",
+      "checksum_sha256": "bd7bc7d93f5bf08591b10886d7aa3a7ba8ac266f5ce8206c00cd4daf7868508a",
+      "num_records": 2356,
+      "license": "Research Use Only (Mathur et al. / Princeton)",
+      "provenance": "Dark Patterns at Scale (Mathur et al., 2019 / EC-DarkPattern benchmark)"
+    },
+    "wipi_synthetic": {
+      "source_path": "datasets/raw/wipi_synthetic/wipi_raw.parquet",
+      "checksum_sha256": "ba0c5bf795027d0ce4e1e12cc3bbc9591291fca880956d25ef8bdcd7146312f1",
+      "num_pages": 10713,
+      "num_ui_elements": 178554,
+      "license": "CC-BY-4.0 / WIPI Research Benchmark",
+      "provenance": "WIPI/deceptive_patterns_synthetic on Hugging Face"
+    },
+    "context_rico_dp": {
+      "source_path": "datasets/raw/context_rico_dp/images",
+      "num_screenshots": 1575,
+      "license": "CC-BY-4.0",
+      "status": "Screenshots extracted; annotations blocked by Zenodo 403 rate limiting"
+    },
+    "real_ui": {
+      "source_path": "datasets/raw/real_ui/real_ui_metadata.parquet",
+      "num_records": 230,
+      "license": "MIT",
+      "provenance": "egnch/real-ui on Hugging Face"
+    }
+  },
+  "processed_files": {
+    "text_samples": {
+      "path": "datasets/processed/text_samples.parquet",
+      "num_records": 28179,
+      "binary_deceptive_count": 13338,
+      "binary_non_deceptive_count": 14841
+    },
+    "ui_elements": {
+      "path": "datasets/processed/ui_elements.parquet",
+      "num_records": 178554,
+      "binary_deceptive_count": 17638,
+      "binary_non_deceptive_count": 160916
+    },
+    "visual_samples": {
+      "path": "datasets/processed/visual_samples.parquet",
+      "num_records": 1805
+    }
+  }
+}

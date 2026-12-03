@@ -1,0 +1,5 @@
+epoch,model,step,loss
+1,DistilBERT,10,0.6335
+1,DistilBERT,20,0.6587
+1,DistilBERT,30,0.6575
+1,DistilBERT,38,0.4919

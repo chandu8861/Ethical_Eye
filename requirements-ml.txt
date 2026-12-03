@@ -1,0 +1,12 @@
+# Ethical Eye - Optional Machine Learning & Deep Learning Requirements
+-r requirements.txt
+torch>=2.0.0
+torchvision>=0.15.0
+transformers>=4.35.0
+datasets>=2.14.0
+huggingface-hub>=0.17.0
+matplotlib>=3.7.0
+pillow>=9.5.0
+open-clip-torch>=2.20.0
+ultralytics>=8.0.0
+opencv-python>=4.8.0

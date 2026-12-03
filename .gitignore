@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+node_modules/
+
+# Databases
+backend/*.db
+backend/database/*.db
+
+# Hugging Face and PyTorch Cache
+datasets/cache/
+.cache/
+
+# Large dataset archives (>100MB, GitHub limit) - redownload via ml/download_datasets.py
+datasets/ContextRico-DP.zip
+datasets/ContextRico-DP/
+
+# Environment variables
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts and distribution
+release/extension/chrome/
+release/extension/edge/
+
+# Scratch/Temp files
+scratch/
+
+# Machine Learning Models (4GB+ - gitignored for release)
+models/
+
+# Phase reports - deleted for clean new project release
+# (all historical phase reports removed - see documentation/ for current reports)
+
+# Visual Studio Code
+.vscode/

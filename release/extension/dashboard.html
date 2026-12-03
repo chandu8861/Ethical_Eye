@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ethical Eye - Dark Pattern Analytics Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="chart.umd.js"></script>
+</head>
+<body>
+  <div class="dashboard-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-eye"></div>
+        <div class="brand-text">
+          <span class="brand-name">Ethical Eye</span>
+          <span class="brand-sub">Analytics & Audit</span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <a href="#overview" class="nav-item active">📊 Overview</a>
+        <a href="#charts" class="nav-item">📈 Distributions</a>
+        <a href="#history" class="nav-item">📋 Scan History</a>
+        <a href="#privacy" class="nav-item">🔒 Privacy & Settings</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="connection-status" id="sidebar-status">
+          <span class="status-dot"></span>
+          <span id="backend-status-text">Backend Connected</span>
+        </div>
+        <span class="version-label">v1.0.0 • Local Engine</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1>Dark Pattern Detection Dashboard</h1>
+          <p class="subtitle">Real-time local audits, explainable ML detections, and privacy statistics</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-primary" id="btn-export-report">📄 Export Report (HTML/PDF)</button>
+          <button class="btn btn-outline" id="btn-export-json">📥 Export JSON Log</button>
+          <button class="btn btn-danger" id="btn-clear-history">🗑️ Clear History</button>
+        </div>
+      </header>
+
+      <!-- KPI Summary Cards -->
+      <section class="kpi-grid" id="overview">
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title">Total Scans</span>
+            <span class="kpi-icon">🔍</span>
+          </div>
+          <div class="kpi-value" id="kpi-total-scans">0</div>
+          <div class="kpi-sub">Total pages analyzed</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title">Websites Analyzed</span>
+            <span class="kpi-icon">🌐</span>
+          </div>
+          <div class="kpi-value" id="kpi-websites">0</div>
+          <div class="kpi-sub">Unique origins visited</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title">Findings Detected</span>
+            <span class="kpi-icon">⚠️</span>
+          </div>
+          <div class="kpi-value" id="kpi-findings">0</div>
+          <div class="kpi-sub">Flagged UI patterns</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title">Avg Risk Score</span>
+            <span class="kpi-icon">🛡️</span>
+          </div>
+          <div class="kpi-value" id="kpi-avg-risk">0.0</div>
+          <div class="kpi-sub">Scale of 0 (safe) to 100 (high risk)</div>
+        </div>
+      </section>
+
+      <!-- Charts Section -->
+      <section class="charts-grid" id="charts">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Pattern Category Distribution</h3>
+            <span class="chart-sub">Breakdown of deceptive tactics across scans</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="categoryChart"></canvas>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Page Risk Distribution</h3>
+            <span class="chart-sub">Low, Moderate, and High risk page classification</span>
+          </div>
+          <div class="chart-container">
+            <canvas id="riskChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filters & History Table Section -->
+      <section class="history-section" id="history">
+        <div class="section-title-bar">
+          <h2>Scan History & Audit Trail</h2>
+          <div class="filter-controls">
+            <input type="text" id="filter-search" class="input-control" placeholder="Search by domain...">
+            <select id="filter-risk" class="select-control">
+              <option value="all">All Risk Levels</option>
+              <option value="high">High Risk</option>
+              <option value="medium">Moderate Risk</option>
+              <option value="low">Low Risk</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Website Origin</th>
+                <th>Timestamp</th>
+                <th>Risk Score</th>
+                <th>Risk Level</th>
+                <th>Findings</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody">
+              <tr>
+                <td colspan="6" class="text-center empty-cell">No scan history recorded yet. Browse pages with the extension active to populate records.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Privacy & Local Storage Settings -->
+      <section class="settings-section" id="privacy">
+        <div class="settings-card">
+          <h3>Local Privacy & Architecture Settings</h3>
+          <p class="settings-desc">
+            Ethical Eye processes website elements strictly on your local machine using embedded scikit-learn models and local FastAPI endpoints bound to <code>127.0.0.1</code>. No browsing content, form data, passwords, or screenshots are transmitted to external servers.
+          </p>
+          <div class="settings-items">
+            <div class="setting-item">
+              <div>
+                <strong>Local Storage Retention</strong>
+                <p class="text-muted">Scans and findings stored in local SQLite database (<code>backend/ethical_eye.db</code>).</p>
+              </div>
+              <span class="badge badge-success">Local Only</span>
+            </div>
+            <div class="setting-item">
+              <div>
+                <strong>Sensitive Field Shield</strong>
+                <p class="text-muted">Password fields, card inputs, and keystroke events are excluded from element extraction.</p>
+              </div>
+              <span class="badge badge-success">Active</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Findings Modal -->
+  <div class="modal-overlay" id="findings-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-scan-title">Scan Findings Details</h3>
+        <button class="modal-close-btn" id="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-findings-content">
+        <!-- Dynamically injected finding items -->
+      </div>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

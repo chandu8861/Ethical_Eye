@@ -1,0 +1,12 @@
+class,precision,recall,f1_score,support
+false_scarcity,0.9531,0.9385,0.9457,65.0
+false_urgency,0.4921,0.8158,0.6139,38.0
+forced_action,0.7152,0.8701,0.7851,254.0
+interface_interference,0.3794,0.4196,0.3985,255.0
+misdirection,0.4762,0.8,0.597,25.0
+non_deceptive,0.7615,0.7281,0.7444,2144.0
+obstruction,0.2112,0.4495,0.2874,109.0
+sneaking_and_hidden_costs,0.6448,0.5585,0.5985,1180.0
+social_proof,0.8431,0.9556,0.8958,45.0
+macro avg,0.6085,0.7262,0.6518,4115.0
+weighted avg,0.6866,0.6688,0.6743,4115.0

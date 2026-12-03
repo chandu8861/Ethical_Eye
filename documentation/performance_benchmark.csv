@@ -1,0 +1,4 @@
+component,median_ms,p95_ms,throughput_req_per_sec
+Text Classifier (TF-IDF + LR),1.52,1.757,658
+UI Element Classifier,12.241,13.967,81
+End-to-End Page Analysis (30 elements),411.403,438.617,2

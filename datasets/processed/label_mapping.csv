@@ -1,0 +1,19 @@
+raw_term,unified_category,description
+urgency,false_urgency,Standardized representation for urgency
+scarcity,false_scarcity,Standardized representation for scarcity
+social proof,social_proof,Standardized representation for social proof
+misdirection,misdirection,Standardized representation for misdirection
+obstruction,obstruction,Standardized representation for obstruction
+sneaking,sneaking_and_hidden_costs,Standardized representation for sneaking
+forced action,forced_action,Standardized representation for forced action
+not dark pattern,non_deceptive,Standardized representation for not dark pattern
+non-deceptive,non_deceptive,Standardized representation for non-deceptive
+forced-action,forced_action,Standardized representation for forced-action
+interface-interference,interface_interference,Standardized representation for interface-interference
+social-proof,social_proof,Standardized representation for social-proof
+confirmshaming,confirmshaming,Standardized representation for confirmshaming
+trick-wording,trick_wording,Standardized representation for trick-wording
+nagging,nagging,Standardized representation for nagging
+disguised-ads,disguised_advertisements,Standardized representation for disguised-ads
+bait-and-switch,bait_and_switch,Standardized representation for bait-and-switch
+privacy-manipulation,privacy_manipulation,Standardized representation for privacy-manipulation
