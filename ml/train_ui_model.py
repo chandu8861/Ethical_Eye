@@ -13,7 +13,7 @@ Target leakage prevention:
 import os
 import json
 import logging
-from pathlib import Path
+from backend.detection.ui_features import extract_ui_features, FEATURE_NAMES
 import numpy as np
 import pandas as pd
 import joblib
@@ -39,6 +39,9 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(me
 logger = logging.getLogger(__name__)
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+import sys
+if str(ROOT_DIR) not in sys.path:
+    sys.path.insert(0, str(ROOT_DIR))
 PROCESSED_DIR = ROOT_DIR / "datasets" / "processed"
 MODELS_DIR = ROOT_DIR / "models" / "ui_element"
 REPORTS_DIR = ROOT_DIR / "reports"

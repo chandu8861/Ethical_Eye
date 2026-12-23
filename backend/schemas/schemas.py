@@ -34,7 +34,8 @@ class ScanRequest(BaseModel):
     text_blocks: Optional[List[TextBlock]] = Field(default_factory=list, description="Extracted full-page text blocks")
     screenshot: Optional[str] = Field(None, description="Optional base64 encoded screenshot")
     mode: Optional[str] = Field("balanced", description="Operating mode: 'balanced', 'high_precision', or 'high_recall'")
-    vision_model: Optional[str] = Field("nvidia_llama_11b", description="Vision model: 'nvidia_llama_11b', 'openrouter_gemma_26b', 'nvidia_nemotron_30b', or 'local_qwen'")
+    vision_model: Optional[str] = Field("local_fast", description="Vision model: 'local_fast', 'local_qwen', 'nvidia_llama_11b', 'openrouter_gemma_26b', 'nvidia_nemotron_30b'")
+    cloud_opt_in: Optional[bool] = Field(False, description="Explicit opt-in for outbound cloud vision calls (privacy default off)")
 
 class NvidiaConfigResponse(BaseModel):
     is_configured: bool

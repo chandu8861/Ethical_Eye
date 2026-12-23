@@ -1,0 +1,6 @@
+# Ethical Eye - Optional VLM Requirements (heavy)
+-r requirements-core.txt
+torch>=2.0.0
+transformers>=4.35.0
+huggingface-hub>=0.17.0
+llama-cpp-python>=0.2.0

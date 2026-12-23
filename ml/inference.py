@@ -29,8 +29,10 @@ if str(ROOT_DIR) not in sys.path:
 
 from backend.detection.rules import run_rule_detection, RuleFinding
 from backend.detection.ad_detector import AdvertisementDetector
+from backend.detection.ui_features import extract_ui_features
 from ml.qwen_multimodal import qwen_multimodal_engine
 from ml.nvidia_vision import nvidia_vision_engine
+from backend.version import __version__ as _VERSION
 
 # Preferred Phase 2 / Phase 3 optimized model directories with baseline fallbacks
 TEXT_HF_DIR = ROOT_DIR / "models" / "text_hf_optimized"
@@ -612,8 +614,9 @@ class EthicalEyeInferenceEngine:
         screenshot: Optional[Any] = None,
         elements: Optional[List[Dict[str, Any]]] = None,
         mode: str = "balanced",
-        vision_model: Optional[str] = "nvidia_llama_11b",
-        pre_flagged_signals: Optional[List[Dict[str, Any]]] = None
+        vision_model: Optional[str] = "local_fast",
+        pre_flagged_signals: Optional[List[Dict[str, Any]]] = None,
+        cloud_opt_in: bool = False
     ) -> tuple[List[Dict[str, Any]], float, str]:
         """
         Stage 3: Visual Analysis using user-selected vision engine:
@@ -625,15 +628,15 @@ class EthicalEyeInferenceEngine:
         t0 = time.perf_counter()
         findings = []
         elements = elements or page_data.get("elements", [])
-        chosen_engine = (vision_model or "nvidia_llama_11b").lower().strip()
-        is_local_qwen = chosen_engine in ["local_qwen", "qwen", "local"]
+        chosen_engine = (vision_model or "local_fast").lower().strip()
+        is_local = chosen_engine in ["local_qwen", "qwen", "local", "local_fast"] or not cloud_opt_in
         active_model_name = "Visual Layout & Contrast Engine"
 
         if screenshot:
             combined_text = " ".join(str(e.get("text", "")) for e in elements if e.get("text"))
             page_title = page_data.get("title", "")
             
-            if not is_local_qwen:
+            if not is_local:
                 # Cloud Vision inference (NVIDIA NIM or OpenRouter)
                 is_or_model = "openrouter" in chosen_engine or "gemma" in chosen_engine
                 provider_display = "OpenRouter" if is_or_model else "NVIDIA NIM"
@@ -692,7 +695,7 @@ class EthicalEyeInferenceEngine:
                     logger.warning("%s API key not configured for %s. Configure in Ethical Eye settings.", provider_display, chosen_engine)
                     active_model_name = f"{provider_display} ({chosen_engine}) [Unconfigured]"
 
-            else:
+            elif chosen_engine in ["local_qwen", "qwen", "local", "local_fast"]:
                 # User EXPLICITLY selected Local Qwen SLM from dropdown
                 logger.info("Running explicitly selected Local Qwen Multimodal SLM inference on CPU...")
                 active_model_name = "Qwen3.5-0.8B Vision-Language SLM"
@@ -878,7 +881,7 @@ class EthicalEyeInferenceEngine:
             "explanation": explanation
         }
 
-    def analyze_page(self, page_data: Dict[str, Any], mode: str = "balanced", vision_model: Optional[str] = "nvidia_llama_11b") -> Dict[str, Any]:
+    def analyze_page(self, page_data: Dict[str, Any], mode: str = "balanced", vision_model: Optional[str] = "local_fast", cloud_opt_in: bool = False) -> Dict[str, Any]:
         """Execute full transparent 3-stage detection pipeline"""
         elements = page_data.get("elements", [])
         text_blocks = page_data.get("text_blocks", [])
@@ -909,7 +912,8 @@ class EthicalEyeInferenceEngine:
         # Run Stage 3 (Visual Analysis using chosen model)
         s3_findings, s3_ms, s3_model_name = self.run_stage_3_visual(
             page_data, screenshot=screenshot, elements=elements, mode=mode,
-            vision_model=vision_model, pre_flagged_signals=pre_flagged_signals
+            vision_model=vision_model, pre_flagged_signals=pre_flagged_signals,
+            cloud_opt_in=cloud_opt_in
         )
 
         # Fuse evidence across all 3 stages without hiding individual stage outputs
@@ -1006,7 +1010,7 @@ class EthicalEyeInferenceEngine:
             "findings": fused_findings,
             "stages": stages,
             "executive_summary": exec_summary,
-            "model_version": "3.0.0",
+            "model_version": _VERSION,
             "explanation": risk_eval["explanation"],
             "multimodal_report": multimodal_report,
             "multimodal_analysis_available": True
@@ -1017,11 +1021,12 @@ class EthicalEyeInferenceEngine:
         page_data: Dict[str, Any],
         screenshot: Optional[Any] = None,
         mode: str = "balanced",
-        vision_model: Optional[str] = "nvidia_llama_11b"
+        vision_model: Optional[str] = "local_fast",
+        cloud_opt_in: bool = False
     ) -> Dict[str, Any]:
         """Comprehensive Multimodal scan engaging all 3 stages with screenshot"""
         page_data["screenshot"] = screenshot
-        return self.analyze_page(page_data, mode=mode, vision_model=vision_model)
+        return self.analyze_page(page_data, mode=mode, vision_model=vision_model, cloud_opt_in=cloud_opt_in)
 
 # Global singleton
 inference_engine = EthicalEyeInferenceEngine()

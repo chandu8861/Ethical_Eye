@@ -30,6 +30,7 @@ from backend.schemas.schemas import (
     NvidiaConfigResponse,
     NvidiaKeyUpdateRequest
 )
+from backend.version import __version__
 from backend.database.database import (
     init_db,
     save_scan,
@@ -74,7 +75,7 @@ app.add_middleware(
 async def root():
     return {
         "service": "Ethical Eye Detection Backend",
-        "version": "1.0.0",
+        "version": __version__,
         "status": "online",
         "privacy": "100% Local Inference (No Cloud Data Transmission)"
     }
@@ -86,7 +87,7 @@ async def health_check():
     return HealthResponse(
         status="healthy",
         models_ready=(text_ready or ui_ready),
-        version="2.0.0",
+        version=__version__,
         active_models={
             "optimized_text_classifier": text_ready,
             "optimized_ui_element_classifier": ui_ready,
@@ -141,13 +142,15 @@ async def scan_page(req: ScanRequest):
         # If screenshot is provided, run 2-stage multimodal analysis; otherwise fast scan
         if req.screenshot:
             result = inference_engine.analyze_multimodal_page(
-                page_payload, screenshot=req.screenshot, mode=mode, vision_model=req.vision_model
+                page_payload, screenshot=req.screenshot, mode=mode, vision_model=req.vision_model,
+                cloud_opt_in=getattr(req, "cloud_opt_in", False)
             )
             if result.get("multimodal_report"):
                 qwen_latency = result["multimodal_report"].get("inference_time_ms")
         else:
             result = inference_engine.analyze_page(
-                page_payload, mode=mode, vision_model=req.vision_model
+                page_payload, mode=mode, vision_model=req.vision_model,
+                cloud_opt_in=getattr(req, "cloud_opt_in", False)
             )
             
         elapsed_ms = round((time.perf_counter() - t0) * 1000, 2)
@@ -234,7 +237,8 @@ async def scan_multimodal(req: ScanRequest):
         }
         mode = req.mode or "balanced"
         result = inference_engine.analyze_multimodal_page(
-            page_payload, screenshot=req.screenshot, mode=mode, vision_model=req.vision_model
+            page_payload, screenshot=req.screenshot, mode=mode, vision_model=req.vision_model,
+            cloud_opt_in=getattr(req, "cloud_opt_in", False)
         )
         
         elapsed_ms = round((time.perf_counter() - t0) * 1000, 2)

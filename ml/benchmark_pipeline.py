@@ -165,7 +165,7 @@ def benchmark_tier1_classical_text() -> Dict[str, Any]:
         pred = inference_engine.predict_text(text)
         t1 = time.perf_counter()
         latencies.append((t1 - t0) * 1000)
-        if pred.get("is_dark"):
+        if pred.get("is_deceptive"):
             detections += 1
 
     return {
@@ -191,7 +191,7 @@ def benchmark_tier1_ui_elements() -> Dict[str, Any]:
         pred = inference_engine.predict_ui_element(el)
         t1 = time.perf_counter()
         latencies.append((t1 - t0) * 1000)
-        if pred.get("is_dark"):
+        if pred.get("is_deceptive"):
             detections += 1
 
     return {

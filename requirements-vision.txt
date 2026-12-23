@@ -1,0 +1,4 @@
+# Ethical Eye - Vision Requirements (OpenCV + ONNX, lighter than PyTorch)
+-r requirements-core.txt
+opencv-python-headless>=4.8.0
+onnxruntime>=1.16.0
