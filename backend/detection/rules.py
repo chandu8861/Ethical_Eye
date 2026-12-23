@@ -569,6 +569,176 @@ class SocialProofRatingRule(BaseRule):
             )
         return None
 
+
+
+class TrickWordingDoubleNegativeRule(BaseRule):
+    rule_id = "DP_RULE_013"
+    pattern_category = "trick_wording"
+    pattern_subtype = "double_negative"
+    title = "Trick Wording (Double Negative)"
+    description = "Uses double negatives or inverted toggle logic to mislead user consent."
+    severity = "high"
+    default_confidence = 0.88
+    suggested_action = "Read the wording carefully; uncheck anything you did not explicitly intend."
+    PAT = re.compile(r"(uncheck to not receive|do not opt out of|don't uncheck|uncheck if you do not want)", re.IGNORECASE)
+    def evaluate(self, element):
+        text = str(element.get("text") or "")
+        if self.PAT.search(text):
+            return RuleFinding(rule_id=self.rule_id, pattern_category=self.pattern_category, pattern_subtype=self.pattern_subtype,
+                title=self.title, description=self.description, evidence=[{"type":"text","value":self.PAT.search(text).group(0),"source":"DOM_text"}],
+                confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
+        return None
+
+class HiddenFeesLateSurchargeRule(BaseRule):
+    rule_id = "DP_RULE_014"
+    pattern_category = "hidden_fees"
+    pattern_subtype = "late_surcharge"
+    title = "Hidden Fees / Late Surcharge"
+    description = "Convenience/platform/handling fees or taxes revealed only at checkout/payment."
+    severity = "high"
+    default_confidence = 0.86
+    suggested_action = "Review the final itemized total before confirming payment."
+    PAT = re.compile(r"(convenience fee|platform fee|handling fee|processing fee|service charge|plus (gst|taxes))", re.IGNORECASE)
+    def evaluate(self, element):
+        text = str(element.get("text") or "")
+        if self.PAT.search(text):
+            return RuleFinding(rule_id=self.rule_id, pattern_category=self.pattern_category, pattern_subtype=self.pattern_subtype,
+                title=self.title, description=self.description, evidence=[{"type":"text","value":self.PAT.search(text).group(0),"source":"DOM_text"}],
+                confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
+        return None
+
+class ForcedActionLoginWallRule(BaseRule):
+    rule_id = "DP_RULE_016"
+    pattern_category = "forced_action"
+    pattern_subtype = "login_wall"
+    title = "Forced Action / Login Wall"
+    description = "Gates free browsing behind mandatory signup or phone OTP."
+    severity = "medium"
+    default_confidence = 0.82
+    suggested_action = "Look for guest/continue options; avoid sharing phone/email unless necessary."
+    PAT = re.compile(r"(sign up to (continue|read|view)|create an account to|enter (your )?phone (number|otp) to continue|login to continue)", re.IGNORECASE)
+    def evaluate(self, element):
+        text = str(element.get("text") or "")
+        if self.PAT.search(text):
+            return RuleFinding(rule_id=self.rule_id, pattern_category=self.pattern_category, pattern_subtype=self.pattern_subtype,
+                title=self.title, description=self.description, evidence=[{"type":"text","value":self.PAT.search(text).group(0),"source":"DOM_text"}],
+                confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
+        return None
+
+class PrivacyManipulationCookieRule(BaseRule):
+    rule_id = "DP_RULE_017"
+    pattern_category = "privacy_manipulation"
+    pattern_subtype = "cookie_dark_pattern"
+    title = "Privacy Manipulation (Cookie Dark Pattern)"
+    description = "Accept All button brighter/larger than Manage/Reject in consent dialogs."
+    severity = "high"
+    default_confidence = 0.88
+    suggested_action = "Choose Reject/Manage; avoid accepting all tracking."
+    PAT = re.compile(r"(accept all (cookies)?|manage preferences|reject all)", re.IGNORECASE)
+    def evaluate(self, element):
+        text = str(element.get("text") or "")
+        cls = str(element.get("class_name") or "").lower()
+        if self.PAT.search(text) and ("cookie" in cls or "consent" in cls or "banner" in cls):
+            return RuleFinding(rule_id=self.rule_id, pattern_category=self.pattern_category, pattern_subtype=self.pattern_subtype,
+                title=self.title, description=self.description, evidence=[{"type":"text","value":text[:80],"source":"DOM_text"}],
+                confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
+        return None
+
+class BaitAndSwitchCTARule(BaseRule):
+    rule_id = "DP_RULE_018"
+    pattern_category = "bait_and_switch"
+    pattern_subtype = "cta_mismatch"
+    title = "Bait-and-Switch CTA"
+    description = "CTA text contradicts surrounding action/href."
+    severity = "high"
+    default_confidence = 0.84
+    suggested_action = "Verify the destination before clicking."
+    PAT = re.compile(r"(free trial|free download|claim (free|gift))", re.IGNORECASE)
+    def evaluate(self, element):
+        text = str(element.get("text") or "")
+        if self.PAT.search(text):
+            return RuleFinding(rule_id=self.rule_id, pattern_category=self.pattern_category, pattern_subtype=self.pattern_subtype,
+                title=self.title, description=self.description, evidence=[{"type":"text","value":text[:80],"source":"DOM_text"}],
+                confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
+        return None
+
+class IntermediateCurrencyRule(BaseRule):
+    rule_id = "DP_RULE_019"
+    pattern_category = "intermediate_currency"
+    pattern_subtype = "virtual_credits"
+    title = "Intermediate Currency / Credits"
+    description = "Virtual coins/gems/credits hide real prices."
+    severity = "medium"
+    default_confidence = 0.80
+    suggested_action = "Convert to real currency before purchasing."
+    PAT = re.compile(r"(coins|gems|credits|tokens|points).*(buy|purchase|redeem)", re.IGNORECASE)
+    def evaluate(self, element):
+        text = str(element.get("text") or "")
+        if self.PAT.search(text):
+            return RuleFinding(rule_id=self.rule_id, pattern_category=self.pattern_category, pattern_subtype=self.pattern_subtype,
+                title=self.title, description=self.description, evidence=[{"type":"text","value":self.PAT.search(text).group(0),"source":"DOM_text"}],
+                confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
+        return None
+
+class AutoRenewalFinePrintRule(BaseRule):
+    rule_id = "DP_RULE_020"
+    pattern_category = "sneaking_and_hidden_costs"
+    pattern_subtype = "auto_renewal_fine_print"
+    title = "Auto-Renewal Fine Print"
+    description = "Tiny/low-contrast recurring billing terms near subscribe CTA."
+    severity = "high"
+    default_confidence = 0.86
+    suggested_action = "Check renewal terms and cancellation before subscribing."
+    def evaluate(self, element):
+        text = str(element.get("text") or "").lower()
+        fs = float(element.get("font_size") or 14.0)
+        cr = float(element.get("contrast_ratio") or 21.0)
+        if ("auto-renew" in text or "recurring" in text or "billed" in text) and (fs < 11.0 or cr < 3.0):
+            return RuleFinding(rule_id=self.rule_id, pattern_category=self.pattern_category, pattern_subtype=self.pattern_subtype,
+                title=self.title, description=self.description, evidence=[{"type":"text","value":text[:80],"source":"DOM_text"}],
+                confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
+        return None
+
+class FakeCloseTinyDismissRule(BaseRule):
+    rule_id = "DP_RULE_021"
+    pattern_category = "obstruction"
+    pattern_subtype = "tiny_dismiss"
+    title = "Fake Close / Tiny Dismiss Target"
+    description = "Modal close icon smaller than 16x16 or low opacity."
+    severity = "medium"
+    default_confidence = 0.82
+    suggested_action = "Look carefully for the close control."
+    def evaluate(self, element):
+        text = str(element.get("text") or "").strip().lower()
+        if text in ("x", "×", "✕", "close"):
+            w = float(element.get("width") or 24.0); h = float(element.get("height") or 24.0)
+            op = float(element.get("opacity") or 1.0)
+            if (w < 16 and h < 16) or op < 0.5:
+                return RuleFinding(rule_id=self.rule_id, pattern_category=self.pattern_category, pattern_subtype=self.pattern_subtype,
+                    title=self.title, description=self.description, evidence=[{"type":"geometry","value":f"{w}x{h}, opacity={op}","source":"DOM"}],
+                    confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
+        return None
+
+class PreselectedAddonSwitchRule(BaseRule):
+    rule_id = "DP_RULE_022"
+    pattern_category = "sneaking_and_hidden_costs"
+    pattern_subtype = "preselected_addon_switch"
+    title = "Pre-Selected Add-on / Insurance Toggle"
+    description = "Covers ARIA switches (role=switch, aria-checked=true) in addition to checkboxes."
+    severity = "high"
+    default_confidence = 0.88
+    suggested_action = "Uncheck optional add-ons before paying."
+    PAT = re.compile(r"(insurance|warranty|protection|add.on|priority)", re.IGNORECASE)
+    def evaluate(self, element):
+        role = str(element.get("role") or "").lower()
+        checked = element.get("checked") or element.get("aria_checked")
+        text = str(element.get("text") or "") + " " + str(element.get("aria_label") or "")
+        if role == "switch" and checked and self.PAT.search(text):
+            return RuleFinding(rule_id=self.rule_id, pattern_category=self.pattern_category, pattern_subtype=self.pattern_subtype,
+                title=self.title, description=self.description, evidence=[{"type":"dom_state","value":"aria-checked=true","source":"DOM"}],
+                confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
+        return None
+
 # Rule Registry
 ALL_RULES = [
     PreselectedCheckboxRule(),
@@ -583,6 +753,15 @@ ALL_RULES = [
     DisguisedAdRule(),
     StrikethroughPricingRule(),
     SocialProofRatingRule(),
+    TrickWordingDoubleNegativeRule(),
+    HiddenFeesLateSurchargeRule(),
+    ForcedActionLoginWallRule(),
+    PrivacyManipulationCookieRule(),
+    BaitAndSwitchCTARule(),
+    IntermediateCurrencyRule(),
+    AutoRenewalFinePrintRule(),
+    FakeCloseTinyDismissRule(),
+    PreselectedAddonSwitchRule(),
 ]
 
 def run_rule_detection(elements: List[Dict[str, Any]]) -> List[RuleFinding]:
@@ -594,3 +773,6 @@ def run_rule_detection(elements: List[Dict[str, Any]]) -> List[RuleFinding]:
             if f:
                 findings.append(f)
     return findings
+
+
+RULES_REGISTRY = {r.rule_id: r for r in ALL_RULES}
