@@ -1,0 +1,42 @@
+{
+  "site_id": "timesofindia_news_01",
+  "category": "news",
+  "class": "news_media",
+  "url": "https://timesofindia.indiatimes.com/",
+  "captured_at": "2026-12-23T17:01:47.815499+00:00",
+  "is_benign_control": false,
+  "screenshot_relpath": "screenshots/timesofindia_news_01.jpg",
+  "dom_snapshot": {
+    "elements": [],
+    "text_blocks": [],
+    "note": "Populate via browser capture (content.js extraction) before labeling."
+  },
+  "ground_truth": [
+    {
+      "selector": "",
+      "dark_pattern_type": "disguised_advertisements",
+      "severity": "medium",
+      "evidence_text": "",
+      "modalities_expected": [
+        "structural",
+        "text",
+        "visual"
+      ],
+      "note": "Verify manually against rendered screenshot."
+    },
+    {
+      "selector": "",
+      "dark_pattern_type": "false_urgency",
+      "severity": "medium",
+      "evidence_text": "",
+      "modalities_expected": [
+        "structural",
+        "text",
+        "visual"
+      ],
+      "note": "Verify manually against rendered screenshot."
+    }
+  ],
+  "privacy_redacted": true,
+  "notes": "Advertorials styled as news, countdown deal banners."
+}

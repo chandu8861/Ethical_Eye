@@ -1,0 +1,17 @@
+{
+  "site_id": "wikipedia_org_article_01",
+  "category": "education",
+  "class": "education",
+  "url": "https://www.wikipedia.org/",
+  "captured_at": "2026-12-23T17:01:47.791237+00:00",
+  "is_benign_control": true,
+  "screenshot_relpath": "screenshots/wikipedia_org_article_01.jpg",
+  "dom_snapshot": {
+    "elements": [],
+    "text_blocks": [],
+    "note": "Populate via browser capture (content.js extraction) before labeling."
+  },
+  "ground_truth": [],
+  "privacy_redacted": true,
+  "notes": "Benign control: encyclopedia with no commercial pressure, no countdowns, no forced consent."
+}

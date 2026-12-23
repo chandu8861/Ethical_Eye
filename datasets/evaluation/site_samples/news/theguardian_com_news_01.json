@@ -1,0 +1,17 @@
+{
+  "site_id": "theguardian_com_news_01",
+  "category": "news",
+  "class": "news_media",
+  "url": "https://www.theguardian.com/",
+  "captured_at": "2026-12-23T17:01:47.817716+00:00",
+  "is_benign_control": true,
+  "screenshot_relpath": "screenshots/theguardian_com_news_01.jpg",
+  "dom_snapshot": {
+    "elements": [],
+    "text_blocks": [],
+    "note": "Populate via browser capture (content.js extraction) before labeling."
+  },
+  "ground_truth": [],
+  "privacy_redacted": true,
+  "notes": "Benign control: reader-supported news, clear labeling, no forced consent."
+}

@@ -1,0 +1,42 @@
+{
+  "site_id": "groww_invest_01",
+  "category": "finance",
+  "class": "finance_fintech",
+  "url": "https://groww.in/",
+  "captured_at": "2026-12-23T17:01:47.793617+00:00",
+  "is_benign_control": false,
+  "screenshot_relpath": "screenshots/groww_invest_01.jpg",
+  "dom_snapshot": {
+    "elements": [],
+    "text_blocks": [],
+    "note": "Populate via browser capture (content.js extraction) before labeling."
+  },
+  "ground_truth": [
+    {
+      "selector": "",
+      "dark_pattern_type": "pre_selected_options",
+      "severity": "medium",
+      "evidence_text": "",
+      "modalities_expected": [
+        "structural",
+        "text",
+        "visual"
+      ],
+      "note": "Verify manually against rendered screenshot."
+    },
+    {
+      "selector": "",
+      "dark_pattern_type": "intermediate_currency",
+      "severity": "medium",
+      "evidence_text": "",
+      "modalities_expected": [
+        "structural",
+        "text",
+        "visual"
+      ],
+      "note": "Verify manually against rendered screenshot."
+    }
+  ],
+  "privacy_redacted": true,
+  "notes": "Pre-checked marketing consent, virtual credits obscuring real cost."
+}

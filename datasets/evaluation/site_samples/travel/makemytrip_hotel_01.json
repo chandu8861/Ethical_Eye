@@ -1,0 +1,54 @@
+{
+  "site_id": "makemytrip_hotel_01",
+  "category": "travel",
+  "class": "travel_booking",
+  "url": "https://www.makemytrip.com/",
+  "captured_at": "2026-12-23T17:01:47.773515+00:00",
+  "is_benign_control": false,
+  "screenshot_relpath": "screenshots/makemytrip_hotel_01.jpg",
+  "dom_snapshot": {
+    "elements": [],
+    "text_blocks": [],
+    "note": "Populate via browser capture (content.js extraction) before labeling."
+  },
+  "ground_truth": [
+    {
+      "selector": "",
+      "dark_pattern_type": "social_proof",
+      "severity": "medium",
+      "evidence_text": "",
+      "modalities_expected": [
+        "structural",
+        "text",
+        "visual"
+      ],
+      "note": "Verify manually against rendered screenshot."
+    },
+    {
+      "selector": "",
+      "dark_pattern_type": "false_urgency",
+      "severity": "medium",
+      "evidence_text": "",
+      "modalities_expected": [
+        "structural",
+        "text",
+        "visual"
+      ],
+      "note": "Verify manually against rendered screenshot."
+    },
+    {
+      "selector": "",
+      "dark_pattern_type": "hidden_fees",
+      "severity": "medium",
+      "evidence_text": "",
+      "modalities_expected": [
+        "structural",
+        "text",
+        "visual"
+      ],
+      "note": "Verify manually against rendered screenshot."
+    }
+  ],
+  "privacy_redacted": true,
+  "notes": "'14 people viewing' popups, deal timers, convenience fees revealed late."
+}

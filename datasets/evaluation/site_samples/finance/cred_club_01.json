@@ -1,0 +1,42 @@
+{
+  "site_id": "cred_club_01",
+  "category": "finance",
+  "class": "finance_fintech",
+  "url": "https://cred.club/",
+  "captured_at": "2026-12-23T17:01:47.798293+00:00",
+  "is_benign_control": false,
+  "screenshot_relpath": "screenshots/cred_club_01.jpg",
+  "dom_snapshot": {
+    "elements": [],
+    "text_blocks": [],
+    "note": "Populate via browser capture (content.js extraction) before labeling."
+  },
+  "ground_truth": [
+    {
+      "selector": "",
+      "dark_pattern_type": "intermediate_currency",
+      "severity": "medium",
+      "evidence_text": "",
+      "modalities_expected": [
+        "structural",
+        "text",
+        "visual"
+      ],
+      "note": "Verify manually against rendered screenshot."
+    },
+    {
+      "selector": "",
+      "dark_pattern_type": "nagging",
+      "severity": "medium",
+      "evidence_text": "",
+      "modalities_expected": [
+        "structural",
+        "text",
+        "visual"
+      ],
+      "note": "Verify manually against rendered screenshot."
+    }
+  ],
+  "privacy_redacted": true,
+  "notes": "Coins/currency hiding real value, repeated upgrade nudges."
+}

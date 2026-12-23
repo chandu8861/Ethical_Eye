@@ -30,6 +30,8 @@ if str(ROOT_DIR) not in sys.path:
 from backend.detection.rules import run_rule_detection, RuleFinding
 from backend.detection.ad_detector import AdvertisementDetector
 from backend.detection.ui_features import extract_ui_features
+from backend.detection.visual_opencv import analyze_screenshot as ocv_analyze_screenshot
+from backend.detection.summarizer import build_summary as build_summarizer_summary
 from ml.qwen_multimodal import qwen_multimodal_engine
 from ml.nvidia_vision import nvidia_vision_engine
 from backend.version import __version__ as _VERSION
@@ -695,7 +697,7 @@ class EthicalEyeInferenceEngine:
                     logger.warning("%s API key not configured for %s. Configure in Ethical Eye settings.", provider_display, chosen_engine)
                     active_model_name = f"{provider_display} ({chosen_engine}) [Unconfigured]"
 
-            elif chosen_engine in ["local_qwen", "qwen", "local", "local_fast"]:
+            elif chosen_engine in ["local_qwen", "qwen", "local"]:
                 # User EXPLICITLY selected Local Qwen SLM from dropdown
                 logger.info("Running explicitly selected Local Qwen Multimodal SLM inference on CPU...")
                 active_model_name = "Qwen3.5-0.8B Vision-Language SLM"
@@ -729,6 +731,38 @@ class EthicalEyeInferenceEngine:
                         "suggested_action": "Verify visual disclosures and pricing breakdown.",
                         "explanation_details": exp_details,
                         "needs_review": qf.needs_review,
+                        "status": "detected"
+                    })
+
+            elif chosen_engine == "local_fast":
+                # Fast local OpenCV visual engine on screenshot pixels (no model weights, no API call).
+                logger.info("Running local OpenCV visual analysis on screenshot pixels...")
+                active_model_name = "OpenCV Visual Engine (local_fast)"
+                ocv_findings = ocv_analyze_screenshot(screenshot, elements=elements)
+                for of in ocv_findings:
+                    exp_details = build_explanation_details(
+                        of.get("pattern_category", "misdirection"),
+                        of.get("title", "Visual Finding"),
+                        of.get("evidence", [{}])[0].get("value", "") if of.get("evidence") else "",
+                        f"Visual: {of.get('description', '')}",
+                        of.get("suggested_action", "Verify visual context before taking action."),
+                    )
+                    findings.append({
+                        "finding_id": f"vis_opencv_{uuid.uuid4().hex[:10]}",
+                        "pattern_category": of.get("pattern_category", "misdirection"),
+                        "pattern_subtype": of.get("pattern_subtype", "visual_opencv"),
+                        "title": of.get("title", "Visual Finding"),
+                        "description": of.get("description", ""),
+                        "evidence": of.get("evidence", []),
+                        "element_selector": of.get("element_selector"),
+                        "confidence": round(float(of.get("confidence", 0.7)), 3),
+                        "severity": of.get("severity", "medium"),
+                        "detector": "OpenCV Visual Engine",
+                        "stage": "stage_3_visual",
+                        "model_provenance": "OpenCV Visual Engine (local_fast)",
+                        "suggested_action": of.get("suggested_action", "Verify visual disclosures before proceeding."),
+                        "explanation_details": exp_details,
+                        "needs_review": False,
                         "status": "detected"
                     })
         else:
@@ -998,6 +1032,8 @@ class EthicalEyeInferenceEngine:
             "inference_time_ms": round(s3_ms, 2)
         }
 
+        summary = build_summarizer_summary(fused_findings, risk_eval["risk_score"], risk_eval["risk_level"])
+
         return {
             "scan_id": f"scan_{uuid.uuid4().hex[:12]}",
             "website_origin": website_origin,
@@ -1013,7 +1049,8 @@ class EthicalEyeInferenceEngine:
             "model_version": _VERSION,
             "explanation": risk_eval["explanation"],
             "multimodal_report": multimodal_report,
-            "multimodal_analysis_available": True
+            "multimodal_analysis_available": True,
+            "summary": summary,
         }
 
     def analyze_multimodal_page(

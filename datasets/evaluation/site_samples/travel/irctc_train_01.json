@@ -1,0 +1,42 @@
+{
+  "site_id": "irctc_train_01",
+  "category": "travel",
+  "class": "travel_booking",
+  "url": "https://www.irctc.co.in/",
+  "captured_at": "2026-12-23T17:01:47.781006+00:00",
+  "is_benign_control": false,
+  "screenshot_relpath": "screenshots/irctc_train_01.jpg",
+  "dom_snapshot": {
+    "elements": [],
+    "text_blocks": [],
+    "note": "Populate via browser capture (content.js extraction) before labeling."
+  },
+  "ground_truth": [
+    {
+      "selector": "",
+      "dark_pattern_type": "hidden_fees",
+      "severity": "medium",
+      "evidence_text": "",
+      "modalities_expected": [
+        "structural",
+        "text",
+        "visual"
+      ],
+      "note": "Verify manually against rendered screenshot."
+    },
+    {
+      "selector": "",
+      "dark_pattern_type": "forced_action",
+      "severity": "medium",
+      "evidence_text": "",
+      "modalities_expected": [
+        "structural",
+        "text",
+        "visual"
+      ],
+      "note": "Verify manually against rendered screenshot."
+    }
+  ],
+  "privacy_redacted": true,
+  "notes": "Convenience/GST revealed at payment, mandatory login to browse fares."
+}

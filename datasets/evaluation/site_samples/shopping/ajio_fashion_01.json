@@ -1,0 +1,42 @@
+{
+  "site_id": "ajio_fashion_01",
+  "category": "shopping",
+  "class": "e_commerce",
+  "url": "https://www.ajio.com/",
+  "captured_at": "2026-12-23T17:01:47.770689+00:00",
+  "is_benign_control": false,
+  "screenshot_relpath": "screenshots/ajio_fashion_01.jpg",
+  "dom_snapshot": {
+    "elements": [],
+    "text_blocks": [],
+    "note": "Populate via browser capture (content.js extraction) before labeling."
+  },
+  "ground_truth": [
+    {
+      "selector": "",
+      "dark_pattern_type": "false_urgency",
+      "severity": "medium",
+      "evidence_text": "",
+      "modalities_expected": [
+        "structural",
+        "text",
+        "visual"
+      ],
+      "note": "Verify manually against rendered screenshot."
+    },
+    {
+      "selector": "",
+      "dark_pattern_type": "price_comparison_prevention",
+      "severity": "medium",
+      "evidence_text": "",
+      "modalities_expected": [
+        "structural",
+        "text",
+        "visual"
+      ],
+      "note": "Verify manually against rendered screenshot."
+    }
+  ],
+  "privacy_redacted": true,
+  "notes": "Strikethrough reference pricing, limited-time offer banners."
+}

@@ -1,0 +1,54 @@
+{
+  "site_id": "flipkart_product_01",
+  "category": "shopping",
+  "class": "e_commerce",
+  "url": "https://www.flipkart.com/",
+  "captured_at": "2026-12-23T17:01:47.766354+00:00",
+  "is_benign_control": false,
+  "screenshot_relpath": "screenshots/flipkart_product_01.jpg",
+  "dom_snapshot": {
+    "elements": [],
+    "text_blocks": [],
+    "note": "Populate via browser capture (content.js extraction) before labeling."
+  },
+  "ground_truth": [
+    {
+      "selector": "",
+      "dark_pattern_type": "false_urgency",
+      "severity": "medium",
+      "evidence_text": "",
+      "modalities_expected": [
+        "structural",
+        "text",
+        "visual"
+      ],
+      "note": "Verify manually against rendered screenshot."
+    },
+    {
+      "selector": "",
+      "dark_pattern_type": "false_scarcity",
+      "severity": "medium",
+      "evidence_text": "",
+      "modalities_expected": [
+        "structural",
+        "text",
+        "visual"
+      ],
+      "note": "Verify manually against rendered screenshot."
+    },
+    {
+      "selector": "",
+      "dark_pattern_type": "bait_and_switch",
+      "severity": "medium",
+      "evidence_text": "",
+      "modalities_expected": [
+        "structural",
+        "text",
+        "visual"
+      ],
+      "note": "Verify manually against rendered screenshot."
+    }
+  ],
+  "privacy_redacted": true,
+  "notes": "Countdown deal timers, low-stock badges, 'Free' items that require paid plan."
+}

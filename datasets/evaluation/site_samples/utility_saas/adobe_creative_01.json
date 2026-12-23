@@ -1,0 +1,42 @@
+{
+  "site_id": "adobe_creative_01",
+  "category": "utility_saas",
+  "class": "utility_saas_downloads",
+  "url": "https://www.adobe.com/",
+  "captured_at": "2026-12-23T17:01:47.802096+00:00",
+  "is_benign_control": false,
+  "screenshot_relpath": "screenshots/adobe_creative_01.jpg",
+  "dom_snapshot": {
+    "elements": [],
+    "text_blocks": [],
+    "note": "Populate via browser capture (content.js extraction) before labeling."
+  },
+  "ground_truth": [
+    {
+      "selector": "",
+      "dark_pattern_type": "obstruction",
+      "severity": "medium",
+      "evidence_text": "",
+      "modalities_expected": [
+        "structural",
+        "text",
+        "visual"
+      ],
+      "note": "Verify manually against rendered screenshot."
+    },
+    {
+      "selector": "",
+      "dark_pattern_type": "auto_renewal_fine_print",
+      "severity": "medium",
+      "evidence_text": "",
+      "modalities_expected": [
+        "structural",
+        "text",
+        "visual"
+      ],
+      "note": "Verify manually against rendered screenshot."
+    }
+  ],
+  "privacy_redacted": true,
+  "notes": "Roach-motel cancellation obstruction, auto-renewal fine print near subscribe."
+}

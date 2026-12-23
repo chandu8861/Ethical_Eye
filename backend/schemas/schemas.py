@@ -113,6 +113,7 @@ class ScanResponse(BaseModel):
     multimodal_report: Optional[Dict[str, Any]] = None
     page_scan_duration_ms: Optional[float] = None
     qwen_latency_ms: Optional[float] = None
+    summary: Optional[Dict[str, Any]] = Field(None, description="Zero-token rule-based summary attached to every scan")
 
 class FeedbackRequest(BaseModel):
     finding_id: str
