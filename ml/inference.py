@@ -212,6 +212,19 @@ class EthicalEyeInferenceEngine:
             except Exception as e:
                 logger.warning("Could not load TF-IDF vectorizer: %s", e)
 
+        # 1b. Load optimized text classifier and thresholds
+        if (text_dir / "binary_model.joblib").exists():
+            try:
+                self.text_binary_clf = joblib.load(text_dir / "binary_model.joblib")
+                if (text_dir / "multiclass_model.joblib").exists():
+                    self.text_multiclass_clf = joblib.load(text_dir / "multiclass_model.joblib")
+                if (text_dir / "threshold_config.json").exists():
+                    with open(text_dir / "threshold_config.json", "r", encoding="utf-8") as f:
+                        self.text_threshold_config = json.load(f)
+                logger.info("Loaded optimized text classifier from %s", text_dir)
+            except Exception as e:
+                logger.warning("Could not load optimized text classifier: %s", e)
+
         # 2. UI Element Model Loading
         ui_dir = UI_OPT_DIR if (UI_OPT_DIR / "ui_preprocessor.joblib").exists() else UI_BASE_DIR
         try:
@@ -246,7 +259,8 @@ class EthicalEyeInferenceEngine:
     def predict_text(self, text: str, mode: str = "balanced") -> Dict[str, Any]:
         """Classify isolated text string with calibrated operating threshold"""
         if not text or not text.strip() or not self.text_binary_clf:
-            return {"is_deceptive": 0, "confidence": 0.0, "category": "non_deceptive"}
+            return {"is_deceptive": 0, "confidence": 0.0, "category": "non_deceptive",
+                    "threshold_used": self.get_text_threshold(mode)}
             
         t_lower = text.lower().strip()
         
@@ -350,15 +364,21 @@ class EthicalEyeInferenceEngine:
 
         threshold = self.get_ui_threshold(mode)
 
-        # Fast vectorized path
+        # Build the exact schema expected by the optimized UI preprocessor
         try:
-            raw_vector = np.array([[
-                w, h, area, log_area, aspect_ratio, screen_cov,
-                font_size, cr, is_low_contrast, is_extreme_low,
-                is_btn, is_inp, is_lnk, is_chk, is_txt, is_mod,
-                text_len, has_urg, has_cs, has_fee, has_act
-            ]], dtype=np.float32)
-            X = self.ui_preprocessor.transform(raw_vector)
+            etype_clean = (str(element.get("element_type") or element.get("tag_name") or "")).lower()
+            df_base = pd.DataFrame([{
+                "text": t,
+                "element_type": etype_clean,
+                "width": w, "height": h, "area": area, "log_area": log_area,
+                "aspect_ratio": aspect_ratio, "font_size": font_size,
+                "contrast_ratio": cr, "is_low_contrast": is_low_contrast,
+                "is_button": is_btn, "is_input": is_inp, "is_link": is_lnk,
+                "is_checkbox": is_chk,
+                "has_urgency_kw": has_urg, "has_confirmshame_kw": has_cs,
+                "has_fee_kw": has_fee, "has_action_kw": has_act
+            }])
+            X = self.ui_preprocessor.transform(df_base)
             prob = float(self.ui_binary_clf.predict_proba(X)[0, 1])
             is_dec = 1 if prob >= threshold else 0
             cat = "non_deceptive"
@@ -370,23 +390,10 @@ class EthicalEyeInferenceEngine:
                 "category": cat,
                 "threshold_used": threshold
             }
-        except Exception:
-            # Fallback for baseline preprocessor schema
-            try:
-                df_base = pd.DataFrame([{
-                    "text": element.get("text", ""),
-                    "element_type": element.get("tag_name", "unknown"),
-                    "width": w, "height": h, "area": area,
-                    "aspect_ratio": aspect_ratio, "font_size": font_size,
-                    "contrast_ratio": cr, "is_button": int(is_btn),
-                    "is_input": int(is_inp), "is_text": int(is_txt)
-                }])
-                X = self.ui_preprocessor.transform(df_base)
-                prob = float(self.ui_binary_clf.predict_proba(X)[0, 1])
-                return {"is_deceptive": 1 if prob >= threshold else 0, "confidence": round(prob, 4), "category": "interface_interference"}
-            except Exception as e:
-                logger.warning("Error predicting UI element: %s", e)
-                return {"is_deceptive": 0, "confidence": 0.0, "category": "non_deceptive"}
+        except Exception as e:
+            logger.warning("Error predicting UI element: %s", e)
+        return {"is_deceptive": 0, "confidence": 0.0, "category": "non_deceptive",
+                "threshold_used": self.get_text_threshold(mode)}
 
     def run_stage_1_textual_nlp(
         self,
@@ -631,7 +638,7 @@ class EthicalEyeInferenceEngine:
         findings = []
         elements = elements or page_data.get("elements", [])
         chosen_engine = (vision_model or "local_fast").lower().strip()
-        is_local = chosen_engine in ["local_qwen", "qwen", "local", "local_fast"] or not cloud_opt_in
+        is_local = chosen_engine in ["local_qwen", "qwen", "local", "local_fast"]
         active_model_name = "Visual Layout & Contrast Engine"
 
         if screenshot:

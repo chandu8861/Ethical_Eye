@@ -62,11 +62,11 @@ class PreselectedCheckboxRule(BaseRule):
     def evaluate(self, element: Dict[str, Any]) -> Optional[RuleFinding]:
         tag = (element.get("tag_name") or "").lower()
         elem_type = (element.get("type") or "").lower()
-        is_checked = element.get("checked", False)
+        is_checked = element.get("checked", False) or element.get("is_preselected", False) or element.get("aria_checked") is True
         is_required = element.get("required", False)
         
         # Checkbox that is pre-checked and not strictly required
-        if (tag == "input" and elem_type == "checkbox") or element.get("role") == "checkbox":
+        if (tag == "input" and elem_type == "checkbox") or element.get("role") == "checkbox" or element.get("is_checkbox"):
             if is_checked and not is_required:
                 text_context = (str(element.get("text") or "") + " " + str(element.get("label_text") or "") + " " + str(element.get("aria_label") or "")).strip()
                 if self.OPTIONAL_MARKETING_TERMS.search(text_context):
