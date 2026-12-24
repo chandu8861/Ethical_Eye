@@ -1,0 +1,4 @@
+2026/12/24-20:33:35.279 a1dc Creating DB C:\Users\chand\Projects\Ethical_Eye\.tmp_ee_profile2\Default\Local Storage\leveldb since it was missing.
+2026/12/24-20:33:35.323 a1dc Delete type=3 #1
+2026/12/24-20:33:49.422 9250 Level-0 table #5: started
+2026/12/24-20:33:49.440 9250 Level-0 table #5: 54280 bytes OK

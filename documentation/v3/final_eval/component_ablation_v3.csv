@@ -1,0 +1,7 @@
+component,tier,total_detections,sites_with_detections,pct_of_sites,pct_of_backend_only,backend_only
+Text NLP,Stage 1 (Backend),574,10,50.0,46.5,yes
+UI / Structural,Stage 2 (Backend),581,10,50.0,47.0,yes
+DOM Pricing Rules,Stage 2 (Backend),80,4,20.0,6.5,yes
+OpenCV Visual,Stage 3 (Frontend/Visual — EXCLUDED),56,4,20.0,0.0,no
+Backend-Only Total (Text+UI+Rules),—,1235,20,100.0,100.0,yes
+Full Hybrid (all components incl. OpenCV),—,1291,20,100.0,104.5,no

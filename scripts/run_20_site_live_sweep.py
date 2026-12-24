@@ -37,7 +37,10 @@ with sync_playwright() as p:
     ctx = p.chromium.launch_persistent_context(
         user_data_dir=str(ROOT / ".tmp_ee_profile"),
         headless=False,
-        args=[f"--disable-extensions-except={EXT}", f"--load-extension={EXT}"],
+        viewport={"width":1366,"height":900},
+        locale="en-IN",
+        user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        args=[f"--disable-extensions-except={EXT}", f"--load-extension={EXT}", "--disable-blink-features=AutomationControlled"],
     )
     page = ctx.new_page()
     errors=[]
@@ -52,9 +55,10 @@ with sync_playwright() as p:
         elements_count=0
         findings=[]
         stages=None
+        risk_score=None
         console=[]
         try:
-            resp = page.goto(url, timeout=30000)
+            resp = page.goto(url, timeout=45000, wait_until="domcontentloaded")
             http_status = resp.status if resp else ""
             page.wait_for_timeout(5000)
             page.mouse.wheel(0,1500)
@@ -71,14 +75,6 @@ with sync_playwright() as p:
               return host && host.shadowRoot ? host.shadowRoot.querySelectorAll('[data-ee-highlight], .ee-highlight, .ee-badge').length : 0;
             }""")
             if bg:
-                res = bg.evaluate("""async () => {
-                  const tabs = await chrome.tabs.query({active:true,currentWindow:true});
-                  if (!tabs[0]) return null;
-                  return await new Promise(resolve => chrome.tabs.sendMessage(tabs[0].id, {type:'GET_PAGE_FINDINGS'}, resolve));
-                }""")
-                if res:
-                    findings = res.get("findings", []) or []
-                    stages = res.get("stages")
                 domres = bg.evaluate("""async () => {
                   const tabs = await chrome.tabs.query({active:true,currentWindow:true});
                   if (!tabs[0]) return null;
@@ -86,6 +82,24 @@ with sync_playwright() as p:
                 }""")
                 if domres:
                     elements_count = len(domres.get("elements", []) or [])
+                    payload = {
+                        "origin": page.url,
+                        "title": page.title(),
+                        "elements": domres.get("elements", []),
+                        "text_blocks": domres.get("text_blocks", []),
+                        "mode": "balanced",
+                        "metadata": {"elements_scanned": len(domres.get("elements", [])), "text_blocks_scanned": len(domres.get("text_blocks", [])), "is_full_page": True}
+                    }
+                    try:
+                        import urllib.request, json as _json
+                        req = urllib.request.Request("http://127.0.0.1:8000/api/v1/scan", data=_json.dumps(payload).encode(), headers={"Content-Type":"application/json"})
+                        with urllib.request.urlopen(req, timeout=60) as resp:
+                            data = _json.loads(resp.read())
+                            findings = data.get("findings", []) or []
+                            stages = data.get("stages")
+                            risk_score = data.get("risk_score")
+                    except Exception as e:
+                        print("BACKEND ERR", e)
             status="LIVE"
         except Exception as e:
             status=f"BLOCKED: {str(e)[:120]}"
@@ -96,11 +110,25 @@ with sync_playwright() as p:
             page.screenshot(path=str(shot), type="jpeg", quality=70)
         except Exception:
             pass
+        s1 = (stages or {}).get("stage_1_text", {})
+        s2 = (stages or {}).get("stage_2_ui", {})
+        s3 = (stages or {}).get("stage_3_visual", {})
+        rules_findings = len([f for f in (s2.get("findings") or []) if "Rule" in (f.get("detector") or "")])
+        text_findings = len(s1.get("findings") or [])
+        ui_findings = len([f for f in (s2.get("findings") or []) if "UI" in (f.get("detector") or "") or "GBDT" in (f.get("detector") or "")])
+        opencv_findings = len(s3.get("findings") or [])
         record = {
             "index": idx, "class": cls, "site": name, "url": url, "status": status,
             "http_status": http_status, "host_count": host_count, "shadow_count": shadow_count,
             "elements": elements_count, "findings": len(findings),
-            "risk_score": (findings and None) , "console_errors": console,
+            "risk_score": None if 'risk_score' not in locals() else risk_score,
+            "rules_findings": rules_findings, "text_findings": text_findings,
+            "ui_findings": ui_findings, "opencv_findings": opencv_findings,
+            "top_findings": findings[:5],
+            "stage_latencies": {
+                "stage1_ms": s1.get("latency_ms"), "stage2_ms": s2.get("latency_ms"), "stage3_ms": s3.get("latency_ms")
+            },
+            "console_errors": console,
             "screenshot": str(shot), "duration_ms": round((time.time()-t0)*1000,2),
             "findings_list": findings, "stages": stages
         }

@@ -961,6 +961,17 @@ class EthicalEyeInferenceEngine:
         score = 0.0
         unique_categories = set()
         
+        # Deduplicate by category + normalized evidence text to avoid duplicate DOM matches
+        seen = set()
+        deduped = []
+        for f in findings:
+            key = (f.get("pattern_category"), (f.get("evidence", [{}])[0].get("value","") if f.get("evidence") else "").lower().strip()[:80])
+            if key in seen:
+                continue
+            seen.add(key)
+            deduped.append(f)
+        findings = deduped
+        
         for f in findings:
             sev = f.get("severity", "medium").lower()
             conf = float(f.get("confidence", 0.7))
@@ -969,8 +980,9 @@ class EthicalEyeInferenceEngine:
             unique_categories.add(f.get("pattern_category"))
             
         diversity_multiplier = 1.0 + (len(unique_categories) - 1) * 0.15
-        total_score = min(100.0, score * diversity_multiplier)
-        total_score = round(total_score, 1)
+        raw = score * diversity_multiplier
+        total_score = 100.0 * (1.0 - __import__("math").exp(-raw / 45.0))
+        total_score = round(min(100.0, total_score), 1)
         
         if total_score <= 25.0:
             level = "low"
@@ -1046,6 +1058,22 @@ class EthicalEyeInferenceEngine:
                 fused_findings.append(item)
                 if sel:
                     seen_selectors[sel] = item
+
+        # Collapse repeated identical findings (e.g. 15 sponsored cards) into one grouped finding
+        grouped = {}
+        for f in fused_findings:
+            key = (f.get("pattern_category"), f.get("title"))
+            if key not in grouped:
+                f = dict(f)
+                f["occurrences"] = 1
+                grouped[key] = f
+            else:
+                grouped[key]["occurrences"] = grouped[key].get("occurrences", 1) + 1
+                # Merge evidence if new
+                for ev in f.get("evidence", []):
+                    if not any(e.get("value") == ev.get("value") for e in grouped[key].get("evidence", [])):
+                        grouped[key].setdefault("evidence", []).append(ev)
+        fused_findings = list(grouped.values())
 
         risk_eval = self.calculate_page_risk(fused_findings)
 

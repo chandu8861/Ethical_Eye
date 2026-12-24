@@ -1,0 +1,31 @@
+{
+  "index": "12",
+  "class": "Finance & Fintech",
+  "site": "Policybazaar",
+  "url": "https://www.policybazaar.com",
+  "status": "BLOCKED: Page.goto: net::ERR_ABORTED at https://www.policybazaar.com/\nCall log:\n  - navigating to \"https://www.policybazaar.com/\"",
+  "http_status": "",
+  "host_count": 0,
+  "shadow_count": 0,
+  "elements": 0,
+  "findings": 0,
+  "risk_score": null,
+  "rules_findings": 0,
+  "text_findings": 0,
+  "ui_findings": 0,
+  "opencv_findings": 0,
+  "top_findings": [],
+  "stage_latencies": {
+    "stage1_ms": null,
+    "stage2_ms": null,
+    "stage3_ms": null
+  },
+  "console_errors": [
+    "Permissions policy violation: accelerometer is not allowed in this document.",
+    "Permissions policy violation: accelerometer is not allowed in this document."
+  ],
+  "screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\live_20_sites\\screenshots\\12_Policybazaar.jpg",
+  "duration_ms": 499.51,
+  "findings_list": [],
+  "stages": null
+}

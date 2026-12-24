@@ -1,0 +1,52 @@
+2026/12/24-19:17:00.579 8f10 Recovering log #16
+2026/12/24-19:17:00.579 8f10 Level-0 table #19: started
+2026/12/24-19:17:00.602 8f10 Level-0 table #19: 606 bytes OK
+2026/12/24-19:17:00.635 8f10 Delete type=2 #13
+2026/12/24-19:17:00.636 8f10 Delete type=2 #15
+2026/12/24-19:17:00.636 8f10 Delete type=0 #16
+2026/12/24-19:17:00.636 8f10 Delete type=3 #14
+2026/12/24-19:17:01.490 3ad8 Level-0 table #22: started
+2026/12/24-19:17:01.508 3ad8 Level-0 table #22: 469 bytes OK
+2026/12/24-19:17:01.511 3ad8 Delete type=0 #20
+2026/12/24-19:17:01.512 8f10 Manual compaction at level-0 from '\x00\x07\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x08\x00\x00\x00' @ 0 : 0; will stop at '\x00\x06\x01\x02\x01\x0f\x00p\x00e\x00r\x00s\x00i\x00s\x00t\x00:\x00f\x00u\x00n\x00d\x00-\x00v\x001' @ 309 : 0
+2026/12/24-19:17:01.513 8f10 Compacting 2@0 + 1@1 files
+2026/12/24-19:17:01.531 8f10 Generated table #23@0: 79 keys, 1033 bytes
+2026/12/24-19:17:01.531 8f10 Compacted 2@0 + 1@1 files => 1033 bytes
+2026/12/24-19:17:01.534 8f10 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/12/24-19:17:01.534 8f10 Delete type=2 #22
+2026/12/24-19:17:01.537 8f10 Manual compaction at level-0 from '\x00\x06\x01\x02\x01\x0f\x00p\x00e\x00r\x00s\x00i\x00s\x00t\x00:\x00f\x00u\x00n\x00d\x00-\x00v\x001' @ 309 : 0 .. '\x00\x08\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/12/24-19:17:03.634 3ad8 Manual compaction at level-0 from '\x00\x08\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x09\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/12/24-19:17:03.762 3ad8 Level-0 table #25: started
+2026/12/24-19:17:03.779 3ad8 Level-0 table #25: 1644 bytes OK
+2026/12/24-19:17:03.782 3ad8 Delete type=2 #17
+2026/12/24-19:17:03.782 3ad8 Delete type=2 #19
+2026/12/24-19:17:03.782 3ad8 Delete type=0 #21
+2026/12/24-19:17:03.785 8f10 Manual compaction at level-0 from '\x00\x09\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x0a\x00\x00\x00' @ 0 : 0; will stop at '\x00\x09\x00\x00\x05' @ 444 : 1
+2026/12/24-19:17:03.785 8f10 Compacting 1@0 + 1@1 files
+2026/12/24-19:17:03.802 8f10 Generated table #26@0: 93 keys, 1154 bytes
+2026/12/24-19:17:03.802 8f10 Compacted 1@0 + 1@1 files => 1154 bytes
+2026/12/24-19:17:03.803 8f10 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/12/24-19:17:03.804 8f10 Delete type=2 #25
+2026/12/24-19:17:03.805 8f10 Manual compaction at level-0 from '\x00\x09\x00\x00\x05' @ 444 : 1 .. '\x00\x0a\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/12/24-19:17:04.350 3ad8 Level-0 table #28: started
+2026/12/24-19:17:04.367 3ad8 Level-0 table #28: 1597 bytes OK
+2026/12/24-19:17:04.369 3ad8 Delete type=2 #23
+2026/12/24-19:17:04.369 3ad8 Delete type=0 #24
+2026/12/24-19:17:04.371 8f10 Manual compaction at level-0 from '\x00\x0a\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x0b\x00\x00\x00' @ 0 : 0; will stop at '\x00\x0a\x01\x02\x01\x0b\x00p\x00e\x00r\x00s\x00i\x00s\x00t\x00:\x00f\x00n\x00o' @ 505 : 1
+2026/12/24-19:17:04.371 8f10 Compacting 1@0 + 1@1 files
+2026/12/24-19:17:04.389 8f10 Generated table #29@0: 102 keys, 1237 bytes
+2026/12/24-19:17:04.389 8f10 Compacted 1@0 + 1@1 files => 1237 bytes
+2026/12/24-19:17:04.391 8f10 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/12/24-19:17:04.392 8f10 Delete type=2 #28
+2026/12/24-19:17:04.393 8f10 Manual compaction at level-0 from '\x00\x0a\x01\x02\x01\x0b\x00p\x00e\x00r\x00s\x00i\x00s\x00t\x00:\x00f\x00n\x00o' @ 505 : 1 .. '\x00\x0b\x00\x00\x00' @ 0 : 0; will stop at (end)
+2026/12/24-19:17:04.493 73f8 Level-0 table #31: started
+2026/12/24-19:17:04.512 73f8 Level-0 table #31: 1042 bytes OK
+2026/12/24-19:17:04.514 73f8 Delete type=2 #26
+2026/12/24-19:17:04.514 73f8 Delete type=0 #27
+2026/12/24-19:17:04.515 8f10 Manual compaction at level-0 from '\x00\x0b\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x0c\x00\x00\x00' @ 0 : 0; will stop at '\x00\x0b\x00\x00\xc8\x05\x00F\x00u\x00n\x00d\x00s' @ 554 : 1
+2026/12/24-19:17:04.515 8f10 Compacting 1@0 + 1@1 files
+2026/12/24-19:17:04.533 8f10 Generated table #32@0: 115 keys, 1343 bytes
+2026/12/24-19:17:04.533 8f10 Compacted 1@0 + 1@1 files => 1343 bytes
+2026/12/24-19:17:04.534 8f10 compacted to: files[ 0 1 1 0 0 0 0 ]
+2026/12/24-19:17:04.535 8f10 Delete type=2 #31
+2026/12/24-19:17:04.536 8f10 Manual compaction at level-0 from '\x00\x0b\x00\x00\xc8\x05\x00F\x00u\x00n\x00d\x00s' @ 554 : 1 .. '\x00\x0c\x00\x00\x00' @ 0 : 0; will stop at (end)

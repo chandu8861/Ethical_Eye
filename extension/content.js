@@ -418,23 +418,26 @@
 
   // Phase B: Extract visible interactive & structural UI elements across document + shadow + same-origin iframe scopes.
   function extractVisibleElements() {
-    const elements = [];
-    const maxElements = MAX_ELEMENTS;
+    const candidates = [];
     for (const scope of collectScanScopes(document)) {
-      if (elements.length >= maxElements) break;
       try {
         for (const el of scope.root.querySelectorAll(UI_SELECTORS)) {
-          if (elements.length >= maxElements) break;
           const e = extractElementFrom(el, scope.root, {
             inShadow: scope.inShadow,
             inIframe: scope.inIframe,
             sourceHost: scope.sourceHost
           });
-          if (e) elements.push(e);
+          if (e) {
+            const txt = (e.text || "").toLowerCase();
+            const score = (e.width * e.height) + Math.min(200, txt.length) +
+              (/(sponsored|limited|deal|off|%|only|left|bought|viewing|best seller|trending|accept all|manage preferences|auto-renew|free trial)/.test(txt) ? 5000 : 0);
+            candidates.push({ e, score });
+          }
         }
       } catch (_) {}
     }
-    return elements;
+    candidates.sort((a, b) => b.score - a.score);
+    return candidates.slice(0, MAX_ELEMENTS).map(c => c.e);
   }
 
   // Deliver extraction results: send to backend, fallback to client-side rules, render, persist.
@@ -1158,6 +1161,8 @@
   let hasScanned = false;
 
   ensureOverlayHost();
+  window.addEventListener("load", ensureOverlayHost);
+  setTimeout(ensureOverlayHost, 1500);
 
   // Restore any persisted findings on initial load
   restoreTabFindings();

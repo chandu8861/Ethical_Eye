@@ -776,6 +776,136 @@ class NaggingModalFrequencyRule(BaseRule):
             evidence=[{"type":"dom_state", "value": f"reopen_count={reopen_count}, reopens_after_close={reopens}, fixed={is_fixed}, z_index={z_index}", "source":"DOM"}],
             confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
 
+
+
+class SponsoredAdLabelRule(BaseRule):
+    rule_id = "DP_RULE_023"
+    pattern_category = "disguised_advertisements"
+    pattern_subtype = "sponsored_label"
+    title = "Sponsored / Disguised Ad Label"
+    description = "Sponsored, promoted, or ad content styled like organic results."
+    severity = "medium"
+    default_confidence = 0.84
+    suggested_action = "Verify sponsored content before clicking."
+    PAT = re.compile(r"(sponsored|promoted|advertis(e|ement)|partner content)", re.IGNORECASE)
+    def evaluate(self, element):
+        text = str(element.get("text") or "") + " " + str(element.get("aria_label") or "")
+        cls = str(element.get("class_name") or "").lower()
+        if self.PAT.search(text) or "sponsored" in cls or "ad-slot" in cls:
+            return RuleFinding(rule_id=self.rule_id, pattern_category=self.pattern_category, pattern_subtype=self.pattern_subtype,
+                title=self.title, description=self.description, evidence=[{"type":"text","value":text[:80],"source":"DOM_text"}],
+                confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
+        return None
+
+class RealUrgencyPhrasingRule(BaseRule):
+    rule_id = "DP_RULE_024"
+    pattern_category = "false_urgency"
+    pattern_subtype = "real_urgency_phrasing"
+    title = "Real-World Urgency Phrasing"
+    description = "Common urgency phrases such as limited time deal, deal of the day, ends in, hurry, flash sale."
+    severity = "medium"
+    default_confidence = 0.82
+    suggested_action = "Do not rush; verify the actual deadline."
+    PAT = re.compile(r"(limited time deal|deal of the day|ends in|hurry|flash sale|sale ends|today only|last chance)", re.IGNORECASE)
+    def evaluate(self, element):
+        text = str(element.get("text") or "")
+        if self.PAT.search(text):
+            return RuleFinding(rule_id=self.rule_id, pattern_category=self.pattern_category, pattern_subtype=self.pattern_subtype,
+                title=self.title, description=self.description, evidence=[{"type":"text","value":self.PAT.search(text).group(0),"source":"DOM_text"}],
+                confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
+        return None
+
+class RealScarcityPhrasingRule(BaseRule):
+    rule_id = "DP_RULE_025"
+    pattern_category = "false_scarcity"
+    pattern_subtype = "real_scarcity_phrasing"
+    title = "Real-World Scarcity Phrasing"
+    description = "Common scarcity phrases such as only X left, almost gone, few left, selling fast."
+    severity = "medium"
+    default_confidence = 0.82
+    suggested_action = "Verify stock claims independently."
+    PAT = re.compile(r"(only \d+ left|almost gone|few left|selling fast|last chance)", re.IGNORECASE)
+    def evaluate(self, element):
+        text = str(element.get("text") or "")
+        if self.PAT.search(text):
+            return RuleFinding(rule_id=self.rule_id, pattern_category=self.pattern_category, pattern_subtype=self.pattern_subtype,
+                title=self.title, description=self.description, evidence=[{"type":"text","value":self.PAT.search(text).group(0),"source":"DOM_text"}],
+                confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
+        return None
+
+class RealSocialProofPhrasingRule(BaseRule):
+    rule_id = "DP_RULE_026"
+    pattern_category = "social_proof"
+    pattern_subtype = "real_social_proof_phrasing"
+    title = "Real-World Social Proof Phrasing"
+    description = "Common social proof phrases such as bought in past month, people viewing, best seller, trending."
+    severity = "low"
+    default_confidence = 0.78
+    suggested_action = "Treat popularity claims as marketing, not evidence."
+    PAT = re.compile(r"(\d+[k+]?\+? bought in past month|\d+ people (viewing|bought|booked)|best seller|trending)", re.IGNORECASE)
+    def evaluate(self, element):
+        text = str(element.get("text") or "")
+        if self.PAT.search(text):
+            return RuleFinding(rule_id=self.rule_id, pattern_category=self.pattern_category, pattern_subtype=self.pattern_subtype,
+                title=self.title, description=self.description, evidence=[{"type":"text","value":self.PAT.search(text).group(0),"source":"DOM_text"}],
+                confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
+        return None
+
+class StrikethroughAnchorPricingRule(BaseRule):
+    rule_id = "DP_RULE_027"
+    pattern_category = "price_comparison_prevention"
+    pattern_subtype = "strikethrough_anchor_pricing"
+    title = "Strikethrough Anchor Pricing"
+    description = "Crossed-out reference price paired with discount framing."
+    severity = "medium"
+    default_confidence = 0.85
+    suggested_action = "Verify the authentic retail price before assuming savings."
+    PAT = re.compile(r"(\d+%\s*off|save \d+%|was \$?\d)", re.IGNORECASE)
+    def evaluate(self, element):
+        text = str(element.get("text") or "")
+        has_strike = bool(element.get("has_strikethrough")) or str(element.get("tag_name","")).lower() in ["s","del","strike"]
+        if has_strike and (self.PAT.search(text) or "%" in text or "₹" in text or "$" in text):
+            return RuleFinding(rule_id=self.rule_id, pattern_category=self.pattern_category, pattern_subtype=self.pattern_subtype,
+                title=self.title, description=self.description, evidence=[{"type":"text","value":text[:80],"source":"DOM_text"}],
+                confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
+        return None
+
+class CookieConsentAsymmetryRule(BaseRule):
+    rule_id = "DP_RULE_028"
+    pattern_category = "privacy_manipulation"
+    pattern_subtype = "cookie_consent_asymmetry"
+    title = "Cookie Consent Asymmetry"
+    description = "Cookie/consent banner with accept-all brighter or larger than reject/manage."
+    severity = "high"
+    default_confidence = 0.88
+    suggested_action = "Choose reject or manage preferences; avoid accept all."
+    def evaluate(self, element):
+        text = str(element.get("text") or "").lower()
+        cls = str(element.get("class_name") or "").lower()
+        if ("cookie" in cls or "consent" in cls or "onetrust" in cls or "cybot" in cls) and ("accept all" in text or "accept cookies" in text):
+            return RuleFinding(rule_id=self.rule_id, pattern_category=self.pattern_category, pattern_subtype=self.pattern_subtype,
+                title=self.title, description=self.description, evidence=[{"type":"text","value":text[:80],"source":"DOM_text"}],
+                confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
+        return None
+
+class AutoRenewalSubscriptionRule(BaseRule):
+    rule_id = "DP_RULE_029"
+    pattern_category = "sneaking_and_hidden_costs"
+    pattern_subtype = "auto_renewal_subscription"
+    title = "Auto-Renewal / Free Trial Fine Print"
+    description = "Auto-renew, billed annually, or free trial phrasing near subscription controls."
+    severity = "high"
+    default_confidence = 0.86
+    suggested_action = "Check renewal and cancellation terms before subscribing."
+    PAT = re.compile(r"(auto[- ]?renew|billed annually|after (free )?trial|cancel anytime|recurring)", re.IGNORECASE)
+    def evaluate(self, element):
+        text = str(element.get("text") or "")
+        if self.PAT.search(text):
+            return RuleFinding(rule_id=self.rule_id, pattern_category=self.pattern_category, pattern_subtype=self.pattern_subtype,
+                title=self.title, description=self.description, evidence=[{"type":"text","value":self.PAT.search(text).group(0),"source":"DOM_text"}],
+                confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
+        return None
+
 # Rule Registry
 ALL_RULES = [
     PreselectedCheckboxRule(),
@@ -800,6 +930,13 @@ ALL_RULES = [
     FakeCloseTinyDismissRule(),
     PreselectedAddonSwitchRule(),
     NaggingModalFrequencyRule(),
+    SponsoredAdLabelRule(),
+    RealUrgencyPhrasingRule(),
+    RealScarcityPhrasingRule(),
+    RealSocialProofPhrasingRule(),
+    StrikethroughAnchorPricingRule(),
+    CookieConsentAsymmetryRule(),
+    AutoRenewalSubscriptionRule(),
 ]
 
 def run_rule_detection(elements: List[Dict[str, Any]]) -> List[RuleFinding]:

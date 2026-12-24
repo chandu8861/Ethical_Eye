@@ -1,0 +1,37 @@
+index,site,class,url,status,http_status,host_count,shadow_count,elements,findings,risk_score,rules_findings,text_findings,ui_findings,opencv_findings,backend_only_findings,duration_ms
+1,Amazon India,E-Commerce / Shopping,https://www.amazon.in/s?k=wireless+headphones,LIVE,200,1,0,600,11,100.0,14,138,124,0,276,87151.18
+2,Flipkart,E-Commerce / Shopping,https://www.flipkart.com/search?q=running+shoes,LIVE,200,1,8,210,9,100.0,1,22,51,1,74,28857.14
+3,Myntra,E-Commerce / Shopping,https://www.myntra.com/men-tshirts,LIVE,200,1,4,447,6,97.8,0,44,79,0,123,41787.06
+4,Ajio,E-Commerce / Shopping,https://www.ajio.com/search/?text=sneakers,LIVE,200,1,3,439,9,100.0,41,78,156,42,275,42911.87
+5,Booking.com,Travel & Booking,https://www.booking.com,LIVE,200,1,7,309,7,99.9,24,57,20,12,101,35200.64
+6,MakeMyTrip,Travel & Booking,https://www.makemytrip.com,"BLOCKED: Page.evaluate: Execution context was destroyed, most likely because of a navigation",200,1,0,0,0,,0,0,0,0,0,20531.72
+7,Goibibo,Travel & Booking,https://www.goibibo.com,"BLOCKED: Page.goto: net::ERR_ABORTED at https://www.goibibo.com/
+Call log:
+  - navigating to ""https://www.goibibo.com/"", waiting ",,0,0,0,0,,0,0,0,0,0,429.94
+8,IRCTC,Travel & Booking,https://www.irctc.co.in/nget/train-search,"BLOCKED: Page.goto: net::ERR_ABORTED at https://www.irctc.co.in/nget/train-search
+Call log:
+  - navigating to ""https://www.irctc.",,0,0,0,0,,0,0,0,0,0,395.79
+9,Udemy,Education & EdTech,https://www.udemy.com,"BLOCKED: Page.goto: net::ERR_ABORTED at https://www.udemy.com/
+Call log:
+  - navigating to ""https://www.udemy.com/"", waiting unti",,0,0,0,0,,0,0,0,0,0,600.36
+10,Coursera,Education & EdTech,https://www.coursera.org,"BLOCKED: Page.goto: net::ERR_ABORTED at https://www.coursera.org/
+Call log:
+  - navigating to ""https://www.coursera.org/"", waitin",,0,0,0,0,,0,0,0,0,0,433.02
+11,Unacademy,Education & EdTech,https://unacademy.com,"BLOCKED: Page.goto: net::ERR_ABORTED at https://unacademy.com/
+Call log:
+  - navigating to ""https://unacademy.com/"", waiting unti",,0,0,0,0,,0,0,0,0,0,311.47
+12,Policybazaar,Finance & Fintech,https://www.policybazaar.com,"BLOCKED: Page.goto: net::ERR_ABORTED at https://www.policybazaar.com/
+Call log:
+  - navigating to ""https://www.policybazaar.com/""",,0,0,0,0,,0,0,0,0,0,499.51
+13,Groww,Finance & Fintech,https://groww.in,"BLOCKED: Page.goto: net::ERR_ABORTED at https://groww.in/
+Call log:
+  - navigating to ""https://groww.in/"", waiting until ""domcont",,0,0,0,0,,0,0,0,0,0,405.11
+14,CRED,Finance & Fintech,https://cred.club,"BLOCKED: Page.goto: net::ERR_ABORTED at https://cred.club/
+Call log:
+  - navigating to ""https://cred.club/"", waiting until ""domco",,0,0,0,0,,0,0,0,0,0,381.57
+15,Adobe,Utility / SaaS / Downloads,https://www.adobe.com/in/,LIVE,200,1,2,197,7,99.9,0,43,48,0,91,28264.65
+16,Canva,Utility / SaaS / Downloads,https://www.canva.com,LIVE,403,1,0,1,0,0.0,0,0,0,0,0,20010.35
+17,The Guardian,News & Media,https://www.theguardian.com/international,LIVE,200,1,0,434,8,99.2,0,50,34,0,84,40654.85
+18,NDTV,News & Media,https://www.ndtv.com,LIVE,200,1,0,472,9,99.9,0,57,27,1,84,44323.54
+19,Wikipedia,Benign Control,https://en.wikipedia.org/wiki/Dark_pattern,LIVE,200,1,0,518,7,99.6,0,75,37,0,112,142003.06
+20,MDN Web Docs,Benign Control,https://developer.mozilla.org/en-US/docs/Web/API,LIVE,200,1,0,600,5,97.5,0,10,5,0,15,44466.96
