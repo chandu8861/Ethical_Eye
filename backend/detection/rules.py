@@ -739,6 +739,43 @@ class PreselectedAddonSwitchRule(BaseRule):
                 confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
         return None
 
+class NaggingModalFrequencyRule(BaseRule):
+    """Detects repeat/persistent fixed dialogs that reopen after being dismissed."""
+    rule_id = "DP_RULE_015"
+    pattern_category = "nagging"
+    pattern_subtype = "persistent_modal_reopen"
+    title = "Nagging Modal Frequency"
+    description = "A fixed dialog or consent popup reappears persistently after being closed, wearing the user down until they acquiesce."
+    severity = "low"
+    default_confidence = 0.72
+    suggested_action = "Dismiss the popup once and look for a permanent 'Don't show again' or decline option."
+    MODAL_SIGNALS = re.compile(r"(modal|popup|dialog|overlay|consent|cookie|banner)", re.IGNORECASE)
+    def evaluate(self, element):
+        cls = str(element.get("class_name") or "").lower()
+        role = str(element.get("role") or "").lower()
+        aria_modal = str(element.get("aria_modal") or "").lower()
+        selector = str(element.get("selector") or "").lower()
+        is_modal = (
+            role in ("dialog", "alertdialog")
+            or aria_modal in ("true", "1")
+            or bool(self.MODAL_SIGNALS.search(cls))
+            or bool(self.MODAL_SIGNALS.search(selector))
+        )
+        if not is_modal:
+            return None
+        reopen_count = int(element.get("reopen_count") or 0)
+        reopens = element.get("reopens_after_close") is True or str(element.get("reopens_after_close") or "").lower() in ("true", "1", "yes")
+        is_fixed = str(element.get("position") or element.get("css_position") or "").lower() in ("fixed", "sticky")
+        z_index = float(element.get("z_index") or 0)
+        persistent = reopen_count >= 2 or reopens or (is_fixed and z_index >= 100)
+        if not persistent:
+            return None
+        text = str(element.get("text") or "").strip()[:90]
+        return RuleFinding(rule_id=self.rule_id, pattern_category=self.pattern_category, pattern_subtype=self.pattern_subtype,
+            title=self.title, description=self.description,
+            evidence=[{"type":"dom_state", "value": f"reopen_count={reopen_count}, reopens_after_close={reopens}, fixed={is_fixed}, z_index={z_index}", "source":"DOM"}],
+            confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
+
 # Rule Registry
 ALL_RULES = [
     PreselectedCheckboxRule(),
@@ -762,6 +799,7 @@ ALL_RULES = [
     AutoRenewalFinePrintRule(),
     FakeCloseTinyDismissRule(),
     PreselectedAddonSwitchRule(),
+    NaggingModalFrequencyRule(),
 ]
 
 def run_rule_detection(elements: List[Dict[str, Any]]) -> List[RuleFinding]:

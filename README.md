@@ -34,10 +34,15 @@ Ethical Eye has been verified for final release:
  ┌────────────────────────────────────────────────────────┐
  │            Multi-Signal Evidence Fusion Layer          │
  │   ├── Fast Tier (<200ms):                              │
- │   │   ├── Structural DOM/CSS Rules Engine (9 rules)    │
+ │   │   ├── Structural DOM/CSS Rules Engine (22 rules)   │
  │   │   ├── Calibrated Text Classifier (TF-IDF + LR)     │
  │   │   └── UI Element Classifier (Calibrated GBDT)      │
+ │   │   └── Optional YOLO11n ONNX visual detector        │
+ │   │       (models/yolo11n.onnx; graceful fallback)     │
  │   └── Deep Multimodal Tier (User Triggered):           │
+ │       ├── Optional Local VLM adapter                   │
+ │       │   (LFM2.5-VL-450M GGUF Q4_0 / SmolVLM2-256M /  │
+ │       │   Qwen3.5-0.8B optional, never blocks load)    │
  │       └── Genuine Qwen Vision-Language (Qwen3.5-0.8B)  │
  │           - 256 Visual Patch Embeddings via ViT        │
  │           - Strict Output Schema & Anti-Hallucination  │
@@ -66,6 +71,12 @@ python -m venv .venv
 pip install --upgrade pip
 pip install -r requirements.txt
 pip install -r requirements-ml.txt
+
+# Optional: OpenCV + ONNX visual engine (YOLO11n hook)
+pip install -r requirements-vision.txt
+
+# Optional: Local VLM backends (LFM2.5-VL-450M / SmolVLM2-256M / Qwen)
+pip install -r requirements-vlm.txt
 ```
 
 ### Setup via Command Prompt (CMD)
@@ -75,6 +86,8 @@ python -m venv .venv
 pip install --upgrade pip
 pip install -r requirements.txt
 pip install -r requirements-ml.txt
+pip install -r requirements-vision.txt
+pip install -r requirements-vlm.txt
 ```
 
 ---
@@ -138,6 +151,9 @@ Saves to `models/qwen_local_05b/`.
 | `ui_element_optimized/` | Calibrated GBDT | ~20 MB | `python ml/train_ui_model.py` | UI element classification (DOM hierarchy, contrast, geometry) |
 | `ui_element/` | Baseline UI element model | ~20 MB | `python ml/train_ui_model.py` | Baseline GBDT for UI elements |
 | `transformer/` | DistilBERT (fine-tuned) | ~268 MB | `python ml/train_transformer.py` | Dense text classification transformer |
+| `models/yolo11n.onnx` | YOLO11n ONNX (INT8) | ~2.8-10 MB | User-supplied export | Optional visual object detector; skipped cleanly if missing |
+| `models/lfm2.5-vl-450m/` | LFM2.5-VL-450M GGUF Q4_0 | ~209 MB | User-supplied (LFM Open License v1.0) | Optional local VLM via llama-cpp-python |
+| `models/smolvlm2-256m/` | SmolVLM2-256M | ~256 MB | User-supplied / HuggingFace | Optional local VLM via transformers (Apache 2.0) |
 
 ### Verifying Model Checkpoints
 
@@ -281,7 +297,29 @@ Ethical Eye was built from the ground up for strict privacy compliance:
 
 ---
 
-## 9. Project Directory Structure
+## 9. Cloud Opt-In & Multi-Provider API Keys
+
+Ethical Eye is **local-only by default**. No DOM data, text, or screenshots leave `127.0.0.1` unless you explicitly opt in to a cloud provider and supply an API key.
+
+### Provider badge
+The popup header shows an unambiguous badge:
+- **`LOCAL ONLY`** (green) — no cloud key configured; everything runs on-device.
+- **`CLOUD OPT-IN`** (amber) — at least one cloud provider key is configured.
+
+### Supported providers
+`Local-Only` (default), `Gemini Flash`, `Groq`, `NVIDIA NIM`, `OpenRouter`. Keys are stored in your local `.env` and never transmitted by Ethical Eye itself; only the provider's own API sees traffic when cloud opt-in is enabled.
+
+### Endpoints
+- `GET /api/v1/config/providers` — lists all providers and their configured status.
+- `POST /api/v1/config/providers` — saves (or clears) an API key for a provider.
+- `POST /api/v1/config/test_provider` — probes provider reachability through metadata endpoints only; no page content, DOM, or screenshot is ever sent.
+
+### Scan routing
+`ScanRequest.cloud_opt_in` must be `true` for any outbound cloud vision call (default `false`). Deep Scan defaults to local engines (OpenCV / optional YOLO11n / optional local VLM).
+
+---
+
+## 10. Project Directory Structure
 
 ```text
 Minor Project/

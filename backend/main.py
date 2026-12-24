@@ -28,7 +28,13 @@ from backend.schemas.schemas import (
     FeedbackRequest,
     HealthResponse,
     NvidiaConfigResponse,
-    NvidiaKeyUpdateRequest
+    NvidiaKeyUpdateRequest,
+    ProviderInfo,
+    ProvidersConfigResponse,
+    ProviderKeyRequest,
+    ProviderKeyResponse,
+    ProviderTestRequest,
+    ProviderTestResponse,
 )
 from backend.version import __version__
 from backend.database.database import (
@@ -39,6 +45,7 @@ from backend.database.database import (
     update_feedback,
     get_stats
 )
+from backend.detection.api_key_manager import api_key_manager
 from ml.inference import inference_engine
 from ml.nvidia_vision import nvidia_vision_engine, AVAILABLE_MODELS
 
@@ -383,6 +390,49 @@ async def set_nvidia_key(req: NvidiaKeyUpdateRequest):
         "nvidia_configured": nvidia_vision_engine.is_configured("nvidia_llama_11b"),
         "openrouter_configured": nvidia_vision_engine.is_configured("openrouter_gemma_26b")
     }
+
+@app.get("/api/v1/config/providers", response_model=ProvidersConfigResponse, tags=["Configuration"])
+async def list_providers():
+    """List all supported inference providers and their configured status."""
+    providers = api_key_manager.providers()
+    cloud_configured = any(
+        p["configured"] and p["id"] != "local" for p in providers
+    )
+    return ProvidersConfigResponse(
+        providers=[ProviderInfo(**p) for p in providers],
+        default_provider="local",
+        local_only_mode=not cloud_configured,
+    )
+
+@app.post("/api/v1/config/providers", response_model=ProviderKeyResponse, tags=["Configuration"])
+async def set_provider_key(req: ProviderKeyRequest):
+    """Save or clear an API key for a supported provider."""
+    try:
+        result = api_key_manager.set_key(req.provider, req.api_key, persist_to_disk=True)
+        return ProviderKeyResponse(
+            provider=result["provider"],
+            status=result["status"],
+            configured=result["configured"],
+            message=result["message"],
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+@app.post("/api/v1/config/test_provider", response_model=ProviderTestResponse, tags=["Configuration"])
+async def test_provider(req: ProviderTestRequest):
+    """Probe provider connectivity without sending page content.
+
+    Reaches provider metadata endpoints only to confirm a key is reachable.
+    No page data, DOM, or screenshots are transmitted.
+    """
+    result = api_key_manager.test_provider(req.provider, req.api_key)
+    return ProviderTestResponse(
+        provider=result["provider"],
+        configured=result["configured"],
+        reachable=result["reachable"],
+        latency_ms=result["latency_ms"],
+        message=result["message"],
+    )
 
 if __name__ == "__main__":
     import uvicorn

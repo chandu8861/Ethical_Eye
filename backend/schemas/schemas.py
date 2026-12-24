@@ -48,6 +48,46 @@ class NvidiaKeyUpdateRequest(BaseModel):
     api_key: str = Field(..., description="API Key (NVIDIA NIM nvapi-... or OpenRouter sk-or-...)")
     provider: Optional[str] = Field(None, description="Optional provider identifier ('nvidia_nim' or 'openrouter')")
 
+
+class ProviderInfo(BaseModel):
+    id: str = Field(..., description="Provider identifier (local, gemini_flash, groq, nvidia_nim, openrouter)")
+    name: str = Field(..., description="Human-readable provider name")
+    provider: str = Field(..., description="Provider identifier")
+    requires_key: bool = Field(..., description="Whether this provider requires an API key")
+    configured: bool = Field(..., description="Whether a valid key is currently configured")
+    description: str = Field("", description="Provider description")
+
+
+class ProvidersConfigResponse(BaseModel):
+    providers: List[ProviderInfo]
+    default_provider: str = Field("local", description="Default provider (always 'local')")
+    local_only_mode: bool = Field(..., description="True when no cloud provider key is configured")
+
+
+class ProviderKeyRequest(BaseModel):
+    provider: str = Field(..., description="Provider identifier")
+    api_key: str = Field(..., description="API key for the provider")
+
+
+class ProviderKeyResponse(BaseModel):
+    provider: str
+    status: str
+    configured: bool
+    message: str
+
+
+class ProviderTestRequest(BaseModel):
+    provider: str = Field(..., description="Provider identifier to test")
+    api_key: Optional[str] = Field(None, description="Optional API key to test (overrides stored key)")
+
+
+class ProviderTestResponse(BaseModel):
+    provider: str
+    configured: bool
+    reachable: bool
+    latency_ms: float
+    message: str
+
 class EvidenceItem(BaseModel):
     type: str
     value: str

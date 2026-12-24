@@ -31,6 +31,8 @@ from backend.detection.rules import run_rule_detection, RuleFinding
 from backend.detection.ad_detector import AdvertisementDetector
 from backend.detection.ui_features import extract_ui_features
 from backend.detection.visual_opencv import analyze_screenshot as ocv_analyze_screenshot
+from backend.detection.visual_yolo import analyze_screenshot_yolo
+from backend.detection.local_vlm import analyze_with_local_vlm
 from backend.detection.summarizer import build_summary as build_summarizer_summary
 from ml.qwen_multimodal import qwen_multimodal_engine
 from ml.nvidia_vision import nvidia_vision_engine
@@ -551,7 +553,7 @@ class EthicalEyeInferenceEngine:
         # 2. Structural DOM Rules (Checkboxes, Asymmetry, Misdirection, Strikethrough, Rating badges)
         rule_findings = run_rule_detection(elements)
         for rf in rule_findings:
-            if rf.pattern_category in ["preselected_options", "sneaking_and_hidden_costs", "misdirection", "price_comparison_prevention", "social_proof"]:
+            if rf.pattern_category in ["preselected_options", "sneaking_and_hidden_costs", "misdirection", "price_comparison_prevention", "social_proof", "nagging"]:
                 # Avoid exact duplicate selectors from ad engine
                 if any(f["element_selector"] == rf.element_selector for f in findings if f.get("element_selector")):
                     continue
@@ -768,10 +770,78 @@ class EthicalEyeInferenceEngine:
                         "stage": "stage_3_visual",
                         "model_provenance": "OpenCV Visual Engine (local_fast)",
                         "suggested_action": of.get("suggested_action", "Verify visual disclosures before proceeding."),
+                    "explanation_details": exp_details,
+                    "needs_review": False,
+                    "status": "detected"
+                })
+
+            elif chosen_engine in ("yolo11n", "local_yolo"):
+                # Optional YOLO11n ONNX visual object detector (graceful fallback to OpenCV).
+                active_model_name = "YOLO11n ONNX Visual Detector (local)"
+                yolo_findings = analyze_screenshot_yolo(screenshot)
+                for yf in yolo_findings:
+                    exp_details = build_explanation_details(
+                        yf.get("pattern_category", "misdirection"),
+                        yf.get("title", "Visual Finding"),
+                        yf.get("evidence", [{}])[0].get("value", "") if yf.get("evidence") else "",
+                        f"Visual: {yf.get('description', '')}",
+                        yf.get("suggested_action", "Inspect the flagged visual element."),
+                    )
+                    bbox = yf.get("bbox")
+                    findings.append({
+                        "finding_id": f"vis_yolo_{uuid.uuid4().hex[:10]}",
+                        "pattern_category": yf.get("pattern_category", "misdirection"),
+                        "pattern_subtype": yf.get("pattern_subtype", "visual_yolo"),
+                        "title": yf.get("title", "Visual Finding"),
+                        "description": yf.get("description", ""),
+                        "evidence": yf.get("evidence", []),
+                        "element_selector": None,
+                        "bbox": bbox,
+                        "confidence": round(float(yf.get("confidence", 0.7)), 3),
+                        "severity": yf.get("severity", "medium"),
+                        "detector": "YOLO11n ONNX",
+                        "stage": "stage_3_visual",
+                        "model_provenance": "YOLO11n ONNX Visual Detector (local)",
+                        "suggested_action": yf.get("suggested_action", "Inspect the flagged visual element."),
                         "explanation_details": exp_details,
                         "needs_review": False,
                         "status": "detected"
                     })
+
+            elif chosen_engine == "local_vlm":
+                # Optional Local VLM adapter (LFM2.5-VL-450M / SmolVLM2-256M / Qwen optional).
+                active_model_name = "Local VLM Adapter (LFM2.5-VL-450M / SmolVLM2-256M)"
+                vlm_res = analyze_with_local_vlm(screenshot, combined_text, elements)
+                if vlm_res:
+                    for vf in vlm_res.get("findings", []):
+                        exp_details = build_explanation_details(
+                            vf.get("pattern_category", "misdirection"),
+                            vf.get("title", "Visual Finding"),
+                            vf.get("evidence_text", ""),
+                            f"Visual: {vf.get('evidence_text', '')}",
+                            "Review visual context before taking action.",
+                        )
+                        findings.append({
+                            "finding_id": f"vis_vlm_{uuid.uuid4().hex[:10]}",
+                            "pattern_category": vf.get("pattern_category", "misdirection"),
+                            "pattern_subtype": vf.get("pattern_subtype", "visual_vlm"),
+                            "title": vf.get("title", "Visual Finding"),
+                            "description": vf.get("evidence_text", ""),
+                            "evidence": [
+                                {"type": "visual_evidence", "value": vf.get("evidence_text", ""), "source": vf.get("detector", "Local VLM")}
+                            ],
+                            "element_selector": None,
+                            "bbox": vf.get("bbox"),
+                            "confidence": round(float(vf.get("confidence", 0.7)), 3),
+                            "severity": vf.get("severity", "medium"),
+                            "detector": "Local VLM",
+                            "stage": "stage_3_visual",
+                            "model_provenance": f"{vlm_res.get('model', 'Local VLM')} ({vlm_res.get('provider', 'local_vlm')})",
+                            "suggested_action": "Review the flagged visual element manually.",
+                            "explanation_details": exp_details,
+                            "needs_review": False,
+                            "status": "detected"
+                        })
         else:
             # Fallback visual heuristics (contrast camouflage, strikethrough styling)
             for el in elements:
