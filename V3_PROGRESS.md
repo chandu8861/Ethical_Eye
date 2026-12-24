@@ -15,13 +15,12 @@ Last commit: 7926e02 (phases 5-9); V3_PROGRESS.md itself is uncommitted.
 - Phase 7: CI workflow `.github/workflows/ci.yml`, `ml/collect_site_samples.py`, `datasets/evaluation/v3_site_registry.json`, 24 site samples across 6 categories, and new unit tests for agent chain/summarizer.
 - Phase 8/9: evaluation harness, sample collector, CI, and docs artifacts.
 
-## Current Verification (2026-12-24)
-- `.venv` exists; `opencv-python-headless` installed via `requirements-vision.txt`.
-- `torch` is NOT installed in `.venv` (needed by three multimodal/Qwen tests).
-- Non-torch suite: `52 passed, 5 failed` when excluding `test_multimodal_vision.py`, `test_nvidia_vision.py`, `test_qwen_regression.py`.
-  - The 5 failures are expected: `test_api.py::test_health_endpoint`, `test_inference.py::test_inference_engine_models_loaded`, `test_predict_text_deceptive`, and two `test_multimodal.py` tests require downloaded/trained models (none present).
-- Full suite currently has collection errors only because `torch`, `cv2` (fixed), and other optional deps are missing.
-- `node --check extension/content.js` and `extension/background.js` pass.
+## Current Verification (2026-12-24, updated)
+- Text and UI optimized models trained and saved under `models/` (gitignored).
+- Qwen2.5-0.5B text model downloaded to `models/qwen_local_05b`.
+- Full suite: **81 passed, 4 failed** (only Qwen3-VL-0.8B weight/model tests fail because `models/qwen_vl_08b` is not available).
+- Node checks pass for `content.js`, `background.js`, `popup.js`.
+- Latest commits: `bf417d7` (model loading/UI schema/cloud routing), `000fc2b` (handoff), `7926e02` (phases 5-9).
 
 ## Next for Tomorrow
 1. Install/load `torch` + `transformers` in `.venv` or install `requirements-vlm.txt`, then run full suite and the 12 known weight-related failures.
