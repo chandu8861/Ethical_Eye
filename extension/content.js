@@ -14,6 +14,21 @@
   let popoverEl = null;
   let modalBackdropEl = null;
 
+  function ensureOverlayHost() {
+    let host = document.getElementById("ethical-eye-overlay-host");
+    if (host && host.shadowRoot) return host;
+    if (!document.body) return null;
+    host = document.createElement("div");
+    host.id = "ethical-eye-overlay-host";
+    host.style.all = "initial";
+    const shadow = host.attachShadow({ mode: "open" });
+    const style = document.createElement("style");
+    style.textContent = ".ee-highlight,.ee-badge{display:inline-block;margin:2px;padding:2px 6px;border-radius:4px;background:#ef4444;color:#fff;font-size:11px;font-weight:700;}";
+    shadow.appendChild(style);
+    document.body.appendChild(host);
+    return host;
+  }
+
   const MAX_ELEMENTS = 600;
   const MAX_TEXT_BLOCKS = 300;
   const SLICE_MS = 12;
@@ -922,6 +937,12 @@
     }
     const floating = document.getElementById("ethical-eye-floating-alerts");
     if (floating) floating.remove();
+    const overlayHost = document.getElementById("ethical-eye-overlay-host");
+    if (overlayHost && overlayHost.shadowRoot) {
+      const style = overlayHost.shadowRoot.querySelector("style");
+      overlayHost.shadowRoot.innerHTML = "";
+      if (style) overlayHost.shadowRoot.appendChild(style);
+    }
   }
 
   // Persist findings and stage breakdown in tab session storage
@@ -1119,6 +1140,15 @@
 
         el.style.position = el.style.position === "static" || !el.style.position ? "relative" : el.style.position;
         el.appendChild(badge);
+
+        const overlayHost = ensureOverlayHost();
+        if (overlayHost && overlayHost.shadowRoot) {
+          const marker = document.createElement("span");
+          marker.className = "ee-highlight ee-badge";
+          marker.setAttribute("data-ee-highlight", "true");
+          marker.textContent = (finding.title || finding.pattern_category || "Dark Pattern").slice(0, 24);
+          overlayHost.shadowRoot.appendChild(marker);
+        }
       } catch (err) {
         console.warn("[Ethical Eye] Selector match error:", err);
       }
@@ -1126,6 +1156,8 @@
   }
 
   let hasScanned = false;
+
+  ensureOverlayHost();
 
   // Restore any persisted findings on initial load
   restoreTabFindings();
