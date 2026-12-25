@@ -141,12 +141,72 @@ DOM_EXTRACT_JS = """
   const UI_SELECTORS = "button, a, input, select, textarea, [role='button'], [role='checkbox'], div.countdown, div.timer, [class*='countdown'], [class*='banner'], [class*='modal'], [class*='dialog'], [class*='ad-container'], [class*='advertisement'], [class*='sponsored'], [id*='sponsored'], [class*='native-ad'], [class*='sponsor'], [aria-label*='advertisement'], s, del, strike, [class*='price'], [class*='discount'], [class*='badge'], [class*='tag'], [class*='rating'], [class*='review'], [class*='deal'], [class*='card'], [class*='property'], [data-testid*='price'], [data-testid*='property-card'], iframe[src*='doubleclick'], [id*='taboola'], [id*='outbrain'], [class*='criteo']";
   const MAX_ELEMENTS = 600;
   const MAX_TEXT_BLOCKS = 300;
+  const parseSize = (v) => { const m = String(v || "0").match(/[\d.]+/); return m ? parseFloat(m[0]) : 0; };
+  const rgbToLum = (r, g, b) => {
+    const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+  };
+  const computeContrast = (fg, bg) => {
+    const parse = (s) => {
+      const m = String(s).match(/rgba?\(([^)]+)\)/);
+      if (!m) return { r: 0, g: 0, b: 0, a: 1 };
+      const p = m[1].split(",").map((x) => parseFloat(x.trim()));
+      return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 };
+    };
+    const F = parse(fg), B = parse(bg);
+    const fgLum = rgbToLum(F.r, F.g, F.b), bgLum = rgbToLum(B.r, B.g, B.b);
+    const L1 = Math.max(fgLum, bgLum), L2 = Math.min(fgLum, bgLum);
+    return (L1 + 0.05) / (L2 + 0.05);
+  };
   const elements = [];
   document.querySelectorAll(UI_SELECTORS).forEach((el, i) => {
     if (elements.length >= MAX_ELEMENTS) return;
     const txt = (el.innerText || el.textContent || "").trim().slice(0, 300);
     if (!txt && el.tagName !== "INPUT") return;
-    elements.push({tag: el.tagName.toLowerCase(), text: scrubText(txt), role: el.getAttribute("role") || "", cls: (el.className || "").toString().slice(0, 80), id: (el.id || "").slice(0, 60)});
+    const rect = el.getBoundingClientRect();
+    const style = getComputedStyle(el);
+    const w = rect.width || parseSize(style.width);
+    const h = rect.height || parseSize(style.height);
+    const area = w * h;
+    const log_area = Math.log1p(area);
+    const aspect_ratio = h > 0 ? Math.min(50, w / h) : 0;
+    const fs = parseSize(style.fontSize) || 14;
+    const cr = computeContrast(style.color, style.backgroundColor);
+    const etype = el.tagName.toLowerCase();
+    const is_btn = etype === "button" || el.getAttribute("role") === "button" || el.classList.contains("btn");
+    const is_inp = etype === "input" || etype === "textarea" || etype === "select";
+    const is_lnk = etype === "a";
+    const is_chk = el.getAttribute("role") === "checkbox" || etype === "input" && (el.type === "checkbox" || el.type === "radio");
+    const is_txt = ["p", "span", "h1", "h2", "h3", "h4", "h5", "h6", "label", "div", "li"].includes(etype) || el.children.length === 0;
+    const t = txt.toLowerCase();
+    const has_urg = ["hurry", "limited", "left", "only", "expire", "fast", "sale", "quick", "countdown"].some((k) => t.includes(k)) ? 1 : 0;
+    const has_cs = ["no thanks", "hate", "miss", "prefer", "later", "skip", "lose", "full price"].some((k) => t.includes(k)) ? 1 : 0;
+    const has_fee = ["fee", "tax", "charge", "service", "delivery", "shipping", "auto", "protect", "insurance"].some((k) => t.includes(k)) ? 1 : 0;
+    const has_act = ["agree", "continue", "confirm", "accept", "submit", "join", "buy", "order", "checkout"].some((k) => t.includes(k)) ? 1 : 0;
+    elements.push({
+      selector: (el.id || ""),
+      tag_name: etype,
+      text: scrubText(txt),
+      role: el.getAttribute("role") || "",
+      class_name: (el.className || "").toString().slice(0, 80),
+      width: Math.round(w),
+      height: Math.round(h),
+      font_size: fs,
+      contrast_ratio: Math.round(cr * 100) / 100,
+      element_type: etype,
+      area: Math.round(area),
+      log_area: Math.round(log_area * 1000) / 1000,
+      aspect_ratio: Math.round(aspect_ratio * 100) / 100,
+      is_button: is_btn ? 1 : 0,
+      is_input: is_inp ? 1 : 0,
+      is_link: is_lnk ? 1 : 0,
+      is_checkbox: is_chk ? 1 : 0,
+      is_text: is_txt ? 1 : 0,
+      has_urgency_kw: has_urg,
+      has_confirmshame_kw: has_cs,
+      has_fee_kw: has_fee,
+      has_action_kw: has_act,
+    });
   });
   const textBlocks = [];
   document.querySelectorAll(TEXT_SELECTORS).forEach((el) => {
@@ -240,12 +300,25 @@ def process_site(page, site, ctx):
         page_load_ms = int((time.time()-t0)*1000)
 
     if blocked:
-        source_type = "DATASET_REF"
+        source_type = "HTML_FIXTURE"
         fixture = FIXTURE_MAP.get(code, "clean_page.html")
         fpath = (FIXTURES / fixture).resolve()
         block_reason = block_reason or f"HTTP {http_status}"
         t0 = time.time()
-        page.goto(f"file://{fpath}", timeout=30000, wait_until="domcontentloaded")
+        # Wait for any pending navigation to settle before file fallback (avoids race condition)
+        page.wait_for_timeout(800)
+        fpath = (FIXTURES / fixture).resolve()
+        nav_ok = False
+        for attempt in range(3):
+            try:
+                page.goto(f"file://{fpath}", timeout=30000, wait_until="domcontentloaded")
+                nav_ok = True
+                break
+            except Exception as nav_err:
+                page.wait_for_timeout(1000)
+        if not nav_ok:
+            # Last resort: blank page so the scan still completes with zero findings
+            page.goto("about:blank", timeout=10000, wait_until="domcontentloaded")
         page.wait_for_timeout(1000)
         page_load_ms = int((time.time()-t0)*1000)
         http_status = 200
@@ -313,11 +386,12 @@ def process_site(page, site, ctx):
         txt = f.get("evidence") or f.get("text") or f.get("snippet") or f.get("description") or ""
         snippets.append(str(txt)[:200])
 
-    # counts by stage
-    rules_count = len(s2.get("findings", []) or [])
+    # counts by stage (detector-type separated, not mirrored)
+    s2_findings = s2.get("findings", []) or []
+    rules_count = len([f for f in s2_findings if "DOM Structural" in f.get("detector", "")])
     text_ml_count = len(s1.get("findings", []) or [])
-    ui_gbdt_count = len(s2.get("findings", []) or [])
-    opencv_signals = len(s3.get("findings", []) or [])
+    ui_gbdt_count = len([f for f in s2_findings if "UI Element GBT" in f.get("detector", "")])
+    opencv_signals = len([f for f in s3.get("findings", []) if "OpenCV" in f.get("detector", "")])
     fusion_final_count = len(findings)
 
     record = {

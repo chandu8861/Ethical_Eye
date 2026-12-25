@@ -382,7 +382,7 @@ class EthicalEyeInferenceEngine:
                 "aspect_ratio": aspect_ratio, "font_size": font_size,
                 "contrast_ratio": cr, "is_low_contrast": is_low_contrast,
                 "is_button": is_btn, "is_input": is_inp, "is_link": is_lnk,
-                "is_checkbox": is_chk,
+                "is_checkbox": is_chk, "is_text": is_txt,
                 "has_urgency_kw": has_urg, "has_confirmshame_kw": has_cs,
                 "has_fee_kw": has_fee, "has_action_kw": has_act
             }])

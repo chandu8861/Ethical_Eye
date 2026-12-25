@@ -128,7 +128,7 @@ class AgentChain:
         without any AI verification, otherwise {"skip": False, "signals": ...}.
         """
         s1_findings, _ = inference_engine.run_stage_1_textual_nlp(elements, text_blocks=text_blocks, mode=mode)
-        s2_findings, _, _ = inference_engine.run_stage_2_ui_structural(elements, mode=mode)
+        s2_findings, _, _, _ = inference_engine.run_stage_2_ui_structural(elements, mode=mode)
         all_findings = s1_findings + s2_findings
         risk = inference_engine.calculate_page_risk(all_findings)
         risk_score = float(risk.get("risk_score", 0.0))

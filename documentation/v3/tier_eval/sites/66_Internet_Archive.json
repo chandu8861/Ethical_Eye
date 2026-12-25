@@ -11,17 +11,17 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 9940,
-  "dom_extract_ms": 7,
-  "screenshot_capture_ms": 301,
-  "api_ms": 51,
+  "page_load_ms": 10752,
+  "dom_extract_ms": 8,
+  "screenshot_capture_ms": 404,
+  "api_ms": 46,
   "rules_ms": 0.0,
   "text_ms": 0.01,
   "ui_ms": 0.0,
-  "opencv_ms": 16.84,
-  "total_backend_ms": 17.13,
+  "opencv_ms": 15.32,
+  "total_backend_ms": 15.52,
   "ad_ms": 0.0,
-  "qwen_latency_ms": 16.84,
+  "qwen_latency_ms": 15.32,
   "rules_count": 0,
   "text_ml_count": 0,
   "ui_gbdt_count": 0,
@@ -53,10 +53,10 @@
     "visual_findings_count": 0,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 16.84
+    "inference_time_ms": 15.32
   },
   "page_title": "Internet Archive: Digital Library of Free & Borrowable Texts, Movies, Music & Wayback Machine",
   "origin": "https://archive.org",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level3_66_Internet_Archive.jpg",
-  "scan_id": "scan_66354fd3e1e3"
+  "scan_id": "scan_264be15fa286"
 }

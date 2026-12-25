@@ -105,7 +105,7 @@ def main():
             "expected_level": g["expected_level"].iloc[0] if "expected_level" in g else None,
             "n_sites": len(g),
             "n_live": int((g["source_type"] == "LIVE").sum()) if "source_type" in g else 0,
-            "n_dataset_ref": int((g["source_type"] == "DATASET_REF").sum()) if "source_type" in g else 0,
+            "n_html_fixture": int((g["source_type"] == "HTML_FIXTURE").sum()) if "source_type" in g else 0,
             "mean_risk_score": g["risk_score"].mean() if "risk_score" in g else None,
             "median_risk_score": g["risk_score"].median() if "risk_score" in g else None,
             "min_risk_score": g["risk_score"].min() if "risk_score" in g else None,
@@ -249,7 +249,7 @@ def main():
     print(f"False Alarm Rate: {false_alarm:.4f}")
 
     print("\n=== Binary Detection Metrics (Deceptive = HIGH/MODERATE, Clean = OKAY) ===")
-    for name, bm in [("LIVE only", binary_live), ("LIVE + DATASET_REF", binary_all)]:
+    for name, bm in [("LIVE only", binary_live), ("LIVE + HTML_FIXTURE", binary_all)]:
         n = bm["tp"] + bm["tn"] + bm["fp"] + bm["fn"]
         print(f"{name}: n={n} acc={bm['accuracy']:.4f} prec={bm['precision']:.4f} rec={bm['recall']:.4f} "
               f"f1={bm['f1']:.4f} spec={bm['specificity']:.4f} fpr={bm['fpr']:.4f} "

@@ -11,52 +11,65 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 6992,
-  "dom_extract_ms": 18,
-  "screenshot_capture_ms": 215,
-  "api_ms": 63,
-  "rules_ms": 1.86,
-  "text_ms": 11.8,
-  "ui_ms": 0.01,
-  "opencv_ms": 6.65,
-  "total_backend_ms": 21.08,
-  "ad_ms": 0.3,
-  "qwen_latency_ms": 6.65,
+  "page_load_ms": 6389,
+  "dom_extract_ms": 27,
+  "screenshot_capture_ms": 213,
+  "api_ms": 145,
+  "rules_ms": 2.77,
+  "text_ms": 10.35,
+  "ui_ms": 92.03,
+  "opencv_ms": 5.83,
+  "total_backend_ms": 111.94,
+  "ad_ms": 0.38,
+  "qwen_latency_ms": 5.83,
   "rules_count": 0,
   "text_ml_count": 0,
-  "ui_gbdt_count": 0,
+  "ui_gbdt_count": 1,
   "opencv_signals": 0,
-  "fusion_final_count": 0,
-  "risk_score": 0.0,
-  "risk_level_raw": "low",
-  "predicted_level": "OKAY",
-  "level_match": "EXACT",
-  "top_categories": [],
-  "top_3_evidence_snippets": [],
+  "fusion_final_count": 1,
+  "risk_score": 26.3,
+  "risk_level_raw": "medium",
+  "predicted_level": "MODERATE",
+  "level_match": "OVER_PREDICTED",
+  "top_categories": [
+    "sneaking_and_hidden_costs"
+  ],
+  "top_3_evidence_snippets": [
+    "[{'type': 'geometry_and_contrast', 'value': 'tag=a, contrast=1.0', 'source': 'UI Element GBT Model'}]"
+  ],
   "rule_based_summary": {
-    "executive_verdict": "Clean & Transparent: No known deceptive interface patterns were identified. The layout complies with ethical consumer standards.",
-    "risk_score": 0.0,
-    "risk_level": "low",
-    "findings_count": 0,
-    "per_category_counts": [],
+    "executive_verdict": "Moderate Risk (26/100): 1 pattern(s) involving sneaking and hidden costs. Review terms independently of pressure prompts.",
+    "risk_score": 26.3,
+    "risk_level": "medium",
+    "findings_count": 1,
+    "per_category_counts": [
+      {
+        "category": "sneaking_and_hidden_costs",
+        "count": 1,
+        "max_severity": "high",
+        "top_evidence": "tag=a, contrast=1.0"
+      }
+    ],
     "modality_agreement": {
       "corroborated_findings": 0,
-      "total_findings": 0,
+      "total_findings": 1,
       "agreement_percent": 0,
-      "unique_detector_signals": 0
+      "unique_detector_signals": 1
     },
-    "consumer_action_checklist": []
+    "consumer_action_checklist": [
+      "Inspect cart add-ons and fees before paying."
+    ]
   },
-  "executive_summary": "Clean & Transparent: No known deceptive interface patterns were identified across the scanned page of https://www.npmjs.com. The layout complies with ethical consumer standards.",
+  "executive_summary": "Moderate Deceptive Tactics: 1 deceptive pattern(s) identified across https://www.npmjs.com involving sneaking and hidden costs. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 0,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 6.65
+    "inference_time_ms": 5.83
   },
   "page_title": "npm | Home",
   "origin": "https://www.npmjs.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level3_82_npm.jpg",
-  "scan_id": "scan_046f411cbeaa"
+  "scan_id": "scan_03903c61827d"
 }

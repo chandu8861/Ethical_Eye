@@ -11,65 +11,74 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 9214,
-  "dom_extract_ms": 49,
-  "screenshot_capture_ms": 707,
-  "api_ms": 237,
-  "rules_ms": 25.79,
-  "text_ms": 134.13,
-  "ui_ms": 0.04,
-  "opencv_ms": 8.06,
-  "total_backend_ms": 173.1,
-  "ad_ms": 2.94,
-  "qwen_latency_ms": 8.06,
+  "page_load_ms": 9260,
+  "dom_extract_ms": 122,
+  "screenshot_capture_ms": 229,
+  "api_ms": 310,
+  "rules_ms": 39.45,
+  "text_ms": 173.09,
+  "ui_ms": 20.13,
+  "opencv_ms": 11.07,
+  "total_backend_ms": 249.63,
+  "ad_ms": 3.49,
+  "qwen_latency_ms": 11.07,
   "rules_count": 2,
   "text_ml_count": 0,
-  "ui_gbdt_count": 2,
+  "ui_gbdt_count": 1,
   "opencv_signals": 0,
-  "fusion_final_count": 1,
-  "risk_score": 34.9,
+  "fusion_final_count": 2,
+  "risk_score": 47.2,
   "risk_level_raw": "medium",
   "predicted_level": "MODERATE",
   "level_match": "EXACT",
   "top_categories": [
-    "sneaking_and_hidden_costs"
+    "sneaking_and_hidden_costs",
+    "obstruction"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'text', 'value': 'Recurring', 'source': 'DOM_text'}]"
+    "[{'type': 'text', 'value': 'Recurring', 'source': 'DOM_text'}]",
+    "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=2.26', 'source': 'UI Element GBT Model'}]"
   ],
   "rule_based_summary": {
-    "executive_verdict": "Moderate Risk (35/100): 1 pattern(s) involving sneaking and hidden costs. Review terms independently of pressure prompts.",
-    "risk_score": 34.9,
+    "executive_verdict": "Moderate Risk (47/100): 2 pattern(s) involving sneaking and hidden costs, obstruction. Review terms independently of pressure prompts.",
+    "risk_score": 47.2,
     "risk_level": "medium",
-    "findings_count": 1,
+    "findings_count": 2,
     "per_category_counts": [
       {
         "category": "sneaking_and_hidden_costs",
         "count": 1,
         "max_severity": "high",
         "top_evidence": "Recurring"
+      },
+      {
+        "category": "obstruction",
+        "count": 1,
+        "max_severity": "high",
+        "top_evidence": "tag=input, contrast=2.26"
       }
     ],
     "modality_agreement": {
       "corroborated_findings": 0,
-      "total_findings": 1,
+      "total_findings": 2,
       "agreement_percent": 0,
-      "unique_detector_signals": 1
+      "unique_detector_signals": 2
     },
     "consumer_action_checklist": [
-      "Inspect cart add-ons and fees before paying."
+      "Inspect cart add-ons and fees before paying.",
+      "Online sign-up should have online cancellation; check consumer rights."
     ]
   },
-  "executive_summary": "Moderate Deceptive Tactics: 1 deceptive pattern(s) identified across https://www.bankbazaar.com involving sneaking and hidden costs. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
+  "executive_summary": "Moderate Deceptive Tactics: 2 deceptive pattern(s) identified across https://www.bankbazaar.com involving obstruction, sneaking and hidden costs. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 0,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 8.06
+    "inference_time_ms": 11.07
   },
   "page_title": "BankBazaar",
   "origin": "https://www.bankbazaar.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_60_BankBazaar.jpg",
-  "scan_id": "scan_1924defcf27a"
+  "scan_id": "scan_13a2fab48225"
 }

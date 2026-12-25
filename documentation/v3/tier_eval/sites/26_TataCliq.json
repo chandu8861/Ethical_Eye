@@ -11,17 +11,17 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 10146,
-  "dom_extract_ms": 48,
-  "screenshot_capture_ms": 457,
-  "api_ms": 224,
-  "rules_ms": 18.21,
-  "text_ms": 137.28,
-  "ui_ms": 0.05,
-  "opencv_ms": 20.42,
-  "total_backend_ms": 180.69,
-  "ad_ms": 2.4,
-  "qwen_latency_ms": 20.42,
+  "page_load_ms": 6398,
+  "dom_extract_ms": 78,
+  "screenshot_capture_ms": 164,
+  "api_ms": 255,
+  "rules_ms": 17.91,
+  "text_ms": 132.1,
+  "ui_ms": 33.18,
+  "opencv_ms": 11.4,
+  "total_backend_ms": 198.31,
+  "ad_ms": 1.89,
+  "qwen_latency_ms": 11.4,
   "rules_count": 0,
   "text_ml_count": 23,
   "ui_gbdt_count": 0,
@@ -69,16 +69,16 @@
       "Inspect cart add-ons and fees before paying."
     ]
   },
-  "executive_summary": "Moderate Deceptive Tactics: 2 deceptive pattern(s) identified across https://www.tatacliq.com involving interface interference, sneaking and hidden costs. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
+  "executive_summary": "Moderate Deceptive Tactics: 2 deceptive pattern(s) identified across https://www.tatacliq.com involving sneaking and hidden costs, interface interference. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 0,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 20.42
+    "inference_time_ms": 11.4
   },
   "page_title": "Online Shopping Site in India - Upto 60% Off On Mobiles, Electronics & Fashion at Tata CLiQ",
   "origin": "https://www.tatacliq.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_26_TataCliq.jpg",
-  "scan_id": "scan_70c5da28ae23"
+  "scan_id": "scan_a2c6e6ada079"
 }
