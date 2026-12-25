@@ -665,7 +665,7 @@ class EthicalEyeInferenceEngine:
         findings = []
         elements = elements or page_data.get("elements", [])
         chosen_engine = (vision_model or "local_fast").lower().strip()
-        is_local = chosen_engine in ["local_qwen", "qwen", "local", "local_fast"]
+        is_local = chosen_engine in ["local_qwen", "qwen", "local", "local_fast", "local_vlm"]
         active_model_name = "Visual Layout & Contrast Engine"
 
         if screenshot:
@@ -861,6 +861,8 @@ class EthicalEyeInferenceEngine:
                             "severity": vf.get("severity", "medium"),
                             "detector": "Local VLM",
                             "stage": "stage_3_visual",
+                            "engine_used": vlm_res.get("model", "Local VLM"),
+                            "fallback_used": False,
                             "model_provenance": f"{vlm_res.get('model', 'Local VLM')} ({vlm_res.get('provider', 'local_vlm')})",
                             "suggested_action": "Review the flagged visual element manually.",
                             "explanation_details": exp_details,

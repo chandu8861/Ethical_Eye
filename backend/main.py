@@ -47,7 +47,8 @@ from backend.database.database import (
 )
 from backend.detection.api_key_manager import api_key_manager
 from ml.inference import inference_engine
-from ml.nvidia_vision import nvidia_vision_engine, AVAILABLE_MODELS
+from backend.detection.visual_yolo import YOLO11nDetector
+from backend.detection.local_vlm import LocalVLMAdapter
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
@@ -91,16 +92,24 @@ async def root():
 async def health_check():
     text_ready = inference_engine.text_binary_clf is not None
     ui_ready = inference_engine.ui_binary_clf is not None
+    yolo_ready = YOLO11nDetector().available
+    vlm_adapter = LocalVLMAdapter(preferred="smolvlm2-256m")
+    vlm_ready = vlm_adapter.load("smolvlm2-256m")
+    vlm_name = vlm_adapter.backend if vlm_ready else False
+    if vlm_name == "smolvlm2":
+        vlm_name = "smolvlm2-256m"
     return HealthResponse(
         status="healthy",
-        models_ready=(text_ready or ui_ready),
+        models_ready=(text_ready or ui_ready or yolo_ready or bool(vlm_ready)),
         version=__version__,
         active_models={
-            "optimized_text_classifier": text_ready,
-            "optimized_ui_element_classifier": ui_ready,
-            "qwen_multimodal_slm": True,
-            "structural_rule_engine": True,
-            "hybrid_evidence_fusion_layer": True
+            "text_baseline": text_ready,
+            "ui_element": ui_ready,
+            "opencv": True,
+            "yolo11n_onnx": yolo_ready,
+            "local_vlm": vlm_name,
+            "qwen_multimodal_slm": False,
+            "fallback_only": False
         }
     )
 

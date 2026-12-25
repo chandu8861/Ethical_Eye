@@ -88,7 +88,7 @@ class LocalVLMAdapter:
                     self.backend = "lfm2.5-vl-450m"
                     return True
                 if name == "smolvlm2" and self._try_load_smolvlm2():
-                    self.backend = "smolvlm2-256m"
+                    self.backend = "smolvlm2"
                     return True
                 if name == "qwen" and self._try_load_qwen():
                     self.backend = "qwen3.5-0.8b"
@@ -136,14 +136,14 @@ class LocalVLMAdapter:
     def _try_load_smolvlm2(self) -> bool:
         ckpt = self._candidate(SMOLVLM2_CANDIDATES)
         try:
-            from transformers import AutoProcessor, AutoModelForVision2Seq  # type: ignore
+            from transformers import SmolVLMProcessor, SmolVLMForConditionalGeneration  # type: ignore
         except Exception:
             logger.info("SmolVLM2-256M skipped: transformers not installed")
             return False
         try:
             source = str(ckpt) if ckpt else "HuggingFaceTB/SmolVLM2-256M-Video-Instruct"
-            self.processor = AutoProcessor.from_pretrained(source, trust_remote_code=True)
-            self.model = AutoModelForVision2Seq.from_pretrained(
+            self.processor = SmolVLMProcessor.from_pretrained(source, trust_remote_code=True)
+            self.model = SmolVLMForConditionalGeneration.from_pretrained(
                 source, trust_remote_code=True, device_map="cpu", low_cpu_mem_usage=True
             )
             self.model.eval()
@@ -303,13 +303,26 @@ class LocalVLMAdapter:
         except Exception:
             torch = None
         prompt = (
-            "Detect dark patterns in this webpage screenshot. Return JSON list "
-            f"of up to {top_k} items with category, title, evidence. Page text: "
-            f"{page_text[:400]}"
+            "You are a dark pattern detection assistant. Respond with ONLY a valid JSON array. "
+            f"No prose, no markdown. Analyze the webpage screenshot and return up to {top_k} items. "
+            'Each item: {"category": string, "title": string, "evidence": string}. '
+            f"Page text: {page_text[:400]}"
         )
         try:
+            messages = [
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "image"},
+                        {"type": "text", "text": prompt},
+                    ],
+                }
+            ]
+            chat_prompt = self.processor.apply_chat_template(
+                messages, tokenize=False, add_generation_prompt=True
+            )
             inputs = self.processor(
-                images=[img], text=prompt, return_tensors="pt"
+                images=[img], text=chat_prompt, return_tensors="pt"
             )
             if torch is not None:
                 inputs = {k: v for k, v in inputs.items()}
