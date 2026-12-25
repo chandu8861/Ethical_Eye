@@ -33,19 +33,21 @@ Ethical Eye has been verified for final release:
                              ▼
  ┌────────────────────────────────────────────────────────┐
  │            Multi-Signal Evidence Fusion Layer          │
- │   ├── Fast Tier (<200ms):                              │
- │   │   ├── Structural DOM/CSS Rules Engine (22 rules)   │
- │   │   ├── Calibrated Text Classifier (TF-IDF + LR)     │
- │   │   └── UI Element Classifier (Calibrated GBDT)      │
- │   │   └── Optional YOLO11n ONNX visual detector        │
- │   │       (models/yolo11n.onnx; graceful fallback)     │
- │   └── Deep Multimodal Tier (User Triggered):           │
- │       ├── Optional Local VLM adapter                   │
- │       │   (LFM2.5-VL-450M GGUF Q4_0 / SmolVLM2-256M /  │
- │       │   Qwen3.5-0.8B optional, never blocks load)    │
- │       └── Genuine Qwen Vision-Language (Qwen3.5-0.8B)  │
- │           - 256 Visual Patch Embeddings via ViT        │
- │           - Strict Output Schema & Anti-Hallucination  │
+│   ├── Fast Tier (<200ms):                              │
+│   │   ├── Structural DOM/CSS Rules Engine (30 rules)   │
+│   │   ├── Calibrated Text Classifier (TF-IDF + LR)     │
+│   │   └── UI Element Classifier (Calibrated GBDT)      │
+│   │   └── Optional YOLO11n ONNX visual detector        │
+│   │       (models/yolo11n.onnx; graceful fallback)     │
+│   └── Deep Multimodal Tier (User Triggered):           │
+│       ├── Optional Local VLM adapter                   │
+│       │   (LFM2.5-VL-450M GGUF Q4_0 / SmolVLM2-256M /  │
+│       │   Qwen3.5-0.8B optional, never blocks load)    │
+│       └── Genuine Qwen Vision-Language (Qwen3.5-0.8B)  │
+│           - 256 Visual Patch Embeddings via ViT        │
+│           - Strict Output Schema & Anti-Hallucination  │
+│           > NOT DOWNLOADED by default — graceful fallback to OpenCV │
+│           visual engine when weights are absent        │
  └────────────────────────────────────────────────────────┘
 ```
 
@@ -154,6 +156,8 @@ Saves to `models/qwen_local_05b/`.
 | `models/yolo11n.onnx` | YOLO11n ONNX (INT8) | ~2.8-10 MB | User-supplied export | Optional visual object detector; skipped cleanly if missing |
 | `models/lfm2.5-vl-450m/` | LFM2.5-VL-450M GGUF Q4_0 | ~209 MB | User-supplied (LFM Open License v1.0) | Optional local VLM via llama-cpp-python |
 | `models/smolvlm2-256m/` | SmolVLM2-256M | ~256 MB | User-supplied / HuggingFace | Optional local VLM via transformers (Apache 2.0) |
+
+> **Honest Model Status**: Qwen3-VL-0.8B, YOLO11n, LFM2.5-VL-450M, and SmolVLM2-256M are NOT downloaded by default. The Fast Tier (DOM rules + TF-IDF + GBDT) remains fully functional without them. Deep multimodal scans gracefully fall back to OpenCV visual engine when vision weights are absent.
 
 ### Verifying Model Checkpoints
 
@@ -265,7 +269,7 @@ The extension is located in the `extension/` directory and can be loaded directl
 
 ## 7. Running the Automated Test Suite
 
-Run the full pytest test suite (56 tests covering rules, API endpoints, multimodal processing, calibration, and privacy):
+Run the full pytest test suite (56+ tests covering rules, API endpoints, multimodal processing, calibration, and privacy):
 
 ```powershell
 .\.venv\Scripts\pytest.exe -v
@@ -283,7 +287,7 @@ To run individual test groups:
 .\.venv\Scripts\pytest.exe -v tests/unit/test_phase4_multimodal_vision.py
 ```
 
-All 56 tests execute locally and pass with 100% reliability in under 90 seconds.
+All tests execute locally and pass with high reliability. 4 tests are skipped when Qwen3-VL-0.8B weights are absent (gitignored, user-supplied).
 
 ---
 

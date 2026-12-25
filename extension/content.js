@@ -1360,4 +1360,58 @@
       }
     }
   });
+  // MutationObserver for SPA route changes: re-scan when URL changes
+  let mutationDebounce = null;
+  let lastScanUrl = window.location.href;
+  const observer = new MutationObserver(() => {
+    if (mutationDebounce) clearTimeout(mutationDebounce);
+    mutationDebounce = setTimeout(() => {
+      if (window.location.href !== lastScanUrl) {
+        lastScanUrl = window.location.href;
+        clearHighlights();
+        if (typeof scanPage === "function") {
+          scanPage("balanced", null);
+        }
+      }
+    }, 500);
+  });
+  if (document.body) {
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+
+  // Header/footer hide/restore helpers
+  let hiddenHeaders = [];
+  let hiddenFooters = [];
+  function hideHeadersFooters() {
+    hiddenHeaders = [];
+    hiddenFooters = [];
+    document.querySelectorAll("header, [role='banner'], nav").forEach(h => {
+      if (h.style.display !== "none") {
+        h.__ee_prev_display = h.style.display;
+        h.style.display = "none";
+        hiddenHeaders.push(h);
+      }
+    });
+    document.querySelectorAll("footer, [role='contentinfo']").forEach(f => {
+      if (f.style.display !== "none") {
+        f.__ee_prev_display = f.style.display;
+        f.style.display = "none";
+        hiddenFooters.push(f);
+      }
+    });
+  }
+  function restoreHeadersFooters() {
+    hiddenHeaders.forEach(h => { h.style.display = h.__ee_prev_display || ""; delete h.__ee_prev_display; });
+    hiddenFooters.forEach(f => { f.style.display = f.__ee_prev_display || ""; delete f.__ee_prev_display; });
+    hiddenHeaders = [];
+    hiddenFooters = [];
+  }
+  window.__ee_hideHeadersFooters = hideHeadersFooters;
+  window.__ee_restoreHeadersFooters = restoreHeadersFooters;
+
+  // Pulse animation CSS
+  const pulseStyle = document.createElement("style");
+  pulseStyle.textContent = ".ethical-eye-targeted-pulse{animation:ee-pulse 1.5s ease-in-out 3;outline:3px solid #38bdf8 !important;outline-offset:2px !important;box-shadow:0 0 20px rgba(56,189,248,0.6) !important;}@keyframes ee-pulse{0%,100%{transform:scale(1);box-shadow:0 0 20px rgba(56,189,248,0.6);}50%{transform:scale(1.02);box-shadow:0 0 40px rgba(56,189,248,0.9);}}";
+  if (document.head) document.head.appendChild(pulseStyle);
+
 })();

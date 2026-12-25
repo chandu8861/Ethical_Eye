@@ -906,6 +906,89 @@ class AutoRenewalSubscriptionRule(BaseRule):
                 confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
         return None
 
+class AmazonScarcityRule(BaseRule):
+    """Catches 'only X left in stock' style scarcity claims on e-commerce sites."""
+    rule_id = "DP_RULE_030"
+    pattern_category = "false_scarcity"
+    pattern_subtype = "ecommerce_stock_claim"
+    title = "Low-Stock Scarcity Claim"
+    description = "Claims of critically low inventory push immediate purchase action."
+    severity = "medium"
+    default_confidence = 0.80
+    suggested_action = "Evaluate your actual need before reacting to stated inventory limits."
+    PAT = re.compile(r"(only\s+\d+\s+(left|remaining|in stock)|almost\s+gone|selling\s+out\s+fast|low\s+stock|limited\s+quantity)", re.IGNORECASE)
+    def evaluate(self, element):
+        text = str(element.get("text") or "")
+        if self.PAT.search(text):
+            return RuleFinding(rule_id=self.rule_id, pattern_category=self.pattern_category, pattern_subtype=self.pattern_subtype,
+                title=self.title, description=self.description, evidence=[{"type":"text","value":self.PAT.search(text).group(0),"source":"DOM_text"}],
+                confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
+        return None
+
+class EcommerceCountdownRule(BaseRule):
+    """Catches countdown timer / deal ending phrasing on e-commerce sites."""
+    rule_id = "DP_RULE_031"
+    pattern_category = "false_urgency"
+    pattern_subtype = "ecommerce_countdown"
+    title = "Artificial Countdown Timer"
+    description = "A ticking countdown or urgent deadline pressures immediate decision-making."
+    severity = "medium"
+    default_confidence = 0.85
+    suggested_action = "Verify whether the deadline is genuine or resets on page reload."
+    PAT = re.compile(r"(deal\s+ends|offer\s+ends|sale\s+ends|expires\s+in|countdown|only\s+\d+\s+(minutes|hours)\s+left|hurry|last\s+chance)", re.IGNORECASE)
+    def evaluate(self, element):
+        text = str(element.get("text") or "")
+        if self.PAT.search(text):
+            return RuleFinding(rule_id=self.rule_id, pattern_category=self.pattern_category, pattern_subtype=self.pattern_subtype,
+                title=self.title, description=self.description, evidence=[{"type":"text","value":self.PAT.search(text).group(0),"source":"DOM_text"}],
+                confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
+        return None
+
+class AdobeAutoRenewalFinePrintRule(BaseRule):
+    """Catches auto-renewal / recurring billing fine print on SaaS sites."""
+    rule_id = "DP_RULE_032"
+    pattern_category = "sneaking_and_hidden_costs"
+    pattern_subtype = "saas_auto_renewal_fine_print"
+    title = "Auto-Renewal Fine Print"
+    description = "Tiny/low-contrast recurring billing terms near subscribe CTA."
+    severity = "high"
+    default_confidence = 0.86
+    suggested_action = "Check renewal terms and cancellation before subscribing."
+    PAT = re.compile(r"(auto[- ]?renew|billed\s+(annually|yearly|monthly)|after\s+(free\s+)?trial|cancel\s+anytime|recurring\s+billing|subscription\s+renews)", re.IGNORECASE)
+    def evaluate(self, element):
+        text = str(element.get("text") or "")
+        fs = float(element.get("font_size") or 14.0)
+        cr = float(element.get("contrast_ratio") or 21.0)
+        if self.PAT.search(text) and (fs < 11.0 or cr < 3.0):
+            return RuleFinding(rule_id=self.rule_id, pattern_category=self.pattern_category, pattern_subtype=self.pattern_subtype,
+                title=self.title, description=self.description, evidence=[{"type":"text","value":self.PAT.search(text).group(0),"source":"DOM_text"}],
+                confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
+        return None
+
+class PreselectedAddOnRule(BaseRule):
+    """Catches pre-selected add-ons / insurance toggles on e-commerce checkout."""
+    rule_id = "DP_RULE_033"
+    pattern_category = "sneaking_and_hidden_costs"
+    pattern_subtype = "checkout_add_on_preselected"
+    title = "Pre-Selected Add-On at Checkout"
+    description = "Optional warranty, insurance, or add-on is pre-selected in the cart."
+    severity = "high"
+    default_confidence = 0.88
+    suggested_action = "Uncheck optional add-ons before completing checkout."
+    PAT = re.compile(r"(warranty|insurance|protection\s+plan|add.on|priority\s+shipping|gift\s+wrap)", re.IGNORECASE)
+    def evaluate(self, element):
+        tag = (element.get("tag_name") or "").lower()
+        elem_type = (element.get("type") or "").lower()
+        is_checked = element.get("checked", False) or element.get("is_preselected", False) or element.get("aria_checked") is True
+        is_required = element.get("required", False)
+        if ((tag == "input" and elem_type == "checkbox") or element.get("role") == "checkbox") and is_checked and not is_required:
+            text_context = (str(element.get("text") or "") + " " + str(element.get("aria_label") or "")).strip()
+            if self.PAT.search(text_context):
+                return RuleFinding(rule_id=self.rule_id, pattern_category=self.pattern_category, pattern_subtype=self.pattern_subtype,
+                    title=self.title, description=self.description, evidence=[{"type":"dom_state","value":"checked=true, required=false","source":"DOM"}],
+                    confidence=self.default_confidence, severity=self.severity, suggested_action=self.suggested_action, element_selector=element.get("selector"))
+        return None
+
 # Rule Registry
 ALL_RULES = [
     PreselectedCheckboxRule(),
@@ -937,6 +1020,10 @@ ALL_RULES = [
     StrikethroughAnchorPricingRule(),
     CookieConsentAsymmetryRule(),
     AutoRenewalSubscriptionRule(),
+    AmazonScarcityRule(),
+    EcommerceCountdownRule(),
+    AdobeAutoRenewalFinePrintRule(),
+    PreselectedAddOnRule(),
 ]
 
 def run_rule_detection(elements: List[Dict[str, Any]]) -> List[RuleFinding]:

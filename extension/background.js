@@ -436,7 +436,19 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 });
 
-// Helper to capture visible tab as Promise (serialized through enqueueScreenshot).
+// Fast single-viewport screenshot capture bypass (no scrolling, no stitching).
+// Used for fast-path scans to reduce latency below 200ms DOM-only target.
+function captureVisibleTabFast() {
+  return new Promise((resolve) => {
+    chrome.tabs.captureVisibleTab(null, { format: "jpeg", quality: 60 }, (dataUrl) => {
+      if (chrome.runtime.lastError || !dataUrl) {
+        resolve(null);
+      } else {
+        resolve(dataUrl);
+      }
+    });
+  });
+}
 function captureVisibleTabPromise() {
   return new Promise((resolve) => {
     chrome.tabs.captureVisibleTab(null, { format: "jpeg", quality: 75 }, (dataUrl) => {
@@ -499,10 +511,10 @@ async function stitchViewportFrames(frameUrls) {
     const frameWidth = bitmaps[0].width;
     const totalHeight = bitmaps.reduce((acc, b) => acc + b.height, 0);
 
-    // Limit maximum stitched dimensions to 960px width and 1400px height
+    // Limit maximum stitched dimensions to 1024px width and 1400px height
     // This reduces visual patch token volume by ~85%, drastically speeding up NVIDIA NIM inference
     // and completely preventing timeouts on 90B/Nemotron models.
-    const maxWidth = 960;
+    const maxWidth = 1024;
     const maxHeight = 1400;
     const widthScale = frameWidth > maxWidth ? maxWidth / frameWidth : 1.0;
     const heightScale = (totalHeight * widthScale) > maxHeight ? maxHeight / (totalHeight * widthScale) : 1.0;
