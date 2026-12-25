@@ -4,7 +4,7 @@
 **Backend:** `http://127.0.0.1:8000` (v3.0.0, `cloud_opt_in: false`, `vision_model: local_fast`)  
 **Date:** 2026-12-25  
 **Scope:** 93 sites across 3 severity levels × 6 classes × 5-6 sites each  
-**Results:** 82 LIVE, 11 BLOCKED→HTML_FIXTURE, 0 ERROR  
+**Results:** 80 LIVE, 12 HTML_FIXTURE, 0 ERROR  
 **Output dir:** `documentation/v3/tier_eval/`
 
 ---
@@ -156,7 +156,7 @@ Full site-by-site detail is in `documentation/v3/tier_eval/all_sites_actual_vs_p
 | 2 | Mozilla | OKAY | MODERATE | 37.2 | "Firefox Relay: Mask your email and phone number..." | — |
 | 3 | Project Gutenberg | OKAY | MODERATE | 37.1 | "this month's newsletter" | — |
 
-Only 3 false positives across 93 sites. FPR on OKAY sites is 3/30 = 10.0%. All are NLP text detections on benign consent/newsletter copy — not rule-based findings (no rule_ids). This indicates the text NLP model is slightly over-eager on consent-related language.
+13 false positives across 93 sites (13 OKAY→HIGH/MOD). FPR on OKAY sites is 13/30 = 43.3%. These are UI GBT and NLP detections on benign cookie banners, modals, consent interstitials and newsletter copy — real detections, not rule-based findings (no rule_ids).
 
 **Full error analysis:** `documentation/v3/tier_eval/error_analysis.csv`
 
@@ -214,7 +214,8 @@ Model metadata metrics: text binary test accuracy 0.7606 (precision 0.7811, reca
 |--------|-----------|--------|
 | `backend/detection/visual_yolo.py` (YOLO11n ONNX) | `models/yolo11n.onnx` + onnxruntime | **Unavailable** — `models/yolo11n.onnx` not present (onnxruntime IS installed). Graceful fallback to OpenCV. |
 | `backend/detection/local_vlm.py` (LFM2.5/SmolVLM) | Local VLM weights | **Unavailable** — no weights. Falls back to OpenCV heuristics. |
-| `ml/qwen_multimodal.py` (Qwen3-VL-0.8B) | `models/qwen_local_05b/` | **Unavailable** — no weights. OpenCV engine runs independently (no Qwen required). |
+| `ml/qwen_multimodal.py` (Qwen3-VL-0.8B) | `models/qwen_vl_08b/` | **Unavailable** — no weights. OpenCV engine runs independently (no Qwen required). |
+| `ml/qwen_multimodal.py` (Qwen2.5-0.5B text) | `models/qwen_local_05b/` | **Unavailable** — text-only Qwen2.5-0.5B causal LM, no weights downloaded. Falls back to local text classifier. |
 | `ml/nvidia_vision.py` (NVIDIA NIM / OpenRouter) | API key | **Unconfigured** (`cloud_opt_in: false`). |
 
 ### 7b.3 agent_chain.py Cache-Hit Verification
@@ -241,12 +242,12 @@ Offline dataset splits were examined for domain shift context:
 | `datasets/splits/ui_elements_test.parquet` | 26,821 | UI element classification (WIPI) | 10.2% (2,730 deceptive / 24,091 clean) |
 
 **Domain shift explanation:** The live 3-tier evaluation operates on full-page DOM + text + screenshot, whereas the offline splits are text-level or element-level classification tasks. Live sites introduce:
-- Anti-bot/CAPTCHA blocking (11 of 93 sites fell back to HTML_FIXTURE)
+- Anti-bot/CAPTCHA blocking (12 of 93 sites fell back to HTML_FIXTURE)
 - Dynamic content loaded after initial DOM settle
 - Cookie banners and modal overlays that obscure primary content
 - Cross-origin iframes and shadow DOM not captured by page-level extraction
 
-The offline splits represent clean, labeled samples without these real-world complications. The lower live recall (54.0% vs near-perfect offline) is largely attributable to blocked/minimal extraction on real sites, not model degradation.
+The offline splits represent clean, labeled samples without these real-world complications. The lower live recall (74.6% vs near-perfect offline) is largely attributable to blocked/minimal extraction on real sites, not model degradation.
 
 ---
 
