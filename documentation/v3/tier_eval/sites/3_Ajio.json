@@ -1,0 +1,84 @@
+{
+  "idx": 3,
+  "level": "1",
+  "class_code": "1A",
+  "class_name": "E-Commerce",
+  "name": "Ajio",
+  "url": "https://www.ajio.com/search/?text=sneakers",
+  "expected_level": "HIGH",
+  "source_type": "LIVE",
+  "http_status": 200,
+  "block_reason": null,
+  "host_mounted": true,
+  "shadow_highlight_count": 1,
+  "page_load_ms": 10733,
+  "dom_extract_ms": 232,
+  "screenshot_capture_ms": 512,
+  "api_ms": 407,
+  "rules_ms": 49.54,
+  "text_ms": 264.56,
+  "ui_ms": 0.15,
+  "opencv_ms": 10.34,
+  "total_backend_ms": 336.36,
+  "ad_ms": 6.74,
+  "qwen_latency_ms": 10.34,
+  "rules_count": 2,
+  "text_ml_count": 1,
+  "ui_gbdt_count": 2,
+  "opencv_signals": 0,
+  "fusion_final_count": 2,
+  "risk_score": 31.5,
+  "risk_level_raw": "medium",
+  "predicted_level": "MODERATE",
+  "level_match": "UNDER_PREDICTED",
+  "top_categories": [
+    "false_scarcity",
+    "social_proof"
+  ],
+  "top_3_evidence_snippets": [
+    "[{'type': 'text_snippet', 'value': 'ONLY', 'source': 'NLP Text Model'}]",
+    "[{'type': 'text', 'value': 'Best Seller', 'source': 'DOM_text'}, {'type': 'text', 'value': 'Trending', 'source': 'DOM_text'}]"
+  ],
+  "rule_based_summary": {
+    "executive_verdict": "Moderate Risk (32/100): 2 pattern(s) involving false scarcity, social proof. Review terms independently of pressure prompts.",
+    "risk_score": 31.5,
+    "risk_level": "medium",
+    "findings_count": 2,
+    "per_category_counts": [
+      {
+        "category": "false_scarcity",
+        "count": 1,
+        "max_severity": "medium",
+        "top_evidence": "ONLY"
+      },
+      {
+        "category": "social_proof",
+        "count": 1,
+        "max_severity": "low",
+        "top_evidence": "Best Seller"
+      }
+    ],
+    "modality_agreement": {
+      "corroborated_findings": 1,
+      "total_findings": 2,
+      "agreement_percent": 50,
+      "unique_detector_signals": 2
+    },
+    "consumer_action_checklist": [
+      "Don't panic over 'low stock' claims—check actual inventory before buying.",
+      "Treat viewer/purchase counters as marketing, not verified activity."
+    ]
+  },
+  "executive_summary": "Moderate Deceptive Tactics: 2 deceptive pattern(s) identified across https://www.ajio.com involving false scarcity, social proof. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
+  "multimodal_report": {
+    "slm_model": "OpenCV Visual Engine (local_fast)",
+    "visual_findings_count": 0,
+    "stages_executed": 3,
+    "fusion_strategy": "tri-stage_hybrid",
+    "inference_time_ms": 10.34
+  },
+  "page_title": "Best Offers on Sneakers upto 20-71% off - Limited period sale | AJIO",
+  "origin": "https://www.ajio.com",
+  "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_3_Ajio.jpg",
+  "scan_id": "scan_92a40781b8d9"
+}

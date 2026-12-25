@@ -1,0 +1,101 @@
+{
+  "idx": 52,
+  "level": "2",
+  "class_code": "2D",
+  "class_name": "News Portals",
+  "name": "Indian Express",
+  "url": "https://indianexpress.com",
+  "expected_level": "MODERATE",
+  "source_type": "LIVE",
+  "http_status": 200,
+  "block_reason": null,
+  "host_mounted": true,
+  "shadow_highlight_count": 1,
+  "page_load_ms": 9283,
+  "dom_extract_ms": 647,
+  "screenshot_capture_ms": 392,
+  "api_ms": 998,
+  "rules_ms": 142.11,
+  "text_ms": 772.42,
+  "ui_ms": 0.14,
+  "opencv_ms": 12.9,
+  "total_backend_ms": 947.36,
+  "ad_ms": 14.95,
+  "qwen_latency_ms": 12.9,
+  "rules_count": 4,
+  "text_ml_count": 1,
+  "ui_gbdt_count": 4,
+  "opencv_signals": 0,
+  "fusion_final_count": 4,
+  "risk_score": 69.0,
+  "risk_level_raw": "high",
+  "predicted_level": "HIGH",
+  "level_match": "OVER_PREDICTED",
+  "top_categories": [
+    "sneaking_and_hidden_costs",
+    "disguised_advertisements",
+    "misdirection",
+    "social_proof"
+  ],
+  "top_3_evidence_snippets": [
+    "[{'type': 'text_snippet', 'value': 'SPONSORED', 'source': 'NLP Text Model'}]",
+    "[{'type': 'ad_network_signature', 'value': 'SPONSORED', 'source': 'Ad_Detector_Engine'}, {'type': 'network_identifier', 'value': 'display_ad', 'source': 'DOM_Attribute'}]",
+    "[{'type': 'dom_ad_signal', 'value': 'SPONSORED', 'source': 'Ad_Detector_Rule'}]"
+  ],
+  "rule_based_summary": {
+    "executive_verdict": "High Risk (69/100): 4 deceptive pattern(s) involving sneaking and hidden costs, disguised advertisements, misdirection. Exercise caution before confirming commitments or payments.",
+    "risk_score": 69.0,
+    "risk_level": "high",
+    "findings_count": 4,
+    "per_category_counts": [
+      {
+        "category": "sneaking_and_hidden_costs",
+        "count": 1,
+        "max_severity": "high",
+        "top_evidence": "SPONSORED"
+      },
+      {
+        "category": "disguised_advertisements",
+        "count": 1,
+        "max_severity": "low",
+        "top_evidence": "SPONSORED"
+      },
+      {
+        "category": "misdirection",
+        "count": 1,
+        "max_severity": "medium",
+        "top_evidence": "SPONSORED"
+      },
+      {
+        "category": "social_proof",
+        "count": 1,
+        "max_severity": "low",
+        "top_evidence": "TRENDING"
+      }
+    ],
+    "modality_agreement": {
+      "corroborated_findings": 2,
+      "total_findings": 4,
+      "agreement_percent": 50,
+      "unique_detector_signals": 3
+    },
+    "consumer_action_checklist": [
+      "Inspect cart add-ons and fees before paying.",
+      "Assume sponsored-looking content links to an external advertiser.",
+      "Confirm you are clicking a site control, not a disguised ad.",
+      "Treat viewer/purchase counters as marketing, not verified activity."
+    ]
+  },
+  "executive_summary": "High Behavioral Manipulation: 4 deceptive pattern(s) identified across https://indianexpress.com involving disguised advertisements, social proof, sneaking and hidden costs, misdirection. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "multimodal_report": {
+    "slm_model": "OpenCV Visual Engine (local_fast)",
+    "visual_findings_count": 0,
+    "stages_executed": 3,
+    "fusion_strategy": "tri-stage_hybrid",
+    "inference_time_ms": 12.9
+  },
+  "page_title": "Latest News Today, Breaking News, India News, Top Headlines | The Indian Express",
+  "origin": "https://indianexpress.com",
+  "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_52_Indian_Express.jpg",
+  "scan_id": "scan_386622f4ab78"
+}

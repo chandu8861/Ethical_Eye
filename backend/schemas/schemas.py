@@ -117,6 +117,7 @@ class FindingResponse(BaseModel):
     stage: Optional[str] = "stage_1_text"
     model_provenance: Optional[str] = None
     explanation_details: Optional[ExplanationDetails] = None
+    rule_id: Optional[str] = None
     needs_review: Optional[bool] = False
     status: str = "detected"
     feedback_status: Optional[str] = "unreviewed"

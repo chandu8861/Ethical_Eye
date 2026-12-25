@@ -1,0 +1,85 @@
+{
+  "idx": 56,
+  "level": "2",
+  "class_code": "2E",
+  "class_name": "Freemium Apps",
+  "name": "Zoom Pricing",
+  "url": "https://zoom.us/pricing",
+  "expected_level": "MODERATE",
+  "source_type": "LIVE",
+  "http_status": 200,
+  "block_reason": null,
+  "host_mounted": true,
+  "shadow_highlight_count": 1,
+  "page_load_ms": 10805,
+  "dom_extract_ms": 381,
+  "screenshot_capture_ms": 415,
+  "api_ms": 709,
+  "rules_ms": 147.41,
+  "text_ms": 456.68,
+  "ui_ms": 0.14,
+  "opencv_ms": 9.59,
+  "total_backend_ms": 634.19,
+  "ad_ms": 15.57,
+  "qwen_latency_ms": 9.59,
+  "rules_count": 25,
+  "text_ml_count": 7,
+  "ui_gbdt_count": 25,
+  "opencv_signals": 0,
+  "fusion_final_count": 3,
+  "risk_score": 71.6,
+  "risk_level_raw": "high",
+  "predicted_level": "HIGH",
+  "level_match": "OVER_PREDICTED",
+  "top_categories": [
+    "sneaking_and_hidden_costs",
+    "interface_interference"
+  ],
+  "top_3_evidence_snippets": [
+    "[{'type': 'text_snippet', 'value': 'Limited AI capabilities', 'source': 'NLP Text Model'}]",
+    "[{'type': 'text_snippet', 'value': 'ZoomMate\\n\\nYour AI teammate that analyzes, learns, and acts on your conversations to complete your wo', 'source': 'NLP Text Model'}, {'type': 'text_snippet', 'valu",
+    "[{'type': 'text', 'value': 'billed annually', 'source': 'DOM_text'}]"
+  ],
+  "rule_based_summary": {
+    "executive_verdict": "High Risk (72/100): 3 deceptive pattern(s) involving sneaking and hidden costs, interface interference. Exercise caution before confirming commitments or payments.",
+    "risk_score": 71.6,
+    "risk_level": "high",
+    "findings_count": 3,
+    "per_category_counts": [
+      {
+        "category": "sneaking_and_hidden_costs",
+        "count": 2,
+        "max_severity": "high",
+        "top_evidence": "ZoomMate\n\nYour AI teammate that analyzes, learns, and acts on your conversations to comple"
+      },
+      {
+        "category": "interface_interference",
+        "count": 1,
+        "max_severity": "medium",
+        "top_evidence": "Limited AI capabilities"
+      }
+    ],
+    "modality_agreement": {
+      "corroborated_findings": 1,
+      "total_findings": 3,
+      "agreement_percent": 33,
+      "unique_detector_signals": 2
+    },
+    "consumer_action_checklist": [
+      "Inspect cart add-ons and fees before paying.",
+      "Review this element carefully before proceeding."
+    ]
+  },
+  "executive_summary": "High Behavioral Manipulation: 3 deceptive pattern(s) identified across https://zoom.us involving interface interference, sneaking and hidden costs. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "multimodal_report": {
+    "slm_model": "OpenCV Visual Engine (local_fast)",
+    "visual_findings_count": 0,
+    "stages_executed": 3,
+    "fusion_strategy": "tri-stage_hybrid",
+    "inference_time_ms": 9.59
+  },
+  "page_title": "Zoom Workplace Pricing - Zoom",
+  "origin": "https://zoom.us",
+  "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_56_Zoom_Pricing.jpg",
+  "scan_id": "scan_2440525a0302"
+}

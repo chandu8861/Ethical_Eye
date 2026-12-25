@@ -1,0 +1,84 @@
+{
+  "idx": 51,
+  "level": "2",
+  "class_code": "2D",
+  "class_name": "News Portals",
+  "name": "Hindustan Times",
+  "url": "https://www.hindustantimes.com",
+  "expected_level": "MODERATE",
+  "source_type": "LIVE",
+  "http_status": 200,
+  "block_reason": null,
+  "host_mounted": true,
+  "shadow_highlight_count": 1,
+  "page_load_ms": 12324,
+  "dom_extract_ms": 517,
+  "screenshot_capture_ms": 925,
+  "api_ms": 811,
+  "rules_ms": 112.15,
+  "text_ms": 614.21,
+  "ui_ms": 0.18,
+  "opencv_ms": 9.91,
+  "total_backend_ms": 752.87,
+  "ad_ms": 11.09,
+  "qwen_latency_ms": 9.91,
+  "rules_count": 11,
+  "text_ml_count": 1,
+  "ui_gbdt_count": 11,
+  "opencv_signals": 0,
+  "fusion_final_count": 2,
+  "risk_score": 45.6,
+  "risk_level_raw": "medium",
+  "predicted_level": "MODERATE",
+  "level_match": "EXACT",
+  "top_categories": [
+    "sneaking_and_hidden_costs",
+    "social_proof"
+  ],
+  "top_3_evidence_snippets": [
+    "[{'type': 'text_snippet', 'value': 'Print Ad Rates', 'source': 'NLP Text Model'}]",
+    "[{'type': 'text', 'value': 'TRENDING', 'source': 'DOM_text'}, {'type': 'text', 'value': 'Trending', 'source': 'DOM_text'}]"
+  ],
+  "rule_based_summary": {
+    "executive_verdict": "Moderate Risk (46/100): 2 pattern(s) involving sneaking and hidden costs, social proof. Review terms independently of pressure prompts.",
+    "risk_score": 45.6,
+    "risk_level": "medium",
+    "findings_count": 2,
+    "per_category_counts": [
+      {
+        "category": "sneaking_and_hidden_costs",
+        "count": 1,
+        "max_severity": "high",
+        "top_evidence": "Print Ad Rates"
+      },
+      {
+        "category": "social_proof",
+        "count": 1,
+        "max_severity": "low",
+        "top_evidence": "TRENDING"
+      }
+    ],
+    "modality_agreement": {
+      "corroborated_findings": 1,
+      "total_findings": 2,
+      "agreement_percent": 50,
+      "unique_detector_signals": 2
+    },
+    "consumer_action_checklist": [
+      "Inspect cart add-ons and fees before paying.",
+      "Treat viewer/purchase counters as marketing, not verified activity."
+    ]
+  },
+  "executive_summary": "Moderate Deceptive Tactics: 2 deceptive pattern(s) identified across https://www.hindustantimes.com involving social proof, sneaking and hidden costs. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
+  "multimodal_report": {
+    "slm_model": "OpenCV Visual Engine (local_fast)",
+    "visual_findings_count": 0,
+    "stages_executed": 3,
+    "fusion_strategy": "tri-stage_hybrid",
+    "inference_time_ms": 9.91
+  },
+  "page_title": "Hindustan Times: Breaking News, Latest News, India News, World News & Cricket Today's Headlines | Hindustan Times",
+  "origin": "https://www.hindustantimes.com",
+  "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_51_Hindustan_Times.jpg",
+  "scan_id": "scan_eac374a650b0"
+}

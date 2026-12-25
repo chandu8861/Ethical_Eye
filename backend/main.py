@@ -193,6 +193,7 @@ async def scan_page(req: ScanRequest):
                 stage=f.get("stage", "stage_1_text"),
                 model_provenance=f.get("model_provenance"),
                 explanation_details=ExplanationDetails(**f["explanation_details"]) if f.get("explanation_details") else None,
+                rule_id=f.get("rule_id"),
                 needs_review=f.get("needs_review", False),
                 status=f.get("status", "detected"),
                 feedback_status="unreviewed"
@@ -214,6 +215,7 @@ async def scan_page(req: ScanRequest):
             model_version=result["model_version"],
             multimodal_report=result.get("multimodal_report"),
             executive_summary=exec_summary,
+            summary=result.get("summary"),
             page_scan_duration_ms=elapsed_ms,
             qwen_latency_ms=qwen_latency
         )
@@ -286,6 +288,7 @@ async def scan_multimodal(req: ScanRequest):
                 stage=f.get("stage", "stage_1_text"),
                 model_provenance=f.get("model_provenance"),
                 explanation_details=ExplanationDetails(**f["explanation_details"]) if f.get("explanation_details") else None,
+                rule_id=f.get("rule_id"),
                 needs_review=f.get("needs_review", False),
                 status=f.get("status", "detected"),
                 feedback_status="unreviewed"
@@ -307,6 +310,7 @@ async def scan_multimodal(req: ScanRequest):
             model_version=result["model_version"],
             multimodal_report=result.get("multimodal_report"),
             executive_summary=exec_summary,
+            summary=result.get("summary"),
             page_scan_duration_ms=elapsed_ms,
             qwen_latency_ms=qwen_latency
         )

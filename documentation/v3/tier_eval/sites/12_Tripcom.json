@@ -1,0 +1,75 @@
+{
+  "idx": 12,
+  "level": "1",
+  "class_code": "1B",
+  "class_name": "Travel",
+  "name": "Trip.com",
+  "url": "https://www.trip.com",
+  "expected_level": "HIGH",
+  "source_type": "LIVE",
+  "http_status": 200,
+  "block_reason": null,
+  "host_mounted": true,
+  "shadow_highlight_count": 1,
+  "page_load_ms": 9597,
+  "dom_extract_ms": 109,
+  "screenshot_capture_ms": 1202,
+  "api_ms": 189,
+  "rules_ms": 19.58,
+  "text_ms": 85.91,
+  "ui_ms": 0.04,
+  "opencv_ms": 7.03,
+  "total_backend_ms": 117.12,
+  "ad_ms": 2.4,
+  "qwen_latency_ms": 7.03,
+  "rules_count": 0,
+  "text_ml_count": 2,
+  "ui_gbdt_count": 0,
+  "opencv_signals": 0,
+  "fusion_final_count": 1,
+  "risk_score": 22.6,
+  "risk_level_raw": "low",
+  "predicted_level": "OKAY",
+  "level_match": "UNDER_PREDICTED",
+  "top_categories": [
+    "interface_interference"
+  ],
+  "top_3_evidence_snippets": [
+    "[{'type': 'text_snippet', 'value': '10% off\\nAttractions & Tours\\nClaim all', 'source': 'NLP Text Model'}, {'type': 'text_snippet', 'value': '10% off\\nAttractions & Tours', 'source': 'NLP Text Model'}"
+  ],
+  "rule_based_summary": {
+    "executive_verdict": "Low Risk (23/100): 1 minor cue(s) involving interface interference. Standard caution is recommended.",
+    "risk_score": 22.6,
+    "risk_level": "low",
+    "findings_count": 1,
+    "per_category_counts": [
+      {
+        "category": "interface_interference",
+        "count": 1,
+        "max_severity": "medium",
+        "top_evidence": "10% off\nAttractions & Tours\nClaim all"
+      }
+    ],
+    "modality_agreement": {
+      "corroborated_findings": 1,
+      "total_findings": 1,
+      "agreement_percent": 100,
+      "unique_detector_signals": 1
+    },
+    "consumer_action_checklist": [
+      "Review this element carefully before proceeding."
+    ]
+  },
+  "executive_summary": "Low-Risk / Minor Deceptive Cues: 1 deceptive pattern(s) identified across https://in.trip.com involving interface interference. Standard caution recommended; verify consent toggles and external sponsor links.",
+  "multimodal_report": {
+    "slm_model": "OpenCV Visual Engine (local_fast)",
+    "visual_findings_count": 0,
+    "stages_executed": 3,
+    "fusion_strategy": "tri-stage_hybrid",
+    "inference_time_ms": 7.03
+  },
+  "page_title": "Trip.com: Book cheap flights, hotels, car rentals, trains and more",
+  "origin": "https://in.trip.com",
+  "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_12_Tripcom.jpg",
+  "scan_id": "scan_0104c6d1573c"
+}

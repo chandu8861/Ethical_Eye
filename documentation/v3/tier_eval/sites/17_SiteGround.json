@@ -1,0 +1,101 @@
+{
+  "idx": 17,
+  "level": "1",
+  "class_code": "1C",
+  "class_name": "Hosting",
+  "name": "SiteGround",
+  "url": "https://www.siteground.com",
+  "expected_level": "HIGH",
+  "source_type": "DATASET_REF",
+  "http_status": 200,
+  "block_reason": "HTTP 403",
+  "host_mounted": true,
+  "shadow_highlight_count": 1,
+  "page_load_ms": 1097,
+  "dom_extract_ms": 18,
+  "screenshot_capture_ms": 208,
+  "api_ms": 53,
+  "rules_ms": 0.68,
+  "text_ms": 9.11,
+  "ui_ms": 0.0,
+  "opencv_ms": 4.47,
+  "total_backend_ms": 14.98,
+  "ad_ms": 0.16,
+  "qwen_latency_ms": 4.47,
+  "rules_count": 3,
+  "text_ml_count": 2,
+  "ui_gbdt_count": 3,
+  "opencv_signals": 0,
+  "fusion_final_count": 5,
+  "risk_score": 81.4,
+  "risk_level_raw": "high",
+  "predicted_level": "HIGH",
+  "level_match": "EXACT",
+  "top_categories": [
+    "misdirection",
+    "sneaking_and_hidden_costs",
+    "disguised_advertisements",
+    "false_urgency"
+  ],
+  "top_3_evidence_snippets": [
+    "[{'type': 'text_snippet', 'value': 'Sponsored', 'source': 'NLP Text Model'}]",
+    "[{'type': 'text_snippet', 'value': 'No thanks, I hate saving money', 'source': 'NLP Text Model'}]",
+    "[{'type': 'ad_network_signature', 'value': 'Sponsored', 'source': 'Ad_Detector_Engine'}, {'type': 'network_identifier', 'value': 'display_ad', 'source': 'DOM_Attribute'}]"
+  ],
+  "rule_based_summary": {
+    "executive_verdict": "High Risk (81/100): 5 deceptive pattern(s) involving misdirection, sneaking and hidden costs, disguised advertisements. Exercise caution before confirming commitments or payments.",
+    "risk_score": 81.4,
+    "risk_level": "high",
+    "findings_count": 5,
+    "per_category_counts": [
+      {
+        "category": "misdirection",
+        "count": 2,
+        "max_severity": "medium",
+        "top_evidence": "No thanks, I hate saving money"
+      },
+      {
+        "category": "sneaking_and_hidden_costs",
+        "count": 1,
+        "max_severity": "high",
+        "top_evidence": "Sponsored"
+      },
+      {
+        "category": "disguised_advertisements",
+        "count": 1,
+        "max_severity": "low",
+        "top_evidence": "Sponsored"
+      },
+      {
+        "category": "false_urgency",
+        "count": 1,
+        "max_severity": "medium",
+        "top_evidence": "Ends in"
+      }
+    ],
+    "modality_agreement": {
+      "corroborated_findings": 1,
+      "total_findings": 5,
+      "agreement_percent": 20,
+      "unique_detector_signals": 3
+    },
+    "consumer_action_checklist": [
+      "Confirm you are clicking a site control, not a disguised ad.",
+      "Inspect cart add-ons and fees before paying.",
+      "Assume sponsored-looking content links to an external advertiser.",
+      "Ignore countdown timers; verify whether the deadline resets on refresh."
+    ]
+  },
+  "executive_summary": "High Behavioral Manipulation: 5 deceptive pattern(s) identified across file:// involving disguised advertisements, false urgency, sneaking and hidden costs, misdirection. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "multimodal_report": {
+    "slm_model": "OpenCV Visual Engine (local_fast)",
+    "visual_findings_count": 0,
+    "stages_executed": 3,
+    "fusion_strategy": "tri-stage_hybrid",
+    "inference_time_ms": 4.47
+  },
+  "page_title": "Deceptive Shopping Page",
+  "origin": "file://",
+  "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_17_SiteGround.jpg",
+  "scan_id": "scan_648ca8e2c21c"
+}
