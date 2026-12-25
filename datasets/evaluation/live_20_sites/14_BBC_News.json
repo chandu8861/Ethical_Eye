@@ -8,23 +8,23 @@
   "host_count": 1,
   "shadow_count": 0,
   "elements": 114,
-  "findings": 4,
-  "risk_score": 75.0,
+  "findings": 3,
+  "risk_score": 59.8,
   "rules_findings": 0,
   "text_findings": 1,
-  "ui_findings": 1,
+  "ui_findings": 0,
   "opencv_findings": 0,
   "yolo_detections": "FALLBACK_NO_WEIGHTS",
   "opencv_signals": null,
   "top_findings": [
     {
-      "finding_id": "text_b8d2d32d18",
+      "finding_id": "text_d52a4443ab",
       "pattern_category": "sneaking_and_hidden_costs",
       "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
       "title": "Deceptive Copy (Sneaking And Hidden Costs)",
       "description": "NLP textual analysis identified manipulative framing associated with sneaking and hidden costs.",
       "severity": "high",
-      "confidence": 0.981,
+      "confidence": 0.98,
       "evidence_text": "Advertisement",
       "element_selector": "div#dotcom-mid_1.dotcom-ad",
       "contributing_modalities": [
@@ -33,7 +33,7 @@
       "status": "detected"
     },
     {
-      "finding_id": "ui_ad_1e38e96763",
+      "finding_id": "ui_ad_635bd63ac4",
       "pattern_category": "disguised_advertisements",
       "pattern_subtype": "native_sponsored_widget",
       "title": "Disguised Native Ad / Sponsored Unit",
@@ -48,7 +48,7 @@
       "status": "detected"
     },
     {
-      "finding_id": "ui_ad_608c6b74af",
+      "finding_id": "ui_ad_822974541d",
       "pattern_category": "disguised_advertisements",
       "pattern_subtype": "commercial_ad_slot",
       "title": "Advertisement / Sponsored Content Unit",
@@ -61,47 +61,32 @@
         "unknown"
       ],
       "status": "detected"
-    },
-    {
-      "finding_id": "ui_ml_cf6ee628ce",
-      "pattern_category": "sneaking_and_hidden_costs",
-      "pattern_subtype": "ui_sneaking_and_hidden_costs",
-      "title": "Interface Interference (Sneaking And Hidden Costs)",
-      "description": "Visual layout and contrast attributes indicate potential interface interference.",
-      "severity": "high",
-      "confidence": 0.861,
-      "evidence_text": "tag=a, contrast=21.0",
-      "element_selector": "a.Anchor-styles__AnchorStyled-sc-651d33db-0",
-      "contributing_modalities": [
-        "ui_gbdt"
-      ],
-      "status": "detected"
     }
   ],
   "timings_ms": {
-    "page_load_ms": 6650.68,
-    "dom_extract_ms": 89.42,
-    "screenshot_capture_ms": 197.47,
-    "backend_rules_ms": null,
-    "backend_text_ms": 1047.7,
-    "backend_ui_ms": null,
-    "backend_opencv_ms": 0.19,
+    "page_load_ms": 6011.2,
+    "dom_extract_ms": 77.62,
+    "screenshot_capture_ms": 124.74,
+    "backend_rules_ms": 37.78,
+    "backend_text_ms": 154.07,
+    "backend_ui_ms": 270.79,
+    "backend_opencv_ms": 0.22,
     "backend_yolo_ms": null,
-    "backend_total_ms": 2412.31
+    "backend_total_ms": 503.1
   },
   "stage_latencies": {
-    "stage1_ms": 1047.7,
-    "stage2_ms": 1326.67,
-    "stage3_ms": 0.19
+    "stage1_ms": 154.07,
+    "stage2_ms": 313.38,
+    "stage3_ms": 0.22
   },
   "console_errors": [
     "[GPT] Exception in slotRenderEnded event listener: \"TypeError: Cannot set properties of undefined (setting 'hasRendered')\".\nhttps://goo.gle/gpt-message#92"
   ],
   "screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\live_20_sites\\screenshots\\14_BBC_News.jpg",
-  "duration_ms": 9426.17,
+  "duration_ms": 6757.74,
   "findings_list": [
     {
-      "finding_id": "text_b8d2d32d18",
+      "finding_id": "text_d52a4443ab",
       "pattern_category": "sneaking_and_hidden_costs",
       "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
       "title": "Deceptive Copy (Sneaking And Hidden Costs)",
@@ -119,7 +104,7 @@
         }
       ],
       "element_selector": "div#dotcom-mid_1.dotcom-ad",
-      "confidence": 0.981,
+      "confidence": 0.98,
       "severity": "high",
       "detector": "Text NLP (TF-IDF Ensemble) + Dedicated Ad & Sponsored Content Engine",
       "suggested_action": "Carefully review terms and claims before agreeing.",
@@ -130,7 +115,7 @@
         "what_detected": "Advertisement",
         "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
         "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-        "evidence_summary": "Confidence 96% \u2022 sneaking_and_hidden_costs",
+        "evidence_summary": "Confidence 95% \u2022 sneaking_and_hidden_costs",
         "consumer_action": "Carefully review terms and claims before agreeing.",
         "consumer_advisory": "Carefully review terms and claims before agreeing."
       },
@@ -139,7 +124,7 @@
       "feedback_status": "unreviewed"
     },
     {
-      "finding_id": "ui_ad_1e38e96763",
+      "finding_id": "ui_ad_635bd63ac4",
       "pattern_category": "disguised_advertisements",
       "pattern_subtype": "native_sponsored_widget",
       "title": "Disguised Native Ad / Sponsored Unit",
@@ -177,7 +162,7 @@
       "feedback_status": "unreviewed"
     },
     {
-      "finding_id": "ui_ad_608c6b74af",
+      "finding_id": "ui_ad_822974541d",
       "pattern_category": "disguised_advertisements",
       "pattern_subtype": "commercial_ad_slot",
       "title": "Advertisement / Sponsored Content Unit",
@@ -213,39 +198,6 @@
       "needs_review": false,
       "status": "detected",
       "feedback_status": "unreviewed"
-    },
-    {
-      "finding_id": "ui_ml_cf6ee628ce",
-      "pattern_category": "sneaking_and_hidden_costs",
-      "pattern_subtype": "ui_sneaking_and_hidden_costs",
-      "title": "Interface Interference (Sneaking And Hidden Costs)",
-      "description": "Visual layout and contrast attributes indicate potential interface interference.",
-      "evidence": [
-        {
-          "type": "geometry_and_contrast",
-          "value": "tag=a, contrast=21.0",
-          "source": "UI Element GBT Model"
-        }
-      ],
-      "element_selector": "a.Anchor-styles__AnchorStyled-sc-651d33db-0",
-      "confidence": 0.861,
-      "severity": "high",
-      "detector": "UI Element GBT Model",
-      "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-      "stage": "stage_2_ui",
-      "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-      "explanation_details": {
-        "what_was_detected": "Selector: a.Anchor-styles__AnchorStyled-sc-651d33db-0",
-        "what_detected": "Selector: a.Anchor-styles__AnchorStyled-sc-651d33db-0",
-        "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-        "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-        "evidence_summary": "Contrast: 21.0",
-        "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-        "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-      },
-      "needs_review": false,
-      "status": "detected",
-      "feedback_status": "unreviewed"
     }
   ],
   "stages": {
@@ -257,7 +209,7 @@
       "findings_count": 1,
       "findings": [
         {
-          "finding_id": "text_b8d2d32d18",
+          "finding_id": "text_d52a4443ab",
           "pattern_category": "sneaking_and_hidden_costs",
           "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
           "title": "Deceptive Copy (Sneaking And Hidden Costs)",
@@ -275,7 +227,7 @@
             }
           ],
           "element_selector": "div#dotcom-mid_1.dotcom-ad",
-          "confidence": 0.981,
+          "confidence": 0.98,
           "severity": "high",
           "detector": "Text NLP (TF-IDF Ensemble) + Dedicated Ad & Sponsored Content Engine",
           "suggested_action": "Carefully review terms and claims before agreeing.",
@@ -286,7 +238,7 @@
             "what_detected": "Advertisement",
             "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
             "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Confidence 96% \u2022 sneaking_and_hidden_costs",
+            "evidence_summary": "Confidence 95% \u2022 sneaking_and_hidden_costs",
             "consumer_action": "Carefully review terms and claims before agreeing.",
             "consumer_advisory": "Carefully review terms and claims before agreeing."
           },
@@ -295,7 +247,10 @@
           "feedback_status": "unreviewed"
         }
       ],
-      "latency_ms": 1047.7,
+      "latency_ms": 154.07,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
       "extra_metrics": {
         "candidate_texts_scanned": 132
       }
@@ -305,10 +260,10 @@
       "stage_title": "Stage 2: UI & Structural Analysis",
       "status": "completed",
       "model_name": "Enhanced Cost-Sensitive HistGradientBoosting UI Classifier + Ad Engine",
-      "findings_count": 4,
+      "findings_count": 3,
       "findings": [
         {
-          "finding_id": "ui_ad_1e38e96763",
+          "finding_id": "ui_ad_635bd63ac4",
           "pattern_category": "disguised_advertisements",
           "pattern_subtype": "native_sponsored_widget",
           "title": "Disguised Native Ad / Sponsored Unit",
@@ -346,7 +301,7 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ad_608c6b74af",
+          "finding_id": "ui_ad_822974541d",
           "pattern_category": "disguised_advertisements",
           "pattern_subtype": "commercial_ad_slot",
           "title": "Advertisement / Sponsored Content Unit",
@@ -384,7 +339,7 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ad_1398f192fa",
+          "finding_id": "ui_ad_30ac6e8416",
           "pattern_category": "disguised_advertisements",
           "pattern_subtype": "commercial_ad_slot",
           "title": "Advertisement / Sponsored Content Unit",
@@ -420,42 +375,12 @@
           "needs_review": false,
           "status": "detected",
           "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_cf6ee628ce",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=21.0",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "a.Anchor-styles__AnchorStyled-sc-651d33db-0",
-          "confidence": 0.861,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: a.Anchor-styles__AnchorStyled-sc-651d33db-0",
-            "what_detected": "Selector: a.Anchor-styles__AnchorStyled-sc-651d33db-0",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 21.0",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": false,
-          "status": "detected",
-          "feedback_status": "unreviewed"
         }
       ],
-      "latency_ms": 1326.67,
+      "latency_ms": 313.38,
+      "ad_ms": 4.64,
+      "rules_ms": 37.78,
+      "ui_ms": 270.79,
       "extra_metrics": {
         "ads_detected": 3,
         "ui_elements_scanned": 114
@@ -468,7 +393,10 @@
       "model_name": "Visual Layout & Contrast Engine",
       "findings_count": 0,
       "findings": [],
-      "latency_ms": 0.19,
+      "latency_ms": 0.22,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
       "extra_metrics": {
         "screenshot_provided": false
       }

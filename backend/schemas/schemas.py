@@ -129,6 +129,9 @@ class StageReport(BaseModel):
     findings_count: int = Field(0, description="Total findings identified by this stage alone")
     findings: List[FindingResponse] = Field(default_factory=list, description="Findings identified by this stage")
     latency_ms: Optional[float] = Field(0.0, description="Inference latency in milliseconds")
+    ad_ms: Optional[float] = Field(None, description="Ad engine latency in milliseconds")
+    rules_ms: Optional[float] = Field(None, description="DOM rules latency in milliseconds")
+    ui_ms: Optional[float] = Field(None, description="UI classifier latency in milliseconds")
     extra_metrics: Optional[Dict[str, Any]] = Field(default_factory=dict, description="Additional stage telemetry")
 
 class MultiStageResults(BaseModel):

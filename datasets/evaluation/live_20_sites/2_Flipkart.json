@@ -8,17 +8,17 @@
   "host_count": 1,
   "shadow_count": 0,
   "elements": 186,
-  "findings": 3,
-  "risk_score": 66.8,
+  "findings": 2,
+  "risk_score": 46.2,
   "rules_findings": 1,
   "text_findings": 0,
-  "ui_findings": 1,
+  "ui_findings": 0,
   "opencv_findings": 2,
   "yolo_detections": "FALLBACK_NO_WEIGHTS",
   "opencv_signals": null,
   "top_findings": [
     {
-      "finding_id": "ui_rule_9aaed111a4",
+      "finding_id": "ui_rule_77d58117b9",
       "pattern_category": "social_proof",
       "pattern_subtype": "real_social_proof_phrasing",
       "title": "Real-World Social Proof Phrasing",
@@ -33,22 +33,7 @@
       "status": "detected"
     },
     {
-      "finding_id": "ui_ml_0398f28354",
-      "pattern_category": "sneaking_and_hidden_costs",
-      "pattern_subtype": "ui_sneaking_and_hidden_costs",
-      "title": "Interface Interference (Sneaking And Hidden Costs)",
-      "description": "Visual layout and contrast attributes indicate potential interface interference.",
-      "severity": "high",
-      "confidence": 0.712,
-      "evidence_text": "tag=a, contrast=16.1",
-      "element_selector": "a.k7mUBC",
-      "contributing_modalities": [
-        "ui_gbdt"
-      ],
-      "status": "detected"
-    },
-    {
-      "finding_id": "vis_contrast_be35bb77c6",
+      "finding_id": "vis_contrast_e2b8f6c788",
       "pattern_category": "misdirection",
       "pattern_subtype": "contrast_camouflage",
       "title": "Camouflaged Low-Contrast Decline Option",
@@ -64,20 +49,20 @@
     }
   ],
   "timings_ms": {
-    "page_load_ms": 7098.09,
-    "dom_extract_ms": 112.52,
-    "screenshot_capture_ms": 122.25,
-    "backend_rules_ms": null,
-    "backend_text_ms": 654.41,
-    "backend_ui_ms": null,
-    "backend_opencv_ms": 0.4,
+    "page_load_ms": 6860.11,
+    "dom_extract_ms": 118.55,
+    "screenshot_capture_ms": 127.51,
+    "backend_rules_ms": 22.82,
+    "backend_text_ms": 105.33,
+    "backend_ui_ms": 309.5,
+    "backend_opencv_ms": 0.52,
     "backend_yolo_ms": null,
-    "backend_total_ms": 2120.63
+    "backend_total_ms": 495.36
   },
   "stage_latencies": {
-    "stage1_ms": 654.41,
-    "stage2_ms": 1412.51,
-    "stage3_ms": 0.4
+    "stage1_ms": 105.33,
+    "stage2_ms": 335.64,
+    "stage3_ms": 0.52
   },
   "console_errors": [
     "Permissions policy violation: unload is not allowed in this document.",
@@ -86,10 +71,10 @@
     "Failed to load resource: the server responded with a status of 500 (Internal Server Error)"
   ],
   "screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\live_20_sites\\screenshots\\2_Flipkart.jpg",
-  "duration_ms": 9505.94,
+  "duration_ms": 7648.96,
   "findings_list": [
     {
-      "finding_id": "ui_rule_9aaed111a4",
+      "finding_id": "ui_rule_77d58117b9",
       "pattern_category": "social_proof",
       "pattern_subtype": "real_social_proof_phrasing",
       "title": "Real-World Social Proof Phrasing",
@@ -122,40 +107,7 @@
       "feedback_status": "unreviewed"
     },
     {
-      "finding_id": "ui_ml_0398f28354",
-      "pattern_category": "sneaking_and_hidden_costs",
-      "pattern_subtype": "ui_sneaking_and_hidden_costs",
-      "title": "Interface Interference (Sneaking And Hidden Costs)",
-      "description": "Visual layout and contrast attributes indicate potential interface interference.",
-      "evidence": [
-        {
-          "type": "geometry_and_contrast",
-          "value": "tag=a, contrast=16.1",
-          "source": "UI Element GBT Model"
-        }
-      ],
-      "element_selector": "a.k7mUBC",
-      "confidence": 0.712,
-      "severity": "high",
-      "detector": "UI Element GBT Model",
-      "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-      "stage": "stage_2_ui",
-      "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-      "explanation_details": {
-        "what_was_detected": "Selector: a.k7mUBC",
-        "what_detected": "Selector: a.k7mUBC",
-        "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-        "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-        "evidence_summary": "Contrast: 16.1",
-        "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-        "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-      },
-      "needs_review": true,
-      "status": "detected",
-      "feedback_status": "unreviewed"
-    },
-    {
-      "finding_id": "vis_contrast_be35bb77c6",
+      "finding_id": "vis_contrast_e2b8f6c788",
       "pattern_category": "misdirection",
       "pattern_subtype": "contrast_camouflage",
       "title": "Camouflaged Low-Contrast Decline Option",
@@ -196,7 +148,10 @@
       "model_name": "Word+Char TF-IDF Ensemble",
       "findings_count": 0,
       "findings": [],
-      "latency_ms": 654.41,
+      "latency_ms": 105.33,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
       "extra_metrics": {
         "candidate_texts_scanned": 205
       }
@@ -206,10 +161,10 @@
       "stage_title": "Stage 2: UI & Structural Analysis",
       "status": "completed",
       "model_name": "Enhanced Cost-Sensitive HistGradientBoosting UI Classifier + Ad Engine",
-      "findings_count": 2,
+      "findings_count": 1,
       "findings": [
         {
-          "finding_id": "ui_rule_9aaed111a4",
+          "finding_id": "ui_rule_77d58117b9",
           "pattern_category": "social_proof",
           "pattern_subtype": "real_social_proof_phrasing",
           "title": "Real-World Social Proof Phrasing",
@@ -240,42 +195,12 @@
           "needs_review": false,
           "status": "detected",
           "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_0398f28354",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=16.1",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "a.k7mUBC",
-          "confidence": 0.712,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: a.k7mUBC",
-            "what_detected": "Selector: a.k7mUBC",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 16.1",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
         }
       ],
-      "latency_ms": 1412.51,
+      "latency_ms": 335.64,
+      "ad_ms": 3.22,
+      "rules_ms": 22.82,
+      "ui_ms": 309.5,
       "extra_metrics": {
         "ads_detected": 0,
         "ui_elements_scanned": 186
@@ -289,7 +214,7 @@
       "findings_count": 2,
       "findings": [
         {
-          "finding_id": "vis_contrast_be35bb77c6",
+          "finding_id": "vis_contrast_e2b8f6c788",
           "pattern_category": "misdirection",
           "pattern_subtype": "contrast_camouflage",
           "title": "Camouflaged Low-Contrast Decline Option",
@@ -322,7 +247,7 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "vis_contrast_c9a7a16ec2",
+          "finding_id": "vis_contrast_00d7886de5",
           "pattern_category": "misdirection",
           "pattern_subtype": "contrast_camouflage",
           "title": "Camouflaged Low-Contrast Decline Option",
@@ -355,7 +280,10 @@
           "feedback_status": "unreviewed"
         }
       ],
-      "latency_ms": 0.4,
+      "latency_ms": 0.52,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
       "extra_metrics": {
         "screenshot_provided": false
       }

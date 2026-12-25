@@ -1,21 +1,21 @@
 index,class,site,url,status,http_status,host_count,shadow_count,elements,findings,risk_score,rules_findings,text_findings,ui_findings,opencv_findings,yolo_detections,page_load_ms,dom_extract_ms,screenshot_capture_ms,backend_rules_ms,backend_text_ms,backend_ui_ms,backend_total_ms,top_findings_count,duration_ms
-1,E-Commerce / Shopping,Amazon India,https://www.amazon.in/s?k=wireless+headphones,LIVE,200,1,0,600,7,93.8,14,76,4,0,FALLBACK_NO_WEIGHTS,7709.61,471.86,189.36,,4568.01,,8354.59,5,16780.36
-2,E-Commerce / Shopping,Flipkart,https://www.flipkart.com/search?q=running+shoes,LIVE,200,1,0,186,3,66.8,1,0,1,2,FALLBACK_NO_WEIGHTS,7098.09,112.52,122.25,,654.41,,2120.63,3,9505.94
-3,E-Commerce / Shopping,Myntra,https://www.myntra.com/men-tshirts,LIVE,200,1,0,420,2,49.7,0,0,5,0,FALLBACK_NO_WEIGHTS,7192.77,313.1,119.98,,2895.57,,4974.42,2,12651.91
-4,E-Commerce / Shopping,Ajio,https://www.ajio.com/search/?text=sneakers,LIVE,200,1,0,434,3,68.7,1,0,7,43,FALLBACK_NO_WEIGHTS,8028.45,348.26,128.18,,2887.66,,4757.08,3,13309.74
-5,Travel & Booking,Booking.com,https://www.booking.com/searchresults.html?ss=Bengaluru,LIVE,200,1,0,378,2,36.9,1,4,4,0,FALLBACK_NO_WEIGHTS,6833.16,542.41,181.09,,2060.45,,5353.69,2,12982.28
-6,Travel & Booking,Agoda,https://www.agoda.com,LIVE,200,1,0,297,0,,0,0,0,0,,7214.73,206.7,138.13,,,,,0,7624.03
-7,Travel & Booking,Kayak,https://www.kayak.com,LIVE,200,1,0,238,3,51.9,0,0,3,0,FALLBACK_NO_WEIGHTS,8159.59,212.04,249.98,,458.23,,2038.71,3,10724.9
-8,Deals / Downloads,Target,https://www.target.com,LIVE,200,1,0,108,5,78.9,3,4,7,0,FALLBACK_NO_WEIGHTS,8837.17,407.08,680.3,,1233.22,,2256.9,5,12808.44
-9,Deals / Downloads,Speedtest.net,https://www.speedtest.net,LIVE,200,1,0,53,2,62.0,0,0,4,0,FALLBACK_NO_WEIGHTS,7442.73,40.3,634.19,,226.04,,913.86,2,9070.18
-10,Education & EdTech,edX,https://www.edx.org/search?q=python,LIVE,200,1,0,188,3,65.7,0,0,5,0,FALLBACK_NO_WEIGHTS,6562.99,125.76,146.23,,1031.53,,3036.68,3,9915.22
-11,Education & EdTech,Simplilearn,https://www.simplilearn.com,LIVE,200,1,0,325,2,43.1,0,0,11,0,FALLBACK_NO_WEIGHTS,7700.22,236.42,140.35,,2417.63,,4611.3,2,12737.05
-12,Education & EdTech,GeeksforGeeks,https://www.geeksforgeeks.org,LIVE,200,1,0,251,1,24.8,0,0,4,0,FALLBACK_NO_WEIGHTS,6609.34,148.14,164.7,,502.09,,3857.17,1,10822.99
-13,News & Media,The Guardian,https://www.theguardian.com/international,LIVE,200,1,0,437,4,70.1,2,2,7,0,FALLBACK_NO_WEIGHTS,6405.36,263.32,130.93,,2770.84,,6602.24,4,13456.32
-14,News & Media,BBC News,https://www.bbc.com/news,LIVE,200,1,0,114,4,75.0,0,1,1,0,FALLBACK_NO_WEIGHTS,6650.68,89.42,197.47,,1047.7,,2412.31,4,9426.17
-15,News & Media,TechCrunch,https://techcrunch.com,LIVE,200,1,0,600,5,78.9,0,1,13,0,FALLBACK_NO_WEIGHTS,6772.93,653.13,341.81,,2646.77,,6934.84,5,15228.87
-16,SaaS / Finance Pricing,Adobe Creative Cloud Pricing,https://www.adobe.com/in/creativecloud/plans.html,LIVE,200,1,0,317,2,47.5,2,0,6,6,FALLBACK_NO_WEIGHTS,6346.98,197.2,396.25,,367.27,,3005.0,2,10114.65
-17,SaaS / Finance Pricing,Hostinger Web Hosting Pricing,https://www.hostinger.in/web-hosting,LIVE,200,1,0,390,6,95.8,2,3,36,0,FALLBACK_NO_WEIGHTS,7446.32,406.33,303.46,,2319.37,,5267.66,5,13474.94
-18,Benign Control,Wikipedia,https://en.wikipedia.org/wiki/Dark_pattern,LIVE,200,1,0,500,1,26.3,0,0,27,0,FALLBACK_NO_WEIGHTS,6312.5,313.98,123.39,,3983.84,,10616.95,1,17413.53
-19,Benign Control,MDN Web Docs,https://developer.mozilla.org/en-US/docs/Web/API,LIVE,200,1,0,600,0,0.0,0,0,0,0,FALLBACK_NO_WEIGHTS,6140.49,351.76,147.92,,1254.07,,9592.42,0,16291.33
-20,Utility / Ad Clutter,Walmart,https://www.walmart.com/search?q=wireless+headphones,LIVE,200,1,0,5,0,0.0,0,0,0,0,FALLBACK_NO_WEIGHTS,6652.86,13.0,109.6,,69.41,,168.92,0,6979.55
+1,E-Commerce / Shopping,Amazon India,https://www.amazon.in/s?k=wireless+headphones,LIVE,200,1,0,600,7,92.4,14,52,0,0,FALLBACK_NO_WEIGHTS,7989.44,422.02,190.05,175.33,803.56,852.76,1987.93,5,10648.61
+2,E-Commerce / Shopping,Flipkart,https://www.flipkart.com/search?q=running+shoes,LIVE,200,1,0,186,2,46.2,1,0,0,2,FALLBACK_NO_WEIGHTS,6860.11,118.55,127.51,22.82,105.33,309.5,495.36,2,7648.96
+3,E-Commerce / Shopping,Myntra,https://www.myntra.com/men-tshirts,LIVE,200,1,0,406,0,0.0,0,0,0,0,FALLBACK_NO_WEIGHTS,6955.52,247.53,124.25,47.58,334.08,886.56,1340.56,0,8718.39
+4,E-Commerce / Shopping,Ajio,https://www.ajio.com/search/?text=sneakers,LIVE,200,1,0,432,4,85.1,1,13,0,42,FALLBACK_NO_WEIGHTS,9048.85,622.45,124.62,104.91,412.7,882.88,1487.53,4,11433.34
+5,Travel & Booking,Booking.com,https://www.booking.com/searchresults.html?ss=Bengaluru,LIVE,200,1,0,372,1,9.5,1,1,0,0,FALLBACK_NO_WEIGHTS,6760.16,311.63,177.6,87.85,390.62,626.86,1170.34,1,8538.76
+6,Travel & Booking,Agoda,https://www.agoda.com,LIVE,200,1,0,297,0,,0,0,0,0,,6670.89,219.82,146.16,,,,,0,7118.71
+7,Travel & Booking,Kayak,https://www.kayak.com,LIVE,200,1,0,238,2,28.7,0,0,0,0,FALLBACK_NO_WEIGHTS,8373.5,211.64,177.37,19.06,76.79,570.25,734.18,2,9558.42
+8,Deals / Downloads,Target,https://www.target.com,LIVE,200,1,0,109,4,66.9,3,5,0,0,FALLBACK_NO_WEIGHTS,8445.46,91.97,157.45,25.12,147.84,253.28,462.05,4,9213.61
+9,Deals / Downloads,Speedtest.net,https://www.speedtest.net,LIVE,200,1,0,53,0,0.0,0,0,0,0,FALLBACK_NO_WEIGHTS,6535.55,41.53,122.4,6.42,31.48,115.07,194.29,0,6932.34
+10,Education & EdTech,edX,https://www.edx.org/search?q=python,LIVE,200,1,0,188,0,0.0,0,0,0,0,FALLBACK_NO_WEIGHTS,6299.86,146.12,120.81,41.13,197.19,449.39,732.89,0,7341.41
+11,Education & EdTech,Simplilearn,https://www.simplilearn.com,LIVE,200,1,0,325,0,0.0,0,0,0,0,FALLBACK_NO_WEIGHTS,5844.33,237.03,141.38,87.76,350.74,802.03,1312.09,0,7583.22
+12,Education & EdTech,GeeksforGeeks,https://www.geeksforgeeks.org,LIVE,200,1,0,251,2,54.2,0,2,0,0,FALLBACK_NO_WEIGHTS,7122.68,163.32,120.17,43.08,124.14,634.43,855.62,2,8306.91
+13,News & Media,The Guardian,https://www.theguardian.com/international,LIVE,200,1,0,438,3,49.1,2,1,0,0,FALLBACK_NO_WEIGHTS,6225.43,283.89,133.88,98.76,467.2,898.58,1531.27,3,8228.28
+14,News & Media,BBC News,https://www.bbc.com/news,LIVE,200,1,0,114,3,59.8,0,1,0,0,FALLBACK_NO_WEIGHTS,6011.2,77.62,124.74,37.78,154.07,270.79,503.1,3,6757.74
+15,News & Media,TechCrunch,https://techcrunch.com,LIVE,200,1,0,600,4,77.9,0,2,0,0,FALLBACK_NO_WEIGHTS,7053.97,512.58,274.04,146.32,644.06,1325.38,2221.55,4,10393.69
+16,SaaS / Finance Pricing,Adobe Creative Cloud Pricing,https://www.adobe.com/in/creativecloud/plans.html,LIVE,200,1,0,317,1,19.9,2,0,0,6,FALLBACK_NO_WEIGHTS,5847.0,212.64,120.81,32.7,71.89,594.99,779.08,1,7003.76
+17,SaaS / Finance Pricing,Hostinger Web Hosting Pricing,https://www.hostinger.in/web-hosting,LIVE,200,1,0,390,4,85.1,2,3,0,0,FALLBACK_NO_WEIGHTS,7032.28,340.44,162.8,109.64,412.74,903.15,1493.29,4,9069.78
+18,Benign Control,Wikipedia,https://en.wikipedia.org/wiki/Dark_pattern,LIVE,200,1,0,500,1,36.9,0,1,0,0,FALLBACK_NO_WEIGHTS,6162.49,324.58,114.82,58.23,495.55,1173.03,1788.77,1,8437.46
+19,Benign Control,MDN Web Docs,https://developer.mozilla.org/en-US/docs/Web/API,LIVE,200,1,0,600,0,0.0,0,0,0,0,FALLBACK_NO_WEIGHTS,5837.27,419.16,124.76,58.11,221.72,1405.5,1748.87,0,8188.57
+20,Utility / Ad Clutter,Walmart,https://www.walmart.com/search?q=wireless+headphones,LIVE,200,1,0,5,0,0.0,0,0,0,0,FALLBACK_NO_WEIGHTS,6286.72,15.66,102.44,0.74,8.25,13.56,74.39,0,6517.62

@@ -8,98 +8,131 @@
   "host_count": 1,
   "shadow_count": 0,
   "elements": 251,
-  "findings": 1,
-  "risk_score": 24.8,
+  "findings": 2,
+  "risk_score": 54.2,
   "rules_findings": 0,
-  "text_findings": 0,
-  "ui_findings": 4,
+  "text_findings": 2,
+  "ui_findings": 0,
   "opencv_findings": 0,
   "yolo_detections": "FALLBACK_NO_WEIGHTS",
   "opencv_signals": null,
   "top_findings": [
     {
-      "finding_id": "ui_ml_5772a2e146",
-      "pattern_category": "sneaking_and_hidden_costs",
-      "pattern_subtype": "ui_sneaking_and_hidden_costs",
-      "title": "Interface Interference (Sneaking And Hidden Costs)",
-      "description": "Visual layout and contrast attributes indicate potential interface interference.",
-      "severity": "high",
-      "confidence": 0.569,
-      "evidence_text": "tag=div, contrast=1.0",
-      "element_selector": "div.HomePageEventsCarousel_bannerContent__Y6n4B",
+      "finding_id": "text_2d92715c3e",
+      "pattern_category": "false_scarcity",
+      "pattern_subtype": "nlp_text_false_scarcity",
+      "title": "Deceptive Copy (False Scarcity)",
+      "description": "NLP textual analysis identified manipulative framing associated with false scarcity.",
+      "severity": "medium",
+      "confidence": 0.924,
+      "evidence_text": "Invite-Only",
+      "element_selector": "span.HomePageEventsCarousel_tag__jX6EU",
       "contributing_modalities": [
-        "ui_gbdt"
+        "text_nlp"
+      ],
+      "status": "detected"
+    },
+    {
+      "finding_id": "text_3093ebb06b",
+      "pattern_category": "sneaking_and_hidden_costs",
+      "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
+      "title": "Deceptive Copy (Sneaking And Hidden Costs)",
+      "description": "NLP textual analysis identified manipulative framing associated with sneaking and hidden costs.",
+      "severity": "high",
+      "confidence": 0.908,
+      "evidence_text": "4.7\nDevOps & Cloud Course - AWS, Docker, Kubernetes with AI\nBeginner to Advanced\n226k+ interested Ge",
+      "element_selector": "a.HomePageCourseCard_homePageCourseCard__1Z34I",
+      "contributing_modalities": [
+        "text_nlp"
       ],
       "status": "detected"
     }
   ],
   "timings_ms": {
-    "page_load_ms": 6609.34,
-    "dom_extract_ms": 148.14,
-    "screenshot_capture_ms": 164.7,
-    "backend_rules_ms": null,
-    "backend_text_ms": 502.09,
-    "backend_ui_ms": null,
-    "backend_opencv_ms": 0.49,
+    "page_load_ms": 7122.68,
+    "dom_extract_ms": 163.32,
+    "screenshot_capture_ms": 120.17,
+    "backend_rules_ms": 43.08,
+    "backend_text_ms": 124.14,
+    "backend_ui_ms": 634.43,
+    "backend_opencv_ms": 0.55,
     "backend_yolo_ms": null,
-    "backend_total_ms": 3857.17
+    "backend_total_ms": 855.62
   },
   "stage_latencies": {
-    "stage1_ms": 502.09,
-    "stage2_ms": 3280.03,
-    "stage3_ms": 0.49
+    "stage1_ms": 124.14,
+    "stage2_ms": 682.0,
+    "stage3_ms": 0.55
   },
   "console_errors": [
     "[GSI_LOGGER]: FedCM get() rejects with TypeError: Failed to execute 'get' on 'CredentialsContainer': Failed to read the 'identity' property from 'CredentialRequestOptions': Failed to read the 'mode' property from 'IdentityCredentialRequestOptions': The provided value 'widget' is not a valid enum value of type IdentityCredentialRequestOptionsMode."
   ],
   "screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\live_20_sites\\screenshots\\12_GeeksforGeeks.jpg",
-  "duration_ms": 10822.99,
+  "duration_ms": 8306.91,
   "findings_list": [
     {
-      "finding_id": "ui_ml_5772a2e146",
-      "pattern_category": "sneaking_and_hidden_costs",
-      "pattern_subtype": "ui_sneaking_and_hidden_costs",
-      "title": "Interface Interference (Sneaking And Hidden Costs)",
-      "description": "Visual layout and contrast attributes indicate potential interface interference.",
+      "finding_id": "text_2d92715c3e",
+      "pattern_category": "false_scarcity",
+      "pattern_subtype": "nlp_text_false_scarcity",
+      "title": "Deceptive Copy (False Scarcity)",
+      "description": "NLP textual analysis identified manipulative framing associated with false scarcity.",
       "evidence": [
         {
-          "type": "geometry_and_contrast",
-          "value": "tag=div, contrast=1.0",
-          "source": "UI Element GBT Model"
-        },
-        {
-          "type": "geometry_and_contrast",
-          "value": "tag=a, contrast=1.0",
-          "source": "UI Element GBT Model"
-        },
-        {
-          "type": "geometry_and_contrast",
-          "value": "tag=a, contrast=17.9",
-          "source": "UI Element GBT Model"
-        },
-        {
-          "type": "geometry_and_contrast",
-          "value": "tag=a, contrast=5.5",
-          "source": "UI Element GBT Model"
+          "type": "text_snippet",
+          "value": "Invite-Only",
+          "source": "NLP Text Model"
         }
       ],
-      "element_selector": "div.HomePageEventsCarousel_bannerContent__Y6n4B",
-      "confidence": 0.569,
-      "severity": "high",
-      "detector": "UI Element GBT Model",
-      "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-      "stage": "stage_2_ui",
-      "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
+      "element_selector": "span.HomePageEventsCarousel_tag__jX6EU",
+      "confidence": 0.924,
+      "severity": "medium",
+      "detector": "Text NLP (TF-IDF Ensemble)",
+      "suggested_action": "Carefully review terms and claims before agreeing.",
+      "stage": "stage_1_text",
+      "model_provenance": "Text NLP (TF-IDF Ensemble)",
       "explanation_details": {
-        "what_was_detected": "Selector: div.HomePageEventsCarousel_bannerContent__Y6n4B",
-        "what_detected": "Selector: div.HomePageEventsCarousel_bannerContent__Y6n4B",
+        "what_was_detected": "Invite-Only",
+        "what_detected": "Invite-Only",
+        "why_flagged": "This element exploits loss aversion by claiming critically low stock or rapid depletion to force an immediate purchase.",
+        "category_definition": "Creates artificial fear of missing out by claiming inventory or availability is critically low without verifiable supply limits.",
+        "evidence_summary": "Confidence 92% \u2022 false_scarcity",
+        "consumer_action": "Carefully review terms and claims before agreeing.",
+        "consumer_advisory": "Carefully review terms and claims before agreeing."
+      },
+      "needs_review": false,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    },
+    {
+      "finding_id": "text_3093ebb06b",
+      "pattern_category": "sneaking_and_hidden_costs",
+      "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
+      "title": "Deceptive Copy (Sneaking And Hidden Costs)",
+      "description": "NLP textual analysis identified manipulative framing associated with sneaking and hidden costs.",
+      "evidence": [
+        {
+          "type": "text_snippet",
+          "value": "4.7\nDevOps & Cloud Course - AWS, Docker, Kubernetes with AI\nBeginner to Advanced\n226k+ interested Ge",
+          "source": "NLP Text Model"
+        }
+      ],
+      "element_selector": "a.HomePageCourseCard_homePageCourseCard__1Z34I",
+      "confidence": 0.908,
+      "severity": "high",
+      "detector": "Text NLP (TF-IDF Ensemble)",
+      "suggested_action": "Carefully review terms and claims before agreeing.",
+      "stage": "stage_1_text",
+      "model_provenance": "Text NLP (TF-IDF Ensemble)",
+      "explanation_details": {
+        "what_was_detected": "4.7\nDevOps & Cloud Course - AWS, Docker, Kubernetes with AI\nBeginner to Advanced\n226k+ interested Geeks\nExplore now\n20% ",
+        "what_detected": "4.7\nDevOps & Cloud Course - AWS, Docker, Kubernetes with AI\nBeginner to Advanced\n226k+ interested Geeks\nExplore now\n20% ",
         "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
         "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-        "evidence_summary": "Contrast: 1.0",
-        "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-        "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
+        "evidence_summary": "Confidence 91% \u2022 sneaking_and_hidden_costs",
+        "consumer_action": "Carefully review terms and claims before agreeing.",
+        "consumer_advisory": "Carefully review terms and claims before agreeing."
       },
-      "needs_review": true,
+      "needs_review": false,
       "status": "detected",
       "feedback_status": "unreviewed"
     }
@@ -110,9 +143,79 @@
       "stage_title": "Stage 1: Textual NLP Analysis",
       "status": "completed",
       "model_name": "Word+Char TF-IDF Ensemble",
-      "findings_count": 0,
-      "findings": [],
-      "latency_ms": 502.09,
+      "findings_count": 2,
+      "findings": [
+        {
+          "finding_id": "text_2d92715c3e",
+          "pattern_category": "false_scarcity",
+          "pattern_subtype": "nlp_text_false_scarcity",
+          "title": "Deceptive Copy (False Scarcity)",
+          "description": "NLP textual analysis identified manipulative framing associated with false scarcity.",
+          "evidence": [
+            {
+              "type": "text_snippet",
+              "value": "Invite-Only",
+              "source": "NLP Text Model"
+            }
+          ],
+          "element_selector": "span.HomePageEventsCarousel_tag__jX6EU",
+          "confidence": 0.924,
+          "severity": "medium",
+          "detector": "Text NLP (TF-IDF Ensemble)",
+          "suggested_action": "Carefully review terms and claims before agreeing.",
+          "stage": "stage_1_text",
+          "model_provenance": "Text NLP (TF-IDF Ensemble)",
+          "explanation_details": {
+            "what_was_detected": "Invite-Only",
+            "what_detected": "Invite-Only",
+            "why_flagged": "This element exploits loss aversion by claiming critically low stock or rapid depletion to force an immediate purchase.",
+            "category_definition": "Creates artificial fear of missing out by claiming inventory or availability is critically low without verifiable supply limits.",
+            "evidence_summary": "Confidence 92% \u2022 false_scarcity",
+            "consumer_action": "Carefully review terms and claims before agreeing.",
+            "consumer_advisory": "Carefully review terms and claims before agreeing."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "text_3093ebb06b",
+          "pattern_category": "sneaking_and_hidden_costs",
+          "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
+          "title": "Deceptive Copy (Sneaking And Hidden Costs)",
+          "description": "NLP textual analysis identified manipulative framing associated with sneaking and hidden costs.",
+          "evidence": [
+            {
+              "type": "text_snippet",
+              "value": "4.7\nDevOps & Cloud Course - AWS, Docker, Kubernetes with AI\nBeginner to Advanced\n226k+ interested Ge",
+              "source": "NLP Text Model"
+            }
+          ],
+          "element_selector": "a.HomePageCourseCard_homePageCourseCard__1Z34I",
+          "confidence": 0.908,
+          "severity": "high",
+          "detector": "Text NLP (TF-IDF Ensemble)",
+          "suggested_action": "Carefully review terms and claims before agreeing.",
+          "stage": "stage_1_text",
+          "model_provenance": "Text NLP (TF-IDF Ensemble)",
+          "explanation_details": {
+            "what_was_detected": "4.7\nDevOps & Cloud Course - AWS, Docker, Kubernetes with AI\nBeginner to Advanced\n226k+ interested Geeks\nExplore now\n20% ",
+            "what_detected": "4.7\nDevOps & Cloud Course - AWS, Docker, Kubernetes with AI\nBeginner to Advanced\n226k+ interested Geeks\nExplore now\n20% ",
+            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
+            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+            "evidence_summary": "Confidence 91% \u2022 sneaking_and_hidden_costs",
+            "consumer_action": "Carefully review terms and claims before agreeing.",
+            "consumer_advisory": "Carefully review terms and claims before agreeing."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        }
+      ],
+      "latency_ms": 124.14,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
       "extra_metrics": {
         "candidate_texts_scanned": 262
       }
@@ -122,157 +225,12 @@
       "stage_title": "Stage 2: UI & Structural Analysis",
       "status": "completed",
       "model_name": "Enhanced Cost-Sensitive HistGradientBoosting UI Classifier + Ad Engine",
-      "findings_count": 4,
-      "findings": [
-        {
-          "finding_id": "ui_ml_5772a2e146",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=div, contrast=1.0",
-              "source": "UI Element GBT Model"
-            },
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=1.0",
-              "source": "UI Element GBT Model"
-            },
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=17.9",
-              "source": "UI Element GBT Model"
-            },
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=5.5",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div.HomePageEventsCarousel_bannerContent__Y6n4B",
-          "confidence": 0.569,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div.HomePageEventsCarousel_bannerContent__Y6n4B",
-            "what_detected": "Selector: div.HomePageEventsCarousel_bannerContent__Y6n4B",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 1.0",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_69170b59af",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=1.0",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "a.HomePageEventsCarousel_banner__s7GTh",
-          "confidence": 0.683,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: a.HomePageEventsCarousel_banner__s7GTh",
-            "what_detected": "Selector: a.HomePageEventsCarousel_banner__s7GTh",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 1.0",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_42890ef4b4",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=17.9",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "a.HomePageCourseCard_homePageCourseCard__1Z34I",
-          "confidence": 0.6,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: a.HomePageCourseCard_homePageCourseCard__1Z34I",
-            "what_detected": "Selector: a.HomePageCourseCard_homePageCourseCard__1Z34I",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 17.9",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_1ceb691511",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=5.5",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "a",
-          "confidence": 0.6,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: a",
-            "what_detected": "Selector: a",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 5.5",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        }
-      ],
-      "latency_ms": 3280.03,
+      "findings_count": 0,
+      "findings": [],
+      "latency_ms": 682.0,
+      "ad_ms": 4.45,
+      "rules_ms": 43.08,
+      "ui_ms": 634.43,
       "extra_metrics": {
         "ads_detected": 0,
         "ui_elements_scanned": 251
@@ -285,7 +243,10 @@
       "model_name": "Visual Layout & Contrast Engine",
       "findings_count": 0,
       "findings": [],
-      "latency_ms": 0.49,
+      "latency_ms": 0.55,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
       "extra_metrics": {
         "screenshot_provided": false
       }

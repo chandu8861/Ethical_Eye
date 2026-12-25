@@ -1,21 +1,21 @@
 index,site,category,total_findings,text_nlp_findings,ui_gbdt_findings,dom_rules_findings,opencv_findings,ad_engine_findings,risk_score
-1,Amazon India,E-Commerce / Shopping,8,75,6,12,0,-85,95.6
-2,Flipkart,E-Commerce / Shopping,3,0,1,1,2,-1,66.8
-3,Myntra,E-Commerce / Shopping,2,0,5,0,0,-3,46.7
-4,Ajio,E-Commerce / Shopping,3,0,7,1,43,-48,68.7
-5,Booking.com,Travel & Booking,2,3,4,1,0,-6,36.9
-6,Agoda,Travel & Booking,0,0,0,0,0,0,
-7,Kayak,Travel & Booking,3,0,3,0,0,0,51.9
-8,Target,Deals / Downloads,1,0,7,0,0,-6,31.6
-9,Speedtest.net,Deals / Downloads,2,0,4,0,0,-2,62.0
-10,edX,Education & EdTech,3,0,5,0,0,-2,65.7
-11,Simplilearn,Education & EdTech,2,0,11,0,0,-9,43.1
-12,GeeksforGeeks,Education & EdTech,1,0,4,0,0,-3,24.8
-13,The Guardian,News & Media,4,3,7,2,0,-8,70.2
-14,BBC News,News & Media,4,1,1,0,0,2,75.0
-15,TechCrunch,News & Media,5,1,13,0,0,-9,78.9
-16,Adobe Creative Cloud Pricing,SaaS / Finance Pricing,2,0,6,2,6,-12,47.5
-17,Hostinger Web Hosting Pricing,SaaS / Finance Pricing,6,3,36,2,0,-35,95.8
-18,Wikipedia,Benign Control,1,0,27,0,0,-26,26.3
+10,edX,Education & EdTech,0,0,0,0,0,0,0.0
+11,Simplilearn,Education & EdTech,0,0,0,0,0,0,0.0
+12,GeeksforGeeks,Education & EdTech,2,2,0,0,0,0,54.2
+13,The Guardian,News & Media,3,1,0,2,0,0,49.1
+14,BBC News,News & Media,3,1,0,0,0,0,59.8
+15,TechCrunch,News & Media,4,2,0,0,0,0,77.9
+16,Adobe Creative Cloud Pricing,SaaS / Finance Pricing,1,0,0,2,6,0,19.9
+17,Hostinger Web Hosting Pricing,SaaS / Finance Pricing,4,3,0,2,0,0,85.1
+18,Wikipedia,Benign Control,1,1,0,0,0,0,36.9
 19,MDN Web Docs,Benign Control,0,0,0,0,0,0,0.0
+1,Amazon India,E-Commerce / Shopping,7,52,0,14,0,0,92.4
 20,Walmart,Utility / Ad Clutter,0,0,0,0,0,0,0.0
+2,Flipkart,E-Commerce / Shopping,2,0,0,1,2,0,46.2
+3,Myntra,E-Commerce / Shopping,0,0,0,0,0,0,0.0
+4,Ajio,E-Commerce / Shopping,4,13,0,1,42,0,85.1
+5,Booking.com,Travel & Booking,1,1,0,1,0,0,9.5
+6,Agoda,Travel & Booking,0,0,0,0,0,0,
+7,Kayak,Travel & Booking,2,0,0,0,0,0,28.7
+8,Target,Deals / Downloads,4,5,0,3,0,0,66.9
+9,Speedtest.net,Deals / Downloads,0,0,0,0,0,0,0.0

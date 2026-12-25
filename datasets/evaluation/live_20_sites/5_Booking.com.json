@@ -7,24 +7,24 @@
   "http_status": 200,
   "host_count": 1,
   "shadow_count": 0,
-  "elements": 378,
-  "findings": 2,
-  "risk_score": 36.9,
+  "elements": 372,
+  "findings": 1,
+  "risk_score": 9.5,
   "rules_findings": 1,
-  "text_findings": 4,
-  "ui_findings": 4,
+  "text_findings": 1,
+  "ui_findings": 0,
   "opencv_findings": 0,
   "yolo_detections": "FALLBACK_NO_WEIGHTS",
   "opencv_signals": null,
   "top_findings": [
     {
-      "finding_id": "text_9a1b2a0ab6",
+      "finding_id": "text_68fa6b320b",
       "pattern_category": "social_proof",
       "pattern_subtype": "review_and_activity_pressure",
       "title": "Social Proof Pressure / Activity Indicator",
       "description": "Recent booking indicators or artificial popularity badges engineered to trigger bandwagon bias and FOMO.",
       "severity": "low",
-      "confidence": 0.99,
+      "confidence": 0.9,
       "evidence_text": "Genius",
       "element_selector": "a.de576f5064",
       "contributing_modalities": [
@@ -32,45 +32,30 @@
         "dom_rules"
       ],
       "status": "detected"
-    },
-    {
-      "finding_id": "ui_ml_532539d1df",
-      "pattern_category": "sneaking_and_hidden_costs",
-      "pattern_subtype": "ui_sneaking_and_hidden_costs",
-      "title": "Interface Interference (Sneaking And Hidden Costs)",
-      "description": "Visual layout and contrast attributes indicate potential interface interference.",
-      "severity": "high",
-      "confidence": 0.618,
-      "evidence_text": "tag=a, contrast=1.0",
-      "element_selector": "a#packages.de576f5064",
-      "contributing_modalities": [
-        "ui_gbdt"
-      ],
-      "status": "detected"
     }
   ],
   "timings_ms": {
-    "page_load_ms": 6833.16,
-    "dom_extract_ms": 542.41,
-    "screenshot_capture_ms": 181.09,
-    "backend_rules_ms": null,
-    "backend_text_ms": 2060.45,
-    "backend_ui_ms": null,
-    "backend_opencv_ms": 0.69,
+    "page_load_ms": 6760.16,
+    "dom_extract_ms": 311.63,
+    "screenshot_capture_ms": 177.6,
+    "backend_rules_ms": 87.85,
+    "backend_text_ms": 390.62,
+    "backend_ui_ms": 626.86,
+    "backend_opencv_ms": 0.56,
     "backend_yolo_ms": null,
-    "backend_total_ms": 5353.69
+    "backend_total_ms": 1170.34
   },
   "stage_latencies": {
-    "stage1_ms": 2060.45,
-    "stage2_ms": 3233.44,
-    "stage3_ms": 0.69
+    "stage1_ms": 390.62,
+    "stage2_ms": 727.45,
+    "stage3_ms": 0.56
   },
   "console_errors": [],
   "screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\live_20_sites\\screenshots\\5_Booking.com.jpg",
-  "duration_ms": 12982.28,
+  "duration_ms": 8538.76,
   "findings_list": [
     {
-      "finding_id": "text_9a1b2a0ab6",
+      "finding_id": "text_68fa6b320b",
       "pattern_category": "social_proof",
       "pattern_subtype": "review_and_activity_pressure",
       "title": "Social Proof Pressure / Activity Indicator",
@@ -88,63 +73,20 @@
         }
       ],
       "element_selector": "a.de576f5064",
-      "confidence": 0.99,
+      "confidence": 0.9,
       "severity": "low",
-      "detector": "Text NLP (TF-IDF Ensemble) + Text NLP (TF-IDF Ensemble) + Text NLP (TF-IDF Ensemble) + Text NLP (TF-IDF Ensemble) + DOM Structural & Pricing Rule Engine",
+      "detector": "Text NLP (TF-IDF Ensemble) + DOM Structural & Pricing Rule Engine",
       "suggested_action": "Base your decision on your actual itinerary and budget rather than high popularity claims.",
       "stage": "stage_1_text",
       "model_provenance": "Text NLP (TF-IDF Ensemble)",
       "explanation_details": {
-        "what_was_detected": "Skip to main content",
-        "what_detected": "Skip to main content",
+        "what_was_detected": "Privacy Notice",
+        "what_detected": "Privacy Notice",
         "why_flagged": "High-pressure activity indicators and bandwagon cues push users to conform to synthetic peer popularity.",
         "category_definition": "Manufactures peer pressure through recent activity counters, high-demand claims, or popularity badges.",
         "evidence_summary": "Confidence 78% \u2022 social_proof",
         "consumer_action": "Base your decision on your actual itinerary and budget rather than high popularity claims.",
         "consumer_advisory": "Base your decision on your actual itinerary and budget rather than high popularity claims."
-      },
-      "needs_review": true,
-      "status": "detected",
-      "feedback_status": "unreviewed"
-    },
-    {
-      "finding_id": "ui_ml_532539d1df",
-      "pattern_category": "sneaking_and_hidden_costs",
-      "pattern_subtype": "ui_sneaking_and_hidden_costs",
-      "title": "Interface Interference (Sneaking And Hidden Costs)",
-      "description": "Visual layout and contrast attributes indicate potential interface interference.",
-      "evidence": [
-        {
-          "type": "geometry_and_contrast",
-          "value": "tag=a, contrast=1.0",
-          "source": "UI Element GBT Model"
-        },
-        {
-          "type": "geometry_and_contrast",
-          "value": "tag=div, contrast=17.4",
-          "source": "UI Element GBT Model"
-        },
-        {
-          "type": "geometry_and_contrast",
-          "value": "tag=a, contrast=4.9",
-          "source": "UI Element GBT Model"
-        }
-      ],
-      "element_selector": "a#packages.de576f5064",
-      "confidence": 0.618,
-      "severity": "high",
-      "detector": "UI Element GBT Model",
-      "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-      "stage": "stage_2_ui",
-      "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-      "explanation_details": {
-        "what_was_detected": "Selector: a#packages.de576f5064",
-        "what_detected": "Selector: a#packages.de576f5064",
-        "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-        "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-        "evidence_summary": "Contrast: 1.0",
-        "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-        "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
       },
       "needs_review": true,
       "status": "detected",
@@ -157,10 +99,10 @@
       "stage_title": "Stage 1: Textual NLP Analysis",
       "status": "completed",
       "model_name": "Word+Char TF-IDF Ensemble",
-      "findings_count": 4,
+      "findings_count": 1,
       "findings": [
         {
-          "finding_id": "text_9a1b2a0ab6",
+          "finding_id": "text_68fa6b320b",
           "pattern_category": "social_proof",
           "pattern_subtype": "review_and_activity_pressure",
           "title": "Social Proof Pressure / Activity Indicator",
@@ -178,123 +120,9 @@
             }
           ],
           "element_selector": "a.de576f5064",
-          "confidence": 0.99,
+          "confidence": 0.9,
           "severity": "low",
-          "detector": "Text NLP (TF-IDF Ensemble) + Text NLP (TF-IDF Ensemble) + Text NLP (TF-IDF Ensemble) + Text NLP (TF-IDF Ensemble) + DOM Structural & Pricing Rule Engine",
-          "suggested_action": "Base your decision on your actual itinerary and budget rather than high popularity claims.",
-          "stage": "stage_1_text",
-          "model_provenance": "Text NLP (TF-IDF Ensemble)",
-          "explanation_details": {
-            "what_was_detected": "Skip to main content",
-            "what_detected": "Skip to main content",
-            "why_flagged": "High-pressure activity indicators and bandwagon cues push users to conform to synthetic peer popularity.",
-            "category_definition": "Manufactures peer pressure through recent activity counters, high-demand claims, or popularity badges.",
-            "evidence_summary": "Confidence 78% \u2022 social_proof",
-            "consumer_action": "Base your decision on your actual itinerary and budget rather than high popularity claims.",
-            "consumer_advisory": "Base your decision on your actual itinerary and budget rather than high popularity claims."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "text_5101073a1e",
-          "pattern_category": "social_proof",
-          "pattern_subtype": "review_and_activity_pressure",
-          "title": "Social Proof Pressure / Activity Indicator",
-          "description": "Recent booking indicators or artificial popularity badges engineered to trigger bandwagon bias and FOMO.",
-          "evidence": [
-            {
-              "type": "social_proof_indicator",
-              "value": "Genius",
-              "source": "Social_Proof_Rule"
-            },
-            {
-              "type": "social_proof_indicator",
-              "value": "Very good\u00a0\u00b7\u00a0161 reviews",
-              "source": "Social_Proof_Rule"
-            }
-          ],
-          "element_selector": "a.de576f5064",
-          "confidence": 0.78,
-          "severity": "low",
-          "detector": "Text NLP (TF-IDF Ensemble)",
-          "suggested_action": "Base your decision on your actual itinerary and budget rather than high popularity claims.",
-          "stage": "stage_1_text",
-          "model_provenance": "Text NLP (TF-IDF Ensemble)",
-          "explanation_details": {
-            "what_was_detected": "Register",
-            "what_detected": "Register",
-            "why_flagged": "High-pressure activity indicators and bandwagon cues push users to conform to synthetic peer popularity.",
-            "category_definition": "Manufactures peer pressure through recent activity counters, high-demand claims, or popularity badges.",
-            "evidence_summary": "Confidence 78% \u2022 social_proof",
-            "consumer_action": "Base your decision on your actual itinerary and budget rather than high popularity claims.",
-            "consumer_advisory": "Base your decision on your actual itinerary and budget rather than high popularity claims."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "text_17a3a7900f",
-          "pattern_category": "social_proof",
-          "pattern_subtype": "review_and_activity_pressure",
-          "title": "Social Proof Pressure / Activity Indicator",
-          "description": "Recent booking indicators or artificial popularity badges engineered to trigger bandwagon bias and FOMO.",
-          "evidence": [
-            {
-              "type": "social_proof_indicator",
-              "value": "Genius",
-              "source": "Social_Proof_Rule"
-            },
-            {
-              "type": "social_proof_indicator",
-              "value": "Very good\u00a0\u00b7\u00a0161 reviews",
-              "source": "Social_Proof_Rule"
-            }
-          ],
-          "element_selector": "a.de576f5064",
-          "confidence": 0.78,
-          "severity": "low",
-          "detector": "Text NLP (TF-IDF Ensemble)",
-          "suggested_action": "Base your decision on your actual itinerary and budget rather than high popularity claims.",
-          "stage": "stage_1_text",
-          "model_provenance": "Text NLP (TF-IDF Ensemble)",
-          "explanation_details": {
-            "what_was_detected": "Car hire",
-            "what_detected": "Car hire",
-            "why_flagged": "High-pressure activity indicators and bandwagon cues push users to conform to synthetic peer popularity.",
-            "category_definition": "Manufactures peer pressure through recent activity counters, high-demand claims, or popularity badges.",
-            "evidence_summary": "Confidence 78% \u2022 social_proof",
-            "consumer_action": "Base your decision on your actual itinerary and budget rather than high popularity claims.",
-            "consumer_advisory": "Base your decision on your actual itinerary and budget rather than high popularity claims."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "text_3377928252",
-          "pattern_category": "social_proof",
-          "pattern_subtype": "review_and_activity_pressure",
-          "title": "Social Proof Pressure / Activity Indicator",
-          "description": "Recent booking indicators or artificial popularity badges engineered to trigger bandwagon bias and FOMO.",
-          "evidence": [
-            {
-              "type": "social_proof_indicator",
-              "value": "Genius",
-              "source": "Social_Proof_Rule"
-            },
-            {
-              "type": "social_proof_indicator",
-              "value": "Very good\u00a0\u00b7\u00a0161 reviews",
-              "source": "Social_Proof_Rule"
-            }
-          ],
-          "element_selector": "a.de576f5064",
-          "confidence": 0.78,
-          "severity": "low",
-          "detector": "Text NLP (TF-IDF Ensemble)",
+          "detector": "Text NLP (TF-IDF Ensemble) + DOM Structural & Pricing Rule Engine",
           "suggested_action": "Base your decision on your actual itinerary and budget rather than high popularity claims.",
           "stage": "stage_1_text",
           "model_provenance": "Text NLP (TF-IDF Ensemble)",
@@ -312,9 +140,12 @@
           "feedback_status": "unreviewed"
         }
       ],
-      "latency_ms": 2060.45,
+      "latency_ms": 390.62,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
       "extra_metrics": {
-        "candidate_texts_scanned": 396
+        "candidate_texts_scanned": 390
       }
     },
     "stage_2_ui": {
@@ -322,10 +153,10 @@
       "stage_title": "Stage 2: UI & Structural Analysis",
       "status": "completed",
       "model_name": "Enhanced Cost-Sensitive HistGradientBoosting UI Classifier + Ad Engine",
-      "findings_count": 5,
+      "findings_count": 1,
       "findings": [
         {
-          "finding_id": "ui_rule_d089eeff2e",
+          "finding_id": "ui_rule_6b093f2bd8",
           "pattern_category": "social_proof",
           "pattern_subtype": "review_and_activity_pressure",
           "title": "Social Proof Pressure / Activity Indicator",
@@ -356,154 +187,15 @@
           "needs_review": false,
           "status": "detected",
           "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_532539d1df",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=1.0",
-              "source": "UI Element GBT Model"
-            },
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=div, contrast=17.4",
-              "source": "UI Element GBT Model"
-            },
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=4.9",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "a#packages.de576f5064",
-          "confidence": 0.618,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: a#packages.de576f5064",
-            "what_detected": "Selector: a#packages.de576f5064",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 1.0",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_a60125b1b0",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=div, contrast=17.4",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div.c3bdfd4ac2",
-          "confidence": 0.66,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div.c3bdfd4ac2",
-            "what_detected": "Selector: div.c3bdfd4ac2",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 17.4",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_99068a2209",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=div, contrast=17.4",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div.c37d88d9db",
-          "confidence": 0.665,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div.c37d88d9db",
-            "what_detected": "Selector: div.c37d88d9db",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 17.4",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_38632312e6",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=4.9",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "a.c1bceab16c",
-          "confidence": 0.633,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: a.c1bceab16c",
-            "what_detected": "Selector: a.c1bceab16c",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 4.9",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
         }
       ],
-      "latency_ms": 3233.44,
+      "latency_ms": 727.45,
+      "ad_ms": 12.59,
+      "rules_ms": 87.85,
+      "ui_ms": 626.86,
       "extra_metrics": {
         "ads_detected": 0,
-        "ui_elements_scanned": 378
+        "ui_elements_scanned": 372
       }
     },
     "stage_3_visual": {
@@ -513,7 +205,10 @@
       "model_name": "Visual Layout & Contrast Engine",
       "findings_count": 0,
       "findings": [],
-      "latency_ms": 0.69,
+      "latency_ms": 0.56,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
       "extra_metrics": {
         "screenshot_provided": false
       }

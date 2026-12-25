@@ -8,138 +8,35 @@
   "host_count": 1,
   "shadow_count": 0,
   "elements": 53,
-  "findings": 2,
-  "risk_score": 62.0,
+  "findings": 0,
+  "risk_score": 0.0,
   "rules_findings": 0,
   "text_findings": 0,
-  "ui_findings": 4,
+  "ui_findings": 0,
   "opencv_findings": 0,
   "yolo_detections": "FALLBACK_NO_WEIGHTS",
   "opencv_signals": null,
-  "top_findings": [
-    {
-      "finding_id": "ui_ml_4c040759e3",
-      "pattern_category": "obstruction",
-      "pattern_subtype": "ui_obstruction",
-      "title": "Interface Interference (Obstruction)",
-      "description": "Visual layout and contrast attributes indicate potential interface interference.",
-      "severity": "high",
-      "confidence": 0.906,
-      "evidence_text": "tag=div, contrast=0.0",
-      "element_selector": "div.pure-u-custom-ad-skyscraper",
-      "contributing_modalities": [
-        "ui_gbdt"
-      ],
-      "status": "detected"
-    },
-    {
-      "finding_id": "ui_ml_e4908364b4",
-      "pattern_category": "forced_action",
-      "pattern_subtype": "ui_forced_action",
-      "title": "Interface Interference (Forced Action)",
-      "description": "Visual layout and contrast attributes indicate potential interface interference.",
-      "severity": "high",
-      "confidence": 0.851,
-      "evidence_text": "tag=div, contrast=0.0",
-      "element_selector": "div.onetrust-banner-options",
-      "contributing_modalities": [
-        "ui_gbdt"
-      ],
-      "status": "detected"
-    }
-  ],
+  "top_findings": [],
   "timings_ms": {
-    "page_load_ms": 7442.73,
-    "dom_extract_ms": 40.3,
-    "screenshot_capture_ms": 634.19,
-    "backend_rules_ms": null,
-    "backend_text_ms": 226.04,
-    "backend_ui_ms": null,
-    "backend_opencv_ms": 0.17,
+    "page_load_ms": 6535.55,
+    "dom_extract_ms": 41.53,
+    "screenshot_capture_ms": 122.4,
+    "backend_rules_ms": 6.42,
+    "backend_text_ms": 31.48,
+    "backend_ui_ms": 115.07,
+    "backend_opencv_ms": 0.23,
     "backend_yolo_ms": null,
-    "backend_total_ms": 913.86
+    "backend_total_ms": 194.29
   },
   "stage_latencies": {
-    "stage1_ms": 226.04,
-    "stage2_ms": 650.25,
-    "stage3_ms": 0.17
+    "stage1_ms": 31.48,
+    "stage2_ms": 122.32,
+    "stage3_ms": 0.23
   },
   "console_errors": [],
   "screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\live_20_sites\\screenshots\\9_Speedtest.net.jpg",
-  "duration_ms": 9070.18,
-  "findings_list": [
-    {
-      "finding_id": "ui_ml_4c040759e3",
-      "pattern_category": "obstruction",
-      "pattern_subtype": "ui_obstruction",
-      "title": "Interface Interference (Obstruction)",
-      "description": "Visual layout and contrast attributes indicate potential interface interference.",
-      "evidence": [
-        {
-          "type": "geometry_and_contrast",
-          "value": "tag=div, contrast=0.0",
-          "source": "UI Element GBT Model"
-        }
-      ],
-      "element_selector": "div.pure-u-custom-ad-skyscraper",
-      "confidence": 0.906,
-      "severity": "high",
-      "detector": "UI Element GBT Model",
-      "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-      "stage": "stage_2_ui",
-      "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-      "explanation_details": {
-        "what_was_detected": "Selector: div.pure-u-custom-ad-skyscraper",
-        "what_detected": "Selector: div.pure-u-custom-ad-skyscraper",
-        "why_flagged": "The service creates intentional friction or barriers to prevent users from easily cancelling, unsubscribing, or leaving.",
-        "category_definition": "Imposes artificial barriers, complex navigation, or offline phone requirements (Roach Motel) to cancel or opt out.",
-        "evidence_summary": "Contrast: 0.0",
-        "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-        "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-      },
-      "needs_review": false,
-      "status": "detected",
-      "feedback_status": "unreviewed"
-    },
-    {
-      "finding_id": "ui_ml_e4908364b4",
-      "pattern_category": "forced_action",
-      "pattern_subtype": "ui_forced_action",
-      "title": "Interface Interference (Forced Action)",
-      "description": "Visual layout and contrast attributes indicate potential interface interference.",
-      "evidence": [
-        {
-          "type": "geometry_and_contrast",
-          "value": "tag=div, contrast=0.0",
-          "source": "UI Element GBT Model"
-        },
-        {
-          "type": "geometry_and_contrast",
-          "value": "tag=button, contrast=9.3",
-          "source": "UI Element GBT Model"
-        }
-      ],
-      "element_selector": "div.onetrust-banner-options",
-      "confidence": 0.851,
-      "severity": "high",
-      "detector": "UI Element GBT Model",
-      "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-      "stage": "stage_2_ui",
-      "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-      "explanation_details": {
-        "what_was_detected": "Selector: div.onetrust-banner-options",
-        "what_detected": "Selector: div.onetrust-banner-options",
-        "why_flagged": "This element exhibits characteristics of manipulative or coercive interface design (forced action).",
-        "category_definition": "Requires consumers to perform an unrelated action (e.g., share contacts, create account) to access standard functionality.",
-        "evidence_summary": "Contrast: 0.0",
-        "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-        "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-      },
-      "needs_review": false,
-      "status": "detected",
-      "feedback_status": "unreviewed"
-    }
-  ],
+  "duration_ms": 6932.34,
+  "findings_list": [],
   "stages": {
     "stage_1_text": {
       "stage_name": "stage_1_text",
@@ -148,7 +45,10 @@
       "model_name": "Word+Char TF-IDF Ensemble",
       "findings_count": 0,
       "findings": [],
-      "latency_ms": 226.04,
+      "latency_ms": 31.48,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
       "extra_metrics": {
         "candidate_texts_scanned": 60
       }
@@ -158,147 +58,12 @@
       "stage_title": "Stage 2: UI & Structural Analysis",
       "status": "completed",
       "model_name": "Enhanced Cost-Sensitive HistGradientBoosting UI Classifier + Ad Engine",
-      "findings_count": 4,
-      "findings": [
-        {
-          "finding_id": "ui_ml_4c040759e3",
-          "pattern_category": "obstruction",
-          "pattern_subtype": "ui_obstruction",
-          "title": "Interface Interference (Obstruction)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=div, contrast=0.0",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div.pure-u-custom-ad-skyscraper",
-          "confidence": 0.906,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div.pure-u-custom-ad-skyscraper",
-            "what_detected": "Selector: div.pure-u-custom-ad-skyscraper",
-            "why_flagged": "The service creates intentional friction or barriers to prevent users from easily cancelling, unsubscribing, or leaving.",
-            "category_definition": "Imposes artificial barriers, complex navigation, or offline phone requirements (Roach Motel) to cancel or opt out.",
-            "evidence_summary": "Contrast: 0.0",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": false,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_be6e79149d",
-          "pattern_category": "obstruction",
-          "pattern_subtype": "ui_obstruction",
-          "title": "Interface Interference (Obstruction)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=div, contrast=0.0",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div.pure-u-custom-ad-rectangle",
-          "confidence": 0.836,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div.pure-u-custom-ad-rectangle",
-            "what_detected": "Selector: div.pure-u-custom-ad-rectangle",
-            "why_flagged": "The service creates intentional friction or barriers to prevent users from easily cancelling, unsubscribing, or leaving.",
-            "category_definition": "Imposes artificial barriers, complex navigation, or offline phone requirements (Roach Motel) to cancel or opt out.",
-            "evidence_summary": "Contrast: 0.0",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_e4908364b4",
-          "pattern_category": "forced_action",
-          "pattern_subtype": "ui_forced_action",
-          "title": "Interface Interference (Forced Action)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=div, contrast=0.0",
-              "source": "UI Element GBT Model"
-            },
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=button, contrast=9.3",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div.onetrust-banner-options",
-          "confidence": 0.851,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div.onetrust-banner-options",
-            "what_detected": "Selector: div.onetrust-banner-options",
-            "why_flagged": "This element exhibits characteristics of manipulative or coercive interface design (forced action).",
-            "category_definition": "Requires consumers to perform an unrelated action (e.g., share contacts, create account) to access standard functionality.",
-            "evidence_summary": "Contrast: 0.0",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": false,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_6cfe20384d",
-          "pattern_category": "forced_action",
-          "pattern_subtype": "ui_forced_action",
-          "title": "Interface Interference (Forced Action)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=button, contrast=9.3",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "button#onetrust-accept-btn-handler",
-          "confidence": 0.736,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: button#onetrust-accept-btn-handler",
-            "what_detected": "Selector: button#onetrust-accept-btn-handler",
-            "why_flagged": "This element exhibits characteristics of manipulative or coercive interface design (forced action).",
-            "category_definition": "Requires consumers to perform an unrelated action (e.g., share contacts, create account) to access standard functionality.",
-            "evidence_summary": "Contrast: 9.3",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        }
-      ],
-      "latency_ms": 650.25,
+      "findings_count": 0,
+      "findings": [],
+      "latency_ms": 122.32,
+      "ad_ms": 0.8,
+      "rules_ms": 6.42,
+      "ui_ms": 115.07,
       "extra_metrics": {
         "ads_detected": 0,
         "ui_elements_scanned": 53
@@ -311,7 +76,10 @@
       "model_name": "Visual Layout & Contrast Engine",
       "findings_count": 0,
       "findings": [],
-      "latency_ms": 0.17,
+      "latency_ms": 0.23,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
       "extra_metrics": {
         "screenshot_provided": false
       }
