@@ -111,6 +111,45 @@ body {
   background: #ef4444;
 }
 
+.cloud-mode-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.cloud-mode-badge.local-only {
+  border-color: #10b981;
+  color: #10b981;
+}
+
+.cloud-mode-badge.cloud-opt-in {
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.cloud-mode-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.cloud-mode-badge.local-only .cloud-mode-dot {
+  background: #10b981;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
+}
+
+.cloud-mode-badge.cloud-opt-in .cloud-mode-dot {
+  background: #f59e0b;
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.6);
+}
+
 /* Site Bar */
 .site-bar {
   display: flex;

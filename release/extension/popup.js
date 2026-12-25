@@ -12,6 +12,9 @@
   // --- DOM Element References ---
   let backendBadge = null;
   let backendText = null;
+  let cloudModeBadge = null;
+  let cloudModeDot = null;
+  let cloudModeText = null;
   let siteDomain = null;
   let riskScoreEl = null;
   let riskLevelEl = null;
@@ -93,6 +96,7 @@
     initElements();
     initTabContext();
     checkBackendConnectivity();
+    fetchCloudModeStatus();
     bindEventListeners();
   });
 
@@ -102,6 +106,9 @@
   function initElements() {
     backendBadge = document.getElementById("backend-status");
     backendText = document.getElementById("backend-text");
+    cloudModeBadge = document.getElementById("cloud-mode-badge");
+    cloudModeDot = document.getElementById("cloud-mode-dot");
+    cloudModeText = document.getElementById("cloud-mode-text");
     siteDomain = document.getElementById("site-domain");
     riskScoreEl = document.getElementById("risk-score");
     riskLevelEl = document.getElementById("risk-level-badge");
@@ -213,6 +220,25 @@
         backendText.textContent = "Local Rules Only";
       }
     }, 800);
+  }
+
+  /**
+   * Query backend provider config to render the LOCAL ONLY / CLOUD OPT-IN badge.
+   * No page content is sent; this only checks which provider keys are configured.
+   */
+  function fetchCloudModeStatus() {
+    if (!cloudModeText || !cloudModeBadge) return;
+    fetch("http://127.0.0.1:8000/api/v1/config/providers", { method: "GET" })
+      .then((r) => r.json())
+      .then((data) => {
+        const localOnly = Boolean(data && data.local_only_mode);
+        cloudModeBadge.className = "cloud-mode-badge " + (localOnly ? "local-only" : "cloud-opt-in");
+        cloudModeText.textContent = localOnly ? "LOCAL ONLY" : "CLOUD OPT-IN";
+      })
+      .catch(() => {
+        cloudModeBadge.className = "cloud-mode-badge local-only";
+        cloudModeText.textContent = "LOCAL ONLY";
+      });
   }
 
   /**
