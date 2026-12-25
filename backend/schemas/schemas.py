@@ -182,4 +182,4 @@ class HealthResponse(BaseModel):
     status: str
     models_ready: bool
     version: str
-    active_models: Dict[str, bool]
+    active_models: Dict[str, Any]
