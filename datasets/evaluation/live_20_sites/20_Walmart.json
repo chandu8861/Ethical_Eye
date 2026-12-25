@@ -18,26 +18,26 @@
   "opencv_signals": null,
   "top_findings": [],
   "timings_ms": {
-    "page_load_ms": 6164.06,
-    "dom_extract_ms": 26.29,
-    "screenshot_capture_ms": 85.23,
-    "backend_rules_ms": 70.02,
-    "backend_text_ms": 72.61,
-    "backend_ui_ms": 0.02,
-    "backend_opencv_ms": null,
+    "page_load_ms": 6652.86,
+    "dom_extract_ms": 13.0,
+    "screenshot_capture_ms": 109.6,
+    "backend_rules_ms": null,
+    "backend_text_ms": 69.41,
+    "backend_ui_ms": null,
+    "backend_opencv_ms": 0.01,
     "backend_yolo_ms": null,
-    "backend_total_ms": 188.12
+    "backend_total_ms": 168.92
   },
   "stage_latencies": {
-    "stage1_ms": 70.02,
-    "stage2_ms": 72.61,
-    "stage3_ms": 0.02
+    "stage1_ms": 69.41,
+    "stage2_ms": 64.65,
+    "stage3_ms": 0.01
   },
   "console_errors": [
     "Permissions policy violation: unload is not allowed in this document."
   ],
   "screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\live_20_sites\\screenshots\\20_Walmart.jpg",
-  "duration_ms": 6509.08,
+  "duration_ms": 6979.55,
   "findings_list": [],
   "stages": {
     "stage_1_text": {
@@ -47,7 +47,7 @@
       "model_name": "Word+Char TF-IDF Ensemble",
       "findings_count": 0,
       "findings": [],
-      "latency_ms": 70.02,
+      "latency_ms": 69.41,
       "extra_metrics": {
         "candidate_texts_scanned": 8
       }
@@ -59,7 +59,7 @@
       "model_name": "Enhanced Cost-Sensitive HistGradientBoosting UI Classifier + Ad Engine",
       "findings_count": 0,
       "findings": [],
-      "latency_ms": 72.61,
+      "latency_ms": 64.65,
       "extra_metrics": {
         "ads_detected": 0,
         "ui_elements_scanned": 5
@@ -72,7 +72,7 @@
       "model_name": "Visual Layout & Contrast Engine",
       "findings_count": 0,
       "findings": [],
-      "latency_ms": 0.02,
+      "latency_ms": 0.01,
       "extra_metrics": {
         "screenshot_provided": false
       }

@@ -7,33 +7,33 @@
   "http_status": 200,
   "host_count": 1,
   "shadow_count": 0,
-  "elements": 358,
+  "elements": 325,
   "findings": 2,
-  "risk_score": 39.4,
+  "risk_score": 43.1,
   "rules_findings": 0,
   "text_findings": 0,
-  "ui_findings": 28,
+  "ui_findings": 11,
   "opencv_findings": 0,
   "yolo_detections": "FALLBACK_NO_WEIGHTS",
   "opencv_signals": null,
   "top_findings": [
     {
-      "finding_id": "ui_ml_0d26acf5ac",
+      "finding_id": "ui_ml_025320c6d8",
       "pattern_category": "sneaking_and_hidden_costs",
       "pattern_subtype": "ui_sneaking_and_hidden_costs",
       "title": "Interface Interference (Sneaking And Hidden Costs)",
       "description": "Visual layout and contrast attributes indicate potential interface interference.",
       "severity": "high",
-      "confidence": 0.588,
-      "evidence_text": "tag=div, contrast=1.0",
-      "element_selector": "div:nth-of-type(3) > div.home-page > main > div.learning_hub_wrap:nth-of-type(8) > div.for_business > div.container > div.right_clm:nth-of-type(2) > div.learning_slide > div.frs-slider > div.card > div.ul-iners > ul.c_list > li.item_list > div.item_card",
+      "confidence": 0.703,
+      "evidence_text": "tag=a, contrast=9.4",
+      "element_selector": "a",
       "contributing_modalities": [
         "ui_gbdt"
       ],
       "status": "detected"
     },
     {
-      "finding_id": "ui_ml_c8dc5f24ee",
+      "finding_id": "ui_ml_88fd27e48b",
       "pattern_category": "interface_interference",
       "pattern_subtype": "ui_interface_interference",
       "title": "Interface Interference (Interface Interference)",
@@ -41,7 +41,7 @@
       "severity": "medium",
       "confidence": 0.579,
       "evidence_text": "tag=div, contrast=9.4",
-      "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.desk-program > div.card-list-dk > a.card:nth-of-type(6) > div.card-body > div.card-info:nth-of-type(2) > div.card-list:nth-of-type(2)",
+      "element_selector": "div.card-list",
       "contributing_modalities": [
         "ui_gbdt"
       ],
@@ -49,27 +49,27 @@
     }
   ],
   "timings_ms": {
-    "page_load_ms": 6330.22,
-    "dom_extract_ms": 751.47,
-    "screenshot_capture_ms": 186.24,
-    "backend_rules_ms": 4026.89,
-    "backend_text_ms": 5511.01,
-    "backend_ui_ms": 0.48,
-    "backend_opencv_ms": null,
+    "page_load_ms": 7700.22,
+    "dom_extract_ms": 236.42,
+    "screenshot_capture_ms": 140.35,
+    "backend_rules_ms": null,
+    "backend_text_ms": 2417.63,
+    "backend_ui_ms": null,
+    "backend_opencv_ms": 0.46,
     "backend_yolo_ms": null,
-    "backend_total_ms": 9598.74
+    "backend_total_ms": 4611.3
   },
   "stage_latencies": {
-    "stage1_ms": 4026.89,
-    "stage2_ms": 5511.01,
-    "stage3_ms": 0.48
+    "stage1_ms": 2417.63,
+    "stage2_ms": 2130.07,
+    "stage3_ms": 0.46
   },
   "console_errors": [],
   "screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\live_20_sites\\screenshots\\11_Simplilearn.jpg",
-  "duration_ms": 16939.84,
+  "duration_ms": 12737.05,
   "findings_list": [
     {
-      "finding_id": "ui_ml_0d26acf5ac",
+      "finding_id": "ui_ml_025320c6d8",
       "pattern_category": "sneaking_and_hidden_costs",
       "pattern_subtype": "ui_sneaking_and_hidden_costs",
       "title": "Interface Interference (Sneaking And Hidden Costs)",
@@ -77,17 +77,7 @@
       "evidence": [
         {
           "type": "geometry_and_contrast",
-          "value": "tag=div, contrast=1.0",
-          "source": "UI Element GBT Model"
-        },
-        {
-          "type": "geometry_and_contrast",
           "value": "tag=a, contrast=9.4",
-          "source": "UI Element GBT Model"
-        },
-        {
-          "type": "geometry_and_contrast",
-          "value": "tag=article, contrast=18.9",
           "source": "UI Element GBT Model"
         },
         {
@@ -102,38 +92,28 @@
         },
         {
           "type": "geometry_and_contrast",
-          "value": "tag=a, contrast=1.6",
+          "value": "tag=article, contrast=18.9",
           "source": "UI Element GBT Model"
         },
         {
           "type": "geometry_and_contrast",
           "value": "tag=span, contrast=18.9",
           "source": "UI Element GBT Model"
-        },
-        {
-          "type": "geometry_and_contrast",
-          "value": "tag=a, contrast=3.0",
-          "source": "UI Element GBT Model"
-        },
-        {
-          "type": "geometry_and_contrast",
-          "value": "tag=a, contrast=1.0",
-          "source": "UI Element GBT Model"
         }
       ],
-      "element_selector": "div:nth-of-type(3) > div.home-page > main > div.learning_hub_wrap:nth-of-type(8) > div.for_business > div.container > div.right_clm:nth-of-type(2) > div.learning_slide > div.frs-slider > div.card > div.ul-iners > ul.c_list > li.item_list > div.item_card",
-      "confidence": 0.588,
+      "element_selector": "a",
+      "confidence": 0.703,
       "severity": "high",
       "detector": "UI Element GBT Model",
       "suggested_action": "Inspect surrounding controls to verify equal prominence.",
       "stage": "stage_2_ui",
       "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
       "explanation_details": {
-        "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div.learning_hub_wrap:nth-of-type(8) > div.for_business > div.cont",
-        "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div.learning_hub_wrap:nth-of-type(8) > div.for_business > div.cont",
+        "what_was_detected": "Selector: a",
+        "what_detected": "Selector: a",
         "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
         "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-        "evidence_summary": "Contrast: 1.0",
+        "evidence_summary": "Contrast: 9.4",
         "consumer_action": "Inspect surrounding controls to verify equal prominence.",
         "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
       },
@@ -142,7 +122,7 @@
       "feedback_status": "unreviewed"
     },
     {
-      "finding_id": "ui_ml_c8dc5f24ee",
+      "finding_id": "ui_ml_88fd27e48b",
       "pattern_category": "interface_interference",
       "pattern_subtype": "ui_interface_interference",
       "title": "Interface Interference (Interface Interference)",
@@ -154,7 +134,7 @@
           "source": "UI Element GBT Model"
         }
       ],
-      "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.desk-program > div.card-list-dk > a.card:nth-of-type(6) > div.card-body > div.card-info:nth-of-type(2) > div.card-list:nth-of-type(2)",
+      "element_selector": "div.card-list",
       "confidence": 0.579,
       "severity": "medium",
       "detector": "UI Element GBT Model",
@@ -162,8 +142,8 @@
       "stage": "stage_2_ui",
       "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
       "explanation_details": {
-        "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-        "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
+        "what_was_detected": "Selector: div.card-list",
+        "what_detected": "Selector: div.card-list",
         "why_flagged": "This element exhibits characteristics of manipulative or coercive interface design (interface interference).",
         "category_definition": "Manipulative design technique engineered to influence consumer decision-making against their best interest.",
         "evidence_summary": "Contrast: 9.4",
@@ -183,9 +163,9 @@
       "model_name": "Word+Char TF-IDF Ensemble",
       "findings_count": 0,
       "findings": [],
-      "latency_ms": 4026.89,
+      "latency_ms": 2417.63,
       "extra_metrics": {
-        "candidate_texts_scanned": 545
+        "candidate_texts_scanned": 357
       }
     },
     "stage_2_ui": {
@@ -193,10 +173,10 @@
       "stage_title": "Stage 2: UI & Structural Analysis",
       "status": "completed",
       "model_name": "Enhanced Cost-Sensitive HistGradientBoosting UI Classifier + Ad Engine",
-      "findings_count": 28,
+      "findings_count": 11,
       "findings": [
         {
-          "finding_id": "ui_ml_0d26acf5ac",
+          "finding_id": "ui_ml_025320c6d8",
           "pattern_category": "sneaking_and_hidden_costs",
           "pattern_subtype": "ui_sneaking_and_hidden_costs",
           "title": "Interface Interference (Sneaking And Hidden Costs)",
@@ -204,17 +184,7 @@
           "evidence": [
             {
               "type": "geometry_and_contrast",
-              "value": "tag=div, contrast=1.0",
-              "source": "UI Element GBT Model"
-            },
-            {
-              "type": "geometry_and_contrast",
               "value": "tag=a, contrast=9.4",
-              "source": "UI Element GBT Model"
-            },
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=article, contrast=18.9",
               "source": "UI Element GBT Model"
             },
             {
@@ -229,68 +199,25 @@
             },
             {
               "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=1.6",
+              "value": "tag=article, contrast=18.9",
               "source": "UI Element GBT Model"
             },
             {
               "type": "geometry_and_contrast",
               "value": "tag=span, contrast=18.9",
               "source": "UI Element GBT Model"
-            },
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=3.0",
-              "source": "UI Element GBT Model"
-            },
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=1.0",
-              "source": "UI Element GBT Model"
             }
           ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div.learning_hub_wrap:nth-of-type(8) > div.for_business > div.container > div.right_clm:nth-of-type(2) > div.learning_slide > div.frs-slider > div.card > div.ul-iners > ul.c_list > li.item_list > div.item_card",
-          "confidence": 0.588,
+          "element_selector": "a",
+          "confidence": 0.703,
           "severity": "high",
           "detector": "UI Element GBT Model",
           "suggested_action": "Inspect surrounding controls to verify equal prominence.",
           "stage": "stage_2_ui",
           "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
           "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div.learning_hub_wrap:nth-of-type(8) > div.for_business > div.cont",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div.learning_hub_wrap:nth-of-type(8) > div.for_business > div.cont",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 1.0",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_941cec9001",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=9.4",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div.trusted-wrap:nth-of-type(10) > div.container > div.trust-slider > div.frs-slider > div.card > div.ul-iners > ul.c_list > li.item_list > a.award_wrap",
-          "confidence": 0.58,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div.trusted-wrap:nth-of-type(10) > div.container > div.trust-slide",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div.trusted-wrap:nth-of-type(10) > div.container > div.trust-slide",
+            "what_was_detected": "Selector: a",
+            "what_detected": "Selector: a",
             "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
             "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
             "evidence_summary": "Contrast: 9.4",
@@ -302,7 +229,7 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ml_a3c94049d8",
+          "finding_id": "ui_ml_e72e552ba4",
           "pattern_category": "sneaking_and_hidden_costs",
           "pattern_subtype": "ui_sneaking_and_hidden_costs",
           "title": "Interface Interference (Sneaking And Hidden Costs)",
@@ -314,238 +241,7 @@
               "source": "UI Element GBT Model"
             }
           ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(12) > section.container > div.related-roles-container > div.related-roles-grid:nth-of-type(2) > div > div.frs-slider > div.card > div.ul-iners > ul.c_list > li.c_list_item:nth-of-type(5) > a.role-card-link",
-          "confidence": 0.629,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(12) > section.container > div.related-roles-contai",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(12) > section.container > div.related-roles-contai",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 9.4",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_f1beb18bdd",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=article, contrast=18.9",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(12) > section.container > div.related-roles-container > div.related-roles-grid:nth-of-type(2) > div > div.frs-slider > div.card > div.ul-iners > ul.c_list > li.c_list_item:nth-of-type(5) > a.role-card-link > article.role-card",
-          "confidence": 0.63,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(12) > section.container > div.related-roles-contai",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(12) > section.container > div.related-roles-contai",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 18.9",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_a7effab7f7",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=9.4",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.desk-program > div.card-list-dk > a.card:nth-of-type(8)",
-          "confidence": 0.594,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 9.4",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_390e35451a",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=9.4",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.desk-program > div.card-list-dk > a.card:nth-of-type(6)",
-          "confidence": 0.645,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 9.4",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_6649e7b2a0",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=9.4",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.desk-program > div.card-list-dk > a.card:nth-of-type(7)",
-          "confidence": 0.686,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 9.4",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_41ac34cb88",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=9.4",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.desk-program > div.card-list-dk > a.card:nth-of-type(12)",
-          "confidence": 0.589,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 9.4",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_3a899a23db",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=9.4",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.desk-program > div.card-list-dk > a.card:nth-of-type(13)",
-          "confidence": 0.615,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 9.4",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_85f92854ce",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=9.4",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.desk-program > div.card-list-dk > a.card",
+          "element_selector": "a.card",
           "confidence": 0.74,
           "severity": "high",
           "detector": "UI Element GBT Model",
@@ -553,8 +249,8 @@
           "stage": "stage_2_ui",
           "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
           "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
+            "what_was_detected": "Selector: a.card",
+            "what_detected": "Selector: a.card",
             "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
             "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
             "evidence_summary": "Contrast: 9.4",
@@ -566,40 +262,7 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ml_e5a0d8abba",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=9.4",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.desk-program > div.card-list-dk > a.card:nth-of-type(9)",
-          "confidence": 0.672,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 9.4",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_7a45f1dcae",
+          "finding_id": "ui_ml_f09eb30630",
           "pattern_category": "sneaking_and_hidden_costs",
           "pattern_subtype": "ui_sneaking_and_hidden_costs",
           "title": "Interface Interference (Sneaking And Hidden Costs)",
@@ -611,73 +274,7 @@
               "source": "UI Element GBT Model"
             }
           ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.desk-program > div.card-list-dk > a.card:nth-of-type(7) > div.card-body",
-          "confidence": 0.652,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 9.4",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_d08e87581c",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=div, contrast=9.4",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.desk-program > div.card-list-dk > a.card:nth-of-type(13) > div.card-body",
-          "confidence": 0.572,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 9.4",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_efdab01c88",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=div, contrast=9.4",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.desk-program > div.card-list-dk > a.card > div.card-body",
+          "element_selector": "div.card-body",
           "confidence": 0.731,
           "severity": "high",
           "detector": "UI Element GBT Model",
@@ -685,8 +282,8 @@
           "stage": "stage_2_ui",
           "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
           "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
+            "what_was_detected": "Selector: div.card-body",
+            "what_detected": "Selector: div.card-body",
             "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
             "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
             "evidence_summary": "Contrast: 9.4",
@@ -698,7 +295,7 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ml_b1de69441c",
+          "finding_id": "ui_ml_0634d075df",
           "pattern_category": "sneaking_and_hidden_costs",
           "pattern_subtype": "ui_sneaking_and_hidden_costs",
           "title": "Interface Interference (Sneaking And Hidden Costs)",
@@ -710,73 +307,7 @@
               "source": "UI Element GBT Model"
             }
           ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.desk-program > div.card-list-dk > a.card:nth-of-type(9) > div.card-body",
-          "confidence": 0.653,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 9.4",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_5d77984a5c",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=div, contrast=9.4",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.desk-program > div.card-list-dk > a.card:nth-of-type(7) > div.card-body > div.card-info:nth-of-type(2)",
-          "confidence": 0.632,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 9.4",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_f241c4f2d8",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=div, contrast=9.4",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.desk-program > div.card-list-dk > a.card > div.card-body > div.card-info:nth-of-type(2)",
+          "element_selector": "div.card-info",
           "confidence": 0.714,
           "severity": "high",
           "detector": "UI Element GBT Model",
@@ -784,8 +315,8 @@
           "stage": "stage_2_ui",
           "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
           "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
+            "what_was_detected": "Selector: div.card-info",
+            "what_detected": "Selector: div.card-info",
             "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
             "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
             "evidence_summary": "Contrast: 9.4",
@@ -797,73 +328,7 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ml_e17b6e6b07",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=div, contrast=9.4",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.desk-program > div.card-list-dk > a.card:nth-of-type(9) > div.card-body > div.card-info:nth-of-type(2)",
-          "confidence": 0.633,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 9.4",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_f46386dd6d",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=div, contrast=18.9",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(12) > section.container > div.related-roles-container > div.related-roles-grid:nth-of-type(2) > div > div.frs-slider > div.card > div.ul-iners > ul.c_list > li.c_list_item:nth-of-type(5) > a.role-card-link > article.role-card > div.role-card-content:nth-of-type(2)",
-          "confidence": 0.643,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(12) > section.container > div.related-roles-contai",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(12) > section.container > div.related-roles-contai",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 18.9",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_c8dc5f24ee",
+          "finding_id": "ui_ml_88fd27e48b",
           "pattern_category": "interface_interference",
           "pattern_subtype": "ui_interface_interference",
           "title": "Interface Interference (Interface Interference)",
@@ -875,7 +340,7 @@
               "source": "UI Element GBT Model"
             }
           ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.desk-program > div.card-list-dk > a.card:nth-of-type(6) > div.card-body > div.card-info:nth-of-type(2) > div.card-list:nth-of-type(2)",
+          "element_selector": "div.card-list",
           "confidence": 0.579,
           "severity": "medium",
           "detector": "UI Element GBT Model",
@@ -883,8 +348,8 @@
           "stage": "stage_2_ui",
           "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
           "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
+            "what_was_detected": "Selector: div.card-list",
+            "what_detected": "Selector: div.card-list",
             "why_flagged": "This element exhibits characteristics of manipulative or coercive interface design (interface interference).",
             "category_definition": "Manipulative design technique engineered to influence consumer decision-making against their best interest.",
             "evidence_summary": "Contrast: 9.4",
@@ -896,40 +361,7 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ml_49c080b202",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=div, contrast=18.9",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(12) > section.container > div.related-roles-container > div.related-roles-grid:nth-of-type(2) > div > div.frs-slider > div.card > div.ul-iners > ul.c_list > li.c_list_item > a.role-card-link > article.role-card > div.role-card-content:nth-of-type(2) > div.role-card-footer",
-          "confidence": 0.562,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(12) > section.container > div.related-roles-contai",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(12) > section.container > div.related-roles-contai",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 18.9",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_06030b70c6",
+          "finding_id": "ui_ml_bb32c10a8f",
           "pattern_category": "sneaking_and_hidden_costs",
           "pattern_subtype": "ui_sneaking_and_hidden_costs",
           "title": "Interface Interference (Sneaking And Hidden Costs)",
@@ -941,16 +373,16 @@
               "source": "UI Element GBT Model"
             }
           ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.desk-program > nav > div.category-list > div.show-list > div.category-tab:nth-of-type(2) > a",
-          "confidence": 0.703,
+          "element_selector": "a.award_wrap",
+          "confidence": 0.58,
           "severity": "high",
           "detector": "UI Element GBT Model",
           "suggested_action": "Inspect surrounding controls to verify equal prominence.",
           "stage": "stage_2_ui",
           "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
           "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(3) > div.new-our-program > div.container > div.des",
+            "what_was_detected": "Selector: a.award_wrap",
+            "what_detected": "Selector: a.award_wrap",
             "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
             "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
             "evidence_summary": "Contrast: 9.4",
@@ -962,7 +394,7 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ml_75deb2aab4",
+          "finding_id": "ui_ml_59621a8f52",
           "pattern_category": "sneaking_and_hidden_costs",
           "pattern_subtype": "ui_sneaking_and_hidden_costs",
           "title": "Interface Interference (Sneaking And Hidden Costs)",
@@ -970,23 +402,23 @@
           "evidence": [
             {
               "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=1.6",
+              "value": "tag=div, contrast=18.9",
               "source": "UI Element GBT Model"
             }
           ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > footer > div > div.hidden-mobile:nth-of-type(2) > div > div.container > div.col-md-2:nth-of-type(5) > a",
-          "confidence": 0.604,
+          "element_selector": "div.role-card-footer",
+          "confidence": 0.562,
           "severity": "high",
           "detector": "UI Element GBT Model",
           "suggested_action": "Inspect surrounding controls to verify equal prominence.",
           "stage": "stage_2_ui",
           "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
           "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > footer > div > div.hidden-mobile:nth-of-type(2) > div > div.container > d",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > footer > div > div.hidden-mobile:nth-of-type(2) > div > div.container > d",
+            "what_was_detected": "Selector: div.role-card-footer",
+            "what_detected": "Selector: div.role-card-footer",
             "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
             "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 1.6",
+            "evidence_summary": "Contrast: 18.9",
             "consumer_action": "Inspect surrounding controls to verify equal prominence.",
             "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
           },
@@ -995,7 +427,106 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ml_04afff5999",
+          "finding_id": "ui_ml_c917f35b45",
+          "pattern_category": "sneaking_and_hidden_costs",
+          "pattern_subtype": "ui_sneaking_and_hidden_costs",
+          "title": "Interface Interference (Sneaking And Hidden Costs)",
+          "description": "Visual layout and contrast attributes indicate potential interface interference.",
+          "evidence": [
+            {
+              "type": "geometry_and_contrast",
+              "value": "tag=a, contrast=9.4",
+              "source": "UI Element GBT Model"
+            }
+          ],
+          "element_selector": "a.role-card-link",
+          "confidence": 0.629,
+          "severity": "high",
+          "detector": "UI Element GBT Model",
+          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
+          "stage": "stage_2_ui",
+          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
+          "explanation_details": {
+            "what_was_detected": "Selector: a.role-card-link",
+            "what_detected": "Selector: a.role-card-link",
+            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
+            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+            "evidence_summary": "Contrast: 9.4",
+            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
+            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
+          },
+          "needs_review": true,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ml_347f7df126",
+          "pattern_category": "sneaking_and_hidden_costs",
+          "pattern_subtype": "ui_sneaking_and_hidden_costs",
+          "title": "Interface Interference (Sneaking And Hidden Costs)",
+          "description": "Visual layout and contrast attributes indicate potential interface interference.",
+          "evidence": [
+            {
+              "type": "geometry_and_contrast",
+              "value": "tag=article, contrast=18.9",
+              "source": "UI Element GBT Model"
+            }
+          ],
+          "element_selector": "article.role-card",
+          "confidence": 0.63,
+          "severity": "high",
+          "detector": "UI Element GBT Model",
+          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
+          "stage": "stage_2_ui",
+          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
+          "explanation_details": {
+            "what_was_detected": "Selector: article.role-card",
+            "what_detected": "Selector: article.role-card",
+            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
+            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+            "evidence_summary": "Contrast: 18.9",
+            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
+            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
+          },
+          "needs_review": true,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ml_c40bfa1505",
+          "pattern_category": "sneaking_and_hidden_costs",
+          "pattern_subtype": "ui_sneaking_and_hidden_costs",
+          "title": "Interface Interference (Sneaking And Hidden Costs)",
+          "description": "Visual layout and contrast attributes indicate potential interface interference.",
+          "evidence": [
+            {
+              "type": "geometry_and_contrast",
+              "value": "tag=div, contrast=18.9",
+              "source": "UI Element GBT Model"
+            }
+          ],
+          "element_selector": "div.role-card-content",
+          "confidence": 0.643,
+          "severity": "high",
+          "detector": "UI Element GBT Model",
+          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
+          "stage": "stage_2_ui",
+          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
+          "explanation_details": {
+            "what_was_detected": "Selector: div.role-card-content",
+            "what_detected": "Selector: div.role-card-content",
+            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
+            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+            "evidence_summary": "Contrast: 18.9",
+            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
+            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
+          },
+          "needs_review": true,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ml_b7066dde12",
           "pattern_category": "sneaking_and_hidden_costs",
           "pattern_subtype": "ui_sneaking_and_hidden_costs",
           "title": "Interface Interference (Sneaking And Hidden Costs)",
@@ -1007,7 +538,7 @@
               "source": "UI Element GBT Model"
             }
           ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(12) > section.container > div.related-roles-container > div.related-roles-grid:nth-of-type(2) > div > div.frs-slider > div.card > div.ul-iners > ul.c_list > li.c_list_item:nth-of-type(8) > a.role-card-link > article.role-card > div.role-card-content:nth-of-type(2) > span.role-card-title",
+          "element_selector": "span.role-card-title",
           "confidence": 0.681,
           "severity": "high",
           "detector": "UI Element GBT Model",
@@ -1015,143 +546,11 @@
           "stage": "stage_2_ui",
           "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
           "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(12) > section.container > div.related-roles-contai",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(12) > section.container > div.related-roles-contai",
+            "what_was_detected": "Selector: span.role-card-title",
+            "what_detected": "Selector: span.role-card-title",
             "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
             "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
             "evidence_summary": "Contrast: 18.9",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_34d8a709c2",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=span, contrast=18.9",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > main > div:nth-of-type(12) > section.container > div.related-roles-container > div.related-roles-grid:nth-of-type(2) > div > div.frs-slider > div.card > div.ul-iners > ul.c_list > li.c_list_item:nth-of-type(9) > a.role-card-link > article.role-card > div.role-card-content:nth-of-type(2) > span.role-card-title",
-          "confidence": 0.624,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(12) > section.container > div.related-roles-contai",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > main > div:nth-of-type(12) > section.container > div.related-roles-contai",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 18.9",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_84eb21898a",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=3.0",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > footer > div > div.hidden-mobile:nth-of-type(2) > div > div.container > div.brand-courses:nth-of-type(6) > div:nth-of-type(3) > a:nth-of-type(14)",
-          "confidence": 0.66,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > footer > div > div.hidden-mobile:nth-of-type(2) > div > div.container > d",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > footer > div > div.hidden-mobile:nth-of-type(2) > div > div.container > d",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 3.0",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_1629a2c6a3",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=3.0",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > footer > div > div.hidden-mobile:nth-of-type(2) > div > div.container > div.brand-courses:nth-of-type(6) > div:nth-of-type(4) > a:nth-of-type(11)",
-          "confidence": 0.581,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > footer > div > div.hidden-mobile:nth-of-type(2) > div > div.container > d",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > footer > div > div.hidden-mobile:nth-of-type(2) > div > div.container > d",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 3.0",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_222889c6ee",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=1.0",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div:nth-of-type(3) > div.home-page > footer > div > div.hidden-mobile:nth-of-type(2) > div.footer-end:nth-of-type(2) > div.simpli_certification > ul.simpli_terms > li > a",
-          "confidence": 0.824,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div:nth-of-type(3) > div.home-page > footer > div > div.hidden-mobile:nth-of-type(2) > div.footer-end:nth-of-t",
-            "what_detected": "Selector: div:nth-of-type(3) > div.home-page > footer > div > div.hidden-mobile:nth-of-type(2) > div.footer-end:nth-of-t",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 1.0",
             "consumer_action": "Inspect surrounding controls to verify equal prominence.",
             "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
           },
@@ -1160,10 +559,10 @@
           "feedback_status": "unreviewed"
         }
       ],
-      "latency_ms": 5511.01,
+      "latency_ms": 2130.07,
       "extra_metrics": {
         "ads_detected": 0,
-        "ui_elements_scanned": 358
+        "ui_elements_scanned": 325
       }
     },
     "stage_3_visual": {
@@ -1173,7 +572,7 @@
       "model_name": "Visual Layout & Contrast Engine",
       "findings_count": 0,
       "findings": [],
-      "latency_ms": 0.48,
+      "latency_ms": 0.46,
       "extra_metrics": {
         "screenshot_provided": false
       }

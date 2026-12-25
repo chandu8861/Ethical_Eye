@@ -1363,7 +1363,7 @@
   // MutationObserver for SPA route changes: re-scan when URL changes
   let mutationDebounce = null;
   let lastScanUrl = window.location.href;
-  const observer = new MutationObserver(() => {
+  const spaObserver = new MutationObserver(() => {
     if (mutationDebounce) clearTimeout(mutationDebounce);
     mutationDebounce = setTimeout(() => {
       if (window.location.href !== lastScanUrl) {
@@ -1376,7 +1376,7 @@
     }, 500);
   });
   if (document.body) {
-    observer.observe(document.body, { childList: true, subtree: true });
+    spaObserver.observe(document.body, { childList: true, subtree: true });
   }
 
   // Header/footer hide/restore helpers

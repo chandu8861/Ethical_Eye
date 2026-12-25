@@ -1,6 +1,13 @@
 # Browser profiles (Playwright persistent contexts)
 .tmp_ee_profile*
-.tmp_ee_*
+.tmp_ee_gt_profile*
+
+# ML model weights (downloaded at deploy time, not committed)
+models/
+
+# Log files
+*.log
+sweep_run*.log
 
 # Log files
 *.log
@@ -14,3 +21,6 @@ __pycache__/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local SQLite database (runtime data, not committed)
+backend/ethical_eye.db

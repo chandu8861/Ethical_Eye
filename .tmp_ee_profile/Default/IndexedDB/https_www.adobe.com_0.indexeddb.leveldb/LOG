@@ -1,8 +1,0 @@
-2026/12/24-22:22:16.807 94f8 Recovering log #37
-2026/12/24-22:22:16.809 94f8 Level-0 table #41: started
-2026/12/24-22:22:16.848 94f8 Level-0 table #41: 206 bytes OK
-2026/12/24-22:22:16.905 94f8 Delete type=2 #33
-2026/12/24-22:22:16.906 94f8 Delete type=2 #35
-2026/12/24-22:22:16.906 94f8 Delete type=0 #37
-2026/12/24-22:22:16.906 94f8 Delete type=3 #34
-2026/12/24-22:22:17.647 9238 Manual compaction at level-0 from '\x00\x0e\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x0f\x00\x00\x00' @ 0 : 0; will stop at (end)

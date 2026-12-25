@@ -530,7 +530,7 @@ class EthicalEyeInferenceEngine:
         self,
         elements: List[Dict[str, Any]],
         mode: str = "balanced"
-    ) -> tuple[List[Dict[str, Any]], float, int]:
+    ) -> tuple[List[Dict[str, Any]], float, int, dict]:
         """
         Stage 2: UI Element & Structural Analysis (including Advertisements).
         Analyzes interactive controls, geometry, contrast, and commercial ad slots.
@@ -540,7 +540,9 @@ class EthicalEyeInferenceEngine:
         findings = []
 
         # 1. Dedicated Advertisement & Disguised Action Detector
+        t_ad_start = time.perf_counter()
         ad_findings = AdvertisementDetector.scan_elements(elements)
+        ad_ms = round((time.perf_counter() - t_ad_start) * 1000, 2)
         ad_count = len(ad_findings)
         for af in ad_findings:
             ev_str = f"{af.evidence[0]['type']}: {af.evidence[0]['value']}" if af.evidence else "Ad slot detected"
@@ -568,9 +570,11 @@ class EthicalEyeInferenceEngine:
             })
 
         # 2. Structural DOM Rules (Checkboxes, Asymmetry, Misdirection, Strikethrough, Rating badges)
+        t_rules_start = time.perf_counter()
         rule_findings = run_rule_detection(elements)
+        rules_ms = round((time.perf_counter() - t_rules_start) * 1000, 2)
         for rf in rule_findings:
-            if rf.pattern_category in ["preselected_options", "sneaking_and_hidden_costs", "misdirection", "price_comparison_prevention", "social_proof", "nagging"]:
+            if rf.pattern_category in ["preselected_options", "sneaking_and_hidden_costs", "misdirection", "price_comparison_prevention", "social_proof", "nagging", "false_scarcity", "false_urgency"]:
                 # Avoid exact duplicate selectors from ad engine
                 if any(f["element_selector"] == rf.element_selector for f in findings if f.get("element_selector")):
                     continue
@@ -581,6 +585,7 @@ class EthicalEyeInferenceEngine:
                 )
                 findings.append({
                     "finding_id": f"ui_rule_{uuid.uuid4().hex[:10]}",
+                    "rule_id": rf.rule_id,
                     "pattern_category": rf.pattern_category,
                     "pattern_subtype": rf.pattern_subtype,
                     "title": rf.title,
@@ -599,6 +604,7 @@ class EthicalEyeInferenceEngine:
                 })
 
         # 3. UI Element GBT Model (Geometry & Contrast Analysis)
+        t_ui_start = time.perf_counter()
         for el in elements:
             sel = el.get("selector", "")
             if not sel or any(f["element_selector"] == sel for f in findings if f.get("element_selector")):
@@ -633,8 +639,10 @@ class EthicalEyeInferenceEngine:
                     "status": "detected"
                 })
 
+        ui_ms = round((time.perf_counter() - t_ui_start) * 1000, 2)
         latency = round((time.perf_counter() - t0) * 1000, 2)
-        return findings, latency, ad_count
+        stage_latencies = {"ad_ms": ad_ms, "rules_ms": rules_ms, "ui_ms": ui_ms}
+        return findings, latency, ad_count, stage_latencies
 
     def run_stage_3_visual(
         self,
@@ -932,7 +940,7 @@ class EthicalEyeInferenceEngine:
         3. Stage 3: Visual Layout & Hierarchy Analysis
         """
         s1_findings, _ = self.run_stage_1_textual_nlp(elements, mode=mode)
-        s2_findings, _, _ = self.run_stage_2_ui_structural(elements, mode=mode)
+        s2_findings, _, _, _ = self.run_stage_2_ui_structural(elements, mode=mode)
         s3_findings, _, _ = self.run_stage_3_visual({}, elements=elements, mode=mode)
 
         # Merge findings by element_selector
@@ -1033,7 +1041,7 @@ class EthicalEyeInferenceEngine:
         s1_findings, s1_ms = self.run_stage_1_textual_nlp(elements, text_blocks=text_blocks, mode=mode)
 
         # Run Stage 2 (UI Structural & Ads)
-        s2_findings, s2_ms, ad_count = self.run_stage_2_ui_structural(elements, mode=mode)
+        s2_findings, s2_ms, ad_count, s2_stage_latencies = self.run_stage_2_ui_structural(elements, mode=mode)
 
         # Extract pre-flagged candidate signals from Stages 1 and 2 to cooperatively inform Stage 3
         pre_flagged_signals = []
@@ -1114,6 +1122,9 @@ class EthicalEyeInferenceEngine:
                 "findings_count": len(s2_findings),
                 "findings": s2_findings,
                 "latency_ms": s2_ms,
+                "ad_ms": s2_stage_latencies.get("ad_ms"),
+                "rules_ms": s2_stage_latencies.get("rules_ms"),
+                "ui_ms": s2_stage_latencies.get("ui_ms"),
                 "extra_metrics": {"ads_detected": ad_count, "ui_elements_scanned": len(elements)}
             },
             "stage_3_visual": {

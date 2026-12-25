@@ -9,16 +9,16 @@
   "shadow_count": 0,
   "elements": 188,
   "findings": 3,
-  "risk_score": 69.9,
+  "risk_score": 65.7,
   "rules_findings": 0,
   "text_findings": 0,
-  "ui_findings": 11,
+  "ui_findings": 5,
   "opencv_findings": 0,
   "yolo_detections": "FALLBACK_NO_WEIGHTS",
   "opencv_signals": null,
   "top_findings": [
     {
-      "finding_id": "ui_ml_afeea37a19",
+      "finding_id": "ui_ml_f5102255ea",
       "pattern_category": "sneaking_and_hidden_costs",
       "pattern_subtype": "ui_sneaking_and_hidden_costs",
       "title": "Interface Interference (Sneaking And Hidden Costs)",
@@ -26,14 +26,29 @@
       "severity": "high",
       "confidence": 0.744,
       "evidence_text": "tag=span, contrast=16.0",
-      "element_selector": "div.flex:nth-of-type(2) > main.main-grid > div.w-full:nth-of-type(2) > div.mt-8:nth-of-type(2) > section:nth-of-type(3) > ul.flex > li.w-75\\.5:nth-of-type(3) > div.relative > a.block > div.bg-card > div.flex:nth-of-type(3) > span.unicode-bidi-plaintext",
+      "element_selector": "span.unicode-bidi-plaintext",
       "contributing_modalities": [
         "ui_gbdt"
       ],
       "status": "detected"
     },
     {
-      "finding_id": "ui_ml_75971d336a",
+      "finding_id": "ui_ml_e5477971e5",
+      "pattern_category": "forced_action",
+      "pattern_subtype": "ui_forced_action",
+      "title": "Interface Interference (Forced Action)",
+      "description": "Visual layout and contrast attributes indicate potential interface interference.",
+      "severity": "high",
+      "confidence": 0.586,
+      "evidence_text": "tag=button, contrast=1.0",
+      "element_selector": "button.btn",
+      "contributing_modalities": [
+        "ui_gbdt"
+      ],
+      "status": "detected"
+    },
+    {
+      "finding_id": "ui_ml_998d74d830",
       "pattern_category": "interface_interference",
       "pattern_subtype": "ui_interface_interference",
       "title": "Interface Interference (Interface Interference)",
@@ -41,22 +56,7 @@
       "severity": "medium",
       "confidence": 0.815,
       "evidence_text": "tag=button, contrast=4.2",
-      "element_selector": "#onetrust-accept-btn-handler",
-      "contributing_modalities": [
-        "ui_gbdt"
-      ],
-      "status": "detected"
-    },
-    {
-      "finding_id": "ui_ml_b546a22382",
-      "pattern_category": "forced_action",
-      "pattern_subtype": "ui_forced_action",
-      "title": "Interface Interference (Forced Action)",
-      "description": "Visual layout and contrast attributes indicate potential interface interference.",
-      "severity": "high",
-      "confidence": 0.805,
-      "evidence_text": "tag=button, contrast=21.0",
-      "element_selector": "#onetrust-pc-btn-handler",
+      "element_selector": "button#onetrust-accept-btn-handler",
       "contributing_modalities": [
         "ui_gbdt"
       ],
@@ -64,27 +64,27 @@
     }
   ],
   "timings_ms": {
-    "page_load_ms": 6382.78,
-    "dom_extract_ms": 233.78,
-    "screenshot_capture_ms": 127.0,
-    "backend_rules_ms": 1593.7,
-    "backend_text_ms": 2741.63,
-    "backend_ui_ms": 0.4,
-    "backend_opencv_ms": null,
+    "page_load_ms": 6562.99,
+    "dom_extract_ms": 125.76,
+    "screenshot_capture_ms": 146.23,
+    "backend_rules_ms": null,
+    "backend_text_ms": 1031.53,
+    "backend_ui_ms": null,
+    "backend_opencv_ms": 0.47,
     "backend_yolo_ms": null,
-    "backend_total_ms": 4385.65
+    "backend_total_ms": 3036.68
   },
   "stage_latencies": {
-    "stage1_ms": 1593.7,
-    "stage2_ms": 2741.63,
-    "stage3_ms": 0.4
+    "stage1_ms": 1031.53,
+    "stage2_ms": 1949.62,
+    "stage3_ms": 0.47
   },
   "console_errors": [],
   "screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\live_20_sites\\screenshots\\10_edX.jpg",
-  "duration_ms": 11174.54,
+  "duration_ms": 9915.22,
   "findings_list": [
     {
-      "finding_id": "ui_ml_afeea37a19",
+      "finding_id": "ui_ml_f5102255ea",
       "pattern_category": "sneaking_and_hidden_costs",
       "pattern_subtype": "ui_sneaking_and_hidden_costs",
       "title": "Interface Interference (Sneaking And Hidden Costs)",
@@ -101,7 +101,7 @@
           "source": "UI Element GBT Model"
         }
       ],
-      "element_selector": "div.flex:nth-of-type(2) > main.main-grid > div.w-full:nth-of-type(2) > div.mt-8:nth-of-type(2) > section:nth-of-type(3) > ul.flex > li.w-75\\.5:nth-of-type(3) > div.relative > a.block > div.bg-card > div.flex:nth-of-type(3) > span.unicode-bidi-plaintext",
+      "element_selector": "span.unicode-bidi-plaintext",
       "confidence": 0.744,
       "severity": "high",
       "detector": "UI Element GBT Model",
@@ -109,8 +109,8 @@
       "stage": "stage_2_ui",
       "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
       "explanation_details": {
-        "what_was_detected": "Selector: div.flex:nth-of-type(2) > main.main-grid > div.w-full:nth-of-type(2) > div.mt-8:nth-of-type(2) > section:nth-o",
-        "what_detected": "Selector: div.flex:nth-of-type(2) > main.main-grid > div.w-full:nth-of-type(2) > div.mt-8:nth-of-type(2) > section:nth-o",
+        "what_was_detected": "Selector: span.unicode-bidi-plaintext",
+        "what_detected": "Selector: span.unicode-bidi-plaintext",
         "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
         "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
         "evidence_summary": "Contrast: 16.0",
@@ -122,7 +122,45 @@
       "feedback_status": "unreviewed"
     },
     {
-      "finding_id": "ui_ml_75971d336a",
+      "finding_id": "ui_ml_e5477971e5",
+      "pattern_category": "forced_action",
+      "pattern_subtype": "ui_forced_action",
+      "title": "Interface Interference (Forced Action)",
+      "description": "Visual layout and contrast attributes indicate potential interface interference.",
+      "evidence": [
+        {
+          "type": "geometry_and_contrast",
+          "value": "tag=button, contrast=1.0",
+          "source": "UI Element GBT Model"
+        },
+        {
+          "type": "geometry_and_contrast",
+          "value": "tag=button, contrast=21.0",
+          "source": "UI Element GBT Model"
+        }
+      ],
+      "element_selector": "button.btn",
+      "confidence": 0.586,
+      "severity": "high",
+      "detector": "UI Element GBT Model",
+      "suggested_action": "Inspect surrounding controls to verify equal prominence.",
+      "stage": "stage_2_ui",
+      "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
+      "explanation_details": {
+        "what_was_detected": "Selector: button.btn",
+        "what_detected": "Selector: button.btn",
+        "why_flagged": "This element exhibits characteristics of manipulative or coercive interface design (forced action).",
+        "category_definition": "Requires consumers to perform an unrelated action (e.g., share contacts, create account) to access standard functionality.",
+        "evidence_summary": "Contrast: 1.0",
+        "consumer_action": "Inspect surrounding controls to verify equal prominence.",
+        "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
+      },
+      "needs_review": true,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    },
+    {
+      "finding_id": "ui_ml_998d74d830",
       "pattern_category": "interface_interference",
       "pattern_subtype": "ui_interface_interference",
       "title": "Interface Interference (Interface Interference)",
@@ -134,7 +172,7 @@
           "source": "UI Element GBT Model"
         }
       ],
-      "element_selector": "#onetrust-accept-btn-handler",
+      "element_selector": "button#onetrust-accept-btn-handler",
       "confidence": 0.815,
       "severity": "medium",
       "detector": "UI Element GBT Model",
@@ -142,49 +180,11 @@
       "stage": "stage_2_ui",
       "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
       "explanation_details": {
-        "what_was_detected": "Selector: #onetrust-accept-btn-handler",
-        "what_detected": "Selector: #onetrust-accept-btn-handler",
+        "what_was_detected": "Selector: button#onetrust-accept-btn-handler",
+        "what_detected": "Selector: button#onetrust-accept-btn-handler",
         "why_flagged": "This element exhibits characteristics of manipulative or coercive interface design (interface interference).",
         "category_definition": "Manipulative design technique engineered to influence consumer decision-making against their best interest.",
         "evidence_summary": "Contrast: 4.2",
-        "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-        "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-      },
-      "needs_review": true,
-      "status": "detected",
-      "feedback_status": "unreviewed"
-    },
-    {
-      "finding_id": "ui_ml_b546a22382",
-      "pattern_category": "forced_action",
-      "pattern_subtype": "ui_forced_action",
-      "title": "Interface Interference (Forced Action)",
-      "description": "Visual layout and contrast attributes indicate potential interface interference.",
-      "evidence": [
-        {
-          "type": "geometry_and_contrast",
-          "value": "tag=button, contrast=21.0",
-          "source": "UI Element GBT Model"
-        },
-        {
-          "type": "geometry_and_contrast",
-          "value": "tag=button, contrast=1.0",
-          "source": "UI Element GBT Model"
-        }
-      ],
-      "element_selector": "#onetrust-pc-btn-handler",
-      "confidence": 0.805,
-      "severity": "high",
-      "detector": "UI Element GBT Model",
-      "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-      "stage": "stage_2_ui",
-      "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-      "explanation_details": {
-        "what_was_detected": "Selector: #onetrust-pc-btn-handler",
-        "what_detected": "Selector: #onetrust-pc-btn-handler",
-        "why_flagged": "This element exhibits characteristics of manipulative or coercive interface design (forced action).",
-        "category_definition": "Requires consumers to perform an unrelated action (e.g., share contacts, create account) to access standard functionality.",
-        "evidence_summary": "Contrast: 21.0",
         "consumer_action": "Inspect surrounding controls to verify equal prominence.",
         "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
       },
@@ -201,9 +201,9 @@
       "model_name": "Word+Char TF-IDF Ensemble",
       "findings_count": 0,
       "findings": [],
-      "latency_ms": 1593.7,
+      "latency_ms": 1031.53,
       "extra_metrics": {
-        "candidate_texts_scanned": 262
+        "candidate_texts_scanned": 198
       }
     },
     "stage_2_ui": {
@@ -211,10 +211,10 @@
       "stage_title": "Stage 2: UI & Structural Analysis",
       "status": "completed",
       "model_name": "Enhanced Cost-Sensitive HistGradientBoosting UI Classifier + Ad Engine",
-      "findings_count": 11,
+      "findings_count": 5,
       "findings": [
         {
-          "finding_id": "ui_ml_afeea37a19",
+          "finding_id": "ui_ml_f5102255ea",
           "pattern_category": "sneaking_and_hidden_costs",
           "pattern_subtype": "ui_sneaking_and_hidden_costs",
           "title": "Interface Interference (Sneaking And Hidden Costs)",
@@ -231,7 +231,7 @@
               "source": "UI Element GBT Model"
             }
           ],
-          "element_selector": "div.flex:nth-of-type(2) > main.main-grid > div.w-full:nth-of-type(2) > div.mt-8:nth-of-type(2) > section:nth-of-type(3) > ul.flex > li.w-75\\.5:nth-of-type(3) > div.relative > a.block > div.bg-card > div.flex:nth-of-type(3) > span.unicode-bidi-plaintext",
+          "element_selector": "span.unicode-bidi-plaintext",
           "confidence": 0.744,
           "severity": "high",
           "detector": "UI Element GBT Model",
@@ -239,8 +239,8 @@
           "stage": "stage_2_ui",
           "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
           "explanation_details": {
-            "what_was_detected": "Selector: div.flex:nth-of-type(2) > main.main-grid > div.w-full:nth-of-type(2) > div.mt-8:nth-of-type(2) > section:nth-o",
-            "what_detected": "Selector: div.flex:nth-of-type(2) > main.main-grid > div.w-full:nth-of-type(2) > div.mt-8:nth-of-type(2) > section:nth-o",
+            "what_was_detected": "Selector: span.unicode-bidi-plaintext",
+            "what_detected": "Selector: span.unicode-bidi-plaintext",
             "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
             "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
             "evidence_summary": "Contrast: 16.0",
@@ -252,40 +252,7 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ml_75971d336a",
-          "pattern_category": "interface_interference",
-          "pattern_subtype": "ui_interface_interference",
-          "title": "Interface Interference (Interface Interference)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=button, contrast=4.2",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "#onetrust-accept-btn-handler",
-          "confidence": 0.815,
-          "severity": "medium",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: #onetrust-accept-btn-handler",
-            "what_detected": "Selector: #onetrust-accept-btn-handler",
-            "why_flagged": "This element exhibits characteristics of manipulative or coercive interface design (interface interference).",
-            "category_definition": "Manipulative design technique engineered to influence consumer decision-making against their best interest.",
-            "evidence_summary": "Contrast: 4.2",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_e9c7774473",
+          "finding_id": "ui_ml_8ca39791a0",
           "pattern_category": "sneaking_and_hidden_costs",
           "pattern_subtype": "ui_sneaking_and_hidden_costs",
           "title": "Interface Interference (Sneaking And Hidden Costs)",
@@ -297,16 +264,16 @@
               "source": "UI Element GBT Model"
             }
           ],
-          "element_selector": "div.flex:nth-of-type(2) > div.contents:nth-of-type(2) > div > div.bg-inverted > footer.mx-auto > div.my-6:nth-of-type(2) > div.flex > div.mr-12:nth-of-type(2) > ul.my-6 > li.text-mid:nth-of-type(6) > a.btn",
-          "confidence": 0.604,
+          "element_selector": "a.btn",
+          "confidence": 0.733,
           "severity": "high",
           "detector": "UI Element GBT Model",
           "suggested_action": "Inspect surrounding controls to verify equal prominence.",
           "stage": "stage_2_ui",
           "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
           "explanation_details": {
-            "what_was_detected": "Selector: div.flex:nth-of-type(2) > div.contents:nth-of-type(2) > div > div.bg-inverted > footer.mx-auto > div.my-6:nth-",
-            "what_detected": "Selector: div.flex:nth-of-type(2) > div.contents:nth-of-type(2) > div > div.bg-inverted > footer.mx-auto > div.my-6:nth-",
+            "what_was_detected": "Selector: a.btn",
+            "what_detected": "Selector: a.btn",
             "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
             "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
             "evidence_summary": "Contrast: 1.0",
@@ -318,63 +285,35 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ml_07b2838b02",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
+          "finding_id": "ui_ml_e5477971e5",
+          "pattern_category": "forced_action",
+          "pattern_subtype": "ui_forced_action",
+          "title": "Interface Interference (Forced Action)",
           "description": "Visual layout and contrast attributes indicate potential interface interference.",
           "evidence": [
             {
               "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=1.0",
+              "value": "tag=button, contrast=1.0",
               "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div.flex:nth-of-type(2) > div.contents:nth-of-type(2) > div > div.bg-inverted > footer.mx-auto > div.my-6:nth-of-type(2) > div.flex > div.mr-12:nth-of-type(2) > ul.my-6 > li.text-mid:nth-of-type(4) > a.btn",
-          "confidence": 0.697,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div.flex:nth-of-type(2) > div.contents:nth-of-type(2) > div > div.bg-inverted > footer.mx-auto > div.my-6:nth-",
-            "what_detected": "Selector: div.flex:nth-of-type(2) > div.contents:nth-of-type(2) > div > div.bg-inverted > footer.mx-auto > div.my-6:nth-",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 1.0",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_ec7bbd3fa4",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
+            },
             {
               "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=1.0",
+              "value": "tag=button, contrast=21.0",
               "source": "UI Element GBT Model"
             }
           ],
-          "element_selector": "div.flex:nth-of-type(2) > div.contents:nth-of-type(2) > div > div.bg-inverted > footer.mx-auto > div.my-6:nth-of-type(2) > div.flex > div.mr-12:nth-of-type(2) > ul.my-6 > li.text-mid:nth-of-type(8) > a.btn",
-          "confidence": 0.621,
+          "element_selector": "button.btn",
+          "confidence": 0.586,
           "severity": "high",
           "detector": "UI Element GBT Model",
           "suggested_action": "Inspect surrounding controls to verify equal prominence.",
           "stage": "stage_2_ui",
           "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
           "explanation_details": {
-            "what_was_detected": "Selector: div.flex:nth-of-type(2) > div.contents:nth-of-type(2) > div > div.bg-inverted > footer.mx-auto > div.my-6:nth-",
-            "what_detected": "Selector: div.flex:nth-of-type(2) > div.contents:nth-of-type(2) > div > div.bg-inverted > footer.mx-auto > div.my-6:nth-",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+            "what_was_detected": "Selector: button.btn",
+            "what_detected": "Selector: button.btn",
+            "why_flagged": "This element exhibits characteristics of manipulative or coercive interface design (forced action).",
+            "category_definition": "Requires consumers to perform an unrelated action (e.g., share contacts, create account) to access standard functionality.",
             "evidence_summary": "Contrast: 1.0",
             "consumer_action": "Inspect surrounding controls to verify equal prominence.",
             "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
@@ -384,73 +323,7 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ml_2102afdaa5",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=1.0",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div.flex:nth-of-type(2) > div.contents:nth-of-type(2) > div > div.bg-inverted > footer.mx-auto > div.my-6:nth-of-type(2) > div.flex > div.mr-12:nth-of-type(4) > ul.my-6 > li.text-mid:nth-of-type(6) > a.btn",
-          "confidence": 0.592,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div.flex:nth-of-type(2) > div.contents:nth-of-type(2) > div > div.bg-inverted > footer.mx-auto > div.my-6:nth-",
-            "what_detected": "Selector: div.flex:nth-of-type(2) > div.contents:nth-of-type(2) > div > div.bg-inverted > footer.mx-auto > div.my-6:nth-",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 1.0",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_77afbcc9a2",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=1.0",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div.flex:nth-of-type(2) > div.contents:nth-of-type(2) > div > div.bg-inverted > footer.mx-auto > div.my-6:nth-of-type(2) > div.flex > div.mr-12:nth-of-type(4) > ul.my-6 > li.text-mid:nth-of-type(7) > a.btn",
-          "confidence": 0.693,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div.flex:nth-of-type(2) > div.contents:nth-of-type(2) > div > div.bg-inverted > footer.mx-auto > div.my-6:nth-",
-            "what_detected": "Selector: div.flex:nth-of-type(2) > div.contents:nth-of-type(2) > div > div.bg-inverted > footer.mx-auto > div.my-6:nth-",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 1.0",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_b546a22382",
+          "finding_id": "ui_ml_2151c2023f",
           "pattern_category": "forced_action",
           "pattern_subtype": "ui_forced_action",
           "title": "Interface Interference (Forced Action)",
@@ -460,14 +333,9 @@
               "type": "geometry_and_contrast",
               "value": "tag=button, contrast=21.0",
               "source": "UI Element GBT Model"
-            },
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=button, contrast=1.0",
-              "source": "UI Element GBT Model"
             }
           ],
-          "element_selector": "#onetrust-pc-btn-handler",
+          "element_selector": "button#onetrust-pc-btn-handler.cookie-setting-link",
           "confidence": 0.805,
           "severity": "high",
           "detector": "UI Element GBT Model",
@@ -475,8 +343,8 @@
           "stage": "stage_2_ui",
           "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
           "explanation_details": {
-            "what_was_detected": "Selector: #onetrust-pc-btn-handler",
-            "what_detected": "Selector: #onetrust-pc-btn-handler",
+            "what_was_detected": "Selector: button#onetrust-pc-btn-handler.cookie-setting-link",
+            "what_detected": "Selector: button#onetrust-pc-btn-handler.cookie-setting-link",
             "why_flagged": "This element exhibits characteristics of manipulative or coercive interface design (forced action).",
             "category_definition": "Requires consumers to perform an unrelated action (e.g., share contacts, create account) to access standard functionality.",
             "evidence_summary": "Contrast: 21.0",
@@ -488,97 +356,31 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ml_e5355fc48e",
-          "pattern_category": "forced_action",
-          "pattern_subtype": "ui_forced_action",
-          "title": "Interface Interference (Forced Action)",
+          "finding_id": "ui_ml_998d74d830",
+          "pattern_category": "interface_interference",
+          "pattern_subtype": "ui_interface_interference",
+          "title": "Interface Interference (Interface Interference)",
           "description": "Visual layout and contrast attributes indicate potential interface interference.",
           "evidence": [
             {
               "type": "geometry_and_contrast",
-              "value": "tag=button, contrast=1.0",
+              "value": "tag=button, contrast=4.2",
               "source": "UI Element GBT Model"
             }
           ],
-          "element_selector": "[data-testid=\"footer-bottom-action-button\"]",
-          "confidence": 0.586,
-          "severity": "high",
+          "element_selector": "button#onetrust-accept-btn-handler",
+          "confidence": 0.815,
+          "severity": "medium",
           "detector": "UI Element GBT Model",
           "suggested_action": "Inspect surrounding controls to verify equal prominence.",
           "stage": "stage_2_ui",
           "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
           "explanation_details": {
-            "what_was_detected": "Selector: [data-testid=\"footer-bottom-action-button\"]",
-            "what_detected": "Selector: [data-testid=\"footer-bottom-action-button\"]",
-            "why_flagged": "This element exhibits characteristics of manipulative or coercive interface design (forced action).",
-            "category_definition": "Requires consumers to perform an unrelated action (e.g., share contacts, create account) to access standard functionality.",
-            "evidence_summary": "Contrast: 1.0",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_497f2e4718",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=1.0",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div.flex:nth-of-type(2) > div.contents:nth-of-type(2) > div > div.bg-inverted > footer.mx-auto > div.my-6:nth-of-type(2) > div.flex > div.mr-12 > ul.my-6 > li.text-mid:nth-of-type(3) > a.btn",
-          "confidence": 0.733,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div.flex:nth-of-type(2) > div.contents:nth-of-type(2) > div > div.bg-inverted > footer.mx-auto > div.my-6:nth-",
-            "what_detected": "Selector: div.flex:nth-of-type(2) > div.contents:nth-of-type(2) > div > div.bg-inverted > footer.mx-auto > div.my-6:nth-",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 1.0",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_6f863d2922",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=1.0",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div.flex:nth-of-type(2) > div.contents:nth-of-type(2) > div > div.bg-inverted > footer.mx-auto > div.text-mdplus:nth-of-type(3) > div.flex > div.mr-12 > ul.my-6 > li.mb-2:nth-of-type(5) > a.btn",
-          "confidence": 0.753,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div.flex:nth-of-type(2) > div.contents:nth-of-type(2) > div > div.bg-inverted > footer.mx-auto > div.text-mdpl",
-            "what_detected": "Selector: div.flex:nth-of-type(2) > div.contents:nth-of-type(2) > div > div.bg-inverted > footer.mx-auto > div.text-mdpl",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 1.0",
+            "what_was_detected": "Selector: button#onetrust-accept-btn-handler",
+            "what_detected": "Selector: button#onetrust-accept-btn-handler",
+            "why_flagged": "This element exhibits characteristics of manipulative or coercive interface design (interface interference).",
+            "category_definition": "Manipulative design technique engineered to influence consumer decision-making against their best interest.",
+            "evidence_summary": "Contrast: 4.2",
             "consumer_action": "Inspect surrounding controls to verify equal prominence.",
             "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
           },
@@ -587,7 +389,7 @@
           "feedback_status": "unreviewed"
         }
       ],
-      "latency_ms": 2741.63,
+      "latency_ms": 1949.62,
       "extra_metrics": {
         "ads_detected": 0,
         "ui_elements_scanned": 188
@@ -600,7 +402,7 @@
       "model_name": "Visual Layout & Contrast Engine",
       "findings_count": 0,
       "findings": [],
-      "latency_ms": 0.4,
+      "latency_ms": 0.47,
       "extra_metrics": {
         "screenshot_provided": false
       }

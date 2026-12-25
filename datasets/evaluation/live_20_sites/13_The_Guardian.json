@@ -7,18 +7,34 @@
   "http_status": 200,
   "host_count": 1,
   "shadow_count": 0,
-  "elements": 429,
+  "elements": 437,
   "findings": 4,
-  "risk_score": 62.0,
-  "rules_findings": 0,
-  "text_findings": 0,
-  "ui_findings": 20,
+  "risk_score": 70.1,
+  "rules_findings": 2,
+  "text_findings": 2,
+  "ui_findings": 7,
   "opencv_findings": 0,
   "yolo_detections": "FALLBACK_NO_WEIGHTS",
   "opencv_signals": null,
   "top_findings": [
     {
-      "finding_id": "ui_ad_6069af79ab",
+      "finding_id": "text_49e20d40e4",
+      "pattern_category": "false_urgency",
+      "pattern_subtype": "real_urgency_phrasing",
+      "title": "Real-World Urgency Phrasing",
+      "description": "Common urgency phrases such as limited time deal, deal of the day, ends in, hurry, flash sale.",
+      "severity": "medium",
+      "confidence": 0.967,
+      "evidence_text": "ends in",
+      "element_selector": "a.dcr-1873riq",
+      "contributing_modalities": [
+        "text_nlp",
+        "dom_rules"
+      ],
+      "status": "detected"
+    },
+    {
+      "finding_id": "ui_ad_aaa5e2180c",
       "pattern_category": "disguised_advertisements",
       "pattern_subtype": "native_sponsored_widget",
       "title": "Disguised Native Ad / Sponsored Unit",
@@ -26,52 +42,37 @@
       "severity": "medium",
       "confidence": 0.89,
       "evidence_text": "container=ad-container",
-      "element_selector": "main.dcr-0 > div.top-fronts-banner-ad-container",
+      "element_selector": "div.top-banner-ad-container",
       "contributing_modalities": [
         "unknown"
       ],
       "status": "detected"
     },
     {
-      "finding_id": "ui_ad_d98e0e3e83",
+      "finding_id": "ui_ad_a470de972e",
       "pattern_category": "disguised_advertisements",
       "pattern_subtype": "commercial_ad_slot",
       "title": "Advertisement / Sponsored Content Unit",
       "description": "Commercial display advertisement or sponsored placement identified on the page.",
       "severity": "low",
-      "confidence": 0.82,
-      "evidence_text": "container=ad-container",
-      "element_selector": "div > div.dcr-w1c4lt > section.dcr-1xdhyk6 > div.dcr-1s8spa1 > div.dcr-iivl6f > span.dcr-qda0hp > div.top-banner-ad-container > aside.ad-slot-container",
+      "confidence": 0.99,
+      "evidence_text": "container=ad_slot",
+      "element_selector": "aside.ad-slot-container",
       "contributing_modalities": [
         "unknown"
       ],
       "status": "detected"
     },
     {
-      "finding_id": "ui_ml_49d17491c0",
+      "finding_id": "ui_ml_1192edca8c",
       "pattern_category": "sneaking_and_hidden_costs",
       "pattern_subtype": "ui_sneaking_and_hidden_costs",
       "title": "Interface Interference (Sneaking And Hidden Costs)",
       "description": "Visual layout and contrast attributes indicate potential interface interference.",
       "severity": "high",
       "confidence": 0.758,
-      "evidence_text": "tag=h3, contrast=18.7",
-      "element_selector": "main.dcr-0 > section.dcr-cavc6m:nth-of-type(16) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-1qyc3uj > li.dcr-1b63adn > div.dcr-17hrx2e > div.dcr-1a4zuke > div.dcr-7tspko > div.dcr-1p6zj45 > div.dcr-r38i8n:nth-of-type(2) > div.dcr-148rru0:nth-of-type(2) > div.dcr-79elbk > h3.card-headline",
-      "contributing_modalities": [
-        "ui_gbdt"
-      ],
-      "status": "detected"
-    },
-    {
-      "finding_id": "ui_ml_896c55eac6",
-      "pattern_category": "interface_interference",
-      "pattern_subtype": "ui_interface_interference",
-      "title": "Interface Interference (Interface Interference)",
-      "description": "Visual layout and contrast attributes indicate potential interface interference.",
-      "severity": "medium",
-      "confidence": 0.649,
-      "evidence_text": "tag=h3, contrast=18.7",
-      "element_selector": "main.dcr-0 > section.dcr-cavc6m:nth-of-type(10) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-guxhjm:nth-of-type(2) > li.dcr-jq2eac > div.dcr-2gu03v > div.dcr-p9oufo > div.dcr-1y98a6f:nth-of-type(2) > ul.sublinks > li.dcr-401qr7:nth-of-type(4) > div.dcr-7u6tkl > a.dcr-1873riq > h3.card-sublink-headline",
+      "evidence_text": "tag=a, contrast=1.0",
+      "element_selector": "a.dcr-18ytvo0",
       "contributing_modalities": [
         "ui_gbdt"
       ],
@@ -79,27 +80,60 @@
     }
   ],
   "timings_ms": {
-    "page_load_ms": 6308.18,
-    "dom_extract_ms": 601.47,
-    "screenshot_capture_ms": 131.11,
-    "backend_rules_ms": 3575.1,
-    "backend_text_ms": 5950.56,
-    "backend_ui_ms": 0.63,
-    "backend_opencv_ms": null,
+    "page_load_ms": 6405.36,
+    "dom_extract_ms": 263.32,
+    "screenshot_capture_ms": 130.93,
+    "backend_rules_ms": null,
+    "backend_text_ms": 2770.84,
+    "backend_ui_ms": null,
+    "backend_opencv_ms": 0.61,
     "backend_yolo_ms": null,
-    "backend_total_ms": 9597.33
+    "backend_total_ms": 6602.24
   },
   "stage_latencies": {
-    "stage1_ms": 3575.1,
-    "stage2_ms": 5950.56,
-    "stage3_ms": 0.63
+    "stage1_ms": 2770.84,
+    "stage2_ms": 3758.28,
+    "stage3_ms": 0.61
   },
   "console_errors": [],
   "screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\live_20_sites\\screenshots\\13_The_Guardian.jpg",
-  "duration_ms": 16702.11,
+  "duration_ms": 13456.32,
   "findings_list": [
     {
-      "finding_id": "ui_ad_6069af79ab",
+      "finding_id": "text_49e20d40e4",
+      "pattern_category": "false_urgency",
+      "pattern_subtype": "real_urgency_phrasing",
+      "title": "Real-World Urgency Phrasing",
+      "description": "Common urgency phrases such as limited time deal, deal of the day, ends in, hurry, flash sale.",
+      "evidence": [
+        {
+          "type": "text",
+          "value": "ends in",
+          "source": "DOM_text"
+        }
+      ],
+      "element_selector": "a.dcr-1873riq",
+      "confidence": 0.967,
+      "severity": "medium",
+      "detector": "Text NLP (TF-IDF Ensemble) + Text NLP (TF-IDF Ensemble) + DOM Structural & Pricing Rule Engine",
+      "suggested_action": "Do not rush; verify the actual deadline.",
+      "stage": "stage_1_text",
+      "model_provenance": "Text NLP (TF-IDF Ensemble)",
+      "explanation_details": {
+        "what_was_detected": "In picturesPaul\u2019s boxing comeback ends in Christmas Day disaster in Dubai",
+        "what_detected": "In picturesPaul\u2019s boxing comeback ends in Christmas Day disaster in Dubai",
+        "why_flagged": "This element artificially accelerates decision-making by creating false urgency without verifiable time constraints.",
+        "category_definition": "Pressures consumers into immediate action using artificial or exaggerated countdown timers, expiring offers, and deadlines.",
+        "evidence_summary": "Confidence 82% \u2022 false_urgency",
+        "consumer_action": "Do not rush; verify the actual deadline.",
+        "consumer_advisory": "Do not rush; verify the actual deadline."
+      },
+      "needs_review": false,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    },
+    {
+      "finding_id": "ui_ad_aaa5e2180c",
       "pattern_category": "disguised_advertisements",
       "pattern_subtype": "native_sponsored_widget",
       "title": "Disguised Native Ad / Sponsored Unit",
@@ -116,7 +150,7 @@
           "source": "DOM_Attribute"
         }
       ],
-      "element_selector": "main.dcr-0 > div.top-fronts-banner-ad-container",
+      "element_selector": "div.top-banner-ad-container",
       "confidence": 0.89,
       "severity": "medium",
       "detector": "Dedicated Ad & Sponsored Content Engine",
@@ -124,8 +158,8 @@
       "stage": "stage_2_ui",
       "model_provenance": "Dedicated Ad & Sponsored Content Engine",
       "explanation_details": {
-        "what_was_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container",
-        "what_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container",
+        "what_was_detected": "Selector: div.top-banner-ad-container",
+        "what_detected": "Selector: div.top-banner-ad-container",
         "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
         "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
         "evidence_summary": "ad_network_signature: container=ad-container",
@@ -137,22 +171,12 @@
       "feedback_status": "unreviewed"
     },
     {
-      "finding_id": "ui_ad_d98e0e3e83",
+      "finding_id": "ui_ad_a470de972e",
       "pattern_category": "disguised_advertisements",
       "pattern_subtype": "commercial_ad_slot",
       "title": "Advertisement / Sponsored Content Unit",
       "description": "Commercial display advertisement or sponsored placement identified on the page.",
       "evidence": [
-        {
-          "type": "ad_network_signature",
-          "value": "container=ad-container",
-          "source": "Ad_Detector_Engine"
-        },
-        {
-          "type": "network_identifier",
-          "value": "ad-container",
-          "source": "DOM_Attribute"
-        },
         {
           "type": "ad_network_signature",
           "value": "container=ad_slot",
@@ -164,19 +188,19 @@
           "source": "DOM_Attribute"
         }
       ],
-      "element_selector": "div > div.dcr-w1c4lt > section.dcr-1xdhyk6 > div.dcr-1s8spa1 > div.dcr-iivl6f > span.dcr-qda0hp > div.top-banner-ad-container > aside.ad-slot-container",
-      "confidence": 0.82,
+      "element_selector": "aside.ad-slot-container",
+      "confidence": 0.99,
       "severity": "low",
-      "detector": "Dedicated Ad & Sponsored Content Engine",
+      "detector": "Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine",
       "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
       "stage": "stage_2_ui",
       "model_provenance": "Dedicated Ad & Sponsored Content Engine",
       "explanation_details": {
-        "what_was_detected": "Selector: div > div.dcr-w1c4lt > section.dcr-1xdhyk6 > div.dcr-1s8spa1 > div.dcr-iivl6f > span.dcr-qda0hp > div.top-bann",
-        "what_detected": "Selector: div > div.dcr-w1c4lt > section.dcr-1xdhyk6 > div.dcr-1s8spa1 > div.dcr-iivl6f > span.dcr-qda0hp > div.top-bann",
+        "what_was_detected": "Selector: aside.ad-slot-container",
+        "what_detected": "Selector: aside.ad-slot-container",
         "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
         "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
-        "evidence_summary": "ad_network_signature: container=ad-container",
+        "evidence_summary": "ad_network_signature: container=ad_slot",
         "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
         "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
       },
@@ -185,12 +209,17 @@
       "feedback_status": "unreviewed"
     },
     {
-      "finding_id": "ui_ml_49d17491c0",
+      "finding_id": "ui_ml_1192edca8c",
       "pattern_category": "sneaking_and_hidden_costs",
       "pattern_subtype": "ui_sneaking_and_hidden_costs",
       "title": "Interface Interference (Sneaking And Hidden Costs)",
       "description": "Visual layout and contrast attributes indicate potential interface interference.",
       "evidence": [
+        {
+          "type": "geometry_and_contrast",
+          "value": "tag=a, contrast=1.0",
+          "source": "UI Element GBT Model"
+        },
         {
           "type": "geometry_and_contrast",
           "value": "tag=h3, contrast=18.7",
@@ -203,21 +232,16 @@
         },
         {
           "type": "geometry_and_contrast",
-          "value": "tag=a, contrast=1.0",
+          "value": "tag=a, contrast=5.0",
           "source": "UI Element GBT Model"
         },
         {
           "type": "geometry_and_contrast",
           "value": "tag=a, contrast=14.0",
           "source": "UI Element GBT Model"
-        },
-        {
-          "type": "geometry_and_contrast",
-          "value": "tag=a, contrast=5.0",
-          "source": "UI Element GBT Model"
         }
       ],
-      "element_selector": "main.dcr-0 > section.dcr-cavc6m:nth-of-type(16) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-1qyc3uj > li.dcr-1b63adn > div.dcr-17hrx2e > div.dcr-1a4zuke > div.dcr-7tspko > div.dcr-1p6zj45 > div.dcr-r38i8n:nth-of-type(2) > div.dcr-148rru0:nth-of-type(2) > div.dcr-79elbk > h3.card-headline",
+      "element_selector": "a.dcr-18ytvo0",
       "confidence": 0.758,
       "severity": "high",
       "detector": "UI Element GBT Model",
@@ -225,44 +249,11 @@
       "stage": "stage_2_ui",
       "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
       "explanation_details": {
-        "what_was_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(16) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-1qyc3uj > li.dcr-1b6",
-        "what_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(16) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-1qyc3uj > li.dcr-1b6",
+        "what_was_detected": "Selector: a.dcr-18ytvo0",
+        "what_detected": "Selector: a.dcr-18ytvo0",
         "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
         "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-        "evidence_summary": "Contrast: 18.7",
-        "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-        "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-      },
-      "needs_review": true,
-      "status": "detected",
-      "feedback_status": "unreviewed"
-    },
-    {
-      "finding_id": "ui_ml_896c55eac6",
-      "pattern_category": "interface_interference",
-      "pattern_subtype": "ui_interface_interference",
-      "title": "Interface Interference (Interface Interference)",
-      "description": "Visual layout and contrast attributes indicate potential interface interference.",
-      "evidence": [
-        {
-          "type": "geometry_and_contrast",
-          "value": "tag=h3, contrast=18.7",
-          "source": "UI Element GBT Model"
-        }
-      ],
-      "element_selector": "main.dcr-0 > section.dcr-cavc6m:nth-of-type(10) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-guxhjm:nth-of-type(2) > li.dcr-jq2eac > div.dcr-2gu03v > div.dcr-p9oufo > div.dcr-1y98a6f:nth-of-type(2) > ul.sublinks > li.dcr-401qr7:nth-of-type(4) > div.dcr-7u6tkl > a.dcr-1873riq > h3.card-sublink-headline",
-      "confidence": 0.649,
-      "severity": "medium",
-      "detector": "UI Element GBT Model",
-      "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-      "stage": "stage_2_ui",
-      "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-      "explanation_details": {
-        "what_was_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(10) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-guxhjm:nth-of-type(2",
-        "what_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(10) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-guxhjm:nth-of-type(2",
-        "why_flagged": "This element exhibits characteristics of manipulative or coercive interface design (interface interference).",
-        "category_definition": "Manipulative design technique engineered to influence consumer decision-making against their best interest.",
-        "evidence_summary": "Contrast: 18.7",
+        "evidence_summary": "Contrast: 1.0",
         "consumer_action": "Inspect surrounding controls to verify equal prominence.",
         "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
       },
@@ -277,11 +268,78 @@
       "stage_title": "Stage 1: Textual NLP Analysis",
       "status": "completed",
       "model_name": "Word+Char TF-IDF Ensemble",
-      "findings_count": 0,
-      "findings": [],
-      "latency_ms": 3575.1,
+      "findings_count": 2,
+      "findings": [
+        {
+          "finding_id": "text_49e20d40e4",
+          "pattern_category": "false_urgency",
+          "pattern_subtype": "real_urgency_phrasing",
+          "title": "Real-World Urgency Phrasing",
+          "description": "Common urgency phrases such as limited time deal, deal of the day, ends in, hurry, flash sale.",
+          "evidence": [
+            {
+              "type": "text",
+              "value": "ends in",
+              "source": "DOM_text"
+            }
+          ],
+          "element_selector": "a.dcr-1873riq",
+          "confidence": 0.967,
+          "severity": "medium",
+          "detector": "Text NLP (TF-IDF Ensemble) + Text NLP (TF-IDF Ensemble) + DOM Structural & Pricing Rule Engine",
+          "suggested_action": "Do not rush; verify the actual deadline.",
+          "stage": "stage_1_text",
+          "model_provenance": "Text NLP (TF-IDF Ensemble)",
+          "explanation_details": {
+            "what_was_detected": "In picturesPaul\u2019s boxing comeback ends in Christmas Day disaster in Dubai",
+            "what_detected": "In picturesPaul\u2019s boxing comeback ends in Christmas Day disaster in Dubai",
+            "why_flagged": "This element artificially accelerates decision-making by creating false urgency without verifiable time constraints.",
+            "category_definition": "Pressures consumers into immediate action using artificial or exaggerated countdown timers, expiring offers, and deadlines.",
+            "evidence_summary": "Confidence 82% \u2022 false_urgency",
+            "consumer_action": "Do not rush; verify the actual deadline.",
+            "consumer_advisory": "Do not rush; verify the actual deadline."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "text_f5ea1e22b9",
+          "pattern_category": "false_urgency",
+          "pattern_subtype": "real_urgency_phrasing",
+          "title": "Real-World Urgency Phrasing",
+          "description": "Common urgency phrases such as limited time deal, deal of the day, ends in, hurry, flash sale.",
+          "evidence": [
+            {
+              "type": "text",
+              "value": "ends in",
+              "source": "DOM_text"
+            }
+          ],
+          "element_selector": "a.dcr-1873riq",
+          "confidence": 0.82,
+          "severity": "medium",
+          "detector": "Text NLP (TF-IDF Ensemble)",
+          "suggested_action": "Do not rush; verify the actual deadline.",
+          "stage": "stage_1_text",
+          "model_provenance": "Text NLP (TF-IDF Ensemble)",
+          "explanation_details": {
+            "what_was_detected": "Donald TrumpTrump says he will approve crackdown on Chinese access to advanced AI chips",
+            "what_detected": "Donald TrumpTrump says he will approve crackdown on Chinese access to advanced AI chips",
+            "why_flagged": "This element artificially accelerates decision-making by creating false urgency without verifiable time constraints.",
+            "category_definition": "Pressures consumers into immediate action using artificial or exaggerated countdown timers, expiring offers, and deadlines.",
+            "evidence_summary": "Confidence 82% \u2022 false_urgency",
+            "consumer_action": "Do not rush; verify the actual deadline.",
+            "consumer_advisory": "Do not rush; verify the actual deadline."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        }
+      ],
+      "latency_ms": 2770.84,
       "extra_metrics": {
-        "candidate_texts_scanned": 729
+        "candidate_texts_scanned": 502
       }
     },
     "stage_2_ui": {
@@ -289,10 +347,10 @@
       "stage_title": "Stage 2: UI & Structural Analysis",
       "status": "completed",
       "model_name": "Enhanced Cost-Sensitive HistGradientBoosting UI Classifier + Ad Engine",
-      "findings_count": 40,
+      "findings_count": 29,
       "findings": [
         {
-          "finding_id": "ui_ad_6069af79ab",
+          "finding_id": "ui_ad_aaa5e2180c",
           "pattern_category": "disguised_advertisements",
           "pattern_subtype": "native_sponsored_widget",
           "title": "Disguised Native Ad / Sponsored Unit",
@@ -309,7 +367,7 @@
               "source": "DOM_Attribute"
             }
           ],
-          "element_selector": "main.dcr-0 > div.top-fronts-banner-ad-container",
+          "element_selector": "div.top-banner-ad-container",
           "confidence": 0.89,
           "severity": "medium",
           "detector": "Dedicated Ad & Sponsored Content Engine",
@@ -317,8 +375,8 @@
           "stage": "stage_2_ui",
           "model_provenance": "Dedicated Ad & Sponsored Content Engine",
           "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container",
-            "what_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container",
+            "what_was_detected": "Selector: div.top-banner-ad-container",
+            "what_detected": "Selector: div.top-banner-ad-container",
             "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
             "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
             "evidence_summary": "ad_network_signature: container=ad-container",
@@ -330,663 +388,7 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ad_9bc4640b23",
-          "pattern_category": "disguised_advertisements",
-          "pattern_subtype": "native_sponsored_widget",
-          "title": "Disguised Native Ad / Sponsored Unit",
-          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
-          "evidence": [
-            {
-              "type": "ad_network_signature",
-              "value": "container=ad-container",
-              "source": "Ad_Detector_Engine"
-            },
-            {
-              "type": "network_identifier",
-              "value": "ad-container",
-              "source": "DOM_Attribute"
-            }
-          ],
-          "element_selector": "main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(3)",
-          "confidence": 0.89,
-          "severity": "medium",
-          "detector": "Dedicated Ad & Sponsored Content Engine",
-          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-          "stage": "stage_2_ui",
-          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(3)",
-            "what_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(3)",
-            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
-            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
-            "evidence_summary": "ad_network_signature: container=ad-container",
-            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
-          },
-          "needs_review": false,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ad_f9c19a0e21",
-          "pattern_category": "disguised_advertisements",
-          "pattern_subtype": "native_sponsored_widget",
-          "title": "Disguised Native Ad / Sponsored Unit",
-          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
-          "evidence": [
-            {
-              "type": "ad_network_signature",
-              "value": "container=ad-container",
-              "source": "Ad_Detector_Engine"
-            },
-            {
-              "type": "network_identifier",
-              "value": "ad-container",
-              "source": "DOM_Attribute"
-            }
-          ],
-          "element_selector": "main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(4)",
-          "confidence": 0.89,
-          "severity": "medium",
-          "detector": "Dedicated Ad & Sponsored Content Engine",
-          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-          "stage": "stage_2_ui",
-          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(4)",
-            "what_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(4)",
-            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
-            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
-            "evidence_summary": "ad_network_signature: container=ad-container",
-            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
-          },
-          "needs_review": false,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ad_997eb8cb9d",
-          "pattern_category": "disguised_advertisements",
-          "pattern_subtype": "native_sponsored_widget",
-          "title": "Disguised Native Ad / Sponsored Unit",
-          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
-          "evidence": [
-            {
-              "type": "ad_network_signature",
-              "value": "container=ad-container",
-              "source": "Ad_Detector_Engine"
-            },
-            {
-              "type": "network_identifier",
-              "value": "ad-container",
-              "source": "DOM_Attribute"
-            }
-          ],
-          "element_selector": "main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(5)",
-          "confidence": 0.89,
-          "severity": "medium",
-          "detector": "Dedicated Ad & Sponsored Content Engine",
-          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-          "stage": "stage_2_ui",
-          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(5)",
-            "what_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(5)",
-            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
-            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
-            "evidence_summary": "ad_network_signature: container=ad-container",
-            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
-          },
-          "needs_review": false,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ad_dae9df5b06",
-          "pattern_category": "disguised_advertisements",
-          "pattern_subtype": "native_sponsored_widget",
-          "title": "Disguised Native Ad / Sponsored Unit",
-          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
-          "evidence": [
-            {
-              "type": "ad_network_signature",
-              "value": "container=ad-container",
-              "source": "Ad_Detector_Engine"
-            },
-            {
-              "type": "network_identifier",
-              "value": "ad-container",
-              "source": "DOM_Attribute"
-            }
-          ],
-          "element_selector": "main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(6)",
-          "confidence": 0.89,
-          "severity": "medium",
-          "detector": "Dedicated Ad & Sponsored Content Engine",
-          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-          "stage": "stage_2_ui",
-          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(6)",
-            "what_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(6)",
-            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
-            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
-            "evidence_summary": "ad_network_signature: container=ad-container",
-            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
-          },
-          "needs_review": false,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ad_b65ef9e7d0",
-          "pattern_category": "disguised_advertisements",
-          "pattern_subtype": "native_sponsored_widget",
-          "title": "Disguised Native Ad / Sponsored Unit",
-          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
-          "evidence": [
-            {
-              "type": "ad_network_signature",
-              "value": "container=ad-container",
-              "source": "Ad_Detector_Engine"
-            },
-            {
-              "type": "network_identifier",
-              "value": "ad-container",
-              "source": "DOM_Attribute"
-            }
-          ],
-          "element_selector": "main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(8)",
-          "confidence": 0.89,
-          "severity": "medium",
-          "detector": "Dedicated Ad & Sponsored Content Engine",
-          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-          "stage": "stage_2_ui",
-          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(8)",
-            "what_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(8)",
-            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
-            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
-            "evidence_summary": "ad_network_signature: container=ad-container",
-            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
-          },
-          "needs_review": false,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ad_daaa7d9a73",
-          "pattern_category": "disguised_advertisements",
-          "pattern_subtype": "native_sponsored_widget",
-          "title": "Disguised Native Ad / Sponsored Unit",
-          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
-          "evidence": [
-            {
-              "type": "ad_network_signature",
-              "value": "container=ad-container",
-              "source": "Ad_Detector_Engine"
-            },
-            {
-              "type": "network_identifier",
-              "value": "ad-container",
-              "source": "DOM_Attribute"
-            }
-          ],
-          "element_selector": "main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(9)",
-          "confidence": 0.89,
-          "severity": "medium",
-          "detector": "Dedicated Ad & Sponsored Content Engine",
-          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-          "stage": "stage_2_ui",
-          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(9)",
-            "what_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(9)",
-            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
-            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
-            "evidence_summary": "ad_network_signature: container=ad-container",
-            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
-          },
-          "needs_review": false,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ad_aeea1aa709",
-          "pattern_category": "disguised_advertisements",
-          "pattern_subtype": "native_sponsored_widget",
-          "title": "Disguised Native Ad / Sponsored Unit",
-          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
-          "evidence": [
-            {
-              "type": "ad_network_signature",
-              "value": "container=ad-container",
-              "source": "Ad_Detector_Engine"
-            },
-            {
-              "type": "network_identifier",
-              "value": "ad-container",
-              "source": "DOM_Attribute"
-            }
-          ],
-          "element_selector": "main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(10)",
-          "confidence": 0.89,
-          "severity": "medium",
-          "detector": "Dedicated Ad & Sponsored Content Engine",
-          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-          "stage": "stage_2_ui",
-          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(10)",
-            "what_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(10)",
-            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
-            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
-            "evidence_summary": "ad_network_signature: container=ad-container",
-            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
-          },
-          "needs_review": false,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ad_bba0edf11c",
-          "pattern_category": "disguised_advertisements",
-          "pattern_subtype": "native_sponsored_widget",
-          "title": "Disguised Native Ad / Sponsored Unit",
-          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
-          "evidence": [
-            {
-              "type": "ad_network_signature",
-              "value": "container=ad-container",
-              "source": "Ad_Detector_Engine"
-            },
-            {
-              "type": "network_identifier",
-              "value": "ad-container",
-              "source": "DOM_Attribute"
-            }
-          ],
-          "element_selector": "div > div.dcr-w1c4lt > section.dcr-1xdhyk6 > div.dcr-1s8spa1 > div.dcr-iivl6f > span.dcr-qda0hp > div.top-banner-ad-container",
-          "confidence": 0.89,
-          "severity": "medium",
-          "detector": "Dedicated Ad & Sponsored Content Engine",
-          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-          "stage": "stage_2_ui",
-          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
-          "explanation_details": {
-            "what_was_detected": "Selector: div > div.dcr-w1c4lt > section.dcr-1xdhyk6 > div.dcr-1s8spa1 > div.dcr-iivl6f > span.dcr-qda0hp > div.top-bann",
-            "what_detected": "Selector: div > div.dcr-w1c4lt > section.dcr-1xdhyk6 > div.dcr-1s8spa1 > div.dcr-iivl6f > span.dcr-qda0hp > div.top-bann",
-            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
-            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
-            "evidence_summary": "ad_network_signature: container=ad-container",
-            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
-          },
-          "needs_review": false,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ad_d98e0e3e83",
-          "pattern_category": "disguised_advertisements",
-          "pattern_subtype": "commercial_ad_slot",
-          "title": "Advertisement / Sponsored Content Unit",
-          "description": "Commercial display advertisement or sponsored placement identified on the page.",
-          "evidence": [
-            {
-              "type": "ad_network_signature",
-              "value": "container=ad-container",
-              "source": "Ad_Detector_Engine"
-            },
-            {
-              "type": "network_identifier",
-              "value": "ad-container",
-              "source": "DOM_Attribute"
-            },
-            {
-              "type": "ad_network_signature",
-              "value": "container=ad_slot",
-              "source": "Ad_Detector_Engine"
-            },
-            {
-              "type": "network_identifier",
-              "value": "display_ad",
-              "source": "DOM_Attribute"
-            }
-          ],
-          "element_selector": "div > div.dcr-w1c4lt > section.dcr-1xdhyk6 > div.dcr-1s8spa1 > div.dcr-iivl6f > span.dcr-qda0hp > div.top-banner-ad-container > aside.ad-slot-container",
-          "confidence": 0.82,
-          "severity": "low",
-          "detector": "Dedicated Ad & Sponsored Content Engine",
-          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-          "stage": "stage_2_ui",
-          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
-          "explanation_details": {
-            "what_was_detected": "Selector: div > div.dcr-w1c4lt > section.dcr-1xdhyk6 > div.dcr-1s8spa1 > div.dcr-iivl6f > span.dcr-qda0hp > div.top-bann",
-            "what_detected": "Selector: div > div.dcr-w1c4lt > section.dcr-1xdhyk6 > div.dcr-1s8spa1 > div.dcr-iivl6f > span.dcr-qda0hp > div.top-bann",
-            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
-            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
-            "evidence_summary": "ad_network_signature: container=ad-container",
-            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
-          },
-          "needs_review": false,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ad_b96c7b05d9",
-          "pattern_category": "disguised_advertisements",
-          "pattern_subtype": "commercial_ad_slot",
-          "title": "Advertisement / Sponsored Content Unit",
-          "description": "Commercial display advertisement or sponsored placement identified on the page.",
-          "evidence": [
-            {
-              "type": "ad_network_signature",
-              "value": "container=ad-container",
-              "source": "Ad_Detector_Engine"
-            },
-            {
-              "type": "network_identifier",
-              "value": "ad-container",
-              "source": "DOM_Attribute"
-            }
-          ],
-          "element_selector": "main.dcr-0 > div.top-fronts-banner-ad-container > aside.ad-slot-container",
-          "confidence": 0.82,
-          "severity": "low",
-          "detector": "Dedicated Ad & Sponsored Content Engine",
-          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-          "stage": "stage_2_ui",
-          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container > aside.ad-slot-container",
-            "what_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container > aside.ad-slot-container",
-            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
-            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
-            "evidence_summary": "ad_network_signature: container=ad-container",
-            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
-          },
-          "needs_review": false,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ad_a9430d9799",
-          "pattern_category": "disguised_advertisements",
-          "pattern_subtype": "commercial_ad_slot",
-          "title": "Advertisement / Sponsored Content Unit",
-          "description": "Commercial display advertisement or sponsored placement identified on the page.",
-          "evidence": [
-            {
-              "type": "ad_network_signature",
-              "value": "container=ad-container",
-              "source": "Ad_Detector_Engine"
-            },
-            {
-              "type": "network_identifier",
-              "value": "ad-container",
-              "source": "DOM_Attribute"
-            }
-          ],
-          "element_selector": "main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(3) > aside.ad-slot-container",
-          "confidence": 0.82,
-          "severity": "low",
-          "detector": "Dedicated Ad & Sponsored Content Engine",
-          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-          "stage": "stage_2_ui",
-          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(3) > aside.ad-slot-container",
-            "what_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(3) > aside.ad-slot-container",
-            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
-            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
-            "evidence_summary": "ad_network_signature: container=ad-container",
-            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
-          },
-          "needs_review": false,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ad_ec2f867365",
-          "pattern_category": "disguised_advertisements",
-          "pattern_subtype": "commercial_ad_slot",
-          "title": "Advertisement / Sponsored Content Unit",
-          "description": "Commercial display advertisement or sponsored placement identified on the page.",
-          "evidence": [
-            {
-              "type": "ad_network_signature",
-              "value": "container=ad-container",
-              "source": "Ad_Detector_Engine"
-            },
-            {
-              "type": "network_identifier",
-              "value": "ad-container",
-              "source": "DOM_Attribute"
-            }
-          ],
-          "element_selector": "main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(4) > aside.ad-slot-container",
-          "confidence": 0.82,
-          "severity": "low",
-          "detector": "Dedicated Ad & Sponsored Content Engine",
-          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-          "stage": "stage_2_ui",
-          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(4) > aside.ad-slot-container",
-            "what_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(4) > aside.ad-slot-container",
-            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
-            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
-            "evidence_summary": "ad_network_signature: container=ad-container",
-            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
-          },
-          "needs_review": false,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ad_68c9cd1078",
-          "pattern_category": "disguised_advertisements",
-          "pattern_subtype": "commercial_ad_slot",
-          "title": "Advertisement / Sponsored Content Unit",
-          "description": "Commercial display advertisement or sponsored placement identified on the page.",
-          "evidence": [
-            {
-              "type": "ad_network_signature",
-              "value": "container=ad-container",
-              "source": "Ad_Detector_Engine"
-            },
-            {
-              "type": "network_identifier",
-              "value": "ad-container",
-              "source": "DOM_Attribute"
-            }
-          ],
-          "element_selector": "main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(5) > aside.ad-slot-container",
-          "confidence": 0.82,
-          "severity": "low",
-          "detector": "Dedicated Ad & Sponsored Content Engine",
-          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-          "stage": "stage_2_ui",
-          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(5) > aside.ad-slot-container",
-            "what_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(5) > aside.ad-slot-container",
-            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
-            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
-            "evidence_summary": "ad_network_signature: container=ad-container",
-            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
-          },
-          "needs_review": false,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ad_33570a9c92",
-          "pattern_category": "disguised_advertisements",
-          "pattern_subtype": "commercial_ad_slot",
-          "title": "Advertisement / Sponsored Content Unit",
-          "description": "Commercial display advertisement or sponsored placement identified on the page.",
-          "evidence": [
-            {
-              "type": "ad_network_signature",
-              "value": "container=ad-container",
-              "source": "Ad_Detector_Engine"
-            },
-            {
-              "type": "network_identifier",
-              "value": "ad-container",
-              "source": "DOM_Attribute"
-            }
-          ],
-          "element_selector": "main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(6) > aside.ad-slot-container",
-          "confidence": 0.82,
-          "severity": "low",
-          "detector": "Dedicated Ad & Sponsored Content Engine",
-          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-          "stage": "stage_2_ui",
-          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(6) > aside.ad-slot-container",
-            "what_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(6) > aside.ad-slot-container",
-            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
-            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
-            "evidence_summary": "ad_network_signature: container=ad-container",
-            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
-          },
-          "needs_review": false,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ad_0c51fd08b5",
-          "pattern_category": "disguised_advertisements",
-          "pattern_subtype": "commercial_ad_slot",
-          "title": "Advertisement / Sponsored Content Unit",
-          "description": "Commercial display advertisement or sponsored placement identified on the page.",
-          "evidence": [
-            {
-              "type": "ad_network_signature",
-              "value": "container=ad-container",
-              "source": "Ad_Detector_Engine"
-            },
-            {
-              "type": "network_identifier",
-              "value": "ad-container",
-              "source": "DOM_Attribute"
-            }
-          ],
-          "element_selector": "main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(8) > aside.ad-slot-container",
-          "confidence": 0.82,
-          "severity": "low",
-          "detector": "Dedicated Ad & Sponsored Content Engine",
-          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-          "stage": "stage_2_ui",
-          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(8) > aside.ad-slot-container",
-            "what_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(8) > aside.ad-slot-container",
-            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
-            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
-            "evidence_summary": "ad_network_signature: container=ad-container",
-            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
-          },
-          "needs_review": false,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ad_b847e3498f",
-          "pattern_category": "disguised_advertisements",
-          "pattern_subtype": "commercial_ad_slot",
-          "title": "Advertisement / Sponsored Content Unit",
-          "description": "Commercial display advertisement or sponsored placement identified on the page.",
-          "evidence": [
-            {
-              "type": "ad_network_signature",
-              "value": "container=ad-container",
-              "source": "Ad_Detector_Engine"
-            },
-            {
-              "type": "network_identifier",
-              "value": "ad-container",
-              "source": "DOM_Attribute"
-            }
-          ],
-          "element_selector": "main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(9) > aside.ad-slot-container",
-          "confidence": 0.82,
-          "severity": "low",
-          "detector": "Dedicated Ad & Sponsored Content Engine",
-          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-          "stage": "stage_2_ui",
-          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(9) > aside.ad-slot-container",
-            "what_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(9) > aside.ad-slot-container",
-            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
-            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
-            "evidence_summary": "ad_network_signature: container=ad-container",
-            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
-          },
-          "needs_review": false,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ad_972f880027",
-          "pattern_category": "disguised_advertisements",
-          "pattern_subtype": "commercial_ad_slot",
-          "title": "Advertisement / Sponsored Content Unit",
-          "description": "Commercial display advertisement or sponsored placement identified on the page.",
-          "evidence": [
-            {
-              "type": "ad_network_signature",
-              "value": "container=ad-container",
-              "source": "Ad_Detector_Engine"
-            },
-            {
-              "type": "network_identifier",
-              "value": "ad-container",
-              "source": "DOM_Attribute"
-            }
-          ],
-          "element_selector": "main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(10) > aside.ad-slot-container",
-          "confidence": 0.82,
-          "severity": "low",
-          "detector": "Dedicated Ad & Sponsored Content Engine",
-          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-          "stage": "stage_2_ui",
-          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(10) > aside.ad-slot-container",
-            "what_detected": "Selector: main.dcr-0 > div.top-fronts-banner-ad-container:nth-of-type(10) > aside.ad-slot-container",
-            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
-            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
-            "evidence_summary": "ad_network_signature: container=ad-container",
-            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
-            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
-          },
-          "needs_review": false,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ad_40dbb03e01",
+          "finding_id": "ui_ad_a470de972e",
           "pattern_category": "disguised_advertisements",
           "pattern_subtype": "commercial_ad_slot",
           "title": "Advertisement / Sponsored Content Unit",
@@ -1003,16 +405,16 @@
               "source": "DOM_Attribute"
             }
           ],
-          "element_selector": "aside.dcr-1xdhyk6 > div.dcr-1s8spa1 > aside.ad-slot-container",
-          "confidence": 0.82,
+          "element_selector": "aside.ad-slot-container",
+          "confidence": 0.99,
           "severity": "low",
-          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "detector": "Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine",
           "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
           "stage": "stage_2_ui",
           "model_provenance": "Dedicated Ad & Sponsored Content Engine",
           "explanation_details": {
-            "what_was_detected": "Selector: aside.dcr-1xdhyk6 > div.dcr-1s8spa1 > aside.ad-slot-container",
-            "what_detected": "Selector: aside.dcr-1xdhyk6 > div.dcr-1s8spa1 > aside.ad-slot-container",
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
             "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
             "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
             "evidence_summary": "ad_network_signature: container=ad_slot",
@@ -1024,7 +426,45 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ad_e18ed256ac",
+          "finding_id": "ui_ad_fd94a8a925",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "native_sponsored_widget",
+          "title": "Disguised Native Ad / Sponsored Unit",
+          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad-container",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "ad-container",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div.top-fronts-banner-ad-container",
+          "confidence": 0.99,
+          "severity": "medium",
+          "detector": "Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div.top-fronts-banner-ad-container",
+            "what_detected": "Selector: div.top-fronts-banner-ad-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad-container",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_b3218b8bd8",
           "pattern_category": "disguised_advertisements",
           "pattern_subtype": "commercial_ad_slot",
           "title": "Advertisement / Sponsored Content Unit",
@@ -1041,7 +481,7 @@
               "source": "DOM_Attribute"
             }
           ],
-          "element_selector": "main.dcr-0 > section.dcr-cavc6m:nth-of-type(33) > div.dcr-18agdrd:nth-of-type(5) > div.content-footer > span.dcr-1ryr20k > div.dcr-1m6bf49 > aside.ad-slot-container",
+          "element_selector": "aside.ad-slot-container",
           "confidence": 0.82,
           "severity": "low",
           "detector": "Dedicated Ad & Sponsored Content Engine",
@@ -1049,8 +489,8 @@
           "stage": "stage_2_ui",
           "model_provenance": "Dedicated Ad & Sponsored Content Engine",
           "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(33) > div.dcr-18agdrd:nth-of-type(5) > div.content-footer > span.d",
-            "what_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(33) > div.dcr-18agdrd:nth-of-type(5) > div.content-footer > span.d",
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
             "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
             "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
             "evidence_summary": "ad_network_signature: container=ad_slot",
@@ -1062,12 +502,691 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ml_49d17491c0",
+          "finding_id": "ui_ad_c2fb652b6b",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "native_sponsored_widget",
+          "title": "Disguised Native Ad / Sponsored Unit",
+          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad-container",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "ad-container",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div.top-fronts-banner-ad-container",
+          "confidence": 0.89,
+          "severity": "medium",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div.top-fronts-banner-ad-container",
+            "what_detected": "Selector: div.top-fronts-banner-ad-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad-container",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_b91fbd22b5",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad_slot",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "aside.ad-slot-container",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad_slot",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_a8f66913e5",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "native_sponsored_widget",
+          "title": "Disguised Native Ad / Sponsored Unit",
+          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad-container",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "ad-container",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div.top-fronts-banner-ad-container",
+          "confidence": 0.89,
+          "severity": "medium",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div.top-fronts-banner-ad-container",
+            "what_detected": "Selector: div.top-fronts-banner-ad-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad-container",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_192a4e4e1d",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad_slot",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "aside.ad-slot-container",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad_slot",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_4612745cb2",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "native_sponsored_widget",
+          "title": "Disguised Native Ad / Sponsored Unit",
+          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad-container",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "ad-container",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div.top-fronts-banner-ad-container",
+          "confidence": 0.89,
+          "severity": "medium",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div.top-fronts-banner-ad-container",
+            "what_detected": "Selector: div.top-fronts-banner-ad-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad-container",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_b1441fa982",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad_slot",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "aside.ad-slot-container",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad_slot",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_98e0c4ea0f",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "native_sponsored_widget",
+          "title": "Disguised Native Ad / Sponsored Unit",
+          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad-container",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "ad-container",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div.top-fronts-banner-ad-container",
+          "confidence": 0.89,
+          "severity": "medium",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div.top-fronts-banner-ad-container",
+            "what_detected": "Selector: div.top-fronts-banner-ad-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad-container",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_57d75d1570",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad_slot",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "aside.ad-slot-container",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad_slot",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_1d8cb9ec79",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "native_sponsored_widget",
+          "title": "Disguised Native Ad / Sponsored Unit",
+          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad-container",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "ad-container",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div.top-fronts-banner-ad-container",
+          "confidence": 0.89,
+          "severity": "medium",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div.top-fronts-banner-ad-container",
+            "what_detected": "Selector: div.top-fronts-banner-ad-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad-container",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_a2aa02fffa",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad_slot",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "aside.ad-slot-container",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad_slot",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_346943ef4e",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "native_sponsored_widget",
+          "title": "Disguised Native Ad / Sponsored Unit",
+          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad-container",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "ad-container",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div.top-fronts-banner-ad-container",
+          "confidence": 0.89,
+          "severity": "medium",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div.top-fronts-banner-ad-container",
+            "what_detected": "Selector: div.top-fronts-banner-ad-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad-container",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_709dfbcc34",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad_slot",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "aside.ad-slot-container",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad_slot",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_a3de6c0e80",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "native_sponsored_widget",
+          "title": "Disguised Native Ad / Sponsored Unit",
+          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad-container",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "ad-container",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div.top-fronts-banner-ad-container",
+          "confidence": 0.89,
+          "severity": "medium",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div.top-fronts-banner-ad-container",
+            "what_detected": "Selector: div.top-fronts-banner-ad-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad-container",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_52f5316c12",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad_slot",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "aside.ad-slot-container",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad_slot",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_33d60bce6d",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad_slot",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "aside.ad-slot-container",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad_slot",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_685a40964a",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad_slot",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "aside.ad-slot-container",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad_slot",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_rule_f5ddcfb7ee",
+          "pattern_category": "false_urgency",
+          "pattern_subtype": "real_urgency_phrasing",
+          "title": "Real-World Urgency Phrasing",
+          "description": "Common urgency phrases such as limited time deal, deal of the day, ends in, hurry, flash sale.",
+          "evidence": [
+            {
+              "type": "text",
+              "value": "ends in",
+              "source": "DOM_text"
+            }
+          ],
+          "element_selector": "a.dcr-1873riq",
+          "confidence": 0.82,
+          "severity": "medium",
+          "detector": "DOM Structural & Pricing Rule Engine",
+          "suggested_action": "Do not rush; verify the actual deadline.",
+          "stage": "stage_2_ui",
+          "model_provenance": "DOM Structural & Pricing Rule Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: a.dcr-1873riq",
+            "what_detected": "Selector: a.dcr-1873riq",
+            "why_flagged": "This element artificially accelerates decision-making by creating false urgency without verifiable time constraints.",
+            "category_definition": "Pressures consumers into immediate action using artificial or exaggerated countdown timers, expiring offers, and deadlines.",
+            "evidence_summary": "text: ends in",
+            "consumer_action": "Do not rush; verify the actual deadline.",
+            "consumer_advisory": "Do not rush; verify the actual deadline."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_rule_f3a14d43a2",
+          "pattern_category": "false_urgency",
+          "pattern_subtype": "real_urgency_phrasing",
+          "title": "Real-World Urgency Phrasing",
+          "description": "Common urgency phrases such as limited time deal, deal of the day, ends in, hurry, flash sale.",
+          "evidence": [
+            {
+              "type": "text",
+              "value": "ends in",
+              "source": "DOM_text"
+            }
+          ],
+          "element_selector": "h3.card-sublink-headline",
+          "confidence": 0.82,
+          "severity": "medium",
+          "detector": "DOM Structural & Pricing Rule Engine",
+          "suggested_action": "Do not rush; verify the actual deadline.",
+          "stage": "stage_2_ui",
+          "model_provenance": "DOM Structural & Pricing Rule Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: h3.card-sublink-headline",
+            "what_detected": "Selector: h3.card-sublink-headline",
+            "why_flagged": "This element artificially accelerates decision-making by creating false urgency without verifiable time constraints.",
+            "category_definition": "Pressures consumers into immediate action using artificial or exaggerated countdown timers, expiring offers, and deadlines.",
+            "evidence_summary": "text: ends in",
+            "consumer_action": "Do not rush; verify the actual deadline.",
+            "consumer_advisory": "Do not rush; verify the actual deadline."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ml_1192edca8c",
           "pattern_category": "sneaking_and_hidden_costs",
           "pattern_subtype": "ui_sneaking_and_hidden_costs",
           "title": "Interface Interference (Sneaking And Hidden Costs)",
           "description": "Visual layout and contrast attributes indicate potential interface interference.",
           "evidence": [
+            {
+              "type": "geometry_and_contrast",
+              "value": "tag=a, contrast=1.0",
+              "source": "UI Element GBT Model"
+            },
             {
               "type": "geometry_and_contrast",
               "value": "tag=h3, contrast=18.7",
@@ -1080,21 +1199,16 @@
             },
             {
               "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=1.0",
+              "value": "tag=a, contrast=5.0",
               "source": "UI Element GBT Model"
             },
             {
               "type": "geometry_and_contrast",
               "value": "tag=a, contrast=14.0",
               "source": "UI Element GBT Model"
-            },
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=5.0",
-              "source": "UI Element GBT Model"
             }
           ],
-          "element_selector": "main.dcr-0 > section.dcr-cavc6m:nth-of-type(16) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-1qyc3uj > li.dcr-1b63adn > div.dcr-17hrx2e > div.dcr-1a4zuke > div.dcr-7tspko > div.dcr-1p6zj45 > div.dcr-r38i8n:nth-of-type(2) > div.dcr-148rru0:nth-of-type(2) > div.dcr-79elbk > h3.card-headline",
+          "element_selector": "a.dcr-18ytvo0",
           "confidence": 0.758,
           "severity": "high",
           "detector": "UI Element GBT Model",
@@ -1102,11 +1216,11 @@
           "stage": "stage_2_ui",
           "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
           "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(16) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-1qyc3uj > li.dcr-1b6",
-            "what_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(16) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-1qyc3uj > li.dcr-1b6",
+            "what_was_detected": "Selector: a.dcr-18ytvo0",
+            "what_detected": "Selector: a.dcr-18ytvo0",
             "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
             "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 18.7",
+            "evidence_summary": "Contrast: 1.0",
             "consumer_action": "Inspect surrounding controls to verify equal prominence.",
             "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
           },
@@ -1115,7 +1229,7 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ml_7d7e9e43d7",
+          "finding_id": "ui_ml_555785215d",
           "pattern_category": "sneaking_and_hidden_costs",
           "pattern_subtype": "ui_sneaking_and_hidden_costs",
           "title": "Interface Interference (Sneaking And Hidden Costs)",
@@ -1127,16 +1241,16 @@
               "source": "UI Element GBT Model"
             }
           ],
-          "element_selector": "main.dcr-0 > section.dcr-22655:nth-of-type(19) > div.dcr-18agdrd:nth-of-type(5) > gu-island > div.dcr-d8uq2z > ul.dcr-2bo6y3 > li.dcr-idhxvk:nth-of-type(4) > div.dcr-ngnsa7 > div.dcr-191dd1l > div.dcr-9y64ht > div.dcr-1wcc45g:nth-of-type(2) > div.dcr-1no51u7 > div.dcr-yfbcn3 > h3.card-headline",
-          "confidence": 0.622,
+          "element_selector": "h3.card-headline",
+          "confidence": 0.606,
           "severity": "high",
           "detector": "UI Element GBT Model",
           "suggested_action": "Inspect surrounding controls to verify equal prominence.",
           "stage": "stage_2_ui",
           "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
           "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > section.dcr-22655:nth-of-type(19) > div.dcr-18agdrd:nth-of-type(5) > gu-island > div.dcr-d8uq2z >",
-            "what_detected": "Selector: main.dcr-0 > section.dcr-22655:nth-of-type(19) > div.dcr-18agdrd:nth-of-type(5) > gu-island > div.dcr-d8uq2z >",
+            "what_was_detected": "Selector: h3.card-headline",
+            "what_detected": "Selector: h3.card-headline",
             "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
             "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
             "evidence_summary": "Contrast: 18.7",
@@ -1148,106 +1262,7 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ml_1adf53ba72",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=h3, contrast=18.7",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "main.dcr-0 > section.dcr-cavc6m:nth-of-type(10) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-brmwc8:nth-of-type(3) > li.dcr-xfgkr8:nth-of-type(2) > div.dcr-7u6tkl > div.dcr-p9oufo > div.dcr-natx2v > div.dcr-14ukxbs:nth-of-type(2) > div.dcr-1no51u7 > div.dcr-yfbcn3 > h3.card-headline",
-          "confidence": 0.767,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(10) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-brmwc8:nth-of-type(3",
-            "what_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(10) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-brmwc8:nth-of-type(3",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 18.7",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_821d0535b0",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=18.7",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "main.dcr-0 > section.dcr-cavc6m:nth-of-type(33) > div.dcr-18agdrd:nth-of-type(5) > div.content-footer > div.dcr-guwpzu > div.dcr-rw7df1 > section.dcr-sy35mr:nth-of-type(2) > ol.dcr-sy35mr > li.dcr-1erd99w:nth-of-type(4) > a.dcr-1bqfwi0",
-          "confidence": 0.605,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(33) > div.dcr-18agdrd:nth-of-type(5) > div.content-footer > div.dc",
-            "what_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(33) > div.dcr-18agdrd:nth-of-type(5) > div.content-footer > div.dc",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 18.7",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_9f849152dd",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=h3, contrast=18.7",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "main.dcr-0 > section.dcr-22655:nth-of-type(15) > div.dcr-18agdrd:nth-of-type(5) > gu-island > div.dcr-d8uq2z > ul.dcr-9x2ntw > li.dcr-175jn84:nth-of-type(4) > div.dcr-3rdc7l > div.dcr-8b08hz > div.dcr-1ods6kx > div.dcr-1wcc45g > div.dcr-1no51u7 > div.dcr-yfbcn3 > h3.card-headline",
-          "confidence": 0.648,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > section.dcr-22655:nth-of-type(15) > div.dcr-18agdrd:nth-of-type(5) > gu-island > div.dcr-d8uq2z >",
-            "what_detected": "Selector: main.dcr-0 > section.dcr-22655:nth-of-type(15) > div.dcr-18agdrd:nth-of-type(5) > gu-island > div.dcr-d8uq2z >",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 18.7",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_f2d2dd0c2a",
+          "finding_id": "ui_ml_c31077a8a5",
           "pattern_category": "sneaking_and_hidden_costs",
           "pattern_subtype": "ui_sneaking_and_hidden_costs",
           "title": "Interface Interference (Sneaking And Hidden Costs)",
@@ -1259,7 +1274,7 @@
               "source": "UI Element GBT Model"
             }
           ],
-          "element_selector": "main.dcr-0 > div.dcr-ydkcdv:nth-of-type(2) > section.dcr-1xdhyk6 > div.dcr-1un8ko5 > div.dcr-1cp8oik > div > div.atom > div.grid > div.atom__play-cta-wrapper:nth-of-type(6) > a.atom__play-cta",
+          "element_selector": "a.atom__play-cta",
           "confidence": 0.74,
           "severity": "high",
           "detector": "UI Element GBT Model",
@@ -1267,8 +1282,8 @@
           "stage": "stage_2_ui",
           "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
           "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > div.dcr-ydkcdv:nth-of-type(2) > section.dcr-1xdhyk6 > div.dcr-1un8ko5 > div.dcr-1cp8oik > div > d",
-            "what_detected": "Selector: main.dcr-0 > div.dcr-ydkcdv:nth-of-type(2) > section.dcr-1xdhyk6 > div.dcr-1un8ko5 > div.dcr-1cp8oik > div > d",
+            "what_was_detected": "Selector: a.atom__play-cta",
+            "what_detected": "Selector: a.atom__play-cta",
             "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
             "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
             "evidence_summary": "Contrast: 1.0",
@@ -1280,73 +1295,7 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ml_43876bb2e2",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=h3, contrast=18.7",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "main.dcr-0 > section.dcr-22655:nth-of-type(27) > div.dcr-18agdrd:nth-of-type(5) > gu-island > div.dcr-d8uq2z > ul.dcr-9x2ntw > li.dcr-175jn84:nth-of-type(4) > div.dcr-1ofs47k > div.dcr-8b08hz > div.dcr-1ods6kx > div.dcr-14ukxbs:nth-of-type(2) > div.dcr-1no51u7 > div.dcr-yfbcn3 > h3.card-headline",
-          "confidence": 0.632,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > section.dcr-22655:nth-of-type(27) > div.dcr-18agdrd:nth-of-type(5) > gu-island > div.dcr-d8uq2z >",
-            "what_detected": "Selector: main.dcr-0 > section.dcr-22655:nth-of-type(27) > div.dcr-18agdrd:nth-of-type(5) > gu-island > div.dcr-d8uq2z >",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 18.7",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_3a866351ef",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=h3, contrast=18.7",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "main.dcr-0 > section.dcr-22655:nth-of-type(31) > div.dcr-18agdrd:nth-of-type(5) > gu-island > div.dcr-d8uq2z > ul.dcr-9x2ntw > li.dcr-175jn84 > div.dcr-rmdh5r > div.dcr-191dd1l > div.dcr-1ods6kx > div.dcr-8ig7od:nth-of-type(2) > div.dcr-1no51u7 > div.dcr-yfbcn3 > h3.card-headline",
-          "confidence": 0.746,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > section.dcr-22655:nth-of-type(31) > div.dcr-18agdrd:nth-of-type(5) > gu-island > div.dcr-d8uq2z >",
-            "what_detected": "Selector: main.dcr-0 > section.dcr-22655:nth-of-type(31) > div.dcr-18agdrd:nth-of-type(5) > gu-island > div.dcr-d8uq2z >",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 18.7",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_b66c207fd2",
+          "finding_id": "ui_ml_ba91d0a1df",
           "pattern_category": "sneaking_and_hidden_costs",
           "pattern_subtype": "ui_sneaking_and_hidden_costs",
           "title": "Interface Interference (Sneaking And Hidden Costs)",
@@ -1358,16 +1307,16 @@
               "source": "UI Element GBT Model"
             }
           ],
-          "element_selector": "main.dcr-0 > section.dcr-cavc6m:nth-of-type(10) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-brmwc8:nth-of-type(3) > li.dcr-xfgkr8:nth-of-type(2) > div.dcr-7u6tkl > div.dcr-p9oufo > div.dcr-1y98a6f:nth-of-type(2) > ul.sublinks > li.dcr-wbofqq > div.dcr-2gu03v > a.dcr-1873riq",
-          "confidence": 0.622,
+          "element_selector": "a.dcr-1bqfwi0",
+          "confidence": 0.627,
           "severity": "high",
           "detector": "UI Element GBT Model",
           "suggested_action": "Inspect surrounding controls to verify equal prominence.",
           "stage": "stage_2_ui",
           "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
           "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(10) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-brmwc8:nth-of-type(3",
-            "what_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(10) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-brmwc8:nth-of-type(3",
+            "what_was_detected": "Selector: a.dcr-1bqfwi0",
+            "what_detected": "Selector: a.dcr-1bqfwi0",
             "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
             "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
             "evidence_summary": "Contrast: 18.7",
@@ -1379,7 +1328,7 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ml_0e811858d5",
+          "finding_id": "ui_ml_157822b6c3",
           "pattern_category": "sneaking_and_hidden_costs",
           "pattern_subtype": "ui_sneaking_and_hidden_costs",
           "title": "Interface Interference (Sneaking And Hidden Costs)",
@@ -1387,23 +1336,23 @@
           "evidence": [
             {
               "type": "geometry_and_contrast",
-              "value": "tag=h3, contrast=18.7",
+              "value": "tag=a, contrast=5.0",
               "source": "UI Element GBT Model"
             }
           ],
-          "element_selector": "main.dcr-0 > section.dcr-cavc6m:nth-of-type(10) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-brmwc8:nth-of-type(3) > li.dcr-xfgkr8:nth-of-type(2) > div.dcr-7u6tkl > div.dcr-p9oufo > div.dcr-1y98a6f:nth-of-type(2) > ul.sublinks > li.dcr-wbofqq > div.dcr-2gu03v > a.dcr-1873riq > h3.card-sublink-headline",
-          "confidence": 0.62,
+          "element_selector": "a.dcr-1hmjp3l",
+          "confidence": 0.609,
           "severity": "high",
           "detector": "UI Element GBT Model",
           "suggested_action": "Inspect surrounding controls to verify equal prominence.",
           "stage": "stage_2_ui",
           "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
           "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(10) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-brmwc8:nth-of-type(3",
-            "what_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(10) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-brmwc8:nth-of-type(3",
+            "what_was_detected": "Selector: a.dcr-1hmjp3l",
+            "what_detected": "Selector: a.dcr-1hmjp3l",
             "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
             "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 18.7",
+            "evidence_summary": "Contrast: 5.0",
             "consumer_action": "Inspect surrounding controls to verify equal prominence.",
             "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
           },
@@ -1412,205 +1361,7 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ml_770f31f0dc",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=h3, contrast=18.7",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "main.dcr-0 > section.dcr-22655:nth-of-type(31) > div.dcr-18agdrd:nth-of-type(5) > gu-island > div.dcr-d8uq2z > ul.dcr-9x2ntw > li.dcr-175jn84:nth-of-type(3) > div.dcr-rmdh5r > div.dcr-1q9jkgi > div.dcr-1ods6kx > div.dcr-8ig7od:nth-of-type(2) > div.dcr-1no51u7 > div.dcr-yfbcn3 > h3.card-headline",
-          "confidence": 0.599,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > section.dcr-22655:nth-of-type(31) > div.dcr-18agdrd:nth-of-type(5) > gu-island > div.dcr-d8uq2z >",
-            "what_detected": "Selector: main.dcr-0 > section.dcr-22655:nth-of-type(31) > div.dcr-18agdrd:nth-of-type(5) > gu-island > div.dcr-d8uq2z >",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 18.7",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_67add8592b",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=h3, contrast=18.7",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "main.dcr-0 > section.dcr-22655:nth-of-type(31) > div.dcr-18agdrd:nth-of-type(5) > gu-island > div.dcr-d8uq2z > ul.dcr-9x2ntw > li.dcr-175jn84:nth-of-type(2) > div.dcr-rmdh5r > div.dcr-p9oufo > div.dcr-1ods6kx > div.dcr-8ig7od:nth-of-type(2) > div.dcr-1no51u7 > div.dcr-yfbcn3 > h3.card-headline",
-          "confidence": 0.789,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > section.dcr-22655:nth-of-type(31) > div.dcr-18agdrd:nth-of-type(5) > gu-island > div.dcr-d8uq2z >",
-            "what_detected": "Selector: main.dcr-0 > section.dcr-22655:nth-of-type(31) > div.dcr-18agdrd:nth-of-type(5) > gu-island > div.dcr-d8uq2z >",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 18.7",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_5f62c45fa5",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=h3, contrast=18.7",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "main.dcr-0 > section.dcr-22655:nth-of-type(31) > div.dcr-18agdrd:nth-of-type(5) > gu-island > div.dcr-d8uq2z > ul.dcr-9x2ntw > li.dcr-175jn84:nth-of-type(4) > div.dcr-zok7ye > div.dcr-8b08hz > div.dcr-1ods6kx > div.dcr-8ig7od:nth-of-type(2) > div.dcr-1no51u7 > div.dcr-yfbcn3 > h3.card-headline",
-          "confidence": 0.749,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > section.dcr-22655:nth-of-type(31) > div.dcr-18agdrd:nth-of-type(5) > gu-island > div.dcr-d8uq2z >",
-            "what_detected": "Selector: main.dcr-0 > section.dcr-22655:nth-of-type(31) > div.dcr-18agdrd:nth-of-type(5) > gu-island > div.dcr-d8uq2z >",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 18.7",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_3af8b64bff",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=18.7",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "main.dcr-0 > section.dcr-cavc6m:nth-of-type(10) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-guxhjm:nth-of-type(2) > li.dcr-jq2eac > div.dcr-2gu03v > div.dcr-p9oufo > div.dcr-1y98a6f:nth-of-type(2) > ul.sublinks > li.dcr-401qr7:nth-of-type(4) > div.dcr-7u6tkl > a.dcr-1873riq",
-          "confidence": 0.651,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(10) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-guxhjm:nth-of-type(2",
-            "what_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(10) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-guxhjm:nth-of-type(2",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 18.7",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_896c55eac6",
-          "pattern_category": "interface_interference",
-          "pattern_subtype": "ui_interface_interference",
-          "title": "Interface Interference (Interface Interference)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=h3, contrast=18.7",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "main.dcr-0 > section.dcr-cavc6m:nth-of-type(10) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-guxhjm:nth-of-type(2) > li.dcr-jq2eac > div.dcr-2gu03v > div.dcr-p9oufo > div.dcr-1y98a6f:nth-of-type(2) > ul.sublinks > li.dcr-401qr7:nth-of-type(4) > div.dcr-7u6tkl > a.dcr-1873riq > h3.card-sublink-headline",
-          "confidence": 0.649,
-          "severity": "medium",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(10) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-guxhjm:nth-of-type(2",
-            "what_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(10) > div.dcr-18agdrd:nth-of-type(5) > ul.dcr-guxhjm:nth-of-type(2",
-            "why_flagged": "This element exhibits characteristics of manipulative or coercive interface design (interface interference).",
-            "category_definition": "Manipulative design technique engineered to influence consumer decision-making against their best interest.",
-            "evidence_summary": "Contrast: 18.7",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_83e7c776e0",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=1.0",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "div > header > section.dcr-1xdhyk6 > div.dcr-1s8spa1 > div > gu-island > div.dcr-lypmm > div.dcr-48gntr > span.dcr-1ryr20k > div.dcr-1xufv5f > a.dcr-18ytvo0",
-          "confidence": 0.758,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: div > header > section.dcr-1xdhyk6 > div.dcr-1s8spa1 > div > gu-island > div.dcr-lypmm > div.dcr-48gntr > span",
-            "what_detected": "Selector: div > header > section.dcr-1xdhyk6 > div.dcr-1s8spa1 > div > gu-island > div.dcr-lypmm > div.dcr-48gntr > span",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 1.0",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_2ff545afd0",
+          "finding_id": "ui_ml_7d0c11e4bb",
           "pattern_category": "sneaking_and_hidden_costs",
           "pattern_subtype": "ui_sneaking_and_hidden_costs",
           "title": "Interface Interference (Sneaking And Hidden Costs)",
@@ -1622,7 +1373,7 @@
               "source": "UI Element GBT Model"
             }
           ],
-          "element_selector": "footer.dcr-1xdhyk6 > div.dcr-1un8ko5 > div.dcr-7atlmw > div.dcr-vyckrf:nth-of-type(2) > div.dcr-1htnp2d > a.dcr-1thlqdz",
+          "element_selector": "a.dcr-1thlqdz",
           "confidence": 0.889,
           "severity": "high",
           "detector": "UI Element GBT Model",
@@ -1630,8 +1381,8 @@
           "stage": "stage_2_ui",
           "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
           "explanation_details": {
-            "what_was_detected": "Selector: footer.dcr-1xdhyk6 > div.dcr-1un8ko5 > div.dcr-7atlmw > div.dcr-vyckrf:nth-of-type(2) > div.dcr-1htnp2d > a.dc",
-            "what_detected": "Selector: footer.dcr-1xdhyk6 > div.dcr-1un8ko5 > div.dcr-7atlmw > div.dcr-vyckrf:nth-of-type(2) > div.dcr-1htnp2d > a.dc",
+            "what_was_detected": "Selector: a.dcr-1thlqdz",
+            "what_detected": "Selector: a.dcr-1thlqdz",
             "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
             "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
             "evidence_summary": "Contrast: 14.0",
@@ -1643,7 +1394,7 @@
           "feedback_status": "unreviewed"
         },
         {
-          "finding_id": "ui_ml_aa59423512",
+          "finding_id": "ui_ml_d11118125c",
           "pattern_category": "sneaking_and_hidden_costs",
           "pattern_subtype": "ui_sneaking_and_hidden_costs",
           "title": "Interface Interference (Sneaking And Hidden Costs)",
@@ -1655,7 +1406,7 @@
               "source": "UI Element GBT Model"
             }
           ],
-          "element_selector": "footer.dcr-1xdhyk6 > div.dcr-1un8ko5 > div.dcr-7atlmw > div.dcr-vyckrf:nth-of-type(2) > div.dcr-16q0ay2:nth-of-type(2) > ul > li:nth-of-type(10) > a.dcr-1u2inef",
+          "element_selector": "a.dcr-1u2inef",
           "confidence": 0.762,
           "severity": "high",
           "detector": "UI Element GBT Model",
@@ -1663,77 +1414,11 @@
           "stage": "stage_2_ui",
           "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
           "explanation_details": {
-            "what_was_detected": "Selector: footer.dcr-1xdhyk6 > div.dcr-1un8ko5 > div.dcr-7atlmw > div.dcr-vyckrf:nth-of-type(2) > div.dcr-16q0ay2:nth-of",
-            "what_detected": "Selector: footer.dcr-1xdhyk6 > div.dcr-1un8ko5 > div.dcr-7atlmw > div.dcr-vyckrf:nth-of-type(2) > div.dcr-16q0ay2:nth-of",
+            "what_was_detected": "Selector: a.dcr-1u2inef",
+            "what_detected": "Selector: a.dcr-1u2inef",
             "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
             "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
             "evidence_summary": "Contrast: 1.0",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_f8431f0c10",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=1.0",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "footer.dcr-1xdhyk6 > div.dcr-1un8ko5 > div.dcr-7atlmw > div.dcr-vyckrf:nth-of-type(2) > div.dcr-16q0ay2:nth-of-type(2) > ul:nth-of-type(2) > li:nth-of-type(10) > a.dcr-1u2inef",
-          "confidence": 0.787,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: footer.dcr-1xdhyk6 > div.dcr-1un8ko5 > div.dcr-7atlmw > div.dcr-vyckrf:nth-of-type(2) > div.dcr-16q0ay2:nth-of",
-            "what_detected": "Selector: footer.dcr-1xdhyk6 > div.dcr-1un8ko5 > div.dcr-7atlmw > div.dcr-vyckrf:nth-of-type(2) > div.dcr-16q0ay2:nth-of",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 1.0",
-            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
-            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
-          },
-          "needs_review": true,
-          "status": "detected",
-          "feedback_status": "unreviewed"
-        },
-        {
-          "finding_id": "ui_ml_8df6d75849",
-          "pattern_category": "sneaking_and_hidden_costs",
-          "pattern_subtype": "ui_sneaking_and_hidden_costs",
-          "title": "Interface Interference (Sneaking And Hidden Costs)",
-          "description": "Visual layout and contrast attributes indicate potential interface interference.",
-          "evidence": [
-            {
-              "type": "geometry_and_contrast",
-              "value": "tag=a, contrast=5.0",
-              "source": "UI Element GBT Model"
-            }
-          ],
-          "element_selector": "main.dcr-0 > section.dcr-cavc6m:nth-of-type(33) > div.dcr-18agdrd:nth-of-type(5) > div.content-footer > div.dcr-guwpzu > div.dcr-rw7df1 > section.dcr-sy35mr:nth-of-type(2) > div.dcr-5rfkd6 > div.dcr-n69vb5 > a.dcr-1hmjp3l",
-          "confidence": 0.609,
-          "severity": "high",
-          "detector": "UI Element GBT Model",
-          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
-          "stage": "stage_2_ui",
-          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
-          "explanation_details": {
-            "what_was_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(33) > div.dcr-18agdrd:nth-of-type(5) > div.content-footer > div.dc",
-            "what_detected": "Selector: main.dcr-0 > section.dcr-cavc6m:nth-of-type(33) > div.dcr-18agdrd:nth-of-type(5) > div.content-footer > div.dc",
-            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
-            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
-            "evidence_summary": "Contrast: 5.0",
             "consumer_action": "Inspect surrounding controls to verify equal prominence.",
             "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
           },
@@ -1742,10 +1427,10 @@
           "feedback_status": "unreviewed"
         }
       ],
-      "latency_ms": 5950.56,
+      "latency_ms": 3758.28,
       "extra_metrics": {
         "ads_detected": 20,
-        "ui_elements_scanned": 429
+        "ui_elements_scanned": 437
       }
     },
     "stage_3_visual": {
@@ -1755,7 +1440,7 @@
       "model_name": "Visual Layout & Contrast Engine",
       "findings_count": 0,
       "findings": [],
-      "latency_ms": 0.63,
+      "latency_ms": 0.61,
       "extra_metrics": {
         "screenshot_provided": false
       }
