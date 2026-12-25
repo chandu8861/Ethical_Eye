@@ -1,0 +1,44 @@
+{
+  "index": "7",
+  "class": "Travel & Booking",
+  "site": "Hotels.com",
+  "url": "https://www.hotels.com",
+  "status": "BLOCKED: HTTP 429",
+  "http_status": 429,
+  "host_count": 0,
+  "shadow_count": 0,
+  "elements": 0,
+  "findings": 0,
+  "risk_score": null,
+  "rules_findings": 0,
+  "text_findings": 0,
+  "ui_findings": 0,
+  "opencv_findings": 0,
+  "yolo_detections": null,
+  "opencv_signals": null,
+  "top_findings": [],
+  "timings_ms": {
+    "page_load_ms": 8553.14,
+    "dom_extract_ms": null,
+    "screenshot_capture_ms": 107.7,
+    "backend_rules_ms": null,
+    "backend_text_ms": null,
+    "backend_ui_ms": null,
+    "backend_opencv_ms": null,
+    "backend_yolo_ms": null,
+    "backend_total_ms": null
+  },
+  "stage_latencies": {
+    "stage1_ms": null,
+    "stage2_ms": null,
+    "stage3_ms": null
+  },
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 429 ()",
+    "Failed to load resource: the server responded with a status of 403 ()"
+  ],
+  "screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\live_20_sites\\screenshots\\7_Hotels.com.jpg",
+  "duration_ms": 8660.93,
+  "findings_list": [],
+  "stages": null
+}

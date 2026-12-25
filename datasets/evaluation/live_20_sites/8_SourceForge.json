@@ -1,0 +1,47 @@
+{
+  "index": "8",
+  "class": "Deals / Downloads",
+  "site": "SourceForge",
+  "url": "https://sourceforge.net/projects/audacity/",
+  "status": "BLOCKED: HTTP 403",
+  "http_status": 403,
+  "host_count": 0,
+  "shadow_count": 0,
+  "elements": 0,
+  "findings": 0,
+  "risk_score": null,
+  "rules_findings": 0,
+  "text_findings": 0,
+  "ui_findings": 0,
+  "opencv_findings": 0,
+  "yolo_detections": null,
+  "opencv_signals": null,
+  "top_findings": [],
+  "timings_ms": {
+    "page_load_ms": 6049.99,
+    "dom_extract_ms": null,
+    "screenshot_capture_ms": 2943.88,
+    "backend_rules_ms": null,
+    "backend_text_ms": null,
+    "backend_ui_ms": null,
+    "backend_opencv_ms": null,
+    "backend_yolo_ms": null,
+    "backend_total_ms": null
+  },
+  "stage_latencies": {
+    "stage1_ms": null,
+    "stage2_ms": null,
+    "stage3_ms": null
+  },
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 403 ()",
+    "%c%d font-size:0;color:transparent NaN",
+    "%c%d font-size:0;color:transparent NaN",
+    "%c%o font-size:0;color:transparent {}",
+    "%c%o font-size:0;color:transparent {}"
+  ],
+  "screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\live_20_sites\\screenshots\\8_SourceForge.jpg",
+  "duration_ms": 8994.01,
+  "findings_list": [],
+  "stages": null
+}

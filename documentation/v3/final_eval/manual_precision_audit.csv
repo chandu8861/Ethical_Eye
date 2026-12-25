@@ -1,0 +1,43 @@
+index,site,url,pattern_category,title,evidence_text,confidence,audit_label,audit_notes
+1,edX,https://www.edx.org/search?q=python,sneaking_and_hidden_costs,Interface Interference (Sneaking And Hidden Costs),"tag=span, contrast=16.0",0.744,FALSE_POSITIVE,Good contrast (16.0) not hidden cost
+2,edX,https://www.edx.org/search?q=python,interface_interference,Interface Interference (Interface Interference),"tag=button, contrast=4.2",0.815,UNCERTAIN,Interface interference with ambiguous contrast
+3,edX,https://www.edx.org/search?q=python,forced_action,Interface Interference (Forced Action),"tag=button, contrast=21.0",0.805,UNCERTAIN,"DOM-only detection, needs visual verification"
+4,Simplilearn,https://www.simplilearn.com,sneaking_and_hidden_costs,Interface Interference (Sneaking And Hidden Costs),"tag=div, contrast=1.0",0.588,UNCERTAIN,Low confidence (0.59)
+5,Simplilearn,https://www.simplilearn.com,interface_interference,Interface Interference (Interface Interference),"tag=div, contrast=9.4",0.579,UNCERTAIN,Low confidence (0.58)
+6,GeeksforGeeks,https://www.geeksforgeeks.org,sneaking_and_hidden_costs,Interface Interference (Sneaking And Hidden Costs),"tag=a, contrast=1.0",0.683,UNCERTAIN,
+7,The Guardian,https://www.theguardian.com/international,disguised_advertisements,Disguised Native Ad / Sponsored Unit,container=ad-container,0.89,TRUE_POSITIVE,Clear ad/sponsored disclosure
+8,The Guardian,https://www.theguardian.com/international,disguised_advertisements,Advertisement / Sponsored Content Unit,container=ad-container,0.82,TRUE_POSITIVE,Clear ad/sponsored disclosure
+9,The Guardian,https://www.theguardian.com/international,sneaking_and_hidden_costs,Interface Interference (Sneaking And Hidden Costs),"tag=h3, contrast=18.7",0.758,FALSE_POSITIVE,Good contrast (18.7) not hidden cost
+10,The Guardian,https://www.theguardian.com/international,interface_interference,Interface Interference (Interface Interference),"tag=h3, contrast=18.7",0.649,UNCERTAIN,Low confidence (0.65)
+11,BBC News,https://www.bbc.com/news,sneaking_and_hidden_costs,Deceptive Copy (Sneaking And Hidden Costs),Advertisement,0.981,TRUE_POSITIVE,Clear ad/sponsored disclosure
+12,BBC News,https://www.bbc.com/news,disguised_advertisements,Disguised Native Ad / Sponsored Unit,container=google_ads,0.89,TRUE_POSITIVE,Clear ad/sponsored disclosure
+13,BBC News,https://www.bbc.com/news,disguised_advertisements,Advertisement / Sponsored Content Unit,advertisement,0.82,TRUE_POSITIVE,Clear ad/sponsored disclosure
+14,BBC News,https://www.bbc.com/news,sneaking_and_hidden_costs,Interface Interference (Sneaking And Hidden Costs),"tag=a, contrast=21.0",0.624,UNCERTAIN,Low confidence (0.62)
+15,Adobe,https://www.adobe.com/in/,sneaking_and_hidden_costs,Deceptive Copy (Sneaking And Hidden Costs),,0.795,UNCERTAIN,Needs manual review
+16,Adobe,https://www.adobe.com/in/,forced_action,Deceptive Copy (Forced Action),,0.881,UNCERTAIN,Needs manual review
+17,Adobe,https://www.adobe.com/in/,interface_interference,Deceptive Copy (Interface Interference),,0.566,UNCERTAIN,Low confidence (0.57)
+18,Adobe,https://www.adobe.com/in/,obstruction,Deceptive Copy (Obstruction),,0.799,UNCERTAIN,Needs manual review
+19,Adobe,https://www.adobe.com/in/,disguised_advertisements,Advertisement / Sponsored Content Unit,,0.82,UNCERTAIN,Needs manual review
+20,TechCrunch,https://techcrunch.com,sneaking_and_hidden_costs,Deceptive Copy (Sneaking And Hidden Costs),"Get an Early Peek at the Next TechCrunch Disrupt
+
+Disrupt, Startup Battlefield, ",0.902,UNCERTAIN,Needs manual review
+21,TechCrunch,https://techcrunch.com,disguised_advertisements,Disguised Native Ad / Sponsored Unit,container=ad-container,0.89,TRUE_POSITIVE,Clear ad/sponsored disclosure
+22,TechCrunch,https://techcrunch.com,disguised_advertisements,Advertisement / Sponsored Content Unit,advertisement,0.82,TRUE_POSITIVE,Clear ad/sponsored disclosure
+23,TechCrunch,https://techcrunch.com,interface_interference,Interface Interference (Interface Interference),"tag=div, contrast=15.4",0.568,UNCERTAIN,Low confidence (0.57)
+24,TechCrunch,https://techcrunch.com,sneaking_and_hidden_costs,Interface Interference (Sneaking And Hidden Costs),"tag=div, contrast=15.4",0.808,FALSE_POSITIVE,Good contrast (15.4) not hidden cost
+25,Adobe Creative Cloud Pricing,https://www.adobe.com/in/creativecloud/plans.html,sneaking_and_hidden_costs,Deceptive Copy (Sneaking And Hidden Costs),Join more than 7 million Creative Cloud Pro subscribers globally. Save 55% in yo,0.934,UNCERTAIN,Needs manual review
+26,Adobe Creative Cloud Pricing,https://www.adobe.com/in/creativecloud/plans.html,price_comparison_prevention,Deceptive Reference Pricing / Strikethrough Discount,"text=Creative Cloud Pro
+Save 55%
+
+Regularly at
+₹2,714.00/mo
+ 
+Alternatively at
+₹",0.8,UNCERTAIN,Needs manual review
+27,Adobe Creative Cloud Pricing,https://www.adobe.com/in/creativecloud/plans.html,sneaking_and_hidden_costs,Interface Interference (Sneaking And Hidden Costs),"tag=span, contrast=14.0",0.829,FALSE_POSITIVE,Good contrast (14.0) not hidden cost
+28,Hostinger Web Hosting Pricing,https://www.hostinger.in/web-hosting,forced_action,Deceptive Copy (Forced Action),This website uses cookies that are needed for the site to work properly and to g,0.901,UNCERTAIN,Needs manual review
+29,Hostinger Web Hosting Pricing,https://www.hostinger.in/web-hosting,obstruction,Deceptive Copy (Obstruction),"Communicate & grow:
+
+Unlimited mailboxes per website - free for 1 year
+AI email ",0.966,UNCERTAIN,Needs manual review
+30,Hostinger Web Hosting Pricing,https://www.hostinger.in/web-hosting,sneaking_and_hidden_costs,Auto-Renewal / Free Trial Fine Print,Cancel anytime,0.86,UNCERTAIN,Needs manual review

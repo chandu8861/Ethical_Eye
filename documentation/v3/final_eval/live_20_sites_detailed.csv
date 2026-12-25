@@ -1,37 +1,21 @@
-index,site,class,url,status,http_status,host_count,shadow_count,elements,findings,risk_score,rules_findings,text_findings,ui_findings,opencv_findings,backend_only_findings,duration_ms
-1,Amazon India,E-Commerce / Shopping,https://www.amazon.in/s?k=wireless+headphones,LIVE,200,1,0,600,11,100.0,14,138,124,0,276,87151.18
-2,Flipkart,E-Commerce / Shopping,https://www.flipkart.com/search?q=running+shoes,LIVE,200,1,8,210,9,100.0,1,22,51,1,74,28857.14
-3,Myntra,E-Commerce / Shopping,https://www.myntra.com/men-tshirts,LIVE,200,1,4,447,6,97.8,0,44,79,0,123,41787.06
-4,Ajio,E-Commerce / Shopping,https://www.ajio.com/search/?text=sneakers,LIVE,200,1,3,439,9,100.0,41,78,156,42,275,42911.87
-5,Booking.com,Travel & Booking,https://www.booking.com,LIVE,200,1,7,309,7,99.9,24,57,20,12,101,35200.64
-6,MakeMyTrip,Travel & Booking,https://www.makemytrip.com,"BLOCKED: Page.evaluate: Execution context was destroyed, most likely because of a navigation",200,1,0,0,0,,0,0,0,0,0,20531.72
-7,Goibibo,Travel & Booking,https://www.goibibo.com,"BLOCKED: Page.goto: net::ERR_ABORTED at https://www.goibibo.com/
-Call log:
-  - navigating to ""https://www.goibibo.com/"", waiting ",,0,0,0,0,,0,0,0,0,0,429.94
-8,IRCTC,Travel & Booking,https://www.irctc.co.in/nget/train-search,"BLOCKED: Page.goto: net::ERR_ABORTED at https://www.irctc.co.in/nget/train-search
-Call log:
-  - navigating to ""https://www.irctc.",,0,0,0,0,,0,0,0,0,0,395.79
-9,Udemy,Education & EdTech,https://www.udemy.com,"BLOCKED: Page.goto: net::ERR_ABORTED at https://www.udemy.com/
-Call log:
-  - navigating to ""https://www.udemy.com/"", waiting unti",,0,0,0,0,,0,0,0,0,0,600.36
-10,Coursera,Education & EdTech,https://www.coursera.org,"BLOCKED: Page.goto: net::ERR_ABORTED at https://www.coursera.org/
-Call log:
-  - navigating to ""https://www.coursera.org/"", waitin",,0,0,0,0,,0,0,0,0,0,433.02
-11,Unacademy,Education & EdTech,https://unacademy.com,"BLOCKED: Page.goto: net::ERR_ABORTED at https://unacademy.com/
-Call log:
-  - navigating to ""https://unacademy.com/"", waiting unti",,0,0,0,0,,0,0,0,0,0,311.47
-12,Policybazaar,Finance & Fintech,https://www.policybazaar.com,"BLOCKED: Page.goto: net::ERR_ABORTED at https://www.policybazaar.com/
-Call log:
-  - navigating to ""https://www.policybazaar.com/""",,0,0,0,0,,0,0,0,0,0,499.51
-13,Groww,Finance & Fintech,https://groww.in,"BLOCKED: Page.goto: net::ERR_ABORTED at https://groww.in/
-Call log:
-  - navigating to ""https://groww.in/"", waiting until ""domcont",,0,0,0,0,,0,0,0,0,0,405.11
-14,CRED,Finance & Fintech,https://cred.club,"BLOCKED: Page.goto: net::ERR_ABORTED at https://cred.club/
-Call log:
-  - navigating to ""https://cred.club/"", waiting until ""domco",,0,0,0,0,,0,0,0,0,0,381.57
-15,Adobe,Utility / SaaS / Downloads,https://www.adobe.com/in/,LIVE,200,1,2,197,7,99.9,0,43,48,0,91,28264.65
-16,Canva,Utility / SaaS / Downloads,https://www.canva.com,LIVE,403,1,0,1,0,0.0,0,0,0,0,0,20010.35
-17,The Guardian,News & Media,https://www.theguardian.com/international,LIVE,200,1,0,434,8,99.2,0,50,34,0,84,40654.85
-18,NDTV,News & Media,https://www.ndtv.com,LIVE,200,1,0,472,9,99.9,0,57,27,1,84,44323.54
-19,Wikipedia,Benign Control,https://en.wikipedia.org/wiki/Dark_pattern,LIVE,200,1,0,518,7,99.6,0,75,37,0,112,142003.06
-20,MDN Web Docs,Benign Control,https://developer.mozilla.org/en-US/docs/Web/API,LIVE,200,1,0,600,5,97.5,0,10,5,0,15,44466.96
+index,class,site,url,status,http_status,host_count,shadow_count,elements,findings,risk_score,rules_findings,text_findings,ui_findings,opencv_findings,yolo_detections,page_load_ms,dom_extract_ms,screenshot_capture_ms,backend_rules_ms,backend_text_ms,backend_ui_ms,backend_total_ms,top_findings_count,duration_ms
+1,E-Commerce / Shopping,Amazon India,https://www.amazon.in/s?k=wireless+headphones,LIVE,200,1,0,600,7,92.8,14,24,131,0,FALLBACK_NO_WEIGHTS,7509.59,23122.25,176.86,6609.71,10897.65,1.22,17957.28,5,48889.2
+2,E-Commerce / Shopping,Flipkart,https://www.flipkart.com/search?q=running+shoes,LIVE,200,1,0,186,3,65.3,1,0,38,2,FALLBACK_NO_WEIGHTS,7380.22,295.49,140.43,1660.21,2753.07,0.34,4476.49,3,12369.13
+3,E-Commerce / Shopping,Myntra,https://www.myntra.com/men-tshirts,LIVE,200,1,0,425,3,60.2,0,0,51,0,FALLBACK_NO_WEIGHTS,7169.12,1454.0,134.59,4248.23,6804.02,0.54,11191.68,3,20018.43
+4,E-Commerce / Shopping,Ajio,https://www.ajio.com/search/?text=sneakers,LIVE,200,1,0,445,4,82.9,45,0,145,46,FALLBACK_NO_WEIGHTS,10799.69,2350.48,134.62,2606.76,5716.49,1.16,8448.58,4,21833.6
+5,Travel & Booking,Booking.com,https://www.booking.com/searchresults.html?ss=Bengaluru,LIVE,200,1,0,371,2,33.4,10,0,31,0,FALLBACK_NO_WEIGHTS,7656.75,796.46,193.69,3905.98,5619.76,0.76,9600.15,2,18344.52
+6,Travel & Booking,Agoda,https://www.agoda.com,LIVE,200,1,0,90,2,60.7,0,1,1,0,FALLBACK_NO_WEIGHTS,7568.29,137.37,172.53,1101.23,1547.27,0.15,2689.1,2,10626.6
+7,Travel & Booking,Kayak,https://www.kayak.com,LIVE,200,1,0,236,1,27.9,0,0,6,0,FALLBACK_NO_WEIGHTS,8365.22,453.63,192.94,842.5,3529.82,0.28,4431.16,1,13529.65
+8,Deals / Downloads,Target,https://www.target.com,LIVE,200,1,0,123,6,87.5,1,6,22,0,FALLBACK_NO_WEIGHTS,8367.35,491.14,204.68,1842.68,2025.7,0.22,3937.55,5,13472.27
+9,Deals / Downloads,Speedtest.net,https://www.speedtest.net,LIVE,200,1,0,53,2,57.6,0,0,4,0,FALLBACK_NO_WEIGHTS,7033.07,99.61,164.79,441.6,955.71,0.11,1434.33,2,8783.4
+10,Education & EdTech,edX,https://www.edx.org/search?q=python,LIVE,200,1,0,188,3,69.9,0,0,11,0,FALLBACK_NO_WEIGHTS,6382.78,233.78,127.0,1593.7,2741.63,0.4,4385.65,3,11174.54
+11,Education & EdTech,Simplilearn,https://www.simplilearn.com,LIVE,200,1,0,358,2,39.4,0,0,28,0,FALLBACK_NO_WEIGHTS,6330.22,751.47,186.24,4026.89,5511.01,0.48,9598.74,2,16939.84
+12,Education & EdTech,GeeksforGeeks,https://www.geeksforgeeks.org,LIVE,200,1,0,251,1,28.9,0,0,15,0,FALLBACK_NO_WEIGHTS,6549.5,632.11,142.39,841.89,3306.9,0.67,4226.13,1,11610.9
+13,News & Media,The Guardian,https://www.theguardian.com/international,LIVE,200,1,0,429,4,62.0,0,0,20,0,FALLBACK_NO_WEIGHTS,6308.18,601.47,131.11,3575.1,5950.56,0.63,9597.33,4,16702.11
+14,News & Media,BBC News,https://www.bbc.com/news,LIVE,200,1,0,116,4,71.5,0,1,4,0,FALLBACK_NO_WEIGHTS,6881.96,232.59,169.88,1854.7,1515.3,0.14,3434.29,4,10775.09
+15,News & Media,TechCrunch,https://techcrunch.com,LIVE,200,1,0,600,5,80.2,0,1,61,0,FALLBACK_NO_WEIGHTS,6670.91,1244.13,286.2,3050.49,8333.2,1.03,11474.47,5,20097.68
+16,SaaS / Finance Pricing,Adobe Creative Cloud Pricing,https://www.adobe.com/in/creativecloud/plans.html,LIVE,200,1,0,399,3,70.3,7,2,92,6,FALLBACK_NO_WEIGHTS,5824.22,2250.73,183.7,1594.8,5748.65,0.76,7484.8,3,15983.62
+17,SaaS / Finance Pricing,Hostinger Web Hosting Pricing,https://www.hostinger.in/web-hosting,LIVE,200,1,0,496,8,98.6,17,3,121,4,FALLBACK_NO_WEIGHTS,7211.5,882.24,178.01,3275.09,7029.39,0.84,10408.65,5,18741.75
+18,Benign Control,Wikipedia,https://en.wikipedia.org/wiki/Dark_pattern,LIVE,200,1,0,518,1,29.0,0,0,31,0,FALLBACK_NO_WEIGHTS,6307.91,62107.33,124.9,3836.8,7546.45,0.76,13720.31,1,82899.62
+19,Benign Control,MDN Web Docs,https://developer.mozilla.org/en-US/docs/Web/API,LIVE,200,1,0,600,1,29.2,0,0,2,0,FALLBACK_NO_WEIGHTS,5930.3,841.08,147.07,4527.47,8131.12,0.84,12740.08,1,20199.74
+20,Utility / Ad Clutter,Walmart,https://www.walmart.com/search?q=wireless+headphones,LIVE,200,1,0,5,0,0.0,0,0,0,0,FALLBACK_NO_WEIGHTS,6164.06,26.29,85.23,70.02,72.61,0.02,188.12,0,6509.08

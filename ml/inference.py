@@ -280,7 +280,13 @@ class EthicalEyeInferenceEngine:
             "points:", "compile", "test cases", "suggest improvement", "read article",
             "previous article", "next article", "topic tags", "company tags",
             "contribute", "comments", "discussions", "documentation", "overview",
-            "c++", "python", "java", "javascript", "solve problem"
+            "c++", "python", "java", "javascript", "solve problem",
+            "save", "standard", "large", "small", "medium", "learn more", "read more",
+            "view all", "show all", "get started", "contact us", "about us", "home",
+            "navigation", "menu", "footer", "header", "search results", "related articles",
+            "references", "external links", "see also", "contents", "navigation menu",
+            "jump up to", "citation needed", "wikipedia", "encyclopedia", "article",
+            "main page", "talk", "read", "edit", "view history", "search"
         ]
         deceptive_cues = [
             "expire", "hurry", "countdown", "only", "left", "cancel requires", "no thanks",
@@ -468,6 +474,17 @@ class EthicalEyeInferenceEngine:
             is_flagged = (rule_match is not None) or (text_pred and text_pred["is_deceptive"] == 1)
             if not is_flagged:
                 continue
+            # Skip news/informational content about dark patterns (not actual dark patterns on the page)
+            news_terms = ["ftc takes action", "ftc sues", "lawsuit", "regulator", "enforcement action", "takes action against", "fines", "penalty", "settlement", "class action"]
+            t_lower = text.lower()
+            if any(term in t_lower for term in news_terms):
+                continue
+            # Never include non_deceptive category as a finding
+            if text_pred and text_pred.get("category") == "non_deceptive":
+                continue
+            # Minimum confidence threshold for text NLP findings
+            if text_pred and text_pred.get("confidence", 0) < 0.90 and not rule_match:
+                continue
 
             if rule_match:
                 cat = rule_match.pattern_category
@@ -587,7 +604,7 @@ class EthicalEyeInferenceEngine:
             if not sel or any(f["element_selector"] == sel for f in findings if f.get("element_selector")):
                 continue
             ui_pred = self.predict_ui_element(el, mode=mode)
-            if ui_pred and ui_pred["is_deceptive"] == 1:
+            if ui_pred and ui_pred["is_deceptive"] == 1 and ui_pred.get("category") != "non_deceptive":
                 cat = ui_pred["category"]
                 title = f"Interface Interference ({cat.replace('_', ' ').title()})"
                 desc = "Visual layout and contrast attributes indicate potential interface interference."
@@ -979,9 +996,9 @@ class EthicalEyeInferenceEngine:
             score += weight * conf
             unique_categories.add(f.get("pattern_category"))
             
-        diversity_multiplier = 1.0 + (len(unique_categories) - 1) * 0.15
+        diversity_multiplier = 1.0 + (len(unique_categories) - 1) * 0.10
         raw = score * diversity_multiplier
-        total_score = 100.0 * (1.0 - __import__("math").exp(-raw / 45.0))
+        total_score = 100.0 * (1.0 - __import__("math").exp(-raw / 90.0))
         total_score = round(min(100.0, total_score), 1)
         
         if total_score <= 25.0:

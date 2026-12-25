@@ -1,0 +1,20 @@
+{
+  "overlay_host_count": 1,
+  "shadow_highlight_count": 7,
+  "amazon_screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\final_eval\\screenshots\\amazon_highlights.jpg",
+  "popup_has_risk_score": true,
+  "popup_has_local_only": true,
+  "popup_has_category_counts": true,
+  "feedback_before": 1015,
+  "feedback_status": 200,
+  "feedback_after": 1014,
+  "feedback_incremented": true,
+  "double_screenshot_ms": 307.02,
+  "double_screenshot_under_200ms": false,
+  "wiki_host_after_nav": 1,
+  "wiki_shadow_after_nav": 0,
+  "highlights_cleared_on_nav": true,
+  "cloud_requests": [],
+  "zero_cloud_requests": true,
+  "click_interaction": true
+}

@@ -1,0 +1,81 @@
+{
+  "index": "20",
+  "class": "Utility / Ad Clutter",
+  "site": "Walmart",
+  "url": "https://www.walmart.com/search?q=wireless+headphones",
+  "status": "LIVE",
+  "http_status": 200,
+  "host_count": 1,
+  "shadow_count": 0,
+  "elements": 5,
+  "findings": 0,
+  "risk_score": 0.0,
+  "rules_findings": 0,
+  "text_findings": 0,
+  "ui_findings": 0,
+  "opencv_findings": 0,
+  "yolo_detections": "FALLBACK_NO_WEIGHTS",
+  "opencv_signals": null,
+  "top_findings": [],
+  "timings_ms": {
+    "page_load_ms": 6164.06,
+    "dom_extract_ms": 26.29,
+    "screenshot_capture_ms": 85.23,
+    "backend_rules_ms": 70.02,
+    "backend_text_ms": 72.61,
+    "backend_ui_ms": 0.02,
+    "backend_opencv_ms": null,
+    "backend_yolo_ms": null,
+    "backend_total_ms": 188.12
+  },
+  "stage_latencies": {
+    "stage1_ms": 70.02,
+    "stage2_ms": 72.61,
+    "stage3_ms": 0.02
+  },
+  "console_errors": [
+    "Permissions policy violation: unload is not allowed in this document."
+  ],
+  "screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\live_20_sites\\screenshots\\20_Walmart.jpg",
+  "duration_ms": 6509.08,
+  "findings_list": [],
+  "stages": {
+    "stage_1_text": {
+      "stage_name": "stage_1_text",
+      "stage_title": "Stage 1: Textual NLP Analysis",
+      "status": "completed",
+      "model_name": "Word+Char TF-IDF Ensemble",
+      "findings_count": 0,
+      "findings": [],
+      "latency_ms": 70.02,
+      "extra_metrics": {
+        "candidate_texts_scanned": 8
+      }
+    },
+    "stage_2_ui": {
+      "stage_name": "stage_2_ui",
+      "stage_title": "Stage 2: UI & Structural Analysis",
+      "status": "completed",
+      "model_name": "Enhanced Cost-Sensitive HistGradientBoosting UI Classifier + Ad Engine",
+      "findings_count": 0,
+      "findings": [],
+      "latency_ms": 72.61,
+      "extra_metrics": {
+        "ads_detected": 0,
+        "ui_elements_scanned": 5
+      }
+    },
+    "stage_3_visual": {
+      "stage_name": "stage_3_visual",
+      "stage_title": "Stage 3: Visual Analysis",
+      "status": "completed",
+      "model_name": "Visual Layout & Contrast Engine",
+      "findings_count": 0,
+      "findings": [],
+      "latency_ms": 0.02,
+      "extra_metrics": {
+        "screenshot_provided": false
+      }
+    }
+  }
+}

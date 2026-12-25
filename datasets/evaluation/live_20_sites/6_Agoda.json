@@ -1,0 +1,249 @@
+{
+  "index": "6",
+  "class": "Travel & Booking",
+  "site": "Agoda",
+  "url": "https://www.agoda.com",
+  "status": "LIVE",
+  "http_status": 200,
+  "host_count": 1,
+  "shadow_count": 0,
+  "elements": 90,
+  "findings": 2,
+  "risk_score": 60.7,
+  "rules_findings": 0,
+  "text_findings": 1,
+  "ui_findings": 1,
+  "opencv_findings": 0,
+  "yolo_detections": "FALLBACK_NO_WEIGHTS",
+  "opencv_signals": null,
+  "top_findings": [
+    {
+      "finding_id": "text_cee0d7cdcc",
+      "pattern_category": "sneaking_and_hidden_costs",
+      "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
+      "title": "Deceptive Copy (Sneaking And Hidden Costs)",
+      "description": "NLP textual analysis identified manipulative framing associated with sneaking and hidden costs.",
+      "severity": "high",
+      "confidence": 0.956,
+      "evidence_text": "Up to 17% off your 1st app booking",
+      "element_selector": "div:nth-of-type(9) > div:nth-of-type(2) > main.HomeReactContainer > div.a0451-items-end > div.a0451-box > div.a0451-box > div.a0451-box:nth-of-type(2) > div.a0451-box > div.a0451-box > div.a0451-box > h3.sc-aXZVg",
+      "contributing_modalities": [
+        "text_nlp"
+      ],
+      "status": "detected"
+    },
+    {
+      "finding_id": "ui_ml_0197736cde",
+      "pattern_category": "sneaking_and_hidden_costs",
+      "pattern_subtype": "ui_sneaking_and_hidden_costs",
+      "title": "Interface Interference (Sneaking And Hidden Costs)",
+      "description": "Visual layout and contrast attributes indicate potential interface interference.",
+      "severity": "high",
+      "confidence": 0.913,
+      "evidence_text": "tag=a, contrast=3.1",
+      "element_selector": "div:nth-of-type(9) > div:nth-of-type(2) > main.HomeReactContainer > div.HomeBody:nth-of-type(2) > div.a0451-box:nth-of-type(4) > section.a0451-mb-64 > div.a0451-box:nth-of-type(2) > div.a0451-mt-24 > div.a0451-mt-24:nth-of-type(2) > div.Grid__GridStyled-sc-30ivvs-0 > div.GridItem__GridItemStyled-sc-3btv1u-0 > a",
+      "contributing_modalities": [
+        "ui_gbdt"
+      ],
+      "status": "detected"
+    }
+  ],
+  "timings_ms": {
+    "page_load_ms": 7568.29,
+    "dom_extract_ms": 137.37,
+    "screenshot_capture_ms": 172.53,
+    "backend_rules_ms": 1101.23,
+    "backend_text_ms": 1547.27,
+    "backend_ui_ms": 0.15,
+    "backend_opencv_ms": null,
+    "backend_yolo_ms": null,
+    "backend_total_ms": 2689.1
+  },
+  "stage_latencies": {
+    "stage1_ms": 1101.23,
+    "stage2_ms": 1547.27,
+    "stage3_ms": 0.15
+  },
+  "console_errors": [
+    "[GSI_LOGGER]: FedCM get() rejects with TypeError: Failed to execute 'get' on 'CredentialsContainer': Failed to read the 'identity' property from 'CredentialRequestOptions': Failed to read the 'mode' property from 'IdentityCredentialRequestOptions': The provided value 'widget' is not a valid enum value of type IdentityCredentialRequestOptionsMode.",
+    "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+    "Failed to load resource: net::ERR_NAME_NOT_RESOLVED"
+  ],
+  "screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\live_20_sites\\screenshots\\6_Agoda.jpg",
+  "duration_ms": 10626.6,
+  "findings_list": [
+    {
+      "finding_id": "text_cee0d7cdcc",
+      "pattern_category": "sneaking_and_hidden_costs",
+      "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
+      "title": "Deceptive Copy (Sneaking And Hidden Costs)",
+      "description": "NLP textual analysis identified manipulative framing associated with sneaking and hidden costs.",
+      "evidence": [
+        {
+          "type": "text_snippet",
+          "value": "Up to 17% off your 1st app booking",
+          "source": "NLP Text Model"
+        }
+      ],
+      "element_selector": "div:nth-of-type(9) > div:nth-of-type(2) > main.HomeReactContainer > div.a0451-items-end > div.a0451-box > div.a0451-box > div.a0451-box:nth-of-type(2) > div.a0451-box > div.a0451-box > div.a0451-box > h3.sc-aXZVg",
+      "confidence": 0.956,
+      "severity": "high",
+      "detector": "Text NLP (TF-IDF Ensemble)",
+      "suggested_action": "Carefully review terms and claims before agreeing.",
+      "stage": "stage_1_text",
+      "model_provenance": "Text NLP (TF-IDF Ensemble)",
+      "explanation_details": {
+        "what_was_detected": "Up to 17% off your 1st app booking",
+        "what_detected": "Up to 17% off your 1st app booking",
+        "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
+        "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+        "evidence_summary": "Confidence 96% \u2022 sneaking_and_hidden_costs",
+        "consumer_action": "Carefully review terms and claims before agreeing.",
+        "consumer_advisory": "Carefully review terms and claims before agreeing."
+      },
+      "needs_review": false,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    },
+    {
+      "finding_id": "ui_ml_0197736cde",
+      "pattern_category": "sneaking_and_hidden_costs",
+      "pattern_subtype": "ui_sneaking_and_hidden_costs",
+      "title": "Interface Interference (Sneaking And Hidden Costs)",
+      "description": "Visual layout and contrast attributes indicate potential interface interference.",
+      "evidence": [
+        {
+          "type": "geometry_and_contrast",
+          "value": "tag=a, contrast=3.1",
+          "source": "UI Element GBT Model"
+        }
+      ],
+      "element_selector": "div:nth-of-type(9) > div:nth-of-type(2) > main.HomeReactContainer > div.HomeBody:nth-of-type(2) > div.a0451-box:nth-of-type(4) > section.a0451-mb-64 > div.a0451-box:nth-of-type(2) > div.a0451-mt-24 > div.a0451-mt-24:nth-of-type(2) > div.Grid__GridStyled-sc-30ivvs-0 > div.GridItem__GridItemStyled-sc-3btv1u-0 > a",
+      "confidence": 0.913,
+      "severity": "high",
+      "detector": "UI Element GBT Model",
+      "suggested_action": "Inspect surrounding controls to verify equal prominence.",
+      "stage": "stage_2_ui",
+      "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
+      "explanation_details": {
+        "what_was_detected": "Selector: div:nth-of-type(9) > div:nth-of-type(2) > main.HomeReactContainer > div.HomeBody:nth-of-type(2) > div.a0451-bo",
+        "what_detected": "Selector: div:nth-of-type(9) > div:nth-of-type(2) > main.HomeReactContainer > div.HomeBody:nth-of-type(2) > div.a0451-bo",
+        "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
+        "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+        "evidence_summary": "Contrast: 3.1",
+        "consumer_action": "Inspect surrounding controls to verify equal prominence.",
+        "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
+      },
+      "needs_review": false,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    }
+  ],
+  "stages": {
+    "stage_1_text": {
+      "stage_name": "stage_1_text",
+      "stage_title": "Stage 1: Textual NLP Analysis",
+      "status": "completed",
+      "model_name": "Word+Char TF-IDF Ensemble",
+      "findings_count": 1,
+      "findings": [
+        {
+          "finding_id": "text_cee0d7cdcc",
+          "pattern_category": "sneaking_and_hidden_costs",
+          "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
+          "title": "Deceptive Copy (Sneaking And Hidden Costs)",
+          "description": "NLP textual analysis identified manipulative framing associated with sneaking and hidden costs.",
+          "evidence": [
+            {
+              "type": "text_snippet",
+              "value": "Up to 17% off your 1st app booking",
+              "source": "NLP Text Model"
+            }
+          ],
+          "element_selector": "div:nth-of-type(9) > div:nth-of-type(2) > main.HomeReactContainer > div.a0451-items-end > div.a0451-box > div.a0451-box > div.a0451-box:nth-of-type(2) > div.a0451-box > div.a0451-box > div.a0451-box > h3.sc-aXZVg",
+          "confidence": 0.956,
+          "severity": "high",
+          "detector": "Text NLP (TF-IDF Ensemble)",
+          "suggested_action": "Carefully review terms and claims before agreeing.",
+          "stage": "stage_1_text",
+          "model_provenance": "Text NLP (TF-IDF Ensemble)",
+          "explanation_details": {
+            "what_was_detected": "Up to 17% off your 1st app booking",
+            "what_detected": "Up to 17% off your 1st app booking",
+            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
+            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+            "evidence_summary": "Confidence 96% \u2022 sneaking_and_hidden_costs",
+            "consumer_action": "Carefully review terms and claims before agreeing.",
+            "consumer_advisory": "Carefully review terms and claims before agreeing."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        }
+      ],
+      "latency_ms": 1101.23,
+      "extra_metrics": {
+        "candidate_texts_scanned": 150
+      }
+    },
+    "stage_2_ui": {
+      "stage_name": "stage_2_ui",
+      "stage_title": "Stage 2: UI & Structural Analysis",
+      "status": "completed",
+      "model_name": "Enhanced Cost-Sensitive HistGradientBoosting UI Classifier + Ad Engine",
+      "findings_count": 1,
+      "findings": [
+        {
+          "finding_id": "ui_ml_0197736cde",
+          "pattern_category": "sneaking_and_hidden_costs",
+          "pattern_subtype": "ui_sneaking_and_hidden_costs",
+          "title": "Interface Interference (Sneaking And Hidden Costs)",
+          "description": "Visual layout and contrast attributes indicate potential interface interference.",
+          "evidence": [
+            {
+              "type": "geometry_and_contrast",
+              "value": "tag=a, contrast=3.1",
+              "source": "UI Element GBT Model"
+            }
+          ],
+          "element_selector": "div:nth-of-type(9) > div:nth-of-type(2) > main.HomeReactContainer > div.HomeBody:nth-of-type(2) > div.a0451-box:nth-of-type(4) > section.a0451-mb-64 > div.a0451-box:nth-of-type(2) > div.a0451-mt-24 > div.a0451-mt-24:nth-of-type(2) > div.Grid__GridStyled-sc-30ivvs-0 > div.GridItem__GridItemStyled-sc-3btv1u-0 > a",
+          "confidence": 0.913,
+          "severity": "high",
+          "detector": "UI Element GBT Model",
+          "suggested_action": "Inspect surrounding controls to verify equal prominence.",
+          "stage": "stage_2_ui",
+          "model_provenance": "UI Element GBT Model (Geometry & Contrast)",
+          "explanation_details": {
+            "what_was_detected": "Selector: div:nth-of-type(9) > div:nth-of-type(2) > main.HomeReactContainer > div.HomeBody:nth-of-type(2) > div.a0451-bo",
+            "what_detected": "Selector: div:nth-of-type(9) > div:nth-of-type(2) > main.HomeReactContainer > div.HomeBody:nth-of-type(2) > div.a0451-bo",
+            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
+            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+            "evidence_summary": "Contrast: 3.1",
+            "consumer_action": "Inspect surrounding controls to verify equal prominence.",
+            "consumer_advisory": "Inspect surrounding controls to verify equal prominence."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        }
+      ],
+      "latency_ms": 1547.27,
+      "extra_metrics": {
+        "ads_detected": 0,
+        "ui_elements_scanned": 90
+      }
+    },
+    "stage_3_visual": {
+      "stage_name": "stage_3_visual",
+      "stage_title": "Stage 3: Visual Analysis",
+      "status": "completed",
+      "model_name": "Visual Layout & Contrast Engine",
+      "findings_count": 0,
+      "findings": [],
+      "latency_ms": 0.15,
+      "extra_metrics": {
+        "screenshot_provided": false
+      }
+    }
+  }
+}

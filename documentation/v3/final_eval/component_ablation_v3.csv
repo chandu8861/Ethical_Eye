@@ -1,7 +1,32 @@
-component,tier,total_detections,sites_with_detections,pct_of_sites,pct_of_backend_only,backend_only
-Text NLP,Stage 1 (Backend),574,10,50.0,46.5,yes
-UI / Structural,Stage 2 (Backend),581,10,50.0,47.0,yes
-DOM Pricing Rules,Stage 2 (Backend),80,4,20.0,6.5,yes
-OpenCV Visual,Stage 3 (Frontend/Visual — EXCLUDED),56,4,20.0,0.0,no
-Backend-Only Total (Text+UI+Rules),—,1235,20,100.0,100.0,yes
-Full Hybrid (all components incl. OpenCV),—,1291,20,100.0,104.5,no
+suite,site,rules_findings,text_findings,ui_findings,opencv_findings,full_hybrid_findings,risk_score
+Suite C (Live),edX,0,0,11,0,3,69.9
+Suite C (Live),Simplilearn,0,0,28,0,2,39.4
+Suite C (Live),GeeksforGeeks,0,0,15,0,1,28.9
+Suite C (Live),The Guardian,0,0,20,0,4,62.0
+Suite C (Live),BBC News,0,1,4,0,4,71.5
+Suite C (Live),Adobe,0,43,48,0,7,99.9
+Suite C (Live),TechCrunch,0,1,61,0,5,80.2
+Suite C (Live),Adobe Creative Cloud Pricing,7,2,92,6,3,70.3
+Suite C (Live),Canva,0,0,0,0,0,0.0
+Suite C (Live),Hostinger Web Hosting Pricing,17,3,121,4,8,98.6
+Suite C (Live),The Guardian,0,50,34,0,8,99.2
+Suite C (Live),NDTV,0,57,27,1,9,99.9
+Suite C (Live),Wikipedia,0,0,31,0,1,29.0
+Suite C (Live),MDN Web Docs,0,0,2,0,1,29.2
+Suite C (Live),Wikipedia,0,75,37,0,7,99.6
+Suite C (Live),Amazon India,14,24,131,0,7,92.8
+Suite C (Live),MDN Web Docs,0,10,5,0,5,97.5
+Suite C (Live),Walmart,0,0,0,0,0,0.0
+Suite C (Live),Flipkart,1,0,38,2,3,65.3
+Suite C (Live),Myntra,0,0,51,0,3,60.2
+Suite C (Live),Ajio,45,0,145,46,4,82.9
+Suite C (Live),Booking.com,10,0,31,0,2,33.4
+Suite C (Live),Agoda,0,1,1,0,2,60.7
+Suite C (Live),Kayak,0,0,6,0,1,27.9
+Suite C (Live),Snapdeal,0,64,32,0,7,99.7
+Suite C (Live),Target,1,6,22,0,6,87.5
+Suite C (Live),Speedtest.net,0,0,4,0,2,57.6
+Suite B (Ground Truth),dark_patterns.html,6,0,0,2,8,97.4
+Suite B (Ground Truth),clean_page.html,0,0,1,0,0,0.0
+Suite B (Ground Truth),urgency_scarcity.html,1,0,0,2,1,22.7
+Suite B (Ground Truth),disguised_ads.html,1,1,0,1,4,78.1
