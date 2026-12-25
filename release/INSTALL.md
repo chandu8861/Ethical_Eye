@@ -48,7 +48,7 @@ python ml\download_qwen_local.py
 >
 > | Method | Applies To | Command |
 > |--------|------------|---------|
-> | **Download** | `qwen_local_05b/`, `qwen_vl_08b/` | `python ml/download_qwen_local.py`; load `Qwen/Qwen3.5-0.8B` via transformers |
+> | **Download** | `qwen_local_05b/`, `qwen_vl_08b/` | `python ml/download_qwen_local.py`; load `Qwen/Qwen3-VL-0.8B` via transformers |
 > | **Local Training** | `text_baseline/`, `text_optimized/`, `ui_element/`, `ui_element_optimized/`, `transformer/` | `python ml/train_text_baseline.py`, `train_ui_model.py`, `train_transformer.py` |
 > | **Quantization** | `transformer/distilbert_int8/` | `python ml/quantize_models.py` |
 > | **LoRA Adapters** | `qwen_lora_adapters/` | `python ml/train_qwen_lora.py` (GPU 12GB+ required) |

@@ -1,0 +1,88 @@
+{
+  "index": "19",
+  "class": "Benign Control",
+  "site": "MDN Web Docs",
+  "url": "https://developer.mozilla.org/en-US/docs/Web/API",
+  "status": "LIVE",
+  "http_status": 200,
+  "host_count": 1,
+  "shadow_count": 0,
+  "elements": 600,
+  "findings": 0,
+  "risk_score": 0.0,
+  "rules_findings": 0,
+  "text_findings": 0,
+  "ui_findings": 0,
+  "opencv_findings": 0,
+  "yolo_detections": "FALLBACK_NO_WEIGHTS",
+  "opencv_signals": null,
+  "top_findings": [],
+  "timings_ms": {
+    "page_load_ms": 5837.27,
+    "dom_extract_ms": 419.16,
+    "screenshot_capture_ms": 124.76,
+    "backend_rules_ms": 58.11,
+    "backend_text_ms": 221.72,
+    "backend_ui_ms": 1405.5,
+    "backend_opencv_ms": 0.74,
+    "backend_yolo_ms": null,
+    "backend_total_ms": 1748.87
+  },
+  "stage_latencies": {
+    "stage1_ms": 221.72,
+    "stage2_ms": 1470.14,
+    "stage3_ms": 0.74
+  },
+  "console_errors": [],
+  "screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\live_20_sites\\screenshots\\19_MDN_Web_Docs.jpg",
+  "duration_ms": 8188.57,
+  "findings_list": [],
+  "stages": {
+    "stage_1_text": {
+      "stage_name": "stage_1_text",
+      "stage_title": "Stage 1: Textual NLP Analysis",
+      "status": "completed",
+      "model_name": "Word+Char TF-IDF Ensemble",
+      "findings_count": 0,
+      "findings": [],
+      "latency_ms": 221.72,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
+      "extra_metrics": {
+        "candidate_texts_scanned": 609
+      }
+    },
+    "stage_2_ui": {
+      "stage_name": "stage_2_ui",
+      "stage_title": "Stage 2: UI & Structural Analysis",
+      "status": "completed",
+      "model_name": "Enhanced Cost-Sensitive HistGradientBoosting UI Classifier + Ad Engine",
+      "findings_count": 0,
+      "findings": [],
+      "latency_ms": 1470.14,
+      "ad_ms": 6.48,
+      "rules_ms": 58.11,
+      "ui_ms": 1405.5,
+      "extra_metrics": {
+        "ads_detected": 0,
+        "ui_elements_scanned": 600
+      }
+    },
+    "stage_3_visual": {
+      "stage_name": "stage_3_visual",
+      "stage_title": "Stage 3: Visual Analysis",
+      "status": "completed",
+      "model_name": "Visual Layout & Contrast Engine",
+      "findings_count": 0,
+      "findings": [],
+      "latency_ms": 0.74,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
+      "extra_metrics": {
+        "screenshot_provided": false
+      }
+    }
+  }
+}

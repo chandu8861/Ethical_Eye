@@ -1,10 +1,12 @@
 # Ethical Eye: Production-Ready Multimodal Dark Pattern Detection Browser Extension
 
+**Version:** 3.0.0
+
 **Ethical Eye** is a fully functional, privacy-preserving browser extension and local AI detection system designed to identify, classify, explain, highlight, and audit deceptive design patterns (dark patterns) across modern websites and single-page applications.
 
 Ethical Eye has been verified for final release:
 * **Leak-Free Verified Metrics**: Independently audited evaluations on expanded, multi-website human-verified corpus.
-* **Genuine Multimodal AI**: Incorporates visual patch projection and reasoning via **`Qwen/Qwen3.5-0.8B`** paired with fast structural DOM heuristics and calibrated text/UI classifiers.
+* **Genuine Multimodal AI**: Incorporates visual patch projection and reasoning via **`Qwen/Qwen3-VL-0.8B`** paired with fast structural DOM heuristics and calibrated text/UI classifiers.
 * **Browser Ready (MV3)**: Fully functional in Google Chrome and Microsoft Edge with on-page bounding-box highlights, interactive evidence tooltips, popup controls, and an offline local audit dashboard.
 * **100% On-Device & Privacy-Preserving**: Strictly binds to `127.0.0.1`. Redacts passwords and sensitive card data before analysis. Never transmits page data to external cloud services.
 
@@ -33,14 +35,21 @@ Ethical Eye has been verified for final release:
                              ▼
  ┌────────────────────────────────────────────────────────┐
  │            Multi-Signal Evidence Fusion Layer          │
- │   ├── Fast Tier (<200ms):                              │
- │   │   ├── Structural DOM/CSS Rules Engine (9 rules)    │
- │   │   ├── Calibrated Text Classifier (TF-IDF + LR)     │
- │   │   └── UI Element Classifier (Calibrated GBDT)      │
- │   └── Deep Multimodal Tier (User Triggered):           │
- │       └── Genuine Qwen Vision-Language (Qwen3.5-0.8B)  │
- │           - 256 Visual Patch Embeddings via ViT        │
- │           - Strict Output Schema & Anti-Hallucination  │
+│   ├── Fast Tier (<200ms):                              │
+│   │   ├── Structural DOM/CSS Rules Engine (33 rules)   │
+│   │   ├── Calibrated Text Classifier (TF-IDF + LR)     │
+│   │   └── UI Element Classifier (Calibrated GBDT)      │
+│   │   └── Optional YOLO11n ONNX visual detector        │
+│   │       (models/yolo11n.onnx; graceful fallback)     │
+│   └── Deep Multimodal Tier (User Triggered):           │
+│       ├── Optional Local VLM adapter                   │
+│       │   (LFM2.5-VL-450M GGUF Q4_0 / SmolVLM2-256M /  │
+│       │   Qwen3-VL-0.8B optional, never blocks load)    │
+│       └── Genuine Qwen Vision-Language (Qwen3-VL-0.8B)  │
+│           - 256 Visual Patch Embeddings via ViT        │
+│           - Strict Output Schema & Anti-Hallucination  │
+│           > NOT DOWNLOADED by default — graceful fallback to OpenCV │
+│           visual engine when weights are absent        │
  └────────────────────────────────────────────────────────┘
 ```
 
@@ -66,6 +75,12 @@ python -m venv .venv
 pip install --upgrade pip
 pip install -r requirements.txt
 pip install -r requirements-ml.txt
+
+# Optional: OpenCV + ONNX visual engine (YOLO11n hook)
+pip install -r requirements-vision.txt
+
+# Optional: Local VLM backends (LFM2.5-VL-450M / SmolVLM2-256M / Qwen)
+pip install -r requirements-vlm.txt
 ```
 
 ### Setup via Command Prompt (CMD)
@@ -75,6 +90,8 @@ python -m venv .venv
 pip install --upgrade pip
 pip install -r requirements.txt
 pip install -r requirements-ml.txt
+pip install -r requirements-vision.txt
+pip install -r requirements-vlm.txt
 ```
 
 ---
@@ -89,7 +106,7 @@ Models are obtained via **download** (pre-trained from HuggingFace) or **local t
 
 | Method | Applies To | Command |
 |--------|------------|---------|
-| **Download** (HuggingFace Hub) | `qwen_local_05b/`, `qwen_vl_08b/` | `python ml/download_qwen_local.py` for Qwen 0.5B; manually load `Qwen/Qwen3.5-0.8B` via transformers for VL |
+| **Download** (HuggingFace Hub) | `qwen_local_05b/`, `qwen_vl_08b/` | `python ml/download_qwen_local.py` for Qwen 0.5B; manually load `Qwen/Qwen3-VL-0.8B` via transformers for VL |
 | **Local Training** | `text_baseline/`, `text_optimized/`, `ui_element/`, `ui_element_optimized/`, `transformer/` | `python ml/train_text_baseline.py`, `train_ui_model.py`, `train_transformer.py` |
 | **Quantization** | `transformer/distilbert_int8/` | `python ml/quantize_models.py` |
 | **LoRA Adapters** | `qwen_lora_adapters/` | `python ml/train_qwen_lora.py` (requires GPU 12GB+ VRAM) |
@@ -129,7 +146,7 @@ Saves to `models/qwen_local_05b/`.
 
 | Folder | Model | Size | How to Obtain | Purpose |
 |--------|-------|------|---------------|---------|
-| `qwen_vl_08b/` | Qwen/Qwen3.5-0.8B Vision-Language SLM | ~1.69 GB | HuggingFace Hub (`transformers` library) | Tier 2 deep multimodal scan — visual patch projection + DOM context reasoning |
+| `qwen_vl_08b/` | Qwen/Qwen3-VL-0.8B Vision-Language SLM | ~1.69 GB | HuggingFace Hub (`transformers` library) | Tier 2 deep multimodal scan — visual patch projection + DOM context reasoning |
 | `qwen_local_05b/` | Qwen/Qwen2.5-0.5B-Instruct | ~1 GB | `python ml/download_qwen_local.py` | Local causal LM for text reasoning |
 | `qwen_lora_adapters/` | LoRA fine-tuned Qwen adapters | ~50 MB | `python ml/train_qwen_lora.py` (GPU 12GB+ required) | Parameter-efficient fine-tuning adapters |
 | `text_optimized/` | Calibrated TF-IDF ensemble | ~42 MB | `python ml/train_text_baseline.py` | Tier 1A fast text classification (word/char TF-IDF + LR) |
@@ -138,6 +155,11 @@ Saves to `models/qwen_local_05b/`.
 | `ui_element_optimized/` | Calibrated GBDT | ~20 MB | `python ml/train_ui_model.py` | UI element classification (DOM hierarchy, contrast, geometry) |
 | `ui_element/` | Baseline UI element model | ~20 MB | `python ml/train_ui_model.py` | Baseline GBDT for UI elements |
 | `transformer/` | DistilBERT (fine-tuned) | ~268 MB | `python ml/train_transformer.py` | Dense text classification transformer |
+| `models/yolo11n.onnx` | YOLO11n ONNX (INT8) | ~2.8-10 MB | User-supplied export | Optional visual object detector; skipped cleanly if missing |
+| `models/lfm2.5-vl-450m/` | LFM2.5-VL-450M GGUF Q4_0 | ~209 MB | User-supplied (LFM Open License v1.0) | Optional local VLM via llama-cpp-python |
+| `models/smolvlm2-256m/` | SmolVLM2-256M | ~256 MB | User-supplied / HuggingFace | Optional local VLM via transformers (Apache 2.0) |
+
+> **Honest Model Status**: Qwen3-VL-0.8B, YOLO11n, LFM2.5-VL-450M, and SmolVLM2-256M are NOT downloaded by default. The Fast Tier (DOM rules + TF-IDF + GBDT) remains fully functional without them. Deep multimodal scans gracefully fall back to OpenCV visual engine when vision weights are absent.
 
 ### Verifying Model Checkpoints
 
@@ -237,7 +259,7 @@ The extension is located in the `extension/` directory and can be loaded directl
    - Click the Ethical Eye icon in the browser toolbar to open the popup.
    - **Balanced Mode (Default)**: Optimized for maximum recall ($F_1 = 0.9000$, $100\%$ detection of deceptive elements).
    - **High Precision Mode**: Strict thresholding ($T=0.72$, $86.7\%$ Precision) for users wanting minimal notifications.
-   - **Deep Multimodal Scan**: Click the button to trigger a full-page viewport screenshot analysis using local `Qwen3.5-0.8B`.
+   - **Deep Multimodal Scan**: Click the button to trigger a full-page viewport screenshot analysis using local `Qwen3-VL-0.8B`.
 4. **Audit Dashboard & Scan History**:
    - Click **"Open Dashboard"** from the popup or open `extension/dashboard.html` in your browser.
    - Review past scans, category breakdown charts, submit false-positive feedback, or clear scan history.
@@ -249,7 +271,7 @@ The extension is located in the `extension/` directory and can be loaded directl
 
 ## 7. Running the Automated Test Suite
 
-Run the full pytest test suite (56 tests covering rules, API endpoints, multimodal processing, calibration, and privacy):
+Run the full pytest test suite (56+ tests covering rules, API endpoints, multimodal processing, calibration, and privacy):
 
 ```powershell
 .\.venv\Scripts\pytest.exe -v
@@ -267,7 +289,7 @@ To run individual test groups:
 .\.venv\Scripts\pytest.exe -v tests/unit/test_phase4_multimodal_vision.py
 ```
 
-All 56 tests execute locally and pass with 100% reliability in under 90 seconds.
+All tests execute locally and pass with high reliability. 4 tests are skipped when Qwen3-VL-0.8B weights are absent (gitignored, user-supplied).
 
 ---
 
@@ -281,7 +303,29 @@ Ethical Eye was built from the ground up for strict privacy compliance:
 
 ---
 
-## 9. Project Directory Structure
+## 9. Cloud Opt-In & Multi-Provider API Keys
+
+Ethical Eye is **local-only by default**. No DOM data, text, or screenshots leave `127.0.0.1` unless you explicitly opt in to a cloud provider and supply an API key.
+
+### Provider badge
+The popup header shows an unambiguous badge:
+- **`LOCAL ONLY`** (green) — no cloud key configured; everything runs on-device.
+- **`CLOUD OPT-IN`** (amber) — at least one cloud provider key is configured.
+
+### Supported providers
+`Local-Only` (default), `Gemini Flash`, `Groq`, `NVIDIA NIM`, `OpenRouter`. Keys are stored in your local `.env` and never transmitted by Ethical Eye itself; only the provider's own API sees traffic when cloud opt-in is enabled.
+
+### Endpoints
+- `GET /api/v1/config/providers` — lists all providers and their configured status.
+- `POST /api/v1/config/providers` — saves (or clears) an API key for a provider.
+- `POST /api/v1/config/test_provider` — probes provider reachability through metadata endpoints only; no page content, DOM, or screenshot is ever sent.
+
+### Scan routing
+`ScanRequest.cloud_opt_in` must be `true` for any outbound cloud vision call (default `false`). Deep Scan defaults to local engines (OpenCV / optional YOLO11n / optional local VLM).
+
+---
+
+## 10. Project Directory Structure
 
 ```text
 Minor Project/
@@ -299,7 +343,7 @@ Minor Project/
 │   ├── chart.umd.js          # Offline charting library
 │   └── icons/                # Extension icon assets
 ├── ml/                       # Machine Learning & Multimodal Pipelines
-│   ├── qwen_multimodal.py    # Genuine Qwen3.5-0.8B Vision-Language Engine
+│   ├── qwen_multimodal.py    # Genuine Qwen3-VL-0.8B Vision-Language Engine
 │   ├── evaluate.py    # Independent leak-free evaluation engine
 │   ├── benchmark.py   # Latency & memory benchmarking suite
 │   └── prepare_datasets.py   # Dataset ingestion & normalization
@@ -327,7 +371,15 @@ Minor Project/
 
 ## 10. Metrics and Evaluation
 
-Metrics and evaluation data for Ethical Eye are stored in the `documentation/` directory. For the complete verified metric data table, see `documentation/verified_metrics_summary.md`. Additional reports and benchmarks are available in the `release/` package.
+Metrics and evaluation data for Ethical Eye are stored in the `documentation/` directory. Key reports:
+
+| Report | Path | Summary |
+|--------|------|---------|
+| **3-Tier Evaluation Report** | `documentation/v3/tier_eval/THREE_TIER_EVALUATION_REPORT.md` | 93-site evaluation (80 LIVE / 12 HTML_FIXTURE): Exact Tier Accuracy 46.2%, ±1 Tolerance 80.6%, Binary Accuracy 68.8%, F1 76.4% |
+| **LIVE 20-Site Sweep** | `documentation/v3/live_20/LIVE_20_SWEEP_RESULTS.md` | 20 live websites, all HTTP 200, 0 blocked |
+| **Verified Model Metrics** | `documentation/verified_metrics_summary.md` | Model architecture precision/recall/F1 on held-out splits |
+
+Additional reports and benchmarks are available in the `release/` package.
 
 ---
 

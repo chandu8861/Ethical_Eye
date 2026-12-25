@@ -28,8 +28,15 @@ from backend.schemas.schemas import (
     FeedbackRequest,
     HealthResponse,
     NvidiaConfigResponse,
-    NvidiaKeyUpdateRequest
+    NvidiaKeyUpdateRequest,
+    ProviderInfo,
+    ProvidersConfigResponse,
+    ProviderKeyRequest,
+    ProviderKeyResponse,
+    ProviderTestRequest,
+    ProviderTestResponse,
 )
+from backend.version import __version__
 from backend.database.database import (
     init_db,
     save_scan,
@@ -38,6 +45,7 @@ from backend.database.database import (
     update_feedback,
     get_stats
 )
+from backend.detection.api_key_manager import api_key_manager
 from ml.inference import inference_engine
 from ml.nvidia_vision import nvidia_vision_engine, AVAILABLE_MODELS
 
@@ -74,7 +82,7 @@ app.add_middleware(
 async def root():
     return {
         "service": "Ethical Eye Detection Backend",
-        "version": "1.0.0",
+        "version": __version__,
         "status": "online",
         "privacy": "100% Local Inference (No Cloud Data Transmission)"
     }
@@ -86,7 +94,7 @@ async def health_check():
     return HealthResponse(
         status="healthy",
         models_ready=(text_ready or ui_ready),
-        version="2.0.0",
+        version=__version__,
         active_models={
             "optimized_text_classifier": text_ready,
             "optimized_ui_element_classifier": ui_ready,
@@ -141,13 +149,15 @@ async def scan_page(req: ScanRequest):
         # If screenshot is provided, run 2-stage multimodal analysis; otherwise fast scan
         if req.screenshot:
             result = inference_engine.analyze_multimodal_page(
-                page_payload, screenshot=req.screenshot, mode=mode, vision_model=req.vision_model
+                page_payload, screenshot=req.screenshot, mode=mode, vision_model=req.vision_model,
+                cloud_opt_in=getattr(req, "cloud_opt_in", False)
             )
             if result.get("multimodal_report"):
                 qwen_latency = result["multimodal_report"].get("inference_time_ms")
         else:
             result = inference_engine.analyze_page(
-                page_payload, mode=mode, vision_model=req.vision_model
+                page_payload, mode=mode, vision_model=req.vision_model,
+                cloud_opt_in=getattr(req, "cloud_opt_in", False)
             )
             
         elapsed_ms = round((time.perf_counter() - t0) * 1000, 2)
@@ -183,6 +193,7 @@ async def scan_page(req: ScanRequest):
                 stage=f.get("stage", "stage_1_text"),
                 model_provenance=f.get("model_provenance"),
                 explanation_details=ExplanationDetails(**f["explanation_details"]) if f.get("explanation_details") else None,
+                rule_id=f.get("rule_id"),
                 needs_review=f.get("needs_review", False),
                 status=f.get("status", "detected"),
                 feedback_status="unreviewed"
@@ -204,6 +215,7 @@ async def scan_page(req: ScanRequest):
             model_version=result["model_version"],
             multimodal_report=result.get("multimodal_report"),
             executive_summary=exec_summary,
+            summary=result.get("summary"),
             page_scan_duration_ms=elapsed_ms,
             qwen_latency_ms=qwen_latency
         )
@@ -234,7 +246,8 @@ async def scan_multimodal(req: ScanRequest):
         }
         mode = req.mode or "balanced"
         result = inference_engine.analyze_multimodal_page(
-            page_payload, screenshot=req.screenshot, mode=mode, vision_model=req.vision_model
+            page_payload, screenshot=req.screenshot, mode=mode, vision_model=req.vision_model,
+            cloud_opt_in=getattr(req, "cloud_opt_in", False)
         )
         
         elapsed_ms = round((time.perf_counter() - t0) * 1000, 2)
@@ -275,6 +288,7 @@ async def scan_multimodal(req: ScanRequest):
                 stage=f.get("stage", "stage_1_text"),
                 model_provenance=f.get("model_provenance"),
                 explanation_details=ExplanationDetails(**f["explanation_details"]) if f.get("explanation_details") else None,
+                rule_id=f.get("rule_id"),
                 needs_review=f.get("needs_review", False),
                 status=f.get("status", "detected"),
                 feedback_status="unreviewed"
@@ -296,6 +310,7 @@ async def scan_multimodal(req: ScanRequest):
             model_version=result["model_version"],
             multimodal_report=result.get("multimodal_report"),
             executive_summary=exec_summary,
+            summary=result.get("summary"),
             page_scan_duration_ms=elapsed_ms,
             qwen_latency_ms=qwen_latency
         )
@@ -379,6 +394,49 @@ async def set_nvidia_key(req: NvidiaKeyUpdateRequest):
         "nvidia_configured": nvidia_vision_engine.is_configured("nvidia_llama_11b"),
         "openrouter_configured": nvidia_vision_engine.is_configured("openrouter_gemma_26b")
     }
+
+@app.get("/api/v1/config/providers", response_model=ProvidersConfigResponse, tags=["Configuration"])
+async def list_providers():
+    """List all supported inference providers and their configured status."""
+    providers = api_key_manager.providers()
+    cloud_configured = any(
+        p["configured"] and p["id"] != "local" for p in providers
+    )
+    return ProvidersConfigResponse(
+        providers=[ProviderInfo(**p) for p in providers],
+        default_provider="local",
+        local_only_mode=not cloud_configured,
+    )
+
+@app.post("/api/v1/config/providers", response_model=ProviderKeyResponse, tags=["Configuration"])
+async def set_provider_key(req: ProviderKeyRequest):
+    """Save or clear an API key for a supported provider."""
+    try:
+        result = api_key_manager.set_key(req.provider, req.api_key, persist_to_disk=True)
+        return ProviderKeyResponse(
+            provider=result["provider"],
+            status=result["status"],
+            configured=result["configured"],
+            message=result["message"],
+        )
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+
+@app.post("/api/v1/config/test_provider", response_model=ProviderTestResponse, tags=["Configuration"])
+async def test_provider(req: ProviderTestRequest):
+    """Probe provider connectivity without sending page content.
+
+    Reaches provider metadata endpoints only to confirm a key is reachable.
+    No page data, DOM, or screenshots are transmitted.
+    """
+    result = api_key_manager.test_provider(req.provider, req.api_key)
+    return ProviderTestResponse(
+        provider=result["provider"],
+        configured=result["configured"],
+        reachable=result["reachable"],
+        latency_ms=result["latency_ms"],
+        message=result["message"],
+    )
 
 if __name__ == "__main__":
     import uvicorn

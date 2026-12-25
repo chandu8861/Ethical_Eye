@@ -1,48 +1,35 @@
-# Python
-__pycache__/
-*.py[cod]
-*$py.class
-.venv/
-venv/
-env/
-.pytest_cache/
-.coverage
-htmlcov/
-
-# Node
-node_modules/
-
-# Databases
-backend/*.db
-backend/database/*.db
-
-# Hugging Face and PyTorch Cache
-datasets/cache/
-.cache/
-
-# Large dataset archives (>100MB, GitHub limit) - redownload via ml/download_datasets.py
-datasets/ContextRico-DP.zip
-datasets/ContextRico-DP/
-
 # Environment variables
 .env
+.env.local
+
+# Browser profiles (Playwright persistent contexts)
+.tmp_ee_profile*
+.tmp_ee_gt_profile*
+
+# ML model weights (downloaded at deploy time, not committed)
+models/
+
+# Log files
+*.log
+sweep_run*.log
+
+# Python caches and test cache
+.pytest_cache/
+__pycache__/
+*.pyc
+*.pyo
+.kilo/
+
+# Virtual environments and Node dependencies
+.venv/
+node_modules/
+
+# Local SQLite database (runtime data, not committed)
+backend/ethical_eye.db
+backend/ethical_eye.db-wal
+backend/ethical_eye.db-shm
+*.sqlite3
 
 # OS
 .DS_Store
 Thumbs.db
-
-# Build artifacts and distribution
-release/extension/chrome/
-release/extension/edge/
-
-# Scratch/Temp files
-scratch/
-
-# Machine Learning Models (4GB+ - gitignored for release)
-models/
-
-# Phase reports - deleted for clean new project release
-# (all historical phase reports removed - see documentation/ for current reports)
-
-# Visual Studio Code
-.vscode/

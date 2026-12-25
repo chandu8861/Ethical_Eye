@@ -1,0 +1,11 @@
+{
+  "run1_cache_hit": true,
+  "run1_token_count": 185,
+  "run1_latency_ms": 369.35,
+  "run1_gate0_skip": false,
+  "run2_cache_hit": true,
+  "run2_token_count": 185,
+  "run2_latency_ms": 137.11,
+  "run2_gate0_skip": false,
+  "cache_hit_achieved": true
+}

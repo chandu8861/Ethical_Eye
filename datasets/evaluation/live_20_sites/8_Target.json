@@ -1,0 +1,861 @@
+{
+  "index": "8",
+  "class": "Deals / Downloads",
+  "site": "Target",
+  "url": "https://www.target.com",
+  "status": "LIVE",
+  "http_status": 200,
+  "host_count": 1,
+  "shadow_count": 0,
+  "elements": 109,
+  "findings": 4,
+  "risk_score": 66.9,
+  "rules_findings": 3,
+  "text_findings": 5,
+  "ui_findings": 0,
+  "opencv_findings": 0,
+  "yolo_detections": "FALLBACK_NO_WEIGHTS",
+  "opencv_signals": null,
+  "top_findings": [
+    {
+      "finding_id": "text_196c793534",
+      "pattern_category": "sneaking_and_hidden_costs",
+      "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
+      "title": "Deceptive Copy (Sneaking And Hidden Costs)",
+      "description": "NLP textual analysis identified manipulative framing associated with sneaking and hidden costs.",
+      "severity": "high",
+      "confidence": 0.992,
+      "evidence_text": "Up to\n50\ue017\nUp to 50% off",
+      "element_selector": "h3.styles_ndsHeading__V2MIZ",
+      "contributing_modalities": [
+        "text_nlp"
+      ],
+      "status": "detected"
+    },
+    {
+      "finding_id": "ui_ad_f5f96adebb",
+      "pattern_category": "disguised_advertisements",
+      "pattern_subtype": "native_sponsored_widget",
+      "title": "Disguised Native Ad / Sponsored Unit",
+      "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+      "severity": "medium",
+      "confidence": 0.89,
+      "evidence_text": "container=google_ads",
+      "element_selector": "div#google_ads_iframe_/7079046/tgt/homepage_1__container__",
+      "contributing_modalities": [
+        "unknown"
+      ],
+      "status": "detected"
+    },
+    {
+      "finding_id": "ui_ad_25824ef4fb",
+      "pattern_category": "disguised_advertisements",
+      "pattern_subtype": "commercial_ad_slot",
+      "title": "Advertisement / Sponsored Content Unit",
+      "description": "Commercial display advertisement or sponsored placement identified on the page.",
+      "severity": "low",
+      "confidence": 0.82,
+      "evidence_text": "advertisement",
+      "element_selector": "iframe#google_ads_iframe_/7079046/tgt/homepage_1",
+      "contributing_modalities": [
+        "unknown"
+      ],
+      "status": "detected"
+    },
+    {
+      "finding_id": "ui_rule_823868335e",
+      "pattern_category": "social_proof",
+      "pattern_subtype": "real_social_proof_phrasing",
+      "title": "Real-World Social Proof Phrasing",
+      "description": "Common social proof phrases such as bought in past month, people viewing, best seller, trending.",
+      "severity": "low",
+      "confidence": 0.78,
+      "evidence_text": "Trending",
+      "element_selector": "button#tab-TrendingDeals.styles_tabsButton__kHBwR",
+      "contributing_modalities": [
+        "dom_rules"
+      ],
+      "status": "detected"
+    }
+  ],
+  "timings_ms": {
+    "page_load_ms": 8445.46,
+    "dom_extract_ms": 91.97,
+    "screenshot_capture_ms": 157.45,
+    "backend_rules_ms": 25.12,
+    "backend_text_ms": 147.84,
+    "backend_ui_ms": 253.28,
+    "backend_opencv_ms": 0.22,
+    "backend_yolo_ms": null,
+    "backend_total_ms": 462.05
+  },
+  "stage_latencies": {
+    "stage1_ms": 147.84,
+    "stage2_ms": 280.75,
+    "stage3_ms": 0.22
+  },
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 435 ()",
+    "Failed to load resource: the server responded with a status of 435 ()",
+    "Failed to load resource: the server responded with a status of 435 ()",
+    "Failed to load resource: the server responded with a status of 435 ()",
+    "Failed to load resource: the server responded with a status of 435 ()",
+    "Failed to load resource: the server responded with a status of 435 ()",
+    "Failed to load resource: the server responded with a status of 435 ()",
+    "Failed to load resource: the server responded with a status of 435 ()",
+    "Permissions policy violation: unload is not allowed in this document."
+  ],
+  "screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\live_20_sites\\screenshots\\8_Target.jpg",
+  "duration_ms": 9213.61,
+  "findings_list": [
+    {
+      "finding_id": "text_196c793534",
+      "pattern_category": "sneaking_and_hidden_costs",
+      "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
+      "title": "Deceptive Copy (Sneaking And Hidden Costs)",
+      "description": "NLP textual analysis identified manipulative framing associated with sneaking and hidden costs.",
+      "evidence": [
+        {
+          "type": "text_snippet",
+          "value": "Up to\n50\ue017\nUp to 50% off",
+          "source": "NLP Text Model"
+        },
+        {
+          "type": "text_snippet",
+          "value": "Up to\n50\ue017\nUp to 50% off\n\nheadphones* + more top tech deals.",
+          "source": "NLP Text Model"
+        },
+        {
+          "type": "text_snippet",
+          "value": "Up to\n40\ue017\nUp to 40% off\n\nkitchen appliances*",
+          "source": "NLP Text Model"
+        },
+        {
+          "type": "text_snippet",
+          "value": "Up to\n40\ue017\nUp to 40% off\n\nselect LEGO toys*\n\n\nOnline only.",
+          "source": "NLP Text Model"
+        },
+        {
+          "type": "text_snippet",
+          "value": "Sponsored",
+          "source": "NLP Text Model"
+        },
+        {
+          "type": "network_identifier",
+          "value": "display_ad",
+          "source": "DOM_Attribute"
+        }
+      ],
+      "element_selector": "h3.styles_ndsHeading__V2MIZ",
+      "confidence": 0.992,
+      "severity": "high",
+      "detector": "Text NLP (TF-IDF Ensemble)",
+      "suggested_action": "Carefully review terms and claims before agreeing.",
+      "stage": "stage_1_text",
+      "model_provenance": "Text NLP (TF-IDF Ensemble)",
+      "explanation_details": {
+        "what_was_detected": "Up to\n50\ue017\nUp to 50% off",
+        "what_detected": "Up to\n50\ue017\nUp to 50% off",
+        "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
+        "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+        "evidence_summary": "Confidence 99% \u2022 sneaking_and_hidden_costs",
+        "consumer_action": "Carefully review terms and claims before agreeing.",
+        "consumer_advisory": "Carefully review terms and claims before agreeing."
+      },
+      "needs_review": false,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    },
+    {
+      "finding_id": "ui_ad_f5f96adebb",
+      "pattern_category": "disguised_advertisements",
+      "pattern_subtype": "native_sponsored_widget",
+      "title": "Disguised Native Ad / Sponsored Unit",
+      "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+      "evidence": [
+        {
+          "type": "ad_network_signature",
+          "value": "container=google_ads",
+          "source": "Ad_Detector_Engine"
+        },
+        {
+          "type": "network_identifier",
+          "value": "google_ads",
+          "source": "DOM_Attribute"
+        }
+      ],
+      "element_selector": "div#google_ads_iframe_/7079046/tgt/homepage_1__container__",
+      "confidence": 0.89,
+      "severity": "medium",
+      "detector": "Dedicated Ad & Sponsored Content Engine",
+      "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+      "stage": "stage_2_ui",
+      "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+      "explanation_details": {
+        "what_was_detected": "Selector: div#google_ads_iframe_/7079046/tgt/homepage_1__container__",
+        "what_detected": "Selector: div#google_ads_iframe_/7079046/tgt/homepage_1__container__",
+        "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+        "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+        "evidence_summary": "ad_network_signature: container=google_ads",
+        "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+        "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+      },
+      "needs_review": false,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    },
+    {
+      "finding_id": "ui_ad_25824ef4fb",
+      "pattern_category": "disguised_advertisements",
+      "pattern_subtype": "commercial_ad_slot",
+      "title": "Advertisement / Sponsored Content Unit",
+      "description": "Commercial display advertisement or sponsored placement identified on the page.",
+      "evidence": [
+        {
+          "type": "ad_network_signature",
+          "value": "advertisement",
+          "source": "Ad_Detector_Engine"
+        },
+        {
+          "type": "network_identifier",
+          "value": "google_ads",
+          "source": "DOM_Attribute"
+        }
+      ],
+      "element_selector": "iframe#google_ads_iframe_/7079046/tgt/homepage_1",
+      "confidence": 0.82,
+      "severity": "low",
+      "detector": "Dedicated Ad & Sponsored Content Engine",
+      "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+      "stage": "stage_2_ui",
+      "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+      "explanation_details": {
+        "what_was_detected": "Selector: iframe#google_ads_iframe_/7079046/tgt/homepage_1",
+        "what_detected": "Selector: iframe#google_ads_iframe_/7079046/tgt/homepage_1",
+        "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+        "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+        "evidence_summary": "ad_network_signature: advertisement",
+        "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+        "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+      },
+      "needs_review": false,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    },
+    {
+      "finding_id": "ui_rule_823868335e",
+      "pattern_category": "social_proof",
+      "pattern_subtype": "real_social_proof_phrasing",
+      "title": "Real-World Social Proof Phrasing",
+      "description": "Common social proof phrases such as bought in past month, people viewing, best seller, trending.",
+      "evidence": [
+        {
+          "type": "text",
+          "value": "Trending",
+          "source": "DOM_text"
+        }
+      ],
+      "element_selector": "button#tab-TrendingDeals.styles_tabsButton__kHBwR",
+      "confidence": 0.78,
+      "severity": "low",
+      "detector": "DOM Structural & Pricing Rule Engine",
+      "suggested_action": "Treat popularity claims as marketing, not evidence.",
+      "stage": "stage_2_ui",
+      "model_provenance": "DOM Structural & Pricing Rule Engine",
+      "explanation_details": {
+        "what_was_detected": "Selector: button#tab-TrendingDeals.styles_tabsButton__kHBwR",
+        "what_detected": "Selector: button#tab-TrendingDeals.styles_tabsButton__kHBwR",
+        "why_flagged": "High-pressure activity indicators and bandwagon cues push users to conform to synthetic peer popularity.",
+        "category_definition": "Manufactures peer pressure through recent activity counters, high-demand claims, or popularity badges.",
+        "evidence_summary": "text: Trending",
+        "consumer_action": "Treat popularity claims as marketing, not evidence.",
+        "consumer_advisory": "Treat popularity claims as marketing, not evidence."
+      },
+      "needs_review": false,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    }
+  ],
+  "stages": {
+    "stage_1_text": {
+      "stage_name": "stage_1_text",
+      "stage_title": "Stage 1: Textual NLP Analysis",
+      "status": "completed",
+      "model_name": "Word+Char TF-IDF Ensemble",
+      "findings_count": 5,
+      "findings": [
+        {
+          "finding_id": "text_196c793534",
+          "pattern_category": "sneaking_and_hidden_costs",
+          "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
+          "title": "Deceptive Copy (Sneaking And Hidden Costs)",
+          "description": "NLP textual analysis identified manipulative framing associated with sneaking and hidden costs.",
+          "evidence": [
+            {
+              "type": "text_snippet",
+              "value": "Up to\n50\ue017\nUp to 50% off",
+              "source": "NLP Text Model"
+            },
+            {
+              "type": "text_snippet",
+              "value": "Up to\n50\ue017\nUp to 50% off\n\nheadphones* + more top tech deals.",
+              "source": "NLP Text Model"
+            },
+            {
+              "type": "text_snippet",
+              "value": "Up to\n40\ue017\nUp to 40% off\n\nkitchen appliances*",
+              "source": "NLP Text Model"
+            },
+            {
+              "type": "text_snippet",
+              "value": "Up to\n40\ue017\nUp to 40% off\n\nselect LEGO toys*\n\n\nOnline only.",
+              "source": "NLP Text Model"
+            },
+            {
+              "type": "text_snippet",
+              "value": "Sponsored",
+              "source": "NLP Text Model"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "h3.styles_ndsHeading__V2MIZ",
+          "confidence": 0.992,
+          "severity": "high",
+          "detector": "Text NLP (TF-IDF Ensemble)",
+          "suggested_action": "Carefully review terms and claims before agreeing.",
+          "stage": "stage_1_text",
+          "model_provenance": "Text NLP (TF-IDF Ensemble)",
+          "explanation_details": {
+            "what_was_detected": "Up to\n50\ue017\nUp to 50% off",
+            "what_detected": "Up to\n50\ue017\nUp to 50% off",
+            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
+            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+            "evidence_summary": "Confidence 99% \u2022 sneaking_and_hidden_costs",
+            "consumer_action": "Carefully review terms and claims before agreeing.",
+            "consumer_advisory": "Carefully review terms and claims before agreeing."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "text_91330171a7",
+          "pattern_category": "sneaking_and_hidden_costs",
+          "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
+          "title": "Deceptive Copy (Sneaking And Hidden Costs)",
+          "description": "NLP textual analysis identified manipulative framing associated with sneaking and hidden costs.",
+          "evidence": [
+            {
+              "type": "text_snippet",
+              "value": "Up to\n50\ue017\nUp to 50% off\n\nheadphones* + more top tech deals.",
+              "source": "NLP Text Model"
+            },
+            {
+              "type": "text_snippet",
+              "value": "Up to\n40\ue017\nUp to 40% off\n\nkitchen appliances*",
+              "source": "NLP Text Model"
+            },
+            {
+              "type": "text_snippet",
+              "value": "Up to\n40\ue017\nUp to 40% off\n\nselect LEGO toys*\n\n\nOnline only.",
+              "source": "NLP Text Model"
+            }
+          ],
+          "element_selector": "a.styles_ndsLink__WPjeX",
+          "confidence": 0.99,
+          "severity": "high",
+          "detector": "Text NLP (TF-IDF Ensemble) + Text NLP (TF-IDF Ensemble) + Text NLP (TF-IDF Ensemble)",
+          "suggested_action": "Carefully review terms and claims before agreeing.",
+          "stage": "stage_1_text",
+          "model_provenance": "Text NLP (TF-IDF Ensemble)",
+          "explanation_details": {
+            "what_was_detected": "Up to\n50\ue017\nUp to 50% off\n\nheadphones* + more top tech deals.",
+            "what_detected": "Up to\n50\ue017\nUp to 50% off\n\nheadphones* + more top tech deals.",
+            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
+            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+            "evidence_summary": "Confidence 99% \u2022 sneaking_and_hidden_costs",
+            "consumer_action": "Carefully review terms and claims before agreeing.",
+            "consumer_advisory": "Carefully review terms and claims before agreeing."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "text_47f388228b",
+          "pattern_category": "sneaking_and_hidden_costs",
+          "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
+          "title": "Deceptive Copy (Sneaking And Hidden Costs)",
+          "description": "NLP textual analysis identified manipulative framing associated with sneaking and hidden costs.",
+          "evidence": [
+            {
+              "type": "text_snippet",
+              "value": "Up to\n40\ue017\nUp to 40% off\n\nkitchen appliances*",
+              "source": "NLP Text Model"
+            }
+          ],
+          "element_selector": "a.styles_ndsLink__WPjeX",
+          "confidence": 0.931,
+          "severity": "high",
+          "detector": "Text NLP (TF-IDF Ensemble)",
+          "suggested_action": "Carefully review terms and claims before agreeing.",
+          "stage": "stage_1_text",
+          "model_provenance": "Text NLP (TF-IDF Ensemble)",
+          "explanation_details": {
+            "what_was_detected": "Up to\n40\ue017\nUp to 40% off\n\nkitchen appliances*",
+            "what_detected": "Up to\n40\ue017\nUp to 40% off\n\nkitchen appliances*",
+            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
+            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+            "evidence_summary": "Confidence 93% \u2022 sneaking_and_hidden_costs",
+            "consumer_action": "Carefully review terms and claims before agreeing.",
+            "consumer_advisory": "Carefully review terms and claims before agreeing."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "text_3d7631bc7a",
+          "pattern_category": "sneaking_and_hidden_costs",
+          "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
+          "title": "Deceptive Copy (Sneaking And Hidden Costs)",
+          "description": "NLP textual analysis identified manipulative framing associated with sneaking and hidden costs.",
+          "evidence": [
+            {
+              "type": "text_snippet",
+              "value": "Up to\n40\ue017\nUp to 40% off\n\nselect LEGO toys*\n\n\nOnline only.",
+              "source": "NLP Text Model"
+            }
+          ],
+          "element_selector": "a.styles_ndsLink__WPjeX",
+          "confidence": 0.927,
+          "severity": "high",
+          "detector": "Text NLP (TF-IDF Ensemble)",
+          "suggested_action": "Carefully review terms and claims before agreeing.",
+          "stage": "stage_1_text",
+          "model_provenance": "Text NLP (TF-IDF Ensemble)",
+          "explanation_details": {
+            "what_was_detected": "Up to\n40\ue017\nUp to 40% off\n\nselect LEGO toys*\n\n\nOnline only.",
+            "what_detected": "Up to\n40\ue017\nUp to 40% off\n\nselect LEGO toys*\n\n\nOnline only.",
+            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
+            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+            "evidence_summary": "Confidence 93% \u2022 sneaking_and_hidden_costs",
+            "consumer_action": "Carefully review terms and claims before agreeing.",
+            "consumer_advisory": "Carefully review terms and claims before agreeing."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "text_8ad28a3d35",
+          "pattern_category": "sneaking_and_hidden_costs",
+          "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
+          "title": "Deceptive Copy (Sneaking And Hidden Costs)",
+          "description": "NLP textual analysis identified manipulative framing associated with sneaking and hidden costs.",
+          "evidence": [
+            {
+              "type": "text_snippet",
+              "value": "Sponsored",
+              "source": "NLP Text Model"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "p.styles_sponsoredLabel__BqgKb",
+          "confidence": 0.99,
+          "severity": "high",
+          "detector": "Text NLP (TF-IDF Ensemble) + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Carefully review terms and claims before agreeing.",
+          "stage": "stage_1_text",
+          "model_provenance": "Text NLP (TF-IDF Ensemble)",
+          "explanation_details": {
+            "what_was_detected": "Sponsored",
+            "what_detected": "Sponsored",
+            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
+            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+            "evidence_summary": "Confidence 96% \u2022 sneaking_and_hidden_costs",
+            "consumer_action": "Carefully review terms and claims before agreeing.",
+            "consumer_advisory": "Carefully review terms and claims before agreeing."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        }
+      ],
+      "latency_ms": 147.84,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
+      "extra_metrics": {
+        "candidate_texts_scanned": 124
+      }
+    },
+    "stage_2_ui": {
+      "stage_name": "stage_2_ui",
+      "stage_title": "Stage 2: UI & Structural Analysis",
+      "status": "completed",
+      "model_name": "Enhanced Cost-Sensitive HistGradientBoosting UI Classifier + Ad Engine",
+      "findings_count": 9,
+      "findings": [
+        {
+          "finding_id": "ui_ad_f5f96adebb",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "native_sponsored_widget",
+          "title": "Disguised Native Ad / Sponsored Unit",
+          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=google_ads",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "google_ads",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div#google_ads_iframe_/7079046/tgt/homepage_1__container__",
+          "confidence": 0.89,
+          "severity": "medium",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div#google_ads_iframe_/7079046/tgt/homepage_1__container__",
+            "what_detected": "Selector: div#google_ads_iframe_/7079046/tgt/homepage_1__container__",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=google_ads",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_25824ef4fb",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "advertisement",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "google_ads",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "iframe#google_ads_iframe_/7079046/tgt/homepage_1",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: iframe#google_ads_iframe_/7079046/tgt/homepage_1",
+            "what_detected": "Selector: iframe#google_ads_iframe_/7079046/tgt/homepage_1",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: advertisement",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_6733ec3ca9",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "Sponsored",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "p.styles_sponsoredLabel__BqgKb",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: p.styles_sponsoredLabel__BqgKb",
+            "what_detected": "Selector: p.styles_sponsoredLabel__BqgKb",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: Sponsored",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_76215e24f0",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "native_sponsored_widget",
+          "title": "Disguised Native Ad / Sponsored Unit",
+          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=google_ads",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "google_ads",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div#google_ads_iframe_/7079046/tgt/homepage_2__container__",
+          "confidence": 0.89,
+          "severity": "medium",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div#google_ads_iframe_/7079046/tgt/homepage_2__container__",
+            "what_detected": "Selector: div#google_ads_iframe_/7079046/tgt/homepage_2__container__",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=google_ads",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_7ce1e80a04",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "advertisement",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "google_ads",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "iframe#google_ads_iframe_/7079046/tgt/homepage_2",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: iframe#google_ads_iframe_/7079046/tgt/homepage_2",
+            "what_detected": "Selector: iframe#google_ads_iframe_/7079046/tgt/homepage_2",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: advertisement",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_b54f2f30cc",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "Sponsored",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "p.styles_sponsoredLabel__BqgKb",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: p.styles_sponsoredLabel__BqgKb",
+            "what_detected": "Selector: p.styles_sponsoredLabel__BqgKb",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: Sponsored",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_rule_823868335e",
+          "pattern_category": "social_proof",
+          "pattern_subtype": "real_social_proof_phrasing",
+          "title": "Real-World Social Proof Phrasing",
+          "description": "Common social proof phrases such as bought in past month, people viewing, best seller, trending.",
+          "evidence": [
+            {
+              "type": "text",
+              "value": "Trending",
+              "source": "DOM_text"
+            }
+          ],
+          "element_selector": "button#tab-TrendingDeals.styles_tabsButton__kHBwR",
+          "confidence": 0.78,
+          "severity": "low",
+          "detector": "DOM Structural & Pricing Rule Engine",
+          "suggested_action": "Treat popularity claims as marketing, not evidence.",
+          "stage": "stage_2_ui",
+          "model_provenance": "DOM Structural & Pricing Rule Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: button#tab-TrendingDeals.styles_tabsButton__kHBwR",
+            "what_detected": "Selector: button#tab-TrendingDeals.styles_tabsButton__kHBwR",
+            "why_flagged": "High-pressure activity indicators and bandwagon cues push users to conform to synthetic peer popularity.",
+            "category_definition": "Manufactures peer pressure through recent activity counters, high-demand claims, or popularity badges.",
+            "evidence_summary": "text: Trending",
+            "consumer_action": "Treat popularity claims as marketing, not evidence.",
+            "consumer_advisory": "Treat popularity claims as marketing, not evidence."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_rule_1343342d65",
+          "pattern_category": "social_proof",
+          "pattern_subtype": "real_social_proof_phrasing",
+          "title": "Real-World Social Proof Phrasing",
+          "description": "Common social proof phrases such as bought in past month, people viewing, best seller, trending.",
+          "evidence": [
+            {
+              "type": "text",
+              "value": "Trending",
+              "source": "DOM_text"
+            }
+          ],
+          "element_selector": "button#tab-Trending.styles_tabsButton__kHBwR",
+          "confidence": 0.78,
+          "severity": "low",
+          "detector": "DOM Structural & Pricing Rule Engine",
+          "suggested_action": "Treat popularity claims as marketing, not evidence.",
+          "stage": "stage_2_ui",
+          "model_provenance": "DOM Structural & Pricing Rule Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: button#tab-Trending.styles_tabsButton__kHBwR",
+            "what_detected": "Selector: button#tab-Trending.styles_tabsButton__kHBwR",
+            "why_flagged": "High-pressure activity indicators and bandwagon cues push users to conform to synthetic peer popularity.",
+            "category_definition": "Manufactures peer pressure through recent activity counters, high-demand claims, or popularity badges.",
+            "evidence_summary": "text: Trending",
+            "consumer_action": "Treat popularity claims as marketing, not evidence.",
+            "consumer_advisory": "Treat popularity claims as marketing, not evidence."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_rule_7c33ef35f4",
+          "pattern_category": "social_proof",
+          "pattern_subtype": "real_social_proof_phrasing",
+          "title": "Real-World Social Proof Phrasing",
+          "description": "Common social proof phrases such as bought in past month, people viewing, best seller, trending.",
+          "evidence": [
+            {
+              "type": "text",
+              "value": "Trending",
+              "source": "DOM_text"
+            }
+          ],
+          "element_selector": "button#tab-TrendingforYou.styles_tabsButton__kHBwR",
+          "confidence": 0.78,
+          "severity": "low",
+          "detector": "DOM Structural & Pricing Rule Engine",
+          "suggested_action": "Treat popularity claims as marketing, not evidence.",
+          "stage": "stage_2_ui",
+          "model_provenance": "DOM Structural & Pricing Rule Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: button#tab-TrendingforYou.styles_tabsButton__kHBwR",
+            "what_detected": "Selector: button#tab-TrendingforYou.styles_tabsButton__kHBwR",
+            "why_flagged": "High-pressure activity indicators and bandwagon cues push users to conform to synthetic peer popularity.",
+            "category_definition": "Manufactures peer pressure through recent activity counters, high-demand claims, or popularity badges.",
+            "evidence_summary": "text: Trending",
+            "consumer_action": "Treat popularity claims as marketing, not evidence.",
+            "consumer_advisory": "Treat popularity claims as marketing, not evidence."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        }
+      ],
+      "latency_ms": 280.75,
+      "ad_ms": 2.08,
+      "rules_ms": 25.12,
+      "ui_ms": 253.28,
+      "extra_metrics": {
+        "ads_detected": 6,
+        "ui_elements_scanned": 109
+      }
+    },
+    "stage_3_visual": {
+      "stage_name": "stage_3_visual",
+      "stage_title": "Stage 3: Visual Analysis",
+      "status": "completed",
+      "model_name": "Visual Layout & Contrast Engine",
+      "findings_count": 0,
+      "findings": [],
+      "latency_ms": 0.22,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
+      "extra_metrics": {
+        "screenshot_provided": false
+      }
+    }
+  }
+}

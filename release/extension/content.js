@@ -14,6 +14,29 @@
   let popoverEl = null;
   let modalBackdropEl = null;
 
+  function ensureOverlayHost() {
+    let host = document.getElementById("ethical-eye-overlay-host");
+    if (host && host.shadowRoot) return host;
+    if (!document.body) return null;
+    host = document.createElement("div");
+    host.id = "ethical-eye-overlay-host";
+    host.style.all = "initial";
+    const shadow = host.attachShadow({ mode: "open" });
+    const style = document.createElement("style");
+    style.textContent = ".ee-highlight,.ee-badge{display:inline-block;margin:2px;padding:2px 6px;border-radius:4px;background:#ef4444;color:#fff;font-size:11px;font-weight:700;}";
+    shadow.appendChild(style);
+    document.body.appendChild(host);
+    return host;
+  }
+
+  const MAX_ELEMENTS = 600;
+  const MAX_TEXT_BLOCKS = 300;
+  const SLICE_MS = 12;
+
+  const TEXT_SELECTORS = "p, h1, h2, h3, h4, h5, h6, label, blockquote, li, section, article, div[class*='notice'], div[class*='banner'], div[class*='cookie'], div[class*='terms'], div[class*='policy'], div[class*='pricing'], span[class*='disclaimer']";
+
+  const UI_SELECTORS = "button, a, input, select, textarea, [role='button'], [role='checkbox'], div.countdown, div.timer, [class*='countdown'], [class*='banner'], [class*='modal'], [class*='dialog'], ins.adsbygoogle, [id*='google_ads'], [class*='ad-container'], [class*='advertisement'], [class*='sponsored'], [id*='sponsored'], [data-ad-slot], [class*='native-ad'], [class*='sponsor'], [aria-label*='advertisement'], s, del, strike, [class*='price'], [class*='discount'], [class*='badge'], [class*='tag'], [class*='rating'], [class*='review'], [class*='genius'], [class*='deal'], [class*='card'], [class*='property'], [data-testid*='price'], [data-testid*='property-card'], iframe[src*='doubleclick'], [id*='taboola'], [id*='outbrain'], [class*='criteo']";
+
   function escapeHtml(str) {
     if (!str) return "";
     return String(str)
@@ -24,28 +47,53 @@
       .replace(/'/g, "&#039;");
   }
 
-  // Utility to generate unique selector
-  function getSelector(el) {
+  // Stable CSS selector generator: prefers data-testetid, unique #id, or short structural path;
+  // validates every selector against root.querySelector() before returning.
+  function generateStableSelector(el, root) {
     if (!el || el.nodeType !== 1) return "";
-    if (el.id) return `#${CSS.escape(el.id)}`;
-    let path = [];
-    while (el && el.nodeType === 1) {
-      let selector = el.nodeName.toLowerCase();
-      if (el.className && typeof el.className === "string") {
-        const classes = el.className.trim().split(/\s+/).filter(c => !c.startsWith("ethical-eye"));
-        if (classes.length > 0) selector += `.${CSS.escape(classes[0])}`;
-      }
-      let sibling = el;
-      let nth = 1;
-      while ((sibling = sibling.previousElementSibling)) {
-        if (sibling.nodeName.toLowerCase() === el.nodeName.toLowerCase()) nth++;
-      }
-      if (nth > 1) selector += `:nth-of-type(${nth})`;
-      path.unshift(selector);
-      el = el.parentElement;
-      if (el && (el.tagName === "BODY" || el.tagName === "HTML")) break;
+    root = root || document;
+    // 1. data-testid (preferred)
+    const testid = el.getAttribute("data-testid");
+    if (testid) {
+      const cand = `[data-testid="${CSS.escape(testid)}"]`;
+      try {
+        if (root.querySelector(cand) === el) return cand;
+      } catch (_) {}
     }
-    return path.join(" > ");
+    // 2. unique id
+    if (el.id) {
+      const cand = `#${CSS.escape(el.id)}`;
+      try {
+        if (root.querySelector(cand) === el) return cand;
+      } catch (_) {}
+    }
+    // 3. short structural path
+    const path = [];
+    let cur = el;
+    while (cur && cur.nodeType === 1 && cur !== root && cur.tagName !== "BODY" && cur.tagName !== "HTML") {
+      let seg = cur.nodeName.toLowerCase();
+      const classes = (cur.className || "").trim().split(/\s+/).filter(Boolean).filter(c => !c.startsWith("ethical-eye"));
+      if (classes.length > 0) seg += `.${CSS.escape(classes[0])}`;
+      let nth = 1;
+      let sib = cur;
+      while ((sib = sib.previousElementSibling)) {
+        if (sib.nodeName.toLowerCase() === cur.nodeName.toLowerCase()) nth++;
+      }
+      if (nth > 1) seg += `:nth-of-type(${nth})`;
+      path.unshift(seg);
+      cur = cur.parentElement;
+      if (cur && (cur.tagName === "BODY" || cur.tagName === "HTML")) break;
+    }
+    let selector = path.join(" > ") || el.nodeName.toLowerCase();
+    try {
+      if (root.querySelector(selector) === el) return selector;
+    } catch (_) {}
+    return selector;
+  }
+
+  // Backwards-compatible wrapper used by highlight rendering.
+  function getSelector(el) {
+    return generateStableSelector(el, document);
   }
 
   // Calculate contrast ratio from computed RGB
@@ -70,115 +118,481 @@
     return (brightest + 0.05) / (darkest + 0.05);
   }
 
-  // Phase A: Extract visible textual blocks from across the entire document
-  function extractPageTextBlocks() {
-    const textNodes = document.querySelectorAll(
-      "p, h1, h2, h3, h4, h5, h6, label, blockquote, li, section, article, div[class*='notice'], div[class*='banner'], div[class*='cookie'], div[class*='terms'], div[class*='policy'], div[class*='pricing'], span[class*='disclaimer']"
+  // Redact sensitive values from extracted text (email, phone, OTP, card, password patterns).
+  function scrubText(text) {
+    if (!text) return "";
+    return String(text)
+      .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[EMAIL]")
+      .replace(/\b\d{3}[-.\s]?\d{3}[-.\s]?\d{4}\b/g, "[PHONE]")
+      .replace(/\b\d{6}\b/g, "[OTP]")
+      .replace(/\b\d{4}[-.\s]?\d{4}[-.\s]?\d{4}[-.\s]?\d{4}\b/g, "[CARD]")
+      .replace(/[^\s]{0,20}(?:password|passwd|pwd)[^\s]{0,40}/gi, "[REDACTED]");
+  }
+
+  // Safeguard against private/sensitive inputs.
+  function isPrivateInput(el) {
+    const tag = el.tagName.toUpperCase();
+    if (tag !== "INPUT" && tag !== "TEXTAREA") return false;
+    const inpType = (el.type || "").toLowerCase();
+    const inpName = (el.name || "").toLowerCase();
+    const inpId = (el.id || "").toLowerCase();
+    const inpAuto = (el.autocomplete || "").toLowerCase();
+    return (
+      inpType === "password" || inpType === "hidden" ||
+      inpName.includes("card") || inpId.includes("card") ||
+      inpName.includes("cvv") || inpId.includes("cvv") ||
+      inpName.includes("pass") || inpId.includes("pass") ||
+      inpName.includes("ssn") || inpId.includes("ssn") ||
+      inpName.includes("pin") || inpId.includes("pin") ||
+      inpAuto.includes("current-password") || inpAuto.includes("new-password") ||
+      inpAuto.includes("cc-")
     );
+  }
+
+  // Collect document, open shadow roots, and same-origin iframe documents as scan scopes.
+  // Cross-origin iframes are skipped gracefully via try/catch.
+  function collectScanScopes(root) {
+    const scopes = [];
+    function walk(scopeRoot, context) {
+      scopes.push({ root: scopeRoot, ...context });
+      try {
+        const hosts = scopeRoot.querySelectorAll("*");
+        for (const host of hosts) {
+          if (host.shadowRoot) {
+            walk(host.shadowRoot, { inShadow: true, inIframe: context.inIframe, sourceHost: context.sourceHost || host });
+          }
+        }
+      } catch (_) {}
+      try {
+        const iframes = scopeRoot.querySelectorAll("iframe");
+        for (const iframe of iframes) {
+          try {
+            const doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
+            if (!doc) continue;
+            const href = doc.location.href; // throws for cross-origin
+            const origin = new URL(href).origin;
+            if (origin === location.origin) {
+              walk(doc, { inShadow: false, inIframe: true, sourceHost: context.sourceHost || iframe });
+            }
+          } catch (_) {
+            // Cross-origin or inaccessible iframe — skip gracefully.
+          }
+        }
+      } catch (_) {}
+    }
+    walk(root, { inShadow: false, inIframe: false, sourceHost: null });
+    return scopes;
+  }
+
+  // Modal / overlay signal detection.
+  function getModalSignals(el, style, zIndex, position, ariaModal) {
+    const signals = [];
+    if (position === "fixed" || position === "sticky") signals.push("position");
+    if (zIndex >= 100) signals.push("z_index");
+    if (el.getAttribute("role") === "dialog") signals.push("role_dialog");
+    if (ariaModal === "true") signals.push("aria_modal");
+    return signals;
+  }
+
+  // Backdrop dim percentage estimate for modal-like elements.
+  function computeBackdropDim(el) {
+    let maxAlpha = 0;
+    const nodes = [el];
+    for (let i = 0; i < nodes.length && i < 6; i++) {
+      const node = nodes[i];
+      if (node.nodeType !== 1) continue;
+      try {
+        const st = (node.ownerDocument.defaultView || window).getComputedStyle(node);
+        const bg = st.backgroundColor || "";
+        const m = bg.match(/rgba\([\d,\s]+,\s*([\d.]+)\s*\)/i);
+        if (m) maxAlpha = Math.max(maxAlpha, parseFloat(m[1]));
+        for (const child of node.children) {
+          if (nodes.length < 10) nodes.push(child);
+        }
+      } catch (_) {}
+    }
+    return Math.round(maxAlpha * 100);
+  }
+
+  // Nearest heading / label ancestor text for context.
+  function getParentHeading(el) {
+    let cur = el.parentElement;
+    let steps = 0;
+    while (cur && steps++ < 8) {
+      const tag = cur.tagName;
+      if (tag === "H1" || tag === "H2" || tag === "H3" || tag === "H4" || tag === "H5" || tag === "H6" || tag === "LABEL") {
+        const t = (cur.innerText || cur.textContent || "").trim();
+        if (t) return t.slice(0, 120);
+      }
+      cur = cur.parentElement;
+    }
+    return null;
+  }
+
+  // Nearby price / timer span text within the element's container.
+  function getNearbyContext(el) {
+    let price = null;
+    let timer = null;
+    const container = el.closest("[role='dialog'], [aria-modal='true'], form, [class*='modal'], [class*='dialog'], [class*='card'], [class*='cookie'], [class*='consent']") || el.parentElement;
+    if (!container) return { price: null, timer: null };
+    try {
+      const p = container.querySelector("span[class*='price'], [class*='price'] span, .price");
+      if (p) price = scrubText((p.innerText || p.textContent || "").trim()).slice(0, 60);
+      const t = container.querySelector("span[class*='timer'], [class*='countdown'], [class*='timer'] span");
+      if (t) timer = scrubText((t.innerText || t.textContent || "").trim()).slice(0, 60);
+    } catch (_) {}
+    return { price, timer };
+  }
+
+  // CTA helpers for sibling pairing (primary vs secondary buttons).
+  function isCTAElement(el) {
+    const tag = el.tagName.toUpperCase();
+    if (tag === "BUTTON" || tag === "A") return true;
+    if (tag === "INPUT") {
+      const t = (el.type || "").toLowerCase();
+      return t === "submit" || t === "button";
+    }
+    return el.getAttribute("role") === "button";
+  }
+
+  function findCTAContainer(el) {
+    return el.closest("[role='dialog'], [aria-modal='true'], form, [class*='modal'], [class*='dialog'], [class*='card'], [class*='cookie'], [class*='consent']");
+  }
+
+  function classifyCTARole(el, siblings) {
+    const text = (el.text || "").toLowerCase();
+    const primaryKw = /accept|agree|continue|ok|yes|buy|purchase|pay|subscribe|confirm|save|proceed|submit/i;
+    const secondaryKw = /reject|decline|no thanks|close|cancel|skip|not now|dismiss/i;
+    let score = 0;
+    if (primaryKw.test(text)) score += 3;
+    if (secondaryKw.test(text)) score -= 3;
+    if (el.type === "submit") score += 2;
+    if (el.contrast_ratio >= 4.5) score += 1;
+    const area = el.width * el.height;
+    if (siblings.length > 0) {
+      const areas = siblings.map(s => s.width * s.height).concat([area]);
+      areas.sort((a, b) => a - b);
+      const med = areas[Math.floor(areas.length / 2)];
+      if (area >= med) score += 1;
+      else score -= 1;
+    }
+    if (score >= 2) return "primary";
+    if (score <= -2) return "secondary";
+    return null;
+  }
+
+  // Extract a single visible text block from a scoped root.
+  function extractTextBlockFrom(el, root) {
+    if (el.closest("code, pre, .syntaxhighlighter, .CodeMirror, script, style, noscript")) return null;
+    const text = scrubText((el.innerText || el.textContent || "").trim());
+    if (!text || text.length < 10 || text.length > 500) return null;
+    const rect = el.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return null;
+    const style = (el.ownerDocument.defaultView || window).getComputedStyle(el);
+    if (style.display === "none" || style.visibility === "hidden" || parseFloat(style.opacity) < 0.1) return null;
+    return {
+      selector: generateStableSelector(el, root),
+      text: text.slice(0, 250),
+      tag_name: el.tagName.toLowerCase(),
+      context: el.parentElement ? el.parentElement.tagName.toLowerCase() : "body"
+    };
+  }
+
+  // Extract a single visible interactive/structural element from a scoped root,
+  // including shadow/iframe membership, modal signals, and sibling CTA pairing.
+  function extractElementFrom(el, root, context) {
+    const { inShadow = false, inIframe = false, sourceHost = null } = context;
+    if (el.closest("code, pre, .syntaxhighlighter, .CodeMirror, .monaco-editor, script, style")) return null;
+    const tag = el.tagName.toUpperCase();
+    if (tag === "INPUT" || tag === "TEXTAREA") {
+      if (isPrivateInput(el)) return null;
+    }
+    if (el.hasAttribute("data-private") || el.hasAttribute("data-sensitive")) return null;
+    const rect = el.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return null;
+    const ownerWin = (el.ownerDocument && el.ownerDocument.defaultView) || window;
+    const style = ownerWin.getComputedStyle(el);
+    if (style.display === "none" || style.visibility === "hidden" || parseFloat(style.opacity) < 0.1) return null;
+    const text = scrubText((el.innerText || el.textContent || "").trim());
+    const fgRgb = parseRgb(style.color);
+    const bgRaw = style.backgroundColor === "rgba(0, 0, 0, 0)" ? "rgb(255, 255, 255)" : style.backgroundColor;
+    const bgRgb = parseRgb(bgRaw);
+    const contrast = getContrast(fgRgb, bgRgb);
+    const hasStrikethrough = el.tagName === "S" || el.tagName === "DEL" || el.tagName === "STRIKE" ||
+      Boolean(el.closest("s, del, strike")) ||
+      (style.textDecorationLine || style.textDecoration || "").includes("line-through");
+    const zIndex = parseFloat(style.zIndex) || 0;
+    const position = style.position || "";
+    const ariaModal = el.getAttribute("aria-modal") || null;
+    const titleAttr = el.getAttribute("title") || null;
+    const parentHeading = getParentHeading(el);
+    const { price: nearbyPrice, timer: nearbyTimer } = getNearbyContext(el);
+    const modalSignals = getModalSignals(el, style, zIndex, position, ariaModal);
+    const isModal = modalSignals.length > 0;
+    const backdropDim = isModal ? computeBackdropDim(el) : 0;
+
+    // Sibling CTA pairing within the same dialog / form / card container.
+    let ctaGroupId = null;
+    let ctaRole = null;
+    let siblingCtAs = [];
+    if (isCTAElement(el)) {
+      const container = findCTAContainer(el);
+      ctaGroupId = container ? generateStableSelector(container, document) : null;
+      const sibs = [];
+      try {
+        const scope = container || el.parentElement;
+        const all = scope.querySelectorAll("button, a, [role='button'], input[type='submit'], input[type='button']");
+        for (const c of all) {
+          if (c === el) continue;
+          const crect = c.getBoundingClientRect();
+          const cstyle = (c.ownerDocument && c.ownerDocument.defaultView || window).getComputedStyle(c);
+          const cfrag = parseRgb(cstyle.color);
+          const cbgRaw = cstyle.backgroundColor === "rgba(0, 0, 0, 0)" ? "rgb(255, 255, 255)" : cstyle.backgroundColor;
+          const cbgRgb = parseRgb(cbgRaw);
+          sibs.push({
+            selector: generateStableSelector(c, document),
+            text: scrubText((c.innerText || c.textContent || "").trim()).slice(0, 60),
+            width: Math.round(crect.width),
+            height: Math.round(crect.height),
+            contrast_ratio: parseFloat(getContrast(cfrag, cbgRgb).toFixed(1)),
+            role: c.getAttribute("role") || null
+          });
+        }
+      } catch (_) {}
+      ctaRole = classifyCTARole({ text, type: el.type, contrast_ratio: parseFloat(contrast.toFixed(1)), width: Math.round(rect.width), height: Math.round(rect.height) }, sibs);
+      siblingCtAs = sibs;
+    }
+
+    return {
+      selector: generateStableSelector(el, root),
+      tag_name: el.tagName.toLowerCase(),
+      text: text.slice(0, 200),
+      type: el.type || null,
+      checked: Boolean(el.checked),
+      required: Boolean(el.required),
+      role: el.getAttribute("role") || null,
+      aria_label: el.getAttribute("aria-label") || null,
+      aria_modal: ariaModal,
+      title: titleAttr,
+      class_name: el.className || null,
+      width: Math.round(rect.width),
+      height: Math.round(rect.height),
+      font_size: parseFloat(style.fontSize) || 14,
+      contrast_ratio: parseFloat(contrast.toFixed(1)),
+      opacity: parseFloat(style.opacity) || 1.0,
+      position,
+      z_index: zIndex,
+      background_color: bgRaw,
+      has_strikethrough: hasStrikethrough,
+      in_shadow_root: inShadow,
+      in_iframe: inIframe,
+      source_host: sourceHost ? generateStableSelector(sourceHost, document) : null,
+      is_modal: isModal,
+      modal_signals: modalSignals,
+      backdrop_dim_pct: backdropDim,
+      parent_heading: parentHeading,
+      nearby_price: nearbyPrice,
+      nearby_timer: nearbyTimer,
+      cta_group_id: ctaGroupId,
+      cta_role: ctaRole,
+      sibling_ctas: siblingCtAs
+    };
+  }
+
+  // Phase A: Extract visible textual blocks across document + shadow + same-origin iframe scopes.
+  function extractPageTextBlocks() {
     const blocks = [];
-    const maxTextBlocks = 300;
-
-    for (const el of textNodes) {
+    const maxTextBlocks = MAX_TEXT_BLOCKS;
+    for (const scope of collectScanScopes(document)) {
       if (blocks.length >= maxTextBlocks) break;
-      if (el.closest("code, pre, .syntaxhighlighter, .CodeMirror, script, style, noscript")) continue;
-      
-      const text = (el.innerText || el.textContent || "").trim();
-      if (!text || text.length < 10 || text.length > 500) continue;
-
-      const rect = el.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) continue;
-      const style = window.getComputedStyle(el);
-      if (style.display === "none" || style.visibility === "hidden" || parseFloat(style.opacity) < 0.1) continue;
-
-      blocks.push({
-        selector: getSelector(el),
-        text: text.slice(0, 250),
-        tag_name: el.tagName.toLowerCase(),
-        context: el.parentElement ? el.parentElement.tagName.toLowerCase() : "body"
-      });
+      try {
+        for (const el of scope.root.querySelectorAll(TEXT_SELECTORS)) {
+          if (blocks.length >= maxTextBlocks) break;
+          const b = extractTextBlockFrom(el, scope.root);
+          if (b) blocks.push(b);
+        }
+      } catch (_) {}
     }
     return blocks;
   }
 
-  // Phase B: Extract visible interactive & structural UI elements across full scrollHeight (up to 600 elements)
+  // Phase B: Extract visible interactive & structural UI elements across document + shadow + same-origin iframe scopes.
   function extractVisibleElements() {
-    const candidates = document.querySelectorAll(
-      "button, a, input, select, textarea, [role='button'], [role='checkbox'], div.countdown, div.timer, [class*='countdown'], [class*='banner'], [class*='modal'], [class*='dialog'], ins.adsbygoogle, [id*='google_ads'], [class*='ad-container'], [class*='advertisement'], [class*='sponsored'], [id*='sponsored'], [data-ad-slot], [class*='native-ad'], [class*='sponsor'], [aria-label*='advertisement'], s, del, strike, [class*='price'], [class*='discount'], [class*='badge'], [class*='tag'], [class*='rating'], [class*='review'], [class*='genius'], [class*='deal'], [class*='card'], [class*='property'], [data-testid*='price'], [data-testid*='property-card'], iframe[src*='doubleclick'], [id*='taboola'], [id*='outbrain'], [class*='criteo']"
-    );
+    const candidates = [];
+    for (const scope of collectScanScopes(document)) {
+      try {
+        for (const el of scope.root.querySelectorAll(UI_SELECTORS)) {
+          const e = extractElementFrom(el, scope.root, {
+            inShadow: scope.inShadow,
+            inIframe: scope.inIframe,
+            sourceHost: scope.sourceHost
+          });
+          if (e) {
+            const txt = (e.text || "").toLowerCase();
+            const score = (e.width * e.height) + Math.min(200, txt.length) +
+              (/(sponsored|limited|deal|off|%|only|left|bought|viewing|best seller|trending|accept all|manage preferences|auto-renew|free trial)/.test(txt) ? 5000 : 0);
+            candidates.push({ e, score });
+          }
+        }
+      } catch (_) {}
+    }
+    candidates.sort((a, b) => b.score - a.score);
+    return candidates.slice(0, MAX_ELEMENTS).map(c => c.e);
+  }
 
-    const elements = [];
-    const maxElements = 600; // Expanded to cover full document from header to footer
-
-    for (const el of candidates) {
-      if (elements.length >= maxElements) break;
-
-      if (el.closest("code, pre, .syntaxhighlighter, .CodeMirror, .monaco-editor, script, style")) {
-        continue;
+  // Deliver extraction results: send to backend, fallback to client-side rules, render, persist.
+  function sendAnalysis(elements, textBlocks, mode, callback, extractionMs) {
+    const scrollHeight = Math.max(document.body?.scrollHeight || 0, document.documentElement?.scrollHeight || 0);
+    const payload = {
+      origin: window.location.origin,
+      title: document.title,
+      elements: elements,
+      text_blocks: textBlocks,
+      mode: mode,
+      metadata: {
+        page_height_px: scrollHeight,
+        elements_scanned: elements.length,
+        text_blocks_scanned: textBlocks.length,
+        dom_extraction_ms: extractionMs,
+        is_full_page: true
       }
+    };
 
-      // Safeguard against private/sensitive inputs
-      const tag = el.tagName.toUpperCase();
-      if (tag === "INPUT" || tag === "TEXTAREA") {
-        const inpType = (el.type || "").toLowerCase();
-        const inpName = (el.name || "").toLowerCase();
-        const inpId = (el.id || "").toLowerCase();
-        const inpAuto = (el.autocomplete || "").toLowerCase();
-        if (
-          inpType === "password" || inpType === "hidden" ||
-          inpName.includes("card") || inpId.includes("card") ||
-          inpName.includes("cvv") || inpId.includes("cvv") ||
-          inpName.includes("pass") || inpId.includes("pass") ||
-          inpName.includes("ssn") || inpId.includes("ssn") ||
-          inpName.includes("pin") || inpId.includes("pin") ||
-          inpAuto.includes("current-password") || inpAuto.includes("new-password") ||
-          inpAuto.includes("cc-")
-        ) {
-          continue;
+    chrome.runtime.sendMessage({ type: "ANALYZE_DOM", payload, mode }, (response) => {
+      const lastErr = chrome.runtime.lastError;
+      isScanning = false;
+      if (!lastErr && response && response.success && response.data) {
+        currentFindings = response.data.findings || [];
+        currentStages = response.data.stages || null;
+        renderHighlights(currentFindings, true);
+        persistTabFindings(currentFindings, currentStages);
+        if (callback) {
+          try { callback(response.data); } catch (_) {}
+        }
+      } else {
+        // Fallback to local client-side detection if backend is unreachable
+        console.info("[Ethical Eye] Running in-browser fallback rule detection...");
+        currentFindings = runClientSideRules(elements);
+        currentStages = {
+          stage_1_text: {
+            stage_name: "Textual Analysis",
+            findings: currentFindings.filter(f => f.detector?.includes("text") || f.pattern_category === "confirmshaming" || f.pattern_category === "false_urgency"),
+            findings_count: 0,
+            model_used: "Client Rule Engine",
+            duration_ms: 10
+          },
+          stage_2_ui: {
+            stage_name: "UI & Ad Analysis",
+            findings: currentFindings.filter(f => f.pattern_category === "misdirection" || f.pattern_category?.includes("sneaking") || f.pattern_category === "obstruction"),
+            findings_count: 0,
+            model_used: "Client DOM Heuristics",
+            duration_ms: 10
+          },
+          stage_3_visual: {
+            stage_name: "Visual Analysis",
+            findings: currentFindings.filter(f => f.pattern_category === "price_comparison_prevention"),
+            findings_count: 0,
+            model_used: "Client Visual Filter",
+            duration_ms: 0
+          }
+        };
+        currentStages.stage_1_text.findings_count = currentStages.stage_1_text.findings.length;
+        currentStages.stage_2_ui.findings_count = currentStages.stage_2_ui.findings.length;
+        currentStages.stage_3_visual.findings_count = currentStages.stage_3_visual.findings.length;
+
+        renderHighlights(currentFindings, true);
+        persistTabFindings(currentFindings, currentStages);
+        const fallbackData = {
+          risk_score: Math.min(100, currentFindings.length * 20),
+          findings_count: currentFindings.length,
+          findings: currentFindings,
+          stages: currentStages,
+          explanation: `${currentFindings.length} pattern(s) flagged via local rules.`,
+          page_scan_duration_ms: extractionMs
+        };
+        if (callback) try { callback(fallbackData); } catch (_) {}
+      }
+    });
+  }
+
+  // Execute full-page dual extraction scan (text blocks + UI elements) — synchronous baseline path.
+  function scanPage(mode = "balanced", callback = null) {
+    if (isScanning) {
+      if (callback) callback({ status: "in_progress", findings: currentFindings, stages: currentStages });
+      return;
+    }
+    isScanning = true;
+    const t0 = performance.now();
+    const textBlocks = extractPageTextBlocks();
+    const elements = extractVisibleElements();
+    const extractionMs = Math.round(performance.now() - t0);
+    sendAnalysis(elements, textBlocks, mode, callback, extractionMs);
+  }
+
+  // Incremental scan: process up to MAX_ELEMENTS + MAX_TEXT_BLOCKS in SLICE_MS slices via
+  // requestIdleCallback so heavy SPAs never freeze. Falls back to setTimeout chunking.
+  function scanPageIncremental(mode = "balanced", callback = null) {
+    if (isScanning) {
+      if (callback) callback({ status: "in_progress", findings: currentFindings, stages: currentStages });
+      return;
+    }
+    isScanning = true;
+    const scopes = collectScanScopes(document);
+    const elTasks = [];
+    for (const scope of scopes) {
+      if (elTasks.length >= MAX_ELEMENTS) break;
+      try {
+        for (const el of scope.root.querySelectorAll(UI_SELECTORS)) {
+          elTasks.push({ el, root: scope.root, ctx: { inShadow: scope.inShadow, inIframe: scope.inIframe, sourceHost: scope.sourceHost } });
+          if (elTasks.length >= MAX_ELEMENTS) break;
+        }
+      } catch (_) {}
+    }
+    const textTasks = [];
+    for (const scope of scopes) {
+      if (textTasks.length >= MAX_TEXT_BLOCKS) break;
+      try {
+        for (const el of scope.root.querySelectorAll(TEXT_SELECTORS)) {
+          textTasks.push({ el, root: scope.root });
+          if (textTasks.length >= MAX_TEXT_BLOCKS) break;
+        }
+      } catch (_) {}
+    }
+    const allTasks = elTasks.map(t => ({ type: "el", ...t })).concat(textTasks.map(t => ({ type: "text", ...t })));
+    let taskIndex = 0;
+    const elements = [];
+    const textBlocks = [];
+    const t0 = performance.now();
+
+    function step(deadline) {
+      const end = performance.now() + (deadline && typeof deadline.timeRemaining === "function" ? deadline.timeRemaining() : SLICE_MS);
+      while (taskIndex < allTasks.length && performance.now() < end) {
+        const task = allTasks[taskIndex++];
+        if (task.type === "el") {
+          const e = extractElementFrom(task.el, task.root, task.ctx);
+          if (e) elements.push(e);
+        } else {
+          const b = extractTextBlockFrom(task.el, task.root);
+          if (b) textBlocks.push(b);
         }
       }
-      if (el.hasAttribute("data-private") || el.hasAttribute("data-sensitive")) {
-        continue;
+      if (taskIndex < allTasks.length) {
+        if (typeof requestIdleCallback === "function") {
+          requestIdleCallback(step, { timeout: 500 });
+        } else {
+          setTimeout(step, 0);
+        }
+      } else {
+        const extractionMs = Math.round(performance.now() - t0);
+        sendAnalysis(elements, textBlocks, mode, callback, extractionMs);
       }
-
-      const rect = el.getBoundingClientRect();
-      if (rect.width <= 0 || rect.height <= 0) {
-        continue;
-      }
-
-      const style = window.getComputedStyle(el);
-      if (style.display === "none" || style.visibility === "hidden" || parseFloat(style.opacity) < 0.1) {
-        continue;
-      }
-
-      const text = (el.innerText || el.textContent || "").trim();
-      const fgRgb = parseRgb(style.color);
-      const bgRgb = parseRgb(style.backgroundColor === "rgba(0, 0, 0, 0)" ? "rgb(255, 255, 255)" : style.backgroundColor);
-      const contrast = getContrast(fgRgb, bgRgb);
-
-      const hasStrikethrough = el.tagName === "S" || el.tagName === "DEL" || el.tagName === "STRIKE" ||
-        Boolean(el.closest("s, del, strike")) ||
-        (style.textDecorationLine || style.textDecoration || "").includes("line-through");
-
-      elements.push({
-        selector: getSelector(el),
-        tag_name: el.tagName.toLowerCase(),
-        text: text.slice(0, 200),
-        type: el.type || null,
-        checked: Boolean(el.checked),
-        required: Boolean(el.required),
-        role: el.getAttribute("role") || null,
-        aria_label: el.getAttribute("aria-label") || null,
-        class_name: el.className || null,
-        width: Math.round(rect.width),
-        height: Math.round(rect.height),
-        font_size: parseFloat(style.fontSize) || 14,
-        contrast_ratio: parseFloat(contrast.toFixed(1)),
-        opacity: parseFloat(style.opacity) || 1.0,
-        has_strikethrough: hasStrikethrough
-      });
     }
 
-    return elements;
+    if (typeof requestIdleCallback === "function") {
+      requestIdleCallback(step, { timeout: 500 });
+    } else {
+      setTimeout(step, 0);
+    }
   }
 
   // In-browser fallback rule detector (active when local backend is unreachable)
@@ -526,6 +940,12 @@
     }
     const floating = document.getElementById("ethical-eye-floating-alerts");
     if (floating) floating.remove();
+    const overlayHost = document.getElementById("ethical-eye-overlay-host");
+    if (overlayHost && overlayHost.shadowRoot) {
+      const style = overlayHost.shadowRoot.querySelector("style");
+      overlayHost.shadowRoot.innerHTML = "";
+      if (style) overlayHost.shadowRoot.appendChild(style);
+    }
   }
 
   // Persist findings and stage breakdown in tab session storage
@@ -723,99 +1143,26 @@
 
         el.style.position = el.style.position === "static" || !el.style.position ? "relative" : el.style.position;
         el.appendChild(badge);
+
+        const overlayHost = ensureOverlayHost();
+        if (overlayHost && overlayHost.shadowRoot) {
+          const marker = document.createElement("span");
+          marker.className = "ee-highlight ee-badge";
+          marker.setAttribute("data-ee-highlight", "true");
+          marker.textContent = (finding.title || finding.pattern_category || "Dark Pattern").slice(0, 24);
+          overlayHost.shadowRoot.appendChild(marker);
+        }
       } catch (err) {
         console.warn("[Ethical Eye] Selector match error:", err);
       }
     });
   }
 
-  // Execute full-page dual extraction scan (text blocks + UI elements)
-  function scanPage(mode = "balanced", callback = null) {
-    if (isScanning) {
-      if (callback) callback({ status: "in_progress", findings: currentFindings, stages: currentStages });
-      return;
-    }
-    isScanning = true;
-
-    const t0 = performance.now();
-    const textBlocks = extractPageTextBlocks();
-    const elements = extractVisibleElements();
-    const extractionMs = Math.round(performance.now() - t0);
-    const scrollHeight = Math.max(document.body?.scrollHeight || 0, document.documentElement?.scrollHeight || 0);
-
-    const payload = {
-      origin: window.location.origin,
-      title: document.title,
-      elements: elements,
-      text_blocks: textBlocks,
-      mode: mode,
-      metadata: {
-        page_height_px: scrollHeight,
-        elements_scanned: elements.length,
-        text_blocks_scanned: textBlocks.length,
-        dom_extraction_ms: extractionMs,
-        is_full_page: true
-      }
-    };
-
-    chrome.runtime.sendMessage({ type: "ANALYZE_DOM", payload, mode }, (response) => {
-      const lastErr = chrome.runtime.lastError;
-      isScanning = false;
-      if (!lastErr && response && response.success && response.data) {
-        currentFindings = response.data.findings || [];
-        currentStages = response.data.stages || null;
-        renderHighlights(currentFindings, true);
-        persistTabFindings(currentFindings, currentStages);
-        if (callback) {
-          try { callback(response.data); } catch (_) {}
-        }
-      } else {
-        // Fallback to local client-side detection if backend is unreachable
-        console.info("[Ethical Eye] Running in-browser fallback rule detection...");
-        currentFindings = runClientSideRules(elements);
-        currentStages = {
-          stage_1_text: {
-            stage_name: "Textual Analysis",
-            findings: currentFindings.filter(f => f.detector?.includes("text") || f.pattern_category === "confirmshaming" || f.pattern_category === "false_urgency"),
-            findings_count: 0,
-            model_used: "Client Rule Engine",
-            duration_ms: 10
-          },
-          stage_2_ui: {
-            stage_name: "UI & Ad Analysis",
-            findings: currentFindings.filter(f => f.pattern_category === "misdirection" || f.pattern_category?.includes("sneaking") || f.pattern_category === "obstruction"),
-            findings_count: 0,
-            model_used: "Client DOM Heuristics",
-            duration_ms: 10
-          },
-          stage_3_visual: {
-            stage_name: "Visual Analysis",
-            findings: currentFindings.filter(f => f.pattern_category === "price_comparison_prevention"),
-            findings_count: 0,
-            model_used: "Client Visual Filter",
-            duration_ms: 0
-          }
-        };
-        currentStages.stage_1_text.findings_count = currentStages.stage_1_text.findings.length;
-        currentStages.stage_2_ui.findings_count = currentStages.stage_2_ui.findings.length;
-        currentStages.stage_3_visual.findings_count = currentStages.stage_3_visual.findings.length;
-
-        renderHighlights(currentFindings, true);
-        persistTabFindings(currentFindings, currentStages);
-        const fallbackData = {
-          risk_score: Math.min(100, currentFindings.length * 20),
-          findings_count: currentFindings.length,
-          findings: currentFindings,
-          stages: currentStages,
-          explanation: `${currentFindings.length} pattern(s) flagged via local rules.`,
-          page_scan_duration_ms: extractionMs
-        };
-        if (callback) callback(fallbackData);
-      }
-    });
-  }
-
   let hasScanned = false;
+
+  ensureOverlayHost();
+  window.addEventListener("load", ensureOverlayHost);
+  setTimeout(ensureOverlayHost, 1500);
 
   // Restore any persisted findings on initial load
   restoreTabFindings();
@@ -855,7 +1202,7 @@
     if (msg.type === "TRIGGER_SCAN") {
       hasScanned = true;
       clearHighlights();
-      scanPage(msg.mode || "balanced", (data) => {
+      scanPageIncremental(msg.mode || "balanced", (data) => {
         try {
           sendResponse({ status: "completed", data: data });
         } catch (_) {}
@@ -871,7 +1218,7 @@
         sessionStorage.removeItem("ethical_eye_persisted_stages");
         sessionStorage.removeItem("ethical_eye_persisted_url");
       } catch (_) {}
-      scanPage("balanced", (data) => {
+      scanPageIncremental("balanced", (data) => {
         try {
           sendResponse({ status: "reset_completed", data: data });
         } catch (_) {}
@@ -1013,4 +1360,58 @@
       }
     }
   });
+  // MutationObserver for SPA route changes: re-scan when URL changes
+  let mutationDebounce = null;
+  let lastScanUrl = window.location.href;
+  const spaObserver = new MutationObserver(() => {
+    if (mutationDebounce) clearTimeout(mutationDebounce);
+    mutationDebounce = setTimeout(() => {
+      if (window.location.href !== lastScanUrl) {
+        lastScanUrl = window.location.href;
+        clearHighlights();
+        if (typeof scanPage === "function") {
+          scanPage("balanced", null);
+        }
+      }
+    }, 500);
+  });
+  if (document.body) {
+    spaObserver.observe(document.body, { childList: true, subtree: true });
+  }
+
+  // Header/footer hide/restore helpers
+  let hiddenHeaders = [];
+  let hiddenFooters = [];
+  function hideHeadersFooters() {
+    hiddenHeaders = [];
+    hiddenFooters = [];
+    document.querySelectorAll("header, [role='banner'], nav").forEach(h => {
+      if (h.style.display !== "none") {
+        h.__ee_prev_display = h.style.display;
+        h.style.display = "none";
+        hiddenHeaders.push(h);
+      }
+    });
+    document.querySelectorAll("footer, [role='contentinfo']").forEach(f => {
+      if (f.style.display !== "none") {
+        f.__ee_prev_display = f.style.display;
+        f.style.display = "none";
+        hiddenFooters.push(f);
+      }
+    });
+  }
+  function restoreHeadersFooters() {
+    hiddenHeaders.forEach(h => { h.style.display = h.__ee_prev_display || ""; delete h.__ee_prev_display; });
+    hiddenFooters.forEach(f => { f.style.display = f.__ee_prev_display || ""; delete f.__ee_prev_display; });
+    hiddenHeaders = [];
+    hiddenFooters = [];
+  }
+  window.__ee_hideHeadersFooters = hideHeadersFooters;
+  window.__ee_restoreHeadersFooters = restoreHeadersFooters;
+
+  // Pulse animation CSS
+  const pulseStyle = document.createElement("style");
+  pulseStyle.textContent = ".ethical-eye-targeted-pulse{animation:ee-pulse 1.5s ease-in-out 3;outline:3px solid #38bdf8 !important;outline-offset:2px !important;box-shadow:0 0 20px rgba(56,189,248,0.6) !important;}@keyframes ee-pulse{0%,100%{transform:scale(1);box-shadow:0 0 20px rgba(56,189,248,0.6);}50%{transform:scale(1.02);box-shadow:0 0 40px rgba(56,189,248,0.9);}}";
+  if (document.head) document.head.appendChild(pulseStyle);
+
 })();

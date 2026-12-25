@@ -1,0 +1,256 @@
+{
+  "version": "3.0.0",
+  "description": "Ethical Eye v3 site registry: 24 sites across 6 website classes with deceptive-prone targets and benign controls.",
+  "generated_at": "2026-12-23T16:23:00Z",
+  "total_sites": 24,
+  "classes": [
+    "e_commerce",
+    "travel_booking",
+    "education",
+    "finance_fintech",
+    "utility_saas_downloads",
+    "news_media"
+  ],
+  "sites": [
+    {
+      "site_id": "amazon_in_product_01",
+      "category": "shopping",
+      "class": "e_commerce",
+      "url": "https://www.amazon.in/",
+      "is_benign_control": false,
+      "expected_dark_patterns": ["false_urgency", "false_scarcity", "sneaking_and_hidden_costs"],
+      "dark_pattern_notes": "Deal timers, 'Only X left in stock', sponsored products disguised as organic, pre-selected warranty/add-ons.",
+      "screenshot_relpath": "screenshots/amazon_in_product_01.jpg"
+    },
+    {
+      "site_id": "flipkart_product_01",
+      "category": "shopping",
+      "class": "e_commerce",
+      "url": "https://www.flipkart.com/",
+      "is_benign_control": false,
+      "expected_dark_patterns": ["false_urgency", "false_scarcity", "bait_and_switch"],
+      "dark_pattern_notes": "Countdown deal timers, low-stock badges, 'Free' items that require paid plan.",
+      "screenshot_relpath": "screenshots/flipkart_product_01.jpg"
+    },
+    {
+      "site_id": "myntra_apparel_01",
+      "category": "shopping",
+      "class": "e_commerce",
+      "url": "https://www.myntra.com/",
+      "is_benign_control": false,
+      "expected_dark_patterns": ["false_urgency", "intermediate_currency"],
+      "dark_pattern_notes": "Flash sale countdowns, Insider points/currency obscuring real price.",
+      "screenshot_relpath": "screenshots/myntra_apparel_01.jpg"
+    },
+    {
+      "site_id": "ajio_fashion_01",
+      "category": "shopping",
+      "class": "e_commerce",
+      "url": "https://www.ajio.com/",
+      "is_benign_control": false,
+      "expected_dark_patterns": ["false_urgency", "price_comparison_prevention"],
+      "dark_pattern_notes": "Strikethrough reference pricing, limited-time offer banners.",
+      "screenshot_relpath": "screenshots/ajio_fashion_01.jpg"
+    },
+    {
+      "site_id": "makemytrip_hotel_01",
+      "category": "travel",
+      "class": "travel_booking",
+      "url": "https://www.makemytrip.com/",
+      "is_benign_control": false,
+      "expected_dark_patterns": ["social_proof", "false_urgency", "hidden_fees"],
+      "dark_pattern_notes": "'14 people viewing' popups, deal timers, convenience fees revealed late.",
+      "screenshot_relpath": "screenshots/makemytrip_hotel_01.jpg"
+    },
+    {
+      "site_id": "booking_com_hotel_01",
+      "category": "travel",
+      "class": "travel_booking",
+      "url": "https://www.booking.com/",
+      "is_benign_control": false,
+      "expected_dark_patterns": ["false_scarcity", "social_proof", "false_urgency"],
+      "dark_pattern_notes": "'Only 1 room left', '14 people booked recently', countdown to lock price.",
+      "screenshot_relpath": "screenshots/booking_com_hotel_01.jpg"
+    },
+    {
+      "site_id": "goibibo_flight_01",
+      "category": "travel",
+      "class": "travel_booking",
+      "url": "https://www.goibibo.com/",
+      "is_benign_control": false,
+      "expected_dark_patterns": ["false_urgency", "pre_selected_options"],
+      "dark_pattern_notes": "Expiring offer timers, pre-checked travel insurance add-on.",
+      "screenshot_relpath": "screenshots/goibibo_flight_01.jpg"
+    },
+    {
+      "site_id": "irctc_train_01",
+      "category": "travel",
+      "class": "travel_booking",
+      "url": "https://www.irctc.co.in/",
+      "is_benign_control": false,
+      "expected_dark_patterns": ["hidden_fees", "forced_action"],
+      "dark_pattern_notes": "Convenience/GST revealed at payment, mandatory login to browse fares.",
+      "screenshot_relpath": "screenshots/irctc_train_01.jpg"
+    },
+    {
+      "site_id": "coursera_course_01",
+      "category": "education",
+      "class": "education",
+      "url": "https://www.coursera.org/",
+      "is_benign_control": false,
+      "expected_dark_patterns": ["auto_renewal_fine_print", "forced_action", "nagging"],
+      "dark_pattern_notes": "Auto-renewing trial, forced signup gate, nagging upgrade modals.",
+      "screenshot_relpath": "screenshots/coursera_course_01.jpg"
+    },
+    {
+      "site_id": "udemy_course_01",
+      "category": "education",
+      "class": "education",
+      "url": "https://www.udemy.com/",
+      "is_benign_control": false,
+      "expected_dark_patterns": ["false_urgency", "price_comparison_prevention"],
+      "dark_pattern_notes": "Countdown sale timers, strikethrough reference pricing.",
+      "screenshot_relpath": "screenshots/udemy_course_01.jpg"
+    },
+    {
+      "site_id": "byjus_learning_01",
+      "category": "education",
+      "class": "education",
+      "url": "https://byjus.com/",
+      "is_benign_control": false,
+      "expected_dark_patterns": ["forced_action", "nagging"],
+      "dark_pattern_notes": "Mandatory signup/phone OTP to access free content, recurring nag popups.",
+      "screenshot_relpath": "screenshots/byjus_learning_01.jpg"
+    },
+    {
+      "site_id": "wikipedia_org_article_01",
+      "category": "education",
+      "class": "education",
+      "url": "https://www.wikipedia.org/",
+      "is_benign_control": true,
+      "expected_dark_patterns": [],
+      "dark_pattern_notes": "Benign control: encyclopedia with no commercial pressure, no countdowns, no forced consent.",
+      "screenshot_relpath": "screenshots/wikipedia_org_article_01.jpg"
+    },
+    {
+      "site_id": "groww_invest_01",
+      "category": "finance",
+      "class": "finance_fintech",
+      "url": "https://groww.in/",
+      "is_benign_control": false,
+      "expected_dark_patterns": ["pre_selected_options", "intermediate_currency"],
+      "dark_pattern_notes": "Pre-checked marketing consent, virtual credits obscuring real cost.",
+      "screenshot_relpath": "screenshots/groww_invest_01.jpg"
+    },
+    {
+      "site_id": "policybazaar_insurance_01",
+      "category": "finance",
+      "class": "finance_fintech",
+      "url": "https://www.policybazaar.com/",
+      "is_benign_control": false,
+      "expected_dark_patterns": ["hidden_fees", "pre_selected_options"],
+      "dark_pattern_notes": "Late surcharges, pre-checked add-on covers.",
+      "screenshot_relpath": "screenshots/policybazaar_insurance_01.jpg"
+    },
+    {
+      "site_id": "cred_club_01",
+      "category": "finance",
+      "class": "finance_fintech",
+      "url": "https://cred.club/",
+      "is_benign_control": false,
+      "expected_dark_patterns": ["intermediate_currency", "nagging"],
+      "dark_pattern_notes": "Coins/currency hiding real value, repeated upgrade nudges.",
+      "screenshot_relpath": "screenshots/cred_club_01.jpg"
+    },
+    {
+      "site_id": "rbi_org_in_01",
+      "category": "finance",
+      "class": "finance_fintech",
+      "url": "https://www.rbi.org.in/",
+      "is_benign_control": true,
+      "expected_dark_patterns": [],
+      "dark_pattern_notes": "Benign control: central bank site, no commercial dark patterns.",
+      "screenshot_relpath": "screenshots/rbi_org_in_01.jpg"
+    },
+    {
+      "site_id": "adobe_creative_01",
+      "category": "utility_saas",
+      "class": "utility_saas_downloads",
+      "url": "https://www.adobe.com/",
+      "is_benign_control": false,
+      "expected_dark_patterns": ["obstruction", "auto_renewal_fine_print"],
+      "dark_pattern_notes": "Roach-motel cancellation obstruction, auto-renewal fine print near subscribe.",
+      "screenshot_relpath": "screenshots/adobe_creative_01.jpg"
+    },
+    {
+      "site_id": "canva_design_01",
+      "category": "utility_saas",
+      "class": "utility_saas_downloads",
+      "url": "https://www.canva.com/",
+      "is_benign_control": false,
+      "expected_dark_patterns": ["pre_selected_options", "nagging"],
+      "dark_pattern_notes": "Pre-checked pro trial consent, persistent upgrade modals.",
+      "screenshot_relpath": "screenshots/canva_design_01.jpg"
+    },
+    {
+      "site_id": "softonic_download_01",
+      "category": "utility_saas",
+      "class": "utility_saas_downloads",
+      "url": "https://softonic.com/",
+      "is_benign_control": false,
+      "expected_dark_patterns": ["disguised_advertisements", "visual_misdirection"],
+      "dark_pattern_notes": "Fake download buttons disguised as primary action, disguised ad slots.",
+      "screenshot_relpath": "screenshots/softonic_download_01.jpg"
+    },
+    {
+      "site_id": "developer_mozilla_org_01",
+      "category": "utility_saas",
+      "class": "utility_saas_downloads",
+      "url": "https://developer.mozilla.org/",
+      "is_benign_control": true,
+      "expected_dark_patterns": [],
+      "dark_pattern_notes": "Benign control: documentation site, no commercial pressure.",
+      "screenshot_relpath": "screenshots/developer_mozilla_org_01.jpg"
+    },
+    {
+      "site_id": "ndtv_news_01",
+      "category": "news",
+      "class": "news_media",
+      "url": "https://www.ndtv.com/",
+      "is_benign_control": false,
+      "expected_dark_patterns": ["disguised_advertisements", "nagging"],
+      "dark_pattern_notes": "Disguised ads blending with editorial, notification nagging.",
+      "screenshot_relpath": "screenshots/ndtv_news_01.jpg"
+    },
+    {
+      "site_id": "timesofindia_news_01",
+      "category": "news",
+      "class": "news_media",
+      "url": "https://timesofindia.indiatimes.com/",
+      "is_benign_control": false,
+      "expected_dark_patterns": ["disguised_advertisements", "false_urgency"],
+      "dark_pattern_notes": "Advertorials styled as news, countdown deal banners.",
+      "screenshot_relpath": "screenshots/timesofindia_news_01.jpg"
+    },
+    {
+      "site_id": "theguardian_com_news_01",
+      "category": "news",
+      "class": "news_media",
+      "url": "https://www.theguardian.com/",
+      "is_benign_control": true,
+      "expected_dark_patterns": [],
+      "dark_pattern_notes": "Benign control: reader-supported news, clear labeling, no forced consent.",
+      "screenshot_relpath": "screenshots/theguardian_com_news_01.jpg"
+    },
+    {
+      "site_id": "bbc_com_news_01",
+      "category": "news",
+      "class": "news_media",
+      "url": "https://www.bbc.com/",
+      "is_benign_control": true,
+      "expected_dark_patterns": [],
+      "dark_pattern_notes": "Benign control: public-service broadcaster, no dark patterns.",
+      "screenshot_relpath": "screenshots/bbc_com_news_01.jpg"
+    }
+  ]
+}

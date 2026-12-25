@@ -2,13 +2,15 @@
 
 **Ethical Eye** is a privacy-preserving browser extension and on-device AI detection system designed to identify, classify, explain, and audit deceptive design patterns (dark patterns) on modern websites.
 
+**Version:** 3.0.0
+
 ---
 
 ## Release Highlights
 
 * **Two-Tier Architecture**:
   - **Fast Scan Tier (<200 ms)**: Real-time DOM rules and calibrated classical machine learning models.
-  - **Deep Scan Tier**: User-triggered multimodal Vision-Language analysis powered by `Qwen/Qwen3.5-0.8B`.
+  - **Deep Scan Tier**: User-triggered multimodal Vision-Language analysis powered by `Qwen/Qwen3-VL-0.8B` (graceful OpenCV fallback when weights absent).
 * **Browser Ready (MV3)**: Fully functional in Google Chrome and Microsoft Edge without requiring developer tools.
 * **100% On-Device & Zero Telemetry**: Binds strictly to `127.0.0.1`. Automatically redacts passwords and financial data.
 * **Leak-Free Verified Metrics**: Validated on human-annotated multi-website evaluation data ($F_1 = 0.9000$ in Balanced Mode; Precision = 86.7% in High-Precision Mode).

@@ -29,8 +29,14 @@ if str(ROOT_DIR) not in sys.path:
 
 from backend.detection.rules import run_rule_detection, RuleFinding
 from backend.detection.ad_detector import AdvertisementDetector
+from backend.detection.ui_features import extract_ui_features
+from backend.detection.visual_opencv import analyze_screenshot as ocv_analyze_screenshot
+from backend.detection.visual_yolo import analyze_screenshot_yolo
+from backend.detection.local_vlm import analyze_with_local_vlm
+from backend.detection.summarizer import build_summary as build_summarizer_summary
 from ml.qwen_multimodal import qwen_multimodal_engine
 from ml.nvidia_vision import nvidia_vision_engine
+from backend.version import __version__ as _VERSION
 
 # Preferred Phase 2 / Phase 3 optimized model directories with baseline fallbacks
 TEXT_HF_DIR = ROOT_DIR / "models" / "text_hf_optimized"
@@ -208,6 +214,19 @@ class EthicalEyeInferenceEngine:
             except Exception as e:
                 logger.warning("Could not load TF-IDF vectorizer: %s", e)
 
+        # 1b. Load optimized text classifier and thresholds
+        if (text_dir / "binary_model.joblib").exists():
+            try:
+                self.text_binary_clf = joblib.load(text_dir / "binary_model.joblib")
+                if (text_dir / "multiclass_model.joblib").exists():
+                    self.text_multiclass_clf = joblib.load(text_dir / "multiclass_model.joblib")
+                if (text_dir / "threshold_config.json").exists():
+                    with open(text_dir / "threshold_config.json", "r", encoding="utf-8") as f:
+                        self.text_threshold_config = json.load(f)
+                logger.info("Loaded optimized text classifier from %s", text_dir)
+            except Exception as e:
+                logger.warning("Could not load optimized text classifier: %s", e)
+
         # 2. UI Element Model Loading
         ui_dir = UI_OPT_DIR if (UI_OPT_DIR / "ui_preprocessor.joblib").exists() else UI_BASE_DIR
         try:
@@ -242,7 +261,8 @@ class EthicalEyeInferenceEngine:
     def predict_text(self, text: str, mode: str = "balanced") -> Dict[str, Any]:
         """Classify isolated text string with calibrated operating threshold"""
         if not text or not text.strip() or not self.text_binary_clf:
-            return {"is_deceptive": 0, "confidence": 0.0, "category": "non_deceptive"}
+            return {"is_deceptive": 0, "confidence": 0.0, "category": "non_deceptive",
+                    "threshold_used": self.get_text_threshold(mode)}
             
         t_lower = text.lower().strip()
         
@@ -260,7 +280,13 @@ class EthicalEyeInferenceEngine:
             "points:", "compile", "test cases", "suggest improvement", "read article",
             "previous article", "next article", "topic tags", "company tags",
             "contribute", "comments", "discussions", "documentation", "overview",
-            "c++", "python", "java", "javascript", "solve problem"
+            "c++", "python", "java", "javascript", "solve problem",
+            "save", "standard", "large", "small", "medium", "learn more", "read more",
+            "view all", "show all", "get started", "contact us", "about us", "home",
+            "navigation", "menu", "footer", "header", "search results", "related articles",
+            "references", "external links", "see also", "contents", "navigation menu",
+            "jump up to", "citation needed", "wikipedia", "encyclopedia", "article",
+            "main page", "talk", "read", "edit", "view history", "search"
         ]
         deceptive_cues = [
             "expire", "hurry", "countdown", "only", "left", "cancel requires", "no thanks",
@@ -346,15 +372,21 @@ class EthicalEyeInferenceEngine:
 
         threshold = self.get_ui_threshold(mode)
 
-        # Fast vectorized path
+        # Build the exact schema expected by the optimized UI preprocessor
         try:
-            raw_vector = np.array([[
-                w, h, area, log_area, aspect_ratio, screen_cov,
-                font_size, cr, is_low_contrast, is_extreme_low,
-                is_btn, is_inp, is_lnk, is_chk, is_txt, is_mod,
-                text_len, has_urg, has_cs, has_fee, has_act
-            ]], dtype=np.float32)
-            X = self.ui_preprocessor.transform(raw_vector)
+            etype_clean = (str(element.get("element_type") or element.get("tag_name") or "")).lower()
+            df_base = pd.DataFrame([{
+                "text": t,
+                "element_type": etype_clean,
+                "width": w, "height": h, "area": area, "log_area": log_area,
+                "aspect_ratio": aspect_ratio, "font_size": font_size,
+                "contrast_ratio": cr, "is_low_contrast": is_low_contrast,
+                "is_button": is_btn, "is_input": is_inp, "is_link": is_lnk,
+                "is_checkbox": is_chk, "is_text": is_txt,
+                "has_urgency_kw": has_urg, "has_confirmshame_kw": has_cs,
+                "has_fee_kw": has_fee, "has_action_kw": has_act
+            }])
+            X = self.ui_preprocessor.transform(df_base)
             prob = float(self.ui_binary_clf.predict_proba(X)[0, 1])
             is_dec = 1 if prob >= threshold else 0
             cat = "non_deceptive"
@@ -366,23 +398,10 @@ class EthicalEyeInferenceEngine:
                 "category": cat,
                 "threshold_used": threshold
             }
-        except Exception:
-            # Fallback for baseline preprocessor schema
-            try:
-                df_base = pd.DataFrame([{
-                    "text": element.get("text", ""),
-                    "element_type": element.get("tag_name", "unknown"),
-                    "width": w, "height": h, "area": area,
-                    "aspect_ratio": aspect_ratio, "font_size": font_size,
-                    "contrast_ratio": cr, "is_button": int(is_btn),
-                    "is_input": int(is_inp), "is_text": int(is_txt)
-                }])
-                X = self.ui_preprocessor.transform(df_base)
-                prob = float(self.ui_binary_clf.predict_proba(X)[0, 1])
-                return {"is_deceptive": 1 if prob >= threshold else 0, "confidence": round(prob, 4), "category": "interface_interference"}
-            except Exception as e:
-                logger.warning("Error predicting UI element: %s", e)
-                return {"is_deceptive": 0, "confidence": 0.0, "category": "non_deceptive"}
+        except Exception as e:
+            logger.warning("Error predicting UI element: %s", e)
+        return {"is_deceptive": 0, "confidence": 0.0, "category": "non_deceptive",
+                "threshold_used": self.get_text_threshold(mode)}
 
     def run_stage_1_textual_nlp(
         self,
@@ -455,6 +474,17 @@ class EthicalEyeInferenceEngine:
             is_flagged = (rule_match is not None) or (text_pred and text_pred["is_deceptive"] == 1)
             if not is_flagged:
                 continue
+            # Skip news/informational content about dark patterns (not actual dark patterns on the page)
+            news_terms = ["ftc takes action", "ftc sues", "lawsuit", "regulator", "enforcement action", "takes action against", "fines", "penalty", "settlement", "class action"]
+            t_lower = text.lower()
+            if any(term in t_lower for term in news_terms):
+                continue
+            # Never include non_deceptive category as a finding
+            if text_pred and text_pred.get("category") == "non_deceptive":
+                continue
+            # Minimum confidence threshold for text NLP findings
+            if text_pred and text_pred.get("confidence", 0) < 0.90 and not rule_match:
+                continue
 
             if rule_match:
                 cat = rule_match.pattern_category
@@ -500,7 +530,7 @@ class EthicalEyeInferenceEngine:
         self,
         elements: List[Dict[str, Any]],
         mode: str = "balanced"
-    ) -> tuple[List[Dict[str, Any]], float, int]:
+    ) -> tuple[List[Dict[str, Any]], float, int, dict]:
         """
         Stage 2: UI Element & Structural Analysis (including Advertisements).
         Analyzes interactive controls, geometry, contrast, and commercial ad slots.
@@ -510,7 +540,9 @@ class EthicalEyeInferenceEngine:
         findings = []
 
         # 1. Dedicated Advertisement & Disguised Action Detector
+        t_ad_start = time.perf_counter()
         ad_findings = AdvertisementDetector.scan_elements(elements)
+        ad_ms = round((time.perf_counter() - t_ad_start) * 1000, 2)
         ad_count = len(ad_findings)
         for af in ad_findings:
             ev_str = f"{af.evidence[0]['type']}: {af.evidence[0]['value']}" if af.evidence else "Ad slot detected"
@@ -538,9 +570,11 @@ class EthicalEyeInferenceEngine:
             })
 
         # 2. Structural DOM Rules (Checkboxes, Asymmetry, Misdirection, Strikethrough, Rating badges)
+        t_rules_start = time.perf_counter()
         rule_findings = run_rule_detection(elements)
+        rules_ms = round((time.perf_counter() - t_rules_start) * 1000, 2)
         for rf in rule_findings:
-            if rf.pattern_category in ["preselected_options", "sneaking_and_hidden_costs", "misdirection", "price_comparison_prevention", "social_proof"]:
+            if rf.pattern_category in ["preselected_options", "sneaking_and_hidden_costs", "misdirection", "price_comparison_prevention", "social_proof", "nagging", "false_scarcity", "false_urgency"]:
                 # Avoid exact duplicate selectors from ad engine
                 if any(f["element_selector"] == rf.element_selector for f in findings if f.get("element_selector")):
                     continue
@@ -551,6 +585,7 @@ class EthicalEyeInferenceEngine:
                 )
                 findings.append({
                     "finding_id": f"ui_rule_{uuid.uuid4().hex[:10]}",
+                    "rule_id": rf.rule_id,
                     "pattern_category": rf.pattern_category,
                     "pattern_subtype": rf.pattern_subtype,
                     "title": rf.title,
@@ -569,12 +604,13 @@ class EthicalEyeInferenceEngine:
                 })
 
         # 3. UI Element GBT Model (Geometry & Contrast Analysis)
+        t_ui_start = time.perf_counter()
         for el in elements:
             sel = el.get("selector", "")
             if not sel or any(f["element_selector"] == sel for f in findings if f.get("element_selector")):
                 continue
             ui_pred = self.predict_ui_element(el, mode=mode)
-            if ui_pred and ui_pred["is_deceptive"] == 1:
+            if ui_pred and ui_pred["is_deceptive"] == 1 and ui_pred.get("category") != "non_deceptive":
                 cat = ui_pred["category"]
                 title = f"Interface Interference ({cat.replace('_', ' ').title()})"
                 desc = "Visual layout and contrast attributes indicate potential interface interference."
@@ -603,8 +639,10 @@ class EthicalEyeInferenceEngine:
                     "status": "detected"
                 })
 
+        ui_ms = round((time.perf_counter() - t_ui_start) * 1000, 2)
         latency = round((time.perf_counter() - t0) * 1000, 2)
-        return findings, latency, ad_count
+        stage_latencies = {"ad_ms": ad_ms, "rules_ms": rules_ms, "ui_ms": ui_ms}
+        return findings, latency, ad_count, stage_latencies
 
     def run_stage_3_visual(
         self,
@@ -612,8 +650,9 @@ class EthicalEyeInferenceEngine:
         screenshot: Optional[Any] = None,
         elements: Optional[List[Dict[str, Any]]] = None,
         mode: str = "balanced",
-        vision_model: Optional[str] = "nvidia_llama_11b",
-        pre_flagged_signals: Optional[List[Dict[str, Any]]] = None
+        vision_model: Optional[str] = "local_fast",
+        pre_flagged_signals: Optional[List[Dict[str, Any]]] = None,
+        cloud_opt_in: bool = False
     ) -> tuple[List[Dict[str, Any]], float, str]:
         """
         Stage 3: Visual Analysis using user-selected vision engine:
@@ -625,15 +664,15 @@ class EthicalEyeInferenceEngine:
         t0 = time.perf_counter()
         findings = []
         elements = elements or page_data.get("elements", [])
-        chosen_engine = (vision_model or "nvidia_llama_11b").lower().strip()
-        is_local_qwen = chosen_engine in ["local_qwen", "qwen", "local"]
+        chosen_engine = (vision_model or "local_fast").lower().strip()
+        is_local = chosen_engine in ["local_qwen", "qwen", "local", "local_fast"]
         active_model_name = "Visual Layout & Contrast Engine"
 
         if screenshot:
             combined_text = " ".join(str(e.get("text", "")) for e in elements if e.get("text"))
             page_title = page_data.get("title", "")
             
-            if not is_local_qwen:
+            if not is_local:
                 # Cloud Vision inference (NVIDIA NIM or OpenRouter)
                 is_or_model = "openrouter" in chosen_engine or "gemma" in chosen_engine
                 provider_display = "OpenRouter" if is_or_model else "NVIDIA NIM"
@@ -692,7 +731,7 @@ class EthicalEyeInferenceEngine:
                     logger.warning("%s API key not configured for %s. Configure in Ethical Eye settings.", provider_display, chosen_engine)
                     active_model_name = f"{provider_display} ({chosen_engine}) [Unconfigured]"
 
-            else:
+            elif chosen_engine in ["local_qwen", "qwen", "local"]:
                 # User EXPLICITLY selected Local Qwen SLM from dropdown
                 logger.info("Running explicitly selected Local Qwen Multimodal SLM inference on CPU...")
                 active_model_name = "Qwen3.5-0.8B Vision-Language SLM"
@@ -728,6 +767,106 @@ class EthicalEyeInferenceEngine:
                         "needs_review": qf.needs_review,
                         "status": "detected"
                     })
+
+            elif chosen_engine == "local_fast":
+                # Fast local OpenCV visual engine on screenshot pixels (no model weights, no API call).
+                logger.info("Running local OpenCV visual analysis on screenshot pixels...")
+                active_model_name = "OpenCV Visual Engine (local_fast)"
+                ocv_findings = ocv_analyze_screenshot(screenshot, elements=elements)
+                for of in ocv_findings:
+                    exp_details = build_explanation_details(
+                        of.get("pattern_category", "misdirection"),
+                        of.get("title", "Visual Finding"),
+                        of.get("evidence", [{}])[0].get("value", "") if of.get("evidence") else "",
+                        f"Visual: {of.get('description', '')}",
+                        of.get("suggested_action", "Verify visual context before taking action."),
+                    )
+                    findings.append({
+                        "finding_id": f"vis_opencv_{uuid.uuid4().hex[:10]}",
+                        "pattern_category": of.get("pattern_category", "misdirection"),
+                        "pattern_subtype": of.get("pattern_subtype", "visual_opencv"),
+                        "title": of.get("title", "Visual Finding"),
+                        "description": of.get("description", ""),
+                        "evidence": of.get("evidence", []),
+                        "element_selector": of.get("element_selector"),
+                        "confidence": round(float(of.get("confidence", 0.7)), 3),
+                        "severity": of.get("severity", "medium"),
+                        "detector": "OpenCV Visual Engine",
+                        "stage": "stage_3_visual",
+                        "model_provenance": "OpenCV Visual Engine (local_fast)",
+                        "suggested_action": of.get("suggested_action", "Verify visual disclosures before proceeding."),
+                    "explanation_details": exp_details,
+                    "needs_review": False,
+                    "status": "detected"
+                })
+
+            elif chosen_engine in ("yolo11n", "local_yolo"):
+                # Optional YOLO11n ONNX visual object detector (graceful fallback to OpenCV).
+                active_model_name = "YOLO11n ONNX Visual Detector (local)"
+                yolo_findings = analyze_screenshot_yolo(screenshot)
+                for yf in yolo_findings:
+                    exp_details = build_explanation_details(
+                        yf.get("pattern_category", "misdirection"),
+                        yf.get("title", "Visual Finding"),
+                        yf.get("evidence", [{}])[0].get("value", "") if yf.get("evidence") else "",
+                        f"Visual: {yf.get('description', '')}",
+                        yf.get("suggested_action", "Inspect the flagged visual element."),
+                    )
+                    bbox = yf.get("bbox")
+                    findings.append({
+                        "finding_id": f"vis_yolo_{uuid.uuid4().hex[:10]}",
+                        "pattern_category": yf.get("pattern_category", "misdirection"),
+                        "pattern_subtype": yf.get("pattern_subtype", "visual_yolo"),
+                        "title": yf.get("title", "Visual Finding"),
+                        "description": yf.get("description", ""),
+                        "evidence": yf.get("evidence", []),
+                        "element_selector": None,
+                        "bbox": bbox,
+                        "confidence": round(float(yf.get("confidence", 0.7)), 3),
+                        "severity": yf.get("severity", "medium"),
+                        "detector": "YOLO11n ONNX",
+                        "stage": "stage_3_visual",
+                        "model_provenance": "YOLO11n ONNX Visual Detector (local)",
+                        "suggested_action": yf.get("suggested_action", "Inspect the flagged visual element."),
+                        "explanation_details": exp_details,
+                        "needs_review": False,
+                        "status": "detected"
+                    })
+
+            elif chosen_engine == "local_vlm":
+                # Optional Local VLM adapter (LFM2.5-VL-450M / SmolVLM2-256M / Qwen optional).
+                active_model_name = "Local VLM Adapter (LFM2.5-VL-450M / SmolVLM2-256M)"
+                vlm_res = analyze_with_local_vlm(screenshot, combined_text, elements)
+                if vlm_res:
+                    for vf in vlm_res.get("findings", []):
+                        exp_details = build_explanation_details(
+                            vf.get("pattern_category", "misdirection"),
+                            vf.get("title", "Visual Finding"),
+                            vf.get("evidence_text", ""),
+                            f"Visual: {vf.get('evidence_text', '')}",
+                            "Review visual context before taking action.",
+                        )
+                        findings.append({
+                            "finding_id": f"vis_vlm_{uuid.uuid4().hex[:10]}",
+                            "pattern_category": vf.get("pattern_category", "misdirection"),
+                            "pattern_subtype": vf.get("pattern_subtype", "visual_vlm"),
+                            "title": vf.get("title", "Visual Finding"),
+                            "description": vf.get("evidence_text", ""),
+                            "evidence": [
+                                {"type": "visual_evidence", "value": vf.get("evidence_text", ""), "source": vf.get("detector", "Local VLM")}
+                            ],
+                            "element_selector": None,
+                            "bbox": vf.get("bbox"),
+                            "confidence": round(float(vf.get("confidence", 0.7)), 3),
+                            "severity": vf.get("severity", "medium"),
+                            "detector": "Local VLM",
+                            "stage": "stage_3_visual",
+                            "model_provenance": f"{vlm_res.get('model', 'Local VLM')} ({vlm_res.get('provider', 'local_vlm')})",
+                            "suggested_action": "Review the flagged visual element manually.",
+                            "explanation_details": exp_details,
+                            "needs_review": False,
+                            "status": "detected"
+                        })
         else:
             # Fallback visual heuristics (contrast camouflage, strikethrough styling)
             for el in elements:
@@ -801,7 +940,7 @@ class EthicalEyeInferenceEngine:
         3. Stage 3: Visual Layout & Hierarchy Analysis
         """
         s1_findings, _ = self.run_stage_1_textual_nlp(elements, mode=mode)
-        s2_findings, _, _ = self.run_stage_2_ui_structural(elements, mode=mode)
+        s2_findings, _, _, _ = self.run_stage_2_ui_structural(elements, mode=mode)
         s3_findings, _, _ = self.run_stage_3_visual({}, elements=elements, mode=mode)
 
         # Merge findings by element_selector
@@ -847,6 +986,17 @@ class EthicalEyeInferenceEngine:
         score = 0.0
         unique_categories = set()
         
+        # Deduplicate by category + normalized evidence text to avoid duplicate DOM matches
+        seen = set()
+        deduped = []
+        for f in findings:
+            key = (f.get("pattern_category"), (f.get("evidence", [{}])[0].get("value","") if f.get("evidence") else "").lower().strip()[:80])
+            if key in seen:
+                continue
+            seen.add(key)
+            deduped.append(f)
+        findings = deduped
+        
         for f in findings:
             sev = f.get("severity", "medium").lower()
             conf = float(f.get("confidence", 0.7))
@@ -854,9 +1004,10 @@ class EthicalEyeInferenceEngine:
             score += weight * conf
             unique_categories.add(f.get("pattern_category"))
             
-        diversity_multiplier = 1.0 + (len(unique_categories) - 1) * 0.15
-        total_score = min(100.0, score * diversity_multiplier)
-        total_score = round(total_score, 1)
+        diversity_multiplier = 1.0 + (len(unique_categories) - 1) * 0.10
+        raw = score * diversity_multiplier
+        total_score = 100.0 * (1.0 - __import__("math").exp(-raw / 90.0))
+        total_score = round(min(100.0, total_score), 1)
         
         if total_score <= 25.0:
             level = "low"
@@ -878,7 +1029,7 @@ class EthicalEyeInferenceEngine:
             "explanation": explanation
         }
 
-    def analyze_page(self, page_data: Dict[str, Any], mode: str = "balanced", vision_model: Optional[str] = "nvidia_llama_11b") -> Dict[str, Any]:
+    def analyze_page(self, page_data: Dict[str, Any], mode: str = "balanced", vision_model: Optional[str] = "local_fast", cloud_opt_in: bool = False) -> Dict[str, Any]:
         """Execute full transparent 3-stage detection pipeline"""
         elements = page_data.get("elements", [])
         text_blocks = page_data.get("text_blocks", [])
@@ -890,7 +1041,7 @@ class EthicalEyeInferenceEngine:
         s1_findings, s1_ms = self.run_stage_1_textual_nlp(elements, text_blocks=text_blocks, mode=mode)
 
         # Run Stage 2 (UI Structural & Ads)
-        s2_findings, s2_ms, ad_count = self.run_stage_2_ui_structural(elements, mode=mode)
+        s2_findings, s2_ms, ad_count, s2_stage_latencies = self.run_stage_2_ui_structural(elements, mode=mode)
 
         # Extract pre-flagged candidate signals from Stages 1 and 2 to cooperatively inform Stage 3
         pre_flagged_signals = []
@@ -909,7 +1060,8 @@ class EthicalEyeInferenceEngine:
         # Run Stage 3 (Visual Analysis using chosen model)
         s3_findings, s3_ms, s3_model_name = self.run_stage_3_visual(
             page_data, screenshot=screenshot, elements=elements, mode=mode,
-            vision_model=vision_model, pre_flagged_signals=pre_flagged_signals
+            vision_model=vision_model, pre_flagged_signals=pre_flagged_signals,
+            cloud_opt_in=cloud_opt_in
         )
 
         # Fuse evidence across all 3 stages without hiding individual stage outputs
@@ -931,6 +1083,22 @@ class EthicalEyeInferenceEngine:
                 fused_findings.append(item)
                 if sel:
                     seen_selectors[sel] = item
+
+        # Collapse repeated identical findings (e.g. 15 sponsored cards) into one grouped finding
+        grouped = {}
+        for f in fused_findings:
+            key = (f.get("pattern_category"), f.get("title"))
+            if key not in grouped:
+                f = dict(f)
+                f["occurrences"] = 1
+                grouped[key] = f
+            else:
+                grouped[key]["occurrences"] = grouped[key].get("occurrences", 1) + 1
+                # Merge evidence if new
+                for ev in f.get("evidence", []):
+                    if not any(e.get("value") == ev.get("value") for e in grouped[key].get("evidence", [])):
+                        grouped[key].setdefault("evidence", []).append(ev)
+        fused_findings = list(grouped.values())
 
         risk_eval = self.calculate_page_risk(fused_findings)
 
@@ -954,6 +1122,9 @@ class EthicalEyeInferenceEngine:
                 "findings_count": len(s2_findings),
                 "findings": s2_findings,
                 "latency_ms": s2_ms,
+                "ad_ms": s2_stage_latencies.get("ad_ms"),
+                "rules_ms": s2_stage_latencies.get("rules_ms"),
+                "ui_ms": s2_stage_latencies.get("ui_ms"),
                 "extra_metrics": {"ads_detected": ad_count, "ui_elements_scanned": len(elements)}
             },
             "stage_3_visual": {
@@ -994,6 +1165,8 @@ class EthicalEyeInferenceEngine:
             "inference_time_ms": round(s3_ms, 2)
         }
 
+        summary = build_summarizer_summary(fused_findings, risk_eval["risk_score"], risk_eval["risk_level"])
+
         return {
             "scan_id": f"scan_{uuid.uuid4().hex[:12]}",
             "website_origin": website_origin,
@@ -1006,10 +1179,11 @@ class EthicalEyeInferenceEngine:
             "findings": fused_findings,
             "stages": stages,
             "executive_summary": exec_summary,
-            "model_version": "3.0.0",
+            "model_version": _VERSION,
             "explanation": risk_eval["explanation"],
             "multimodal_report": multimodal_report,
-            "multimodal_analysis_available": True
+            "multimodal_analysis_available": True,
+            "summary": summary,
         }
 
     def analyze_multimodal_page(
@@ -1017,11 +1191,12 @@ class EthicalEyeInferenceEngine:
         page_data: Dict[str, Any],
         screenshot: Optional[Any] = None,
         mode: str = "balanced",
-        vision_model: Optional[str] = "nvidia_llama_11b"
+        vision_model: Optional[str] = "local_fast",
+        cloud_opt_in: bool = False
     ) -> Dict[str, Any]:
         """Comprehensive Multimodal scan engaging all 3 stages with screenshot"""
         page_data["screenshot"] = screenshot
-        return self.analyze_page(page_data, mode=mode, vision_model=vision_model)
+        return self.analyze_page(page_data, mode=mode, vision_model=vision_model, cloud_opt_in=cloud_opt_in)
 
 # Global singleton
 inference_engine = EthicalEyeInferenceEngine()

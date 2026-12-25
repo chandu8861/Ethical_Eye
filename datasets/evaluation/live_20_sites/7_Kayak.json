@@ -1,0 +1,273 @@
+{
+  "index": "7",
+  "class": "Travel & Booking",
+  "site": "Kayak",
+  "url": "https://www.kayak.com",
+  "status": "LIVE",
+  "http_status": 200,
+  "host_count": 1,
+  "shadow_count": 0,
+  "elements": 238,
+  "findings": 2,
+  "risk_score": 28.7,
+  "rules_findings": 0,
+  "text_findings": 0,
+  "ui_findings": 0,
+  "opencv_findings": 0,
+  "yolo_detections": "FALLBACK_NO_WEIGHTS",
+  "opencv_signals": null,
+  "top_findings": [
+    {
+      "finding_id": "ui_ad_457d79ff5c",
+      "pattern_category": "disguised_advertisements",
+      "pattern_subtype": "native_sponsored_widget",
+      "title": "Disguised Native Ad / Sponsored Unit",
+      "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+      "severity": "medium",
+      "confidence": 0.89,
+      "evidence_text": "container=google_ads",
+      "element_selector": "div#google_ads_iframe_12907657/kayak/in/flight/frontdoor_0__container__",
+      "contributing_modalities": [
+        "unknown"
+      ],
+      "status": "detected"
+    },
+    {
+      "finding_id": "ui_ad_79e9d3bb27",
+      "pattern_category": "disguised_advertisements",
+      "pattern_subtype": "commercial_ad_slot",
+      "title": "Advertisement / Sponsored Content Unit",
+      "description": "Commercial display advertisement or sponsored placement identified on the page.",
+      "severity": "low",
+      "confidence": 0.82,
+      "evidence_text": "advertisement",
+      "element_selector": "iframe#google_ads_iframe_12907657/kayak/in/flight/frontdoor_0",
+      "contributing_modalities": [
+        "unknown"
+      ],
+      "status": "detected"
+    }
+  ],
+  "timings_ms": {
+    "page_load_ms": 8373.5,
+    "dom_extract_ms": 211.64,
+    "screenshot_capture_ms": 177.37,
+    "backend_rules_ms": 19.06,
+    "backend_text_ms": 76.79,
+    "backend_ui_ms": 570.25,
+    "backend_opencv_ms": 0.36,
+    "backend_yolo_ms": null,
+    "backend_total_ms": 734.18
+  },
+  "stage_latencies": {
+    "stage1_ms": 76.79,
+    "stage2_ms": 592.69,
+    "stage3_ms": 0.36
+  },
+  "console_errors": [],
+  "screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\live_20_sites\\screenshots\\7_Kayak.jpg",
+  "duration_ms": 9558.42,
+  "findings_list": [
+    {
+      "finding_id": "ui_ad_457d79ff5c",
+      "pattern_category": "disguised_advertisements",
+      "pattern_subtype": "native_sponsored_widget",
+      "title": "Disguised Native Ad / Sponsored Unit",
+      "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+      "evidence": [
+        {
+          "type": "ad_network_signature",
+          "value": "container=google_ads",
+          "source": "Ad_Detector_Engine"
+        },
+        {
+          "type": "network_identifier",
+          "value": "google_ads",
+          "source": "DOM_Attribute"
+        }
+      ],
+      "element_selector": "div#google_ads_iframe_12907657/kayak/in/flight/frontdoor_0__container__",
+      "confidence": 0.89,
+      "severity": "medium",
+      "detector": "Dedicated Ad & Sponsored Content Engine",
+      "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+      "stage": "stage_2_ui",
+      "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+      "explanation_details": {
+        "what_was_detected": "Selector: div#google_ads_iframe_12907657/kayak/in/flight/frontdoor_0__container__",
+        "what_detected": "Selector: div#google_ads_iframe_12907657/kayak/in/flight/frontdoor_0__container__",
+        "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+        "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+        "evidence_summary": "ad_network_signature: container=google_ads",
+        "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+        "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+      },
+      "needs_review": false,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    },
+    {
+      "finding_id": "ui_ad_79e9d3bb27",
+      "pattern_category": "disguised_advertisements",
+      "pattern_subtype": "commercial_ad_slot",
+      "title": "Advertisement / Sponsored Content Unit",
+      "description": "Commercial display advertisement or sponsored placement identified on the page.",
+      "evidence": [
+        {
+          "type": "ad_network_signature",
+          "value": "advertisement",
+          "source": "Ad_Detector_Engine"
+        },
+        {
+          "type": "network_identifier",
+          "value": "google_ads",
+          "source": "DOM_Attribute"
+        }
+      ],
+      "element_selector": "iframe#google_ads_iframe_12907657/kayak/in/flight/frontdoor_0",
+      "confidence": 0.82,
+      "severity": "low",
+      "detector": "Dedicated Ad & Sponsored Content Engine",
+      "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+      "stage": "stage_2_ui",
+      "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+      "explanation_details": {
+        "what_was_detected": "Selector: iframe#google_ads_iframe_12907657/kayak/in/flight/frontdoor_0",
+        "what_detected": "Selector: iframe#google_ads_iframe_12907657/kayak/in/flight/frontdoor_0",
+        "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+        "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+        "evidence_summary": "ad_network_signature: advertisement",
+        "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+        "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+      },
+      "needs_review": false,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    }
+  ],
+  "stages": {
+    "stage_1_text": {
+      "stage_name": "stage_1_text",
+      "stage_title": "Stage 1: Textual NLP Analysis",
+      "status": "completed",
+      "model_name": "Word+Char TF-IDF Ensemble",
+      "findings_count": 0,
+      "findings": [],
+      "latency_ms": 76.79,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
+      "extra_metrics": {
+        "candidate_texts_scanned": 254
+      }
+    },
+    "stage_2_ui": {
+      "stage_name": "stage_2_ui",
+      "stage_title": "Stage 2: UI & Structural Analysis",
+      "status": "completed",
+      "model_name": "Enhanced Cost-Sensitive HistGradientBoosting UI Classifier + Ad Engine",
+      "findings_count": 2,
+      "findings": [
+        {
+          "finding_id": "ui_ad_457d79ff5c",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "native_sponsored_widget",
+          "title": "Disguised Native Ad / Sponsored Unit",
+          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=google_ads",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "google_ads",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div#google_ads_iframe_12907657/kayak/in/flight/frontdoor_0__container__",
+          "confidence": 0.89,
+          "severity": "medium",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div#google_ads_iframe_12907657/kayak/in/flight/frontdoor_0__container__",
+            "what_detected": "Selector: div#google_ads_iframe_12907657/kayak/in/flight/frontdoor_0__container__",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=google_ads",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_79e9d3bb27",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "advertisement",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "google_ads",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "iframe#google_ads_iframe_12907657/kayak/in/flight/frontdoor_0",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: iframe#google_ads_iframe_12907657/kayak/in/flight/frontdoor_0",
+            "what_detected": "Selector: iframe#google_ads_iframe_12907657/kayak/in/flight/frontdoor_0",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: advertisement",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        }
+      ],
+      "latency_ms": 592.69,
+      "ad_ms": 3.25,
+      "rules_ms": 19.06,
+      "ui_ms": 570.25,
+      "extra_metrics": {
+        "ads_detected": 2,
+        "ui_elements_scanned": 238
+      }
+    },
+    "stage_3_visual": {
+      "stage_name": "stage_3_visual",
+      "stage_title": "Stage 3: Visual Analysis",
+      "status": "completed",
+      "model_name": "Visual Layout & Contrast Engine",
+      "findings_count": 0,
+      "findings": [],
+      "latency_ms": 0.36,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
+      "extra_metrics": {
+        "screenshot_provided": false
+      }
+    }
+  }
+}

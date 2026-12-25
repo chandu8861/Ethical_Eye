@@ -1,0 +1,84 @@
+{
+  "idx": 26,
+  "level": "1",
+  "class_code": "1E",
+  "class_name": "Fast-Fashion D2C",
+  "name": "TataCliq",
+  "url": "https://www.tatacliq.com",
+  "expected_level": "HIGH",
+  "source_type": "LIVE",
+  "http_status": 200,
+  "block_reason": null,
+  "host_mounted": true,
+  "shadow_highlight_count": 1,
+  "page_load_ms": 6398,
+  "dom_extract_ms": 78,
+  "screenshot_capture_ms": 164,
+  "api_ms": 255,
+  "rules_ms": 17.91,
+  "text_ms": 132.1,
+  "ui_ms": 33.18,
+  "opencv_ms": 11.4,
+  "total_backend_ms": 198.31,
+  "ad_ms": 1.89,
+  "qwen_latency_ms": 11.4,
+  "rules_count": 0,
+  "text_ml_count": 23,
+  "ui_gbdt_count": 0,
+  "opencv_signals": 0,
+  "fusion_final_count": 2,
+  "risk_score": 56.3,
+  "risk_level_raw": "medium",
+  "predicted_level": "MODERATE",
+  "level_match": "UNDER_PREDICTED",
+  "top_categories": [
+    "interface_interference",
+    "sneaking_and_hidden_costs"
+  ],
+  "top_3_evidence_snippets": [
+    "[{'type': 'text_snippet', 'value': 'MIN. 50% OFF', 'source': 'NLP Text Model'}, {'type': 'text_snippet', 'value': 'MIN. 50% + 10% OFF*', 'source': 'NLP Text Model'}, {'type': 'text_snippet', 'value': ",
+    "[{'type': 'text_snippet', 'value': 'UP TO 40% + 10% OFF*', 'source': 'NLP Text Model'}, {'type': 'text_snippet', 'value': 'UP TO 50% OFF', 'source': 'NLP Text Model'}, {'type': 'text_snippet', 'value'"
+  ],
+  "rule_based_summary": {
+    "executive_verdict": "Moderate Risk (56/100): 2 pattern(s) involving interface interference, sneaking and hidden costs. Review terms independently of pressure prompts.",
+    "risk_score": 56.3,
+    "risk_level": "medium",
+    "findings_count": 2,
+    "per_category_counts": [
+      {
+        "category": "interface_interference",
+        "count": 1,
+        "max_severity": "medium",
+        "top_evidence": "MIN. 50% OFF"
+      },
+      {
+        "category": "sneaking_and_hidden_costs",
+        "count": 1,
+        "max_severity": "high",
+        "top_evidence": "UP TO 40% + 10% OFF*"
+      }
+    ],
+    "modality_agreement": {
+      "corroborated_findings": 2,
+      "total_findings": 2,
+      "agreement_percent": 100,
+      "unique_detector_signals": 1
+    },
+    "consumer_action_checklist": [
+      "Review this element carefully before proceeding.",
+      "Inspect cart add-ons and fees before paying."
+    ]
+  },
+  "executive_summary": "Moderate Deceptive Tactics: 2 deceptive pattern(s) identified across https://www.tatacliq.com involving sneaking and hidden costs, interface interference. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
+  "multimodal_report": {
+    "slm_model": "OpenCV Visual Engine (local_fast)",
+    "visual_findings_count": 0,
+    "stages_executed": 3,
+    "fusion_strategy": "tri-stage_hybrid",
+    "inference_time_ms": 11.4
+  },
+  "page_title": "Online Shopping Site in India - Upto 60% Off On Mobiles, Electronics & Fashion at Tata CLiQ",
+  "origin": "https://www.tatacliq.com",
+  "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_26_TataCliq.jpg",
+  "scan_id": "scan_a2c6e6ada079"
+}

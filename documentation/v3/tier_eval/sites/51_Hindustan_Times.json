@@ -1,0 +1,85 @@
+{
+  "idx": 51,
+  "level": "2",
+  "class_code": "2D",
+  "class_name": "News Portals",
+  "name": "Hindustan Times",
+  "url": "https://www.hindustantimes.com",
+  "expected_level": "MODERATE",
+  "source_type": "LIVE",
+  "http_status": 200,
+  "block_reason": null,
+  "host_mounted": true,
+  "shadow_highlight_count": 1,
+  "page_load_ms": 10386,
+  "dom_extract_ms": 408,
+  "screenshot_capture_ms": 380,
+  "api_ms": 1074,
+  "rules_ms": 130.01,
+  "text_ms": 451.88,
+  "ui_ms": 365.38,
+  "opencv_ms": 15.27,
+  "total_backend_ms": 981.2,
+  "ad_ms": 12.08,
+  "qwen_latency_ms": 15.27,
+  "rules_count": 10,
+  "text_ml_count": 1,
+  "ui_gbdt_count": 2,
+  "opencv_signals": 0,
+  "fusion_final_count": 3,
+  "risk_score": 67.0,
+  "risk_level_raw": "high",
+  "predicted_level": "HIGH",
+  "level_match": "OVER_PREDICTED",
+  "top_categories": [
+    "sneaking_and_hidden_costs",
+    "social_proof"
+  ],
+  "top_3_evidence_snippets": [
+    "[{'type': 'text_snippet', 'value': 'Print Ad Rates', 'source': 'NLP Text Model'}]",
+    "[{'type': 'text', 'value': 'TRENDING', 'source': 'DOM_text'}, {'type': 'text', 'value': 'Trending', 'source': 'DOM_text'}]",
+    "[{'type': 'geometry_and_contrast', 'value': 'tag=a, contrast=1.89', 'source': 'UI Element GBT Model'}, {'type': 'geometry_and_contrast', 'value': 'tag=button, contrast=21.0', 'source': 'UI Element GBT"
+  ],
+  "rule_based_summary": {
+    "executive_verdict": "High Risk (67/100): 3 deceptive pattern(s) involving sneaking and hidden costs, social proof. Exercise caution before confirming commitments or payments.",
+    "risk_score": 67.0,
+    "risk_level": "high",
+    "findings_count": 3,
+    "per_category_counts": [
+      {
+        "category": "sneaking_and_hidden_costs",
+        "count": 2,
+        "max_severity": "high",
+        "top_evidence": "Print Ad Rates"
+      },
+      {
+        "category": "social_proof",
+        "count": 1,
+        "max_severity": "low",
+        "top_evidence": "TRENDING"
+      }
+    ],
+    "modality_agreement": {
+      "corroborated_findings": 2,
+      "total_findings": 3,
+      "agreement_percent": 67,
+      "unique_detector_signals": 3
+    },
+    "consumer_action_checklist": [
+      "Inspect cart add-ons and fees before paying.",
+      "Treat viewer/purchase counters as marketing, not verified activity."
+    ]
+  },
+  "executive_summary": "High Behavioral Manipulation: 3 deceptive pattern(s) identified across https://www.hindustantimes.com involving social proof, sneaking and hidden costs. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "multimodal_report": {
+    "slm_model": "OpenCV Visual Engine (local_fast)",
+    "visual_findings_count": 0,
+    "stages_executed": 3,
+    "fusion_strategy": "tri-stage_hybrid",
+    "inference_time_ms": 15.27
+  },
+  "page_title": "Hindustan Times: Breaking News, Latest News, India News, World News & Cricket Today's Headlines | Hindustan Times",
+  "origin": "https://www.hindustantimes.com",
+  "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_51_Hindustan_Times.jpg",
+  "scan_id": "scan_482c8a225f71"
+}

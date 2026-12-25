@@ -1,0 +1,451 @@
+{
+  "index": "17",
+  "class": "SaaS / Finance Pricing",
+  "site": "Hostinger Web Hosting Pricing",
+  "url": "https://www.hostinger.in/web-hosting",
+  "status": "LIVE",
+  "http_status": 200,
+  "host_count": 1,
+  "shadow_count": 0,
+  "elements": 390,
+  "findings": 4,
+  "risk_score": 85.1,
+  "rules_findings": 2,
+  "text_findings": 3,
+  "ui_findings": 0,
+  "opencv_findings": 0,
+  "yolo_detections": "FALLBACK_NO_WEIGHTS",
+  "opencv_signals": null,
+  "top_findings": [
+    {
+      "finding_id": "text_4a9ca64ff7",
+      "pattern_category": "forced_action",
+      "pattern_subtype": "nlp_text_forced_action",
+      "title": "Deceptive Copy (Forced Action)",
+      "description": "NLP textual analysis identified manipulative framing associated with forced action.",
+      "severity": "high",
+      "confidence": 0.904,
+      "evidence_text": "This website uses cookies that are needed for the site to work properly and to get data on how you i",
+      "element_selector": "p.h-typography",
+      "contributing_modalities": [
+        "text_nlp"
+      ],
+      "status": "detected"
+    },
+    {
+      "finding_id": "text_0e86121551",
+      "pattern_category": "interface_interference",
+      "pattern_subtype": "nlp_text_interface_interference",
+      "title": "Deceptive Copy (Interface Interference)",
+      "description": "NLP textual analysis identified manipulative framing associated with interface interference.",
+      "severity": "medium",
+      "confidence": 0.916,
+      "evidence_text": "Accept all\nReject all\nCookie settings",
+      "element_selector": "div.h-cookie-consent__main-btn-wrapper",
+      "contributing_modalities": [
+        "text_nlp"
+      ],
+      "status": "detected"
+    },
+    {
+      "finding_id": "text_5728028ba5",
+      "pattern_category": "sneaking_and_hidden_costs",
+      "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
+      "title": "Deceptive Copy (Sneaking And Hidden Costs)",
+      "description": "NLP textual analysis identified manipulative framing associated with sneaking and hidden costs.",
+      "severity": "high",
+      "confidence": 0.9,
+      "evidence_text": "Communicate & grow:\n\nUnlimited mailboxes per website - free for 1 year\nAI email marketing - free for",
+      "element_selector": "div.h-pricing-card__features--grouped",
+      "contributing_modalities": [
+        "text_nlp"
+      ],
+      "status": "detected"
+    },
+    {
+      "finding_id": "ui_rule_bf9b7e3017",
+      "pattern_category": "sneaking_and_hidden_costs",
+      "pattern_subtype": "auto_renewal_subscription",
+      "title": "Auto-Renewal / Free Trial Fine Print",
+      "description": "Auto-renew, billed annually, or free trial phrasing near subscription controls.",
+      "severity": "high",
+      "confidence": 0.86,
+      "evidence_text": "Cancel anytime",
+      "element_selector": "div.h-carousel__card",
+      "contributing_modalities": [
+        "dom_rules"
+      ],
+      "status": "detected"
+    }
+  ],
+  "timings_ms": {
+    "page_load_ms": 7032.28,
+    "dom_extract_ms": 340.44,
+    "screenshot_capture_ms": 162.8,
+    "backend_rules_ms": 109.64,
+    "backend_text_ms": 412.74,
+    "backend_ui_ms": 903.15,
+    "backend_opencv_ms": 0.86,
+    "backend_yolo_ms": null,
+    "backend_total_ms": 1493.29
+  },
+  "stage_latencies": {
+    "stage1_ms": 412.74,
+    "stage2_ms": 1022.52,
+    "stage3_ms": 0.86
+  },
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 403 ()"
+  ],
+  "screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\live_20_sites\\screenshots\\17_Hostinger_Web_Hosting_Pricing.jpg",
+  "duration_ms": 9069.78,
+  "findings_list": [
+    {
+      "finding_id": "text_4a9ca64ff7",
+      "pattern_category": "forced_action",
+      "pattern_subtype": "nlp_text_forced_action",
+      "title": "Deceptive Copy (Forced Action)",
+      "description": "NLP textual analysis identified manipulative framing associated with forced action.",
+      "evidence": [
+        {
+          "type": "text_snippet",
+          "value": "This website uses cookies that are needed for the site to work properly and to get data on how you i",
+          "source": "NLP Text Model"
+        }
+      ],
+      "element_selector": "p.h-typography",
+      "confidence": 0.904,
+      "severity": "high",
+      "detector": "Text NLP (TF-IDF Ensemble)",
+      "suggested_action": "Carefully review terms and claims before agreeing.",
+      "stage": "stage_1_text",
+      "model_provenance": "Text NLP (TF-IDF Ensemble)",
+      "explanation_details": {
+        "what_was_detected": "This website uses cookies that are needed for the site to work properly and to get data on how you interact with it, as ",
+        "what_detected": "This website uses cookies that are needed for the site to work properly and to get data on how you interact with it, as ",
+        "why_flagged": "This element exhibits characteristics of manipulative or coercive interface design (forced action).",
+        "category_definition": "Requires consumers to perform an unrelated action (e.g., share contacts, create account) to access standard functionality.",
+        "evidence_summary": "Confidence 90% \u2022 forced_action",
+        "consumer_action": "Carefully review terms and claims before agreeing.",
+        "consumer_advisory": "Carefully review terms and claims before agreeing."
+      },
+      "needs_review": false,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    },
+    {
+      "finding_id": "text_0e86121551",
+      "pattern_category": "interface_interference",
+      "pattern_subtype": "nlp_text_interface_interference",
+      "title": "Deceptive Copy (Interface Interference)",
+      "description": "NLP textual analysis identified manipulative framing associated with interface interference.",
+      "evidence": [
+        {
+          "type": "text_snippet",
+          "value": "Accept all\nReject all\nCookie settings",
+          "source": "NLP Text Model"
+        }
+      ],
+      "element_selector": "div.h-cookie-consent__main-btn-wrapper",
+      "confidence": 0.916,
+      "severity": "medium",
+      "detector": "Text NLP (TF-IDF Ensemble)",
+      "suggested_action": "Carefully review terms and claims before agreeing.",
+      "stage": "stage_1_text",
+      "model_provenance": "Text NLP (TF-IDF Ensemble)",
+      "explanation_details": {
+        "what_was_detected": "Accept all\nReject all\nCookie settings",
+        "what_detected": "Accept all\nReject all\nCookie settings",
+        "why_flagged": "This element exhibits characteristics of manipulative or coercive interface design (interface interference).",
+        "category_definition": "Manipulative design technique engineered to influence consumer decision-making against their best interest.",
+        "evidence_summary": "Confidence 92% \u2022 interface_interference",
+        "consumer_action": "Carefully review terms and claims before agreeing.",
+        "consumer_advisory": "Carefully review terms and claims before agreeing."
+      },
+      "needs_review": false,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    },
+    {
+      "finding_id": "text_5728028ba5",
+      "pattern_category": "sneaking_and_hidden_costs",
+      "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
+      "title": "Deceptive Copy (Sneaking And Hidden Costs)",
+      "description": "NLP textual analysis identified manipulative framing associated with sneaking and hidden costs.",
+      "evidence": [
+        {
+          "type": "text_snippet",
+          "value": "Communicate & grow:\n\nUnlimited mailboxes per website - free for 1 year\nAI email marketing - free for",
+          "source": "NLP Text Model"
+        }
+      ],
+      "element_selector": "div.h-pricing-card__features--grouped",
+      "confidence": 0.9,
+      "severity": "high",
+      "detector": "Text NLP (TF-IDF Ensemble)",
+      "suggested_action": "Carefully review terms and claims before agreeing.",
+      "stage": "stage_1_text",
+      "model_provenance": "Text NLP (TF-IDF Ensemble)",
+      "explanation_details": {
+        "what_was_detected": "Communicate & grow:\n\nUnlimited mailboxes per website - free for 1 year\nAI email marketing - free for 1 year",
+        "what_detected": "Communicate & grow:\n\nUnlimited mailboxes per website - free for 1 year\nAI email marketing - free for 1 year",
+        "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
+        "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+        "evidence_summary": "Confidence 90% \u2022 sneaking_and_hidden_costs",
+        "consumer_action": "Carefully review terms and claims before agreeing.",
+        "consumer_advisory": "Carefully review terms and claims before agreeing."
+      },
+      "needs_review": false,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    },
+    {
+      "finding_id": "ui_rule_bf9b7e3017",
+      "pattern_category": "sneaking_and_hidden_costs",
+      "pattern_subtype": "auto_renewal_subscription",
+      "title": "Auto-Renewal / Free Trial Fine Print",
+      "description": "Auto-renew, billed annually, or free trial phrasing near subscription controls.",
+      "evidence": [
+        {
+          "type": "text",
+          "value": "Cancel anytime",
+          "source": "DOM_text"
+        }
+      ],
+      "element_selector": "div.h-carousel__card",
+      "confidence": 0.86,
+      "severity": "high",
+      "detector": "DOM Structural & Pricing Rule Engine",
+      "suggested_action": "Check renewal and cancellation terms before subscribing.",
+      "stage": "stage_2_ui",
+      "model_provenance": "DOM Structural & Pricing Rule Engine",
+      "explanation_details": {
+        "what_was_detected": "Selector: div.h-carousel__card",
+        "what_detected": "Selector: div.h-carousel__card",
+        "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
+        "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+        "evidence_summary": "text: Cancel anytime",
+        "consumer_action": "Check renewal and cancellation terms before subscribing.",
+        "consumer_advisory": "Check renewal and cancellation terms before subscribing."
+      },
+      "needs_review": false,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    }
+  ],
+  "stages": {
+    "stage_1_text": {
+      "stage_name": "stage_1_text",
+      "stage_title": "Stage 1: Textual NLP Analysis",
+      "status": "completed",
+      "model_name": "Word+Char TF-IDF Ensemble",
+      "findings_count": 3,
+      "findings": [
+        {
+          "finding_id": "text_4a9ca64ff7",
+          "pattern_category": "forced_action",
+          "pattern_subtype": "nlp_text_forced_action",
+          "title": "Deceptive Copy (Forced Action)",
+          "description": "NLP textual analysis identified manipulative framing associated with forced action.",
+          "evidence": [
+            {
+              "type": "text_snippet",
+              "value": "This website uses cookies that are needed for the site to work properly and to get data on how you i",
+              "source": "NLP Text Model"
+            }
+          ],
+          "element_selector": "p.h-typography",
+          "confidence": 0.904,
+          "severity": "high",
+          "detector": "Text NLP (TF-IDF Ensemble)",
+          "suggested_action": "Carefully review terms and claims before agreeing.",
+          "stage": "stage_1_text",
+          "model_provenance": "Text NLP (TF-IDF Ensemble)",
+          "explanation_details": {
+            "what_was_detected": "This website uses cookies that are needed for the site to work properly and to get data on how you interact with it, as ",
+            "what_detected": "This website uses cookies that are needed for the site to work properly and to get data on how you interact with it, as ",
+            "why_flagged": "This element exhibits characteristics of manipulative or coercive interface design (forced action).",
+            "category_definition": "Requires consumers to perform an unrelated action (e.g., share contacts, create account) to access standard functionality.",
+            "evidence_summary": "Confidence 90% \u2022 forced_action",
+            "consumer_action": "Carefully review terms and claims before agreeing.",
+            "consumer_advisory": "Carefully review terms and claims before agreeing."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "text_0e86121551",
+          "pattern_category": "interface_interference",
+          "pattern_subtype": "nlp_text_interface_interference",
+          "title": "Deceptive Copy (Interface Interference)",
+          "description": "NLP textual analysis identified manipulative framing associated with interface interference.",
+          "evidence": [
+            {
+              "type": "text_snippet",
+              "value": "Accept all\nReject all\nCookie settings",
+              "source": "NLP Text Model"
+            }
+          ],
+          "element_selector": "div.h-cookie-consent__main-btn-wrapper",
+          "confidence": 0.916,
+          "severity": "medium",
+          "detector": "Text NLP (TF-IDF Ensemble)",
+          "suggested_action": "Carefully review terms and claims before agreeing.",
+          "stage": "stage_1_text",
+          "model_provenance": "Text NLP (TF-IDF Ensemble)",
+          "explanation_details": {
+            "what_was_detected": "Accept all\nReject all\nCookie settings",
+            "what_detected": "Accept all\nReject all\nCookie settings",
+            "why_flagged": "This element exhibits characteristics of manipulative or coercive interface design (interface interference).",
+            "category_definition": "Manipulative design technique engineered to influence consumer decision-making against their best interest.",
+            "evidence_summary": "Confidence 92% \u2022 interface_interference",
+            "consumer_action": "Carefully review terms and claims before agreeing.",
+            "consumer_advisory": "Carefully review terms and claims before agreeing."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "text_5728028ba5",
+          "pattern_category": "sneaking_and_hidden_costs",
+          "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
+          "title": "Deceptive Copy (Sneaking And Hidden Costs)",
+          "description": "NLP textual analysis identified manipulative framing associated with sneaking and hidden costs.",
+          "evidence": [
+            {
+              "type": "text_snippet",
+              "value": "Communicate & grow:\n\nUnlimited mailboxes per website - free for 1 year\nAI email marketing - free for",
+              "source": "NLP Text Model"
+            }
+          ],
+          "element_selector": "div.h-pricing-card__features--grouped",
+          "confidence": 0.9,
+          "severity": "high",
+          "detector": "Text NLP (TF-IDF Ensemble)",
+          "suggested_action": "Carefully review terms and claims before agreeing.",
+          "stage": "stage_1_text",
+          "model_provenance": "Text NLP (TF-IDF Ensemble)",
+          "explanation_details": {
+            "what_was_detected": "Communicate & grow:\n\nUnlimited mailboxes per website - free for 1 year\nAI email marketing - free for 1 year",
+            "what_detected": "Communicate & grow:\n\nUnlimited mailboxes per website - free for 1 year\nAI email marketing - free for 1 year",
+            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
+            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+            "evidence_summary": "Confidence 90% \u2022 sneaking_and_hidden_costs",
+            "consumer_action": "Carefully review terms and claims before agreeing.",
+            "consumer_advisory": "Carefully review terms and claims before agreeing."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        }
+      ],
+      "latency_ms": 412.74,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
+      "extra_metrics": {
+        "candidate_texts_scanned": 446
+      }
+    },
+    "stage_2_ui": {
+      "stage_name": "stage_2_ui",
+      "stage_title": "Stage 2: UI & Structural Analysis",
+      "status": "completed",
+      "model_name": "Enhanced Cost-Sensitive HistGradientBoosting UI Classifier + Ad Engine",
+      "findings_count": 2,
+      "findings": [
+        {
+          "finding_id": "ui_rule_bf9b7e3017",
+          "pattern_category": "sneaking_and_hidden_costs",
+          "pattern_subtype": "auto_renewal_subscription",
+          "title": "Auto-Renewal / Free Trial Fine Print",
+          "description": "Auto-renew, billed annually, or free trial phrasing near subscription controls.",
+          "evidence": [
+            {
+              "type": "text",
+              "value": "Cancel anytime",
+              "source": "DOM_text"
+            }
+          ],
+          "element_selector": "div.h-carousel__card",
+          "confidence": 0.86,
+          "severity": "high",
+          "detector": "DOM Structural & Pricing Rule Engine",
+          "suggested_action": "Check renewal and cancellation terms before subscribing.",
+          "stage": "stage_2_ui",
+          "model_provenance": "DOM Structural & Pricing Rule Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div.h-carousel__card",
+            "what_detected": "Selector: div.h-carousel__card",
+            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
+            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+            "evidence_summary": "text: Cancel anytime",
+            "consumer_action": "Check renewal and cancellation terms before subscribing.",
+            "consumer_advisory": "Check renewal and cancellation terms before subscribing."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_rule_da238f32ce",
+          "pattern_category": "sneaking_and_hidden_costs",
+          "pattern_subtype": "auto_renewal_subscription",
+          "title": "Auto-Renewal / Free Trial Fine Print",
+          "description": "Auto-renew, billed annually, or free trial phrasing near subscription controls.",
+          "evidence": [
+            {
+              "type": "text",
+              "value": "Cancel anytime",
+              "source": "DOM_text"
+            }
+          ],
+          "element_selector": "div.h-pricing-card__renewal-price",
+          "confidence": 0.86,
+          "severity": "high",
+          "detector": "DOM Structural & Pricing Rule Engine",
+          "suggested_action": "Check renewal and cancellation terms before subscribing.",
+          "stage": "stage_2_ui",
+          "model_provenance": "DOM Structural & Pricing Rule Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div.h-pricing-card__renewal-price",
+            "what_detected": "Selector: div.h-pricing-card__renewal-price",
+            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
+            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+            "evidence_summary": "text: Cancel anytime",
+            "consumer_action": "Check renewal and cancellation terms before subscribing.",
+            "consumer_advisory": "Check renewal and cancellation terms before subscribing."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        }
+      ],
+      "latency_ms": 1022.52,
+      "ad_ms": 9.57,
+      "rules_ms": 109.64,
+      "ui_ms": 903.15,
+      "extra_metrics": {
+        "ads_detected": 0,
+        "ui_elements_scanned": 390
+      }
+    },
+    "stage_3_visual": {
+      "stage_name": "stage_3_visual",
+      "stage_title": "Stage 3: Visual Analysis",
+      "status": "completed",
+      "model_name": "Visual Layout & Contrast Engine",
+      "findings_count": 0,
+      "findings": [],
+      "latency_ms": 0.86,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
+      "extra_metrics": {
+        "screenshot_provided": false
+      }
+    }
+  }
+}

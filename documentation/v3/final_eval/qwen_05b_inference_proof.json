@@ -1,0 +1,55 @@
+{
+  "model_loaded": true,
+  "genuine_multimodal": false,
+  "model_name": "Rule-Based Grounded Fallback",
+  "model_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\models\\qwen_local_05b",
+  "load_time_ms": 24754.26,
+  "peak_ram_mb": 2352.41,
+  "results": [
+    {
+      "site": "Amazon India",
+      "finding": "Deceptive Copy (Sneaking And Hidden Costs)",
+      "category": "sneaking_and_hidden_costs",
+      "gen_latency_ms": 0.27,
+      "explanation": "findings=[] page_assessment='benign' limitations=['Screenshot was not provided or could not be decoded; analyzed visible text and DOM context only.', 'Neural model weights not active in memory; grounded rule fallback was utilized.'] model_name='Rule-Based Grounded Fallback' inference_time_ms=0.24 de",
+      "is_genuine_multimodal": false,
+      "model_name": "Rule-Based Grounded Fallback"
+    },
+    {
+      "site": "Flipkart",
+      "finding": "Real-World Social Proof Phrasing",
+      "category": "social_proof",
+      "gen_latency_ms": 0.31,
+      "explanation": "findings=[] page_assessment='benign' limitations=['Screenshot was not provided or could not be decoded; analyzed visible text and DOM context only.', 'Neural model weights not active in memory; grounded rule fallback was utilized.'] model_name='Rule-Based Grounded Fallback' inference_time_ms=0.26 de",
+      "is_genuine_multimodal": false,
+      "model_name": "Rule-Based Grounded Fallback"
+    },
+    {
+      "site": "Booking.com",
+      "finding": "Social Proof Pressure / Activity Indicator",
+      "category": "social_proof",
+      "gen_latency_ms": 0.21,
+      "explanation": "findings=[] page_assessment='benign' limitations=['Screenshot was not provided or could not be decoded; analyzed visible text and DOM context only.', 'Neural model weights not active in memory; grounded rule fallback was utilized.'] model_name='Rule-Based Grounded Fallback' inference_time_ms=0.18 de",
+      "is_genuine_multimodal": false,
+      "model_name": "Rule-Based Grounded Fallback"
+    },
+    {
+      "site": "The Guardian",
+      "finding": "Disguised Native Ad / Sponsored Unit",
+      "category": "disguised_advertisements",
+      "gen_latency_ms": 0.22,
+      "explanation": "findings=[] page_assessment='benign' limitations=['Screenshot was not provided or could not be decoded; analyzed visible text and DOM context only.', 'Neural model weights not active in memory; grounded rule fallback was utilized.'] model_name='Rule-Based Grounded Fallback' inference_time_ms=0.19 de",
+      "is_genuine_multimodal": false,
+      "model_name": "Rule-Based Grounded Fallback"
+    },
+    {
+      "site": "Hostinger Web Hosting Pricing",
+      "finding": "Deceptive Copy (Forced Action)",
+      "category": "forced_action",
+      "gen_latency_ms": 0.24,
+      "explanation": "findings=[] page_assessment='benign' limitations=['Screenshot was not provided or could not be decoded; analyzed visible text and DOM context only.', 'Neural model weights not active in memory; grounded rule fallback was utilized.'] model_name='Rule-Based Grounded Fallback' inference_time_ms=0.21 de",
+      "is_genuine_multimodal": false,
+      "model_name": "Rule-Based Grounded Fallback"
+    }
+  ]
+}

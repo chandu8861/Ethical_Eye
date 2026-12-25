@@ -1,0 +1,1106 @@
+{
+  "index": "13",
+  "class": "News & Media",
+  "site": "The Guardian",
+  "url": "https://www.theguardian.com/international",
+  "status": "LIVE",
+  "http_status": 200,
+  "host_count": 1,
+  "shadow_count": 0,
+  "elements": 438,
+  "findings": 3,
+  "risk_score": 49.1,
+  "rules_findings": 2,
+  "text_findings": 1,
+  "ui_findings": 0,
+  "opencv_findings": 0,
+  "yolo_detections": "FALLBACK_NO_WEIGHTS",
+  "opencv_signals": null,
+  "top_findings": [
+    {
+      "finding_id": "text_eef25dda6a",
+      "pattern_category": "false_urgency",
+      "pattern_subtype": "real_urgency_phrasing",
+      "title": "Real-World Urgency Phrasing",
+      "description": "Common urgency phrases such as limited time deal, deal of the day, ends in, hurry, flash sale.",
+      "severity": "medium",
+      "confidence": 0.923,
+      "evidence_text": "ends in",
+      "element_selector": "a.dcr-1873riq",
+      "contributing_modalities": [
+        "text_nlp",
+        "dom_rules"
+      ],
+      "status": "detected"
+    },
+    {
+      "finding_id": "ui_ad_a9eac4bfb2",
+      "pattern_category": "disguised_advertisements",
+      "pattern_subtype": "native_sponsored_widget",
+      "title": "Disguised Native Ad / Sponsored Unit",
+      "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+      "severity": "medium",
+      "confidence": 0.89,
+      "evidence_text": "container=ad-container",
+      "element_selector": "div.top-banner-ad-container",
+      "contributing_modalities": [
+        "unknown"
+      ],
+      "status": "detected"
+    },
+    {
+      "finding_id": "ui_ad_cc5097688f",
+      "pattern_category": "disguised_advertisements",
+      "pattern_subtype": "commercial_ad_slot",
+      "title": "Advertisement / Sponsored Content Unit",
+      "description": "Commercial display advertisement or sponsored placement identified on the page.",
+      "severity": "low",
+      "confidence": 0.99,
+      "evidence_text": "container=ad_slot",
+      "element_selector": "aside.ad-slot-container",
+      "contributing_modalities": [
+        "unknown"
+      ],
+      "status": "detected"
+    }
+  ],
+  "timings_ms": {
+    "page_load_ms": 6225.43,
+    "dom_extract_ms": 283.89,
+    "screenshot_capture_ms": 133.88,
+    "backend_rules_ms": 98.76,
+    "backend_text_ms": 467.2,
+    "backend_ui_ms": 898.58,
+    "backend_opencv_ms": 0.85,
+    "backend_yolo_ms": null,
+    "backend_total_ms": 1531.27
+  },
+  "stage_latencies": {
+    "stage1_ms": 467.2,
+    "stage2_ms": 1011.52,
+    "stage3_ms": 0.85
+  },
+  "console_errors": [],
+  "screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\live_20_sites\\screenshots\\13_The_Guardian.jpg",
+  "duration_ms": 8228.28,
+  "findings_list": [
+    {
+      "finding_id": "text_eef25dda6a",
+      "pattern_category": "false_urgency",
+      "pattern_subtype": "real_urgency_phrasing",
+      "title": "Real-World Urgency Phrasing",
+      "description": "Common urgency phrases such as limited time deal, deal of the day, ends in, hurry, flash sale.",
+      "evidence": [
+        {
+          "type": "text",
+          "value": "ends in",
+          "source": "DOM_text"
+        }
+      ],
+      "element_selector": "a.dcr-1873riq",
+      "confidence": 0.923,
+      "severity": "medium",
+      "detector": "Text NLP (TF-IDF Ensemble) + DOM Structural & Pricing Rule Engine",
+      "suggested_action": "Do not rush; verify the actual deadline.",
+      "stage": "stage_1_text",
+      "model_provenance": "Text NLP (TF-IDF Ensemble)",
+      "explanation_details": {
+        "what_was_detected": "In picturesPaul\u2019s boxing comeback ends in Christmas Day disaster in Dubai",
+        "what_detected": "In picturesPaul\u2019s boxing comeback ends in Christmas Day disaster in Dubai",
+        "why_flagged": "This element artificially accelerates decision-making by creating false urgency without verifiable time constraints.",
+        "category_definition": "Pressures consumers into immediate action using artificial or exaggerated countdown timers, expiring offers, and deadlines.",
+        "evidence_summary": "Confidence 82% \u2022 false_urgency",
+        "consumer_action": "Do not rush; verify the actual deadline.",
+        "consumer_advisory": "Do not rush; verify the actual deadline."
+      },
+      "needs_review": false,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    },
+    {
+      "finding_id": "ui_ad_a9eac4bfb2",
+      "pattern_category": "disguised_advertisements",
+      "pattern_subtype": "native_sponsored_widget",
+      "title": "Disguised Native Ad / Sponsored Unit",
+      "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+      "evidence": [
+        {
+          "type": "ad_network_signature",
+          "value": "container=ad-container",
+          "source": "Ad_Detector_Engine"
+        },
+        {
+          "type": "network_identifier",
+          "value": "ad-container",
+          "source": "DOM_Attribute"
+        }
+      ],
+      "element_selector": "div.top-banner-ad-container",
+      "confidence": 0.89,
+      "severity": "medium",
+      "detector": "Dedicated Ad & Sponsored Content Engine",
+      "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+      "stage": "stage_2_ui",
+      "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+      "explanation_details": {
+        "what_was_detected": "Selector: div.top-banner-ad-container",
+        "what_detected": "Selector: div.top-banner-ad-container",
+        "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+        "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+        "evidence_summary": "ad_network_signature: container=ad-container",
+        "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+        "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+      },
+      "needs_review": false,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    },
+    {
+      "finding_id": "ui_ad_cc5097688f",
+      "pattern_category": "disguised_advertisements",
+      "pattern_subtype": "commercial_ad_slot",
+      "title": "Advertisement / Sponsored Content Unit",
+      "description": "Commercial display advertisement or sponsored placement identified on the page.",
+      "evidence": [
+        {
+          "type": "ad_network_signature",
+          "value": "container=ad_slot",
+          "source": "Ad_Detector_Engine"
+        },
+        {
+          "type": "network_identifier",
+          "value": "display_ad",
+          "source": "DOM_Attribute"
+        }
+      ],
+      "element_selector": "aside.ad-slot-container",
+      "confidence": 0.99,
+      "severity": "low",
+      "detector": "Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine",
+      "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+      "stage": "stage_2_ui",
+      "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+      "explanation_details": {
+        "what_was_detected": "Selector: aside.ad-slot-container",
+        "what_detected": "Selector: aside.ad-slot-container",
+        "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+        "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+        "evidence_summary": "ad_network_signature: container=ad_slot",
+        "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+        "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+      },
+      "needs_review": false,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    }
+  ],
+  "stages": {
+    "stage_1_text": {
+      "stage_name": "stage_1_text",
+      "stage_title": "Stage 1: Textual NLP Analysis",
+      "status": "completed",
+      "model_name": "Word+Char TF-IDF Ensemble",
+      "findings_count": 1,
+      "findings": [
+        {
+          "finding_id": "text_eef25dda6a",
+          "pattern_category": "false_urgency",
+          "pattern_subtype": "real_urgency_phrasing",
+          "title": "Real-World Urgency Phrasing",
+          "description": "Common urgency phrases such as limited time deal, deal of the day, ends in, hurry, flash sale.",
+          "evidence": [
+            {
+              "type": "text",
+              "value": "ends in",
+              "source": "DOM_text"
+            }
+          ],
+          "element_selector": "a.dcr-1873riq",
+          "confidence": 0.923,
+          "severity": "medium",
+          "detector": "Text NLP (TF-IDF Ensemble) + DOM Structural & Pricing Rule Engine",
+          "suggested_action": "Do not rush; verify the actual deadline.",
+          "stage": "stage_1_text",
+          "model_provenance": "Text NLP (TF-IDF Ensemble)",
+          "explanation_details": {
+            "what_was_detected": "In picturesPaul\u2019s boxing comeback ends in Christmas Day disaster in Dubai",
+            "what_detected": "In picturesPaul\u2019s boxing comeback ends in Christmas Day disaster in Dubai",
+            "why_flagged": "This element artificially accelerates decision-making by creating false urgency without verifiable time constraints.",
+            "category_definition": "Pressures consumers into immediate action using artificial or exaggerated countdown timers, expiring offers, and deadlines.",
+            "evidence_summary": "Confidence 82% \u2022 false_urgency",
+            "consumer_action": "Do not rush; verify the actual deadline.",
+            "consumer_advisory": "Do not rush; verify the actual deadline."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        }
+      ],
+      "latency_ms": 467.2,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
+      "extra_metrics": {
+        "candidate_texts_scanned": 503
+      }
+    },
+    "stage_2_ui": {
+      "stage_name": "stage_2_ui",
+      "stage_title": "Stage 2: UI & Structural Analysis",
+      "status": "completed",
+      "model_name": "Enhanced Cost-Sensitive HistGradientBoosting UI Classifier + Ad Engine",
+      "findings_count": 22,
+      "findings": [
+        {
+          "finding_id": "ui_ad_a9eac4bfb2",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "native_sponsored_widget",
+          "title": "Disguised Native Ad / Sponsored Unit",
+          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad-container",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "ad-container",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div.top-banner-ad-container",
+          "confidence": 0.89,
+          "severity": "medium",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div.top-banner-ad-container",
+            "what_detected": "Selector: div.top-banner-ad-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad-container",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_cc5097688f",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad_slot",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "aside.ad-slot-container",
+          "confidence": 0.99,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad_slot",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_e8b1d10e26",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "native_sponsored_widget",
+          "title": "Disguised Native Ad / Sponsored Unit",
+          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad-container",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "ad-container",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div.top-fronts-banner-ad-container",
+          "confidence": 0.99,
+          "severity": "medium",
+          "detector": "Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine + Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div.top-fronts-banner-ad-container",
+            "what_detected": "Selector: div.top-fronts-banner-ad-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad-container",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_c320f19c97",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad_slot",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "aside.ad-slot-container",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad_slot",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_0e84e8cbde",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "native_sponsored_widget",
+          "title": "Disguised Native Ad / Sponsored Unit",
+          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad-container",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "ad-container",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div.top-fronts-banner-ad-container",
+          "confidence": 0.89,
+          "severity": "medium",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div.top-fronts-banner-ad-container",
+            "what_detected": "Selector: div.top-fronts-banner-ad-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad-container",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_4c1bdfc462",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad_slot",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "aside.ad-slot-container",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad_slot",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_53d1605be4",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "native_sponsored_widget",
+          "title": "Disguised Native Ad / Sponsored Unit",
+          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad-container",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "ad-container",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div.top-fronts-banner-ad-container",
+          "confidence": 0.89,
+          "severity": "medium",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div.top-fronts-banner-ad-container",
+            "what_detected": "Selector: div.top-fronts-banner-ad-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad-container",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_1a76ecb8ae",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad_slot",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "aside.ad-slot-container",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad_slot",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_a984da3c55",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "native_sponsored_widget",
+          "title": "Disguised Native Ad / Sponsored Unit",
+          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad-container",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "ad-container",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div.top-fronts-banner-ad-container",
+          "confidence": 0.89,
+          "severity": "medium",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div.top-fronts-banner-ad-container",
+            "what_detected": "Selector: div.top-fronts-banner-ad-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad-container",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_d6ed107b21",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad_slot",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "aside.ad-slot-container",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad_slot",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_ae4ab2c493",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "native_sponsored_widget",
+          "title": "Disguised Native Ad / Sponsored Unit",
+          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad-container",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "ad-container",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div.top-fronts-banner-ad-container",
+          "confidence": 0.89,
+          "severity": "medium",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div.top-fronts-banner-ad-container",
+            "what_detected": "Selector: div.top-fronts-banner-ad-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad-container",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_7f1a0ac853",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad_slot",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "aside.ad-slot-container",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad_slot",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_a1dae8e515",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "native_sponsored_widget",
+          "title": "Disguised Native Ad / Sponsored Unit",
+          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad-container",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "ad-container",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div.top-fronts-banner-ad-container",
+          "confidence": 0.89,
+          "severity": "medium",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div.top-fronts-banner-ad-container",
+            "what_detected": "Selector: div.top-fronts-banner-ad-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad-container",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_c48f0dfb41",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad_slot",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "aside.ad-slot-container",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad_slot",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_b047d43c28",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "native_sponsored_widget",
+          "title": "Disguised Native Ad / Sponsored Unit",
+          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad-container",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "ad-container",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div.top-fronts-banner-ad-container",
+          "confidence": 0.89,
+          "severity": "medium",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div.top-fronts-banner-ad-container",
+            "what_detected": "Selector: div.top-fronts-banner-ad-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad-container",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_540f6d8ce9",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad_slot",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "aside.ad-slot-container",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad_slot",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_8960fb1869",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "native_sponsored_widget",
+          "title": "Disguised Native Ad / Sponsored Unit",
+          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad-container",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "ad-container",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div.top-fronts-banner-ad-container",
+          "confidence": 0.89,
+          "severity": "medium",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div.top-fronts-banner-ad-container",
+            "what_detected": "Selector: div.top-fronts-banner-ad-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad-container",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_bea56ff185",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad_slot",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "aside.ad-slot-container",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad_slot",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_7e732fc324",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad_slot",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "aside.ad-slot-container",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad_slot",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_b1e4b13158",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=ad_slot",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "aside.ad-slot-container",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: aside.ad-slot-container",
+            "what_detected": "Selector: aside.ad-slot-container",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=ad_slot",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_rule_03e63ccbf1",
+          "pattern_category": "false_urgency",
+          "pattern_subtype": "real_urgency_phrasing",
+          "title": "Real-World Urgency Phrasing",
+          "description": "Common urgency phrases such as limited time deal, deal of the day, ends in, hurry, flash sale.",
+          "evidence": [
+            {
+              "type": "text",
+              "value": "ends in",
+              "source": "DOM_text"
+            }
+          ],
+          "element_selector": "a.dcr-1873riq",
+          "confidence": 0.82,
+          "severity": "medium",
+          "detector": "DOM Structural & Pricing Rule Engine",
+          "suggested_action": "Do not rush; verify the actual deadline.",
+          "stage": "stage_2_ui",
+          "model_provenance": "DOM Structural & Pricing Rule Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: a.dcr-1873riq",
+            "what_detected": "Selector: a.dcr-1873riq",
+            "why_flagged": "This element artificially accelerates decision-making by creating false urgency without verifiable time constraints.",
+            "category_definition": "Pressures consumers into immediate action using artificial or exaggerated countdown timers, expiring offers, and deadlines.",
+            "evidence_summary": "text: ends in",
+            "consumer_action": "Do not rush; verify the actual deadline.",
+            "consumer_advisory": "Do not rush; verify the actual deadline."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_rule_1933af6f07",
+          "pattern_category": "false_urgency",
+          "pattern_subtype": "real_urgency_phrasing",
+          "title": "Real-World Urgency Phrasing",
+          "description": "Common urgency phrases such as limited time deal, deal of the day, ends in, hurry, flash sale.",
+          "evidence": [
+            {
+              "type": "text",
+              "value": "ends in",
+              "source": "DOM_text"
+            }
+          ],
+          "element_selector": "h3.card-sublink-headline",
+          "confidence": 0.82,
+          "severity": "medium",
+          "detector": "DOM Structural & Pricing Rule Engine",
+          "suggested_action": "Do not rush; verify the actual deadline.",
+          "stage": "stage_2_ui",
+          "model_provenance": "DOM Structural & Pricing Rule Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: h3.card-sublink-headline",
+            "what_detected": "Selector: h3.card-sublink-headline",
+            "why_flagged": "This element artificially accelerates decision-making by creating false urgency without verifiable time constraints.",
+            "category_definition": "Pressures consumers into immediate action using artificial or exaggerated countdown timers, expiring offers, and deadlines.",
+            "evidence_summary": "text: ends in",
+            "consumer_action": "Do not rush; verify the actual deadline.",
+            "consumer_advisory": "Do not rush; verify the actual deadline."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        }
+      ],
+      "latency_ms": 1011.52,
+      "ad_ms": 13.83,
+      "rules_ms": 98.76,
+      "ui_ms": 898.58,
+      "extra_metrics": {
+        "ads_detected": 20,
+        "ui_elements_scanned": 438
+      }
+    },
+    "stage_3_visual": {
+      "stage_name": "stage_3_visual",
+      "stage_title": "Stage 3: Visual Analysis",
+      "status": "completed",
+      "model_name": "Visual Layout & Contrast Engine",
+      "findings_count": 0,
+      "findings": [],
+      "latency_ms": 0.85,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
+      "extra_metrics": {
+        "screenshot_provided": false
+      }
+    }
+  }
+}

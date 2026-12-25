@@ -1,0 +1,84 @@
+{
+  "idx": 65,
+  "level": "3",
+  "class_code": "3A",
+  "class_name": "Knowledge",
+  "name": "Wikimedia Commons",
+  "url": "https://commons.wikimedia.org",
+  "expected_level": "OKAY",
+  "source_type": "LIVE",
+  "http_status": 200,
+  "block_reason": null,
+  "host_mounted": true,
+  "shadow_highlight_count": 1,
+  "page_load_ms": 7943,
+  "dom_extract_ms": 406,
+  "screenshot_capture_ms": 344,
+  "api_ms": 518,
+  "rules_ms": 61.05,
+  "text_ms": 135.3,
+  "ui_ms": 235.94,
+  "opencv_ms": 8.76,
+  "total_backend_ms": 454.29,
+  "ad_ms": 7.17,
+  "qwen_latency_ms": 8.76,
+  "rules_count": 0,
+  "text_ml_count": 0,
+  "ui_gbdt_count": 13,
+  "opencv_signals": 0,
+  "fusion_final_count": 2,
+  "risk_score": 25.7,
+  "risk_level_raw": "medium",
+  "predicted_level": "MODERATE",
+  "level_match": "OVER_PREDICTED",
+  "top_categories": [
+    "interface_interference",
+    "obstruction"
+  ],
+  "top_3_evidence_snippets": [
+    "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.0', 'source': 'UI Element GBT Model'}]",
+    "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.0', 'source': 'UI Element GBT Model'}]"
+  ],
+  "rule_based_summary": {
+    "executive_verdict": "Moderate Risk (26/100): 2 pattern(s) involving interface interference, obstruction. Review terms independently of pressure prompts.",
+    "risk_score": 25.7,
+    "risk_level": "medium",
+    "findings_count": 2,
+    "per_category_counts": [
+      {
+        "category": "interface_interference",
+        "count": 1,
+        "max_severity": "medium",
+        "top_evidence": "tag=input, contrast=1.0"
+      },
+      {
+        "category": "obstruction",
+        "count": 1,
+        "max_severity": "high",
+        "top_evidence": "tag=input, contrast=1.0"
+      }
+    ],
+    "modality_agreement": {
+      "corroborated_findings": 0,
+      "total_findings": 2,
+      "agreement_percent": 0,
+      "unique_detector_signals": 1
+    },
+    "consumer_action_checklist": [
+      "Review this element carefully before proceeding.",
+      "Online sign-up should have online cancellation; check consumer rights."
+    ]
+  },
+  "executive_summary": "Moderate Deceptive Tactics: 2 deceptive pattern(s) identified across https://commons.wikimedia.org involving obstruction, interface interference. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
+  "multimodal_report": {
+    "slm_model": "OpenCV Visual Engine (local_fast)",
+    "visual_findings_count": 0,
+    "stages_executed": 3,
+    "fusion_strategy": "tri-stage_hybrid",
+    "inference_time_ms": 8.76
+  },
+  "page_title": "Wikimedia Commons",
+  "origin": "https://commons.wikimedia.org",
+  "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level3_65_Wikimedia_Commons.jpg",
+  "scan_id": "scan_3509192b964f"
+}

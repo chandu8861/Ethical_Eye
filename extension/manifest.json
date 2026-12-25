@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Ethical Eye - Dark Pattern Detector",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "description": "Production-grade, privacy-preserving browser extension detecting deceptive designs, false urgency, and manipulative patterns.",
   "permissions": [
     "activeTab",

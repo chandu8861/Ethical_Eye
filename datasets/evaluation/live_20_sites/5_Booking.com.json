@@ -1,0 +1,217 @@
+{
+  "index": "5",
+  "class": "Travel & Booking",
+  "site": "Booking.com",
+  "url": "https://www.booking.com/searchresults.html?ss=Bengaluru",
+  "status": "LIVE",
+  "http_status": 200,
+  "host_count": 1,
+  "shadow_count": 0,
+  "elements": 372,
+  "findings": 1,
+  "risk_score": 9.5,
+  "rules_findings": 1,
+  "text_findings": 1,
+  "ui_findings": 0,
+  "opencv_findings": 0,
+  "yolo_detections": "FALLBACK_NO_WEIGHTS",
+  "opencv_signals": null,
+  "top_findings": [
+    {
+      "finding_id": "text_68fa6b320b",
+      "pattern_category": "social_proof",
+      "pattern_subtype": "review_and_activity_pressure",
+      "title": "Social Proof Pressure / Activity Indicator",
+      "description": "Recent booking indicators or artificial popularity badges engineered to trigger bandwagon bias and FOMO.",
+      "severity": "low",
+      "confidence": 0.9,
+      "evidence_text": "Genius",
+      "element_selector": "a.de576f5064",
+      "contributing_modalities": [
+        "text_nlp",
+        "dom_rules"
+      ],
+      "status": "detected"
+    }
+  ],
+  "timings_ms": {
+    "page_load_ms": 6760.16,
+    "dom_extract_ms": 311.63,
+    "screenshot_capture_ms": 177.6,
+    "backend_rules_ms": 87.85,
+    "backend_text_ms": 390.62,
+    "backend_ui_ms": 626.86,
+    "backend_opencv_ms": 0.56,
+    "backend_yolo_ms": null,
+    "backend_total_ms": 1170.34
+  },
+  "stage_latencies": {
+    "stage1_ms": 390.62,
+    "stage2_ms": 727.45,
+    "stage3_ms": 0.56
+  },
+  "console_errors": [],
+  "screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\live_20_sites\\screenshots\\5_Booking.com.jpg",
+  "duration_ms": 8538.76,
+  "findings_list": [
+    {
+      "finding_id": "text_68fa6b320b",
+      "pattern_category": "social_proof",
+      "pattern_subtype": "review_and_activity_pressure",
+      "title": "Social Proof Pressure / Activity Indicator",
+      "description": "Recent booking indicators or artificial popularity badges engineered to trigger bandwagon bias and FOMO.",
+      "evidence": [
+        {
+          "type": "social_proof_indicator",
+          "value": "Genius",
+          "source": "Social_Proof_Rule"
+        },
+        {
+          "type": "social_proof_indicator",
+          "value": "Very good\u00a0\u00b7\u00a0161 reviews",
+          "source": "Social_Proof_Rule"
+        }
+      ],
+      "element_selector": "a.de576f5064",
+      "confidence": 0.9,
+      "severity": "low",
+      "detector": "Text NLP (TF-IDF Ensemble) + DOM Structural & Pricing Rule Engine",
+      "suggested_action": "Base your decision on your actual itinerary and budget rather than high popularity claims.",
+      "stage": "stage_1_text",
+      "model_provenance": "Text NLP (TF-IDF Ensemble)",
+      "explanation_details": {
+        "what_was_detected": "Privacy Notice",
+        "what_detected": "Privacy Notice",
+        "why_flagged": "High-pressure activity indicators and bandwagon cues push users to conform to synthetic peer popularity.",
+        "category_definition": "Manufactures peer pressure through recent activity counters, high-demand claims, or popularity badges.",
+        "evidence_summary": "Confidence 78% \u2022 social_proof",
+        "consumer_action": "Base your decision on your actual itinerary and budget rather than high popularity claims.",
+        "consumer_advisory": "Base your decision on your actual itinerary and budget rather than high popularity claims."
+      },
+      "needs_review": true,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    }
+  ],
+  "stages": {
+    "stage_1_text": {
+      "stage_name": "stage_1_text",
+      "stage_title": "Stage 1: Textual NLP Analysis",
+      "status": "completed",
+      "model_name": "Word+Char TF-IDF Ensemble",
+      "findings_count": 1,
+      "findings": [
+        {
+          "finding_id": "text_68fa6b320b",
+          "pattern_category": "social_proof",
+          "pattern_subtype": "review_and_activity_pressure",
+          "title": "Social Proof Pressure / Activity Indicator",
+          "description": "Recent booking indicators or artificial popularity badges engineered to trigger bandwagon bias and FOMO.",
+          "evidence": [
+            {
+              "type": "social_proof_indicator",
+              "value": "Genius",
+              "source": "Social_Proof_Rule"
+            },
+            {
+              "type": "social_proof_indicator",
+              "value": "Very good\u00a0\u00b7\u00a0161 reviews",
+              "source": "Social_Proof_Rule"
+            }
+          ],
+          "element_selector": "a.de576f5064",
+          "confidence": 0.9,
+          "severity": "low",
+          "detector": "Text NLP (TF-IDF Ensemble) + DOM Structural & Pricing Rule Engine",
+          "suggested_action": "Base your decision on your actual itinerary and budget rather than high popularity claims.",
+          "stage": "stage_1_text",
+          "model_provenance": "Text NLP (TF-IDF Ensemble)",
+          "explanation_details": {
+            "what_was_detected": "Privacy Notice",
+            "what_detected": "Privacy Notice",
+            "why_flagged": "High-pressure activity indicators and bandwagon cues push users to conform to synthetic peer popularity.",
+            "category_definition": "Manufactures peer pressure through recent activity counters, high-demand claims, or popularity badges.",
+            "evidence_summary": "Confidence 78% \u2022 social_proof",
+            "consumer_action": "Base your decision on your actual itinerary and budget rather than high popularity claims.",
+            "consumer_advisory": "Base your decision on your actual itinerary and budget rather than high popularity claims."
+          },
+          "needs_review": true,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        }
+      ],
+      "latency_ms": 390.62,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
+      "extra_metrics": {
+        "candidate_texts_scanned": 390
+      }
+    },
+    "stage_2_ui": {
+      "stage_name": "stage_2_ui",
+      "stage_title": "Stage 2: UI & Structural Analysis",
+      "status": "completed",
+      "model_name": "Enhanced Cost-Sensitive HistGradientBoosting UI Classifier + Ad Engine",
+      "findings_count": 1,
+      "findings": [
+        {
+          "finding_id": "ui_rule_6b093f2bd8",
+          "pattern_category": "social_proof",
+          "pattern_subtype": "review_and_activity_pressure",
+          "title": "Social Proof Pressure / Activity Indicator",
+          "description": "Recent booking indicators or artificial popularity badges engineered to trigger bandwagon bias and FOMO.",
+          "evidence": [
+            {
+              "type": "social_proof_indicator",
+              "value": "Very good\u00a0\u00b7\u00a0161 reviews",
+              "source": "Social_Proof_Rule"
+            }
+          ],
+          "element_selector": "a.de576f5064",
+          "confidence": 0.78,
+          "severity": "low",
+          "detector": "DOM Structural & Pricing Rule Engine",
+          "suggested_action": "Base your decision on your actual itinerary and budget rather than high popularity claims.",
+          "stage": "stage_2_ui",
+          "model_provenance": "DOM Structural & Pricing Rule Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: a.de576f5064",
+            "what_detected": "Selector: a.de576f5064",
+            "why_flagged": "High-pressure activity indicators and bandwagon cues push users to conform to synthetic peer popularity.",
+            "category_definition": "Manufactures peer pressure through recent activity counters, high-demand claims, or popularity badges.",
+            "evidence_summary": "social_proof_indicator: Very good\u00a0\u00b7\u00a0161 reviews",
+            "consumer_action": "Base your decision on your actual itinerary and budget rather than high popularity claims.",
+            "consumer_advisory": "Base your decision on your actual itinerary and budget rather than high popularity claims."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        }
+      ],
+      "latency_ms": 727.45,
+      "ad_ms": 12.59,
+      "rules_ms": 87.85,
+      "ui_ms": 626.86,
+      "extra_metrics": {
+        "ads_detected": 0,
+        "ui_elements_scanned": 372
+      }
+    },
+    "stage_3_visual": {
+      "stage_name": "stage_3_visual",
+      "stage_title": "Stage 3: Visual Analysis",
+      "status": "completed",
+      "model_name": "Visual Layout & Contrast Engine",
+      "findings_count": 0,
+      "findings": [],
+      "latency_ms": 0.56,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
+      "extra_metrics": {
+        "screenshot_provided": false
+      }
+    }
+  }
+}

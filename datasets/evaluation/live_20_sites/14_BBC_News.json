@@ -1,0 +1,405 @@
+{
+  "index": "14",
+  "class": "News & Media",
+  "site": "BBC News",
+  "url": "https://www.bbc.com/news",
+  "status": "LIVE",
+  "http_status": 200,
+  "host_count": 1,
+  "shadow_count": 0,
+  "elements": 114,
+  "findings": 3,
+  "risk_score": 59.8,
+  "rules_findings": 0,
+  "text_findings": 1,
+  "ui_findings": 0,
+  "opencv_findings": 0,
+  "yolo_detections": "FALLBACK_NO_WEIGHTS",
+  "opencv_signals": null,
+  "top_findings": [
+    {
+      "finding_id": "text_d52a4443ab",
+      "pattern_category": "sneaking_and_hidden_costs",
+      "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
+      "title": "Deceptive Copy (Sneaking And Hidden Costs)",
+      "description": "NLP textual analysis identified manipulative framing associated with sneaking and hidden costs.",
+      "severity": "high",
+      "confidence": 0.98,
+      "evidence_text": "Advertisement",
+      "element_selector": "div#dotcom-mid_1.dotcom-ad",
+      "contributing_modalities": [
+        "text_nlp"
+      ],
+      "status": "detected"
+    },
+    {
+      "finding_id": "ui_ad_635bd63ac4",
+      "pattern_category": "disguised_advertisements",
+      "pattern_subtype": "native_sponsored_widget",
+      "title": "Disguised Native Ad / Sponsored Unit",
+      "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+      "severity": "medium",
+      "confidence": 0.89,
+      "evidence_text": "container=google_ads",
+      "element_selector": "div#google_ads_iframe_/4817/bbccom/news/news_home/index/top_0__container__",
+      "contributing_modalities": [
+        "unknown"
+      ],
+      "status": "detected"
+    },
+    {
+      "finding_id": "ui_ad_822974541d",
+      "pattern_category": "disguised_advertisements",
+      "pattern_subtype": "commercial_ad_slot",
+      "title": "Advertisement / Sponsored Content Unit",
+      "description": "Commercial display advertisement or sponsored placement identified on the page.",
+      "severity": "low",
+      "confidence": 0.82,
+      "evidence_text": "advertisement",
+      "element_selector": "iframe#google_ads_iframe_/4817/bbccom/news/news_home/index/top_0",
+      "contributing_modalities": [
+        "unknown"
+      ],
+      "status": "detected"
+    }
+  ],
+  "timings_ms": {
+    "page_load_ms": 6011.2,
+    "dom_extract_ms": 77.62,
+    "screenshot_capture_ms": 124.74,
+    "backend_rules_ms": 37.78,
+    "backend_text_ms": 154.07,
+    "backend_ui_ms": 270.79,
+    "backend_opencv_ms": 0.22,
+    "backend_yolo_ms": null,
+    "backend_total_ms": 503.1
+  },
+  "stage_latencies": {
+    "stage1_ms": 154.07,
+    "stage2_ms": 313.38,
+    "stage3_ms": 0.22
+  },
+  "console_errors": [
+    "[GPT] Exception in slotRenderEnded event listener: \"TypeError: Cannot set properties of undefined (setting 'hasRendered')\".\nhttps://goo.gle/gpt-message#92"
+  ],
+  "screenshot": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\live_20_sites\\screenshots\\14_BBC_News.jpg",
+  "duration_ms": 6757.74,
+  "findings_list": [
+    {
+      "finding_id": "text_d52a4443ab",
+      "pattern_category": "sneaking_and_hidden_costs",
+      "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
+      "title": "Deceptive Copy (Sneaking And Hidden Costs)",
+      "description": "NLP textual analysis identified manipulative framing associated with sneaking and hidden costs.",
+      "evidence": [
+        {
+          "type": "text_snippet",
+          "value": "Advertisement",
+          "source": "NLP Text Model"
+        },
+        {
+          "type": "network_identifier",
+          "value": "display_ad",
+          "source": "DOM_Attribute"
+        }
+      ],
+      "element_selector": "div#dotcom-mid_1.dotcom-ad",
+      "confidence": 0.98,
+      "severity": "high",
+      "detector": "Text NLP (TF-IDF Ensemble) + Dedicated Ad & Sponsored Content Engine",
+      "suggested_action": "Carefully review terms and claims before agreeing.",
+      "stage": "stage_1_text",
+      "model_provenance": "Text NLP (TF-IDF Ensemble)",
+      "explanation_details": {
+        "what_was_detected": "Advertisement",
+        "what_detected": "Advertisement",
+        "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
+        "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+        "evidence_summary": "Confidence 95% \u2022 sneaking_and_hidden_costs",
+        "consumer_action": "Carefully review terms and claims before agreeing.",
+        "consumer_advisory": "Carefully review terms and claims before agreeing."
+      },
+      "needs_review": false,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    },
+    {
+      "finding_id": "ui_ad_635bd63ac4",
+      "pattern_category": "disguised_advertisements",
+      "pattern_subtype": "native_sponsored_widget",
+      "title": "Disguised Native Ad / Sponsored Unit",
+      "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+      "evidence": [
+        {
+          "type": "ad_network_signature",
+          "value": "container=google_ads",
+          "source": "Ad_Detector_Engine"
+        },
+        {
+          "type": "network_identifier",
+          "value": "google_ads",
+          "source": "DOM_Attribute"
+        }
+      ],
+      "element_selector": "div#google_ads_iframe_/4817/bbccom/news/news_home/index/top_0__container__",
+      "confidence": 0.89,
+      "severity": "medium",
+      "detector": "Dedicated Ad & Sponsored Content Engine",
+      "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+      "stage": "stage_2_ui",
+      "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+      "explanation_details": {
+        "what_was_detected": "Selector: div#google_ads_iframe_/4817/bbccom/news/news_home/index/top_0__container__",
+        "what_detected": "Selector: div#google_ads_iframe_/4817/bbccom/news/news_home/index/top_0__container__",
+        "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+        "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+        "evidence_summary": "ad_network_signature: container=google_ads",
+        "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+        "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+      },
+      "needs_review": false,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    },
+    {
+      "finding_id": "ui_ad_822974541d",
+      "pattern_category": "disguised_advertisements",
+      "pattern_subtype": "commercial_ad_slot",
+      "title": "Advertisement / Sponsored Content Unit",
+      "description": "Commercial display advertisement or sponsored placement identified on the page.",
+      "evidence": [
+        {
+          "type": "ad_network_signature",
+          "value": "advertisement",
+          "source": "Ad_Detector_Engine"
+        },
+        {
+          "type": "network_identifier",
+          "value": "google_ads",
+          "source": "DOM_Attribute"
+        }
+      ],
+      "element_selector": "iframe#google_ads_iframe_/4817/bbccom/news/news_home/index/top_0",
+      "confidence": 0.82,
+      "severity": "low",
+      "detector": "Dedicated Ad & Sponsored Content Engine",
+      "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+      "stage": "stage_2_ui",
+      "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+      "explanation_details": {
+        "what_was_detected": "Selector: iframe#google_ads_iframe_/4817/bbccom/news/news_home/index/top_0",
+        "what_detected": "Selector: iframe#google_ads_iframe_/4817/bbccom/news/news_home/index/top_0",
+        "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+        "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+        "evidence_summary": "ad_network_signature: advertisement",
+        "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+        "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+      },
+      "needs_review": false,
+      "status": "detected",
+      "feedback_status": "unreviewed"
+    }
+  ],
+  "stages": {
+    "stage_1_text": {
+      "stage_name": "stage_1_text",
+      "stage_title": "Stage 1: Textual NLP Analysis",
+      "status": "completed",
+      "model_name": "Word+Char TF-IDF Ensemble",
+      "findings_count": 1,
+      "findings": [
+        {
+          "finding_id": "text_d52a4443ab",
+          "pattern_category": "sneaking_and_hidden_costs",
+          "pattern_subtype": "nlp_text_sneaking_and_hidden_costs",
+          "title": "Deceptive Copy (Sneaking And Hidden Costs)",
+          "description": "NLP textual analysis identified manipulative framing associated with sneaking and hidden costs.",
+          "evidence": [
+            {
+              "type": "text_snippet",
+              "value": "Advertisement",
+              "source": "NLP Text Model"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div#dotcom-mid_1.dotcom-ad",
+          "confidence": 0.98,
+          "severity": "high",
+          "detector": "Text NLP (TF-IDF Ensemble) + Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Carefully review terms and claims before agreeing.",
+          "stage": "stage_1_text",
+          "model_provenance": "Text NLP (TF-IDF Ensemble)",
+          "explanation_details": {
+            "what_was_detected": "Advertisement",
+            "what_detected": "Advertisement",
+            "why_flagged": "Additional costs, recurring memberships, or optional items are quietly slipped in without explicit informed consent.",
+            "category_definition": "Conceals true purchase totals through stealth service fees, drip pricing, or unexpected checkout additions.",
+            "evidence_summary": "Confidence 95% \u2022 sneaking_and_hidden_costs",
+            "consumer_action": "Carefully review terms and claims before agreeing.",
+            "consumer_advisory": "Carefully review terms and claims before agreeing."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        }
+      ],
+      "latency_ms": 154.07,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
+      "extra_metrics": {
+        "candidate_texts_scanned": 132
+      }
+    },
+    "stage_2_ui": {
+      "stage_name": "stage_2_ui",
+      "stage_title": "Stage 2: UI & Structural Analysis",
+      "status": "completed",
+      "model_name": "Enhanced Cost-Sensitive HistGradientBoosting UI Classifier + Ad Engine",
+      "findings_count": 3,
+      "findings": [
+        {
+          "finding_id": "ui_ad_635bd63ac4",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "native_sponsored_widget",
+          "title": "Disguised Native Ad / Sponsored Unit",
+          "description": "A paid promotional story or commercial recommendation formatted to blend seamlessly into organic site editorial content.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "container=google_ads",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "google_ads",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div#google_ads_iframe_/4817/bbccom/news/news_home/index/top_0__container__",
+          "confidence": 0.89,
+          "severity": "medium",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div#google_ads_iframe_/4817/bbccom/news/news_home/index/top_0__container__",
+            "what_detected": "Selector: div#google_ads_iframe_/4817/bbccom/news/news_home/index/top_0__container__",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: container=google_ads",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_822974541d",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "advertisement",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "google_ads",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "iframe#google_ads_iframe_/4817/bbccom/news/news_home/index/top_0",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: iframe#google_ads_iframe_/4817/bbccom/news/news_home/index/top_0",
+            "what_detected": "Selector: iframe#google_ads_iframe_/4817/bbccom/news/news_home/index/top_0",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: advertisement",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        },
+        {
+          "finding_id": "ui_ad_30ac6e8416",
+          "pattern_category": "disguised_advertisements",
+          "pattern_subtype": "commercial_ad_slot",
+          "title": "Advertisement / Sponsored Content Unit",
+          "description": "Commercial display advertisement or sponsored placement identified on the page.",
+          "evidence": [
+            {
+              "type": "ad_network_signature",
+              "value": "Advertisement",
+              "source": "Ad_Detector_Engine"
+            },
+            {
+              "type": "network_identifier",
+              "value": "display_ad",
+              "source": "DOM_Attribute"
+            }
+          ],
+          "element_selector": "div#dotcom-mid_1.dotcom-ad",
+          "confidence": 0.82,
+          "severity": "low",
+          "detector": "Dedicated Ad & Sponsored Content Engine",
+          "suggested_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+          "stage": "stage_2_ui",
+          "model_provenance": "Dedicated Ad & Sponsored Content Engine",
+          "explanation_details": {
+            "what_was_detected": "Selector: div#dotcom-mid_1.dotcom-ad",
+            "what_detected": "Selector: div#dotcom-mid_1.dotcom-ad",
+            "why_flagged": "Commercial advertisements or sponsored affiliate placements are styled to look like authentic site navigation or content.",
+            "category_definition": "Styles commercial advertisements, sponsored content, or affiliate links to resemble organic editorial content or site controls.",
+            "evidence_summary": "ad_network_signature: Advertisement",
+            "consumer_action": "Be aware this content is funded by an external sponsor rather than the site's editorial staff.",
+            "consumer_advisory": "Be aware this content is funded by an external sponsor rather than the site's editorial staff."
+          },
+          "needs_review": false,
+          "status": "detected",
+          "feedback_status": "unreviewed"
+        }
+      ],
+      "latency_ms": 313.38,
+      "ad_ms": 4.64,
+      "rules_ms": 37.78,
+      "ui_ms": 270.79,
+      "extra_metrics": {
+        "ads_detected": 3,
+        "ui_elements_scanned": 114
+      }
+    },
+    "stage_3_visual": {
+      "stage_name": "stage_3_visual",
+      "stage_title": "Stage 3: Visual Analysis",
+      "status": "completed",
+      "model_name": "Visual Layout & Contrast Engine",
+      "findings_count": 0,
+      "findings": [],
+      "latency_ms": 0.22,
+      "ad_ms": null,
+      "rules_ms": null,
+      "ui_ms": null,
+      "extra_metrics": {
+        "screenshot_provided": false
+      }
+    }
+  }
+}

@@ -20,6 +20,20 @@ class DOMElement(BaseModel):
     contrast_ratio: Optional[float] = Field(21.0, description="Calculated text contrast ratio")
     opacity: Optional[float] = Field(1.0, description="Computed element opacity")
     has_strikethrough: Optional[bool] = Field(False, description="Whether element has strikethrough styling")
+    # UI GBT feature fields (computed client-side, passed through for geometry/contrast model)
+    element_type: Optional[str] = Field(None, description="Normalized element type")
+    area: Optional[float] = Field(0.0, description="Element area in pixels")
+    log_area: Optional[float] = Field(0.0, description="Log1p of element area")
+    aspect_ratio: Optional[float] = Field(0.0, description="Width/height aspect ratio")
+    is_button: Optional[int] = Field(0, description="Button control flag")
+    is_input: Optional[int] = Field(0, description="Input control flag")
+    is_link: Optional[int] = Field(0, description="Link flag")
+    is_checkbox: Optional[int] = Field(0, description="Checkbox/radio flag")
+    is_text: Optional[int] = Field(0, description="Text node flag")
+    has_urgency_kw: Optional[int] = Field(0, description="Urgency keyword flag")
+    has_confirmshame_kw: Optional[int] = Field(0, description="Confirm-shame keyword flag")
+    has_fee_kw: Optional[int] = Field(0, description="Fee keyword flag")
+    has_action_kw: Optional[int] = Field(0, description="Action keyword flag")
 
 class TextBlock(BaseModel):
     selector: Optional[str] = Field(None, description="CSS selector for textual container")
@@ -34,7 +48,8 @@ class ScanRequest(BaseModel):
     text_blocks: Optional[List[TextBlock]] = Field(default_factory=list, description="Extracted full-page text blocks")
     screenshot: Optional[str] = Field(None, description="Optional base64 encoded screenshot")
     mode: Optional[str] = Field("balanced", description="Operating mode: 'balanced', 'high_precision', or 'high_recall'")
-    vision_model: Optional[str] = Field("nvidia_llama_11b", description="Vision model: 'nvidia_llama_11b', 'openrouter_gemma_26b', 'nvidia_nemotron_30b', or 'local_qwen'")
+    vision_model: Optional[str] = Field("local_fast", description="Vision model: 'local_fast', 'local_qwen', 'nvidia_llama_11b', 'openrouter_gemma_26b', 'nvidia_nemotron_30b'")
+    cloud_opt_in: Optional[bool] = Field(False, description="Explicit opt-in for outbound cloud vision calls (privacy default off)")
 
 class NvidiaConfigResponse(BaseModel):
     is_configured: bool
@@ -46,6 +61,46 @@ class NvidiaConfigResponse(BaseModel):
 class NvidiaKeyUpdateRequest(BaseModel):
     api_key: str = Field(..., description="API Key (NVIDIA NIM nvapi-... or OpenRouter sk-or-...)")
     provider: Optional[str] = Field(None, description="Optional provider identifier ('nvidia_nim' or 'openrouter')")
+
+
+class ProviderInfo(BaseModel):
+    id: str = Field(..., description="Provider identifier (local, gemini_flash, groq, nvidia_nim, openrouter)")
+    name: str = Field(..., description="Human-readable provider name")
+    provider: str = Field(..., description="Provider identifier")
+    requires_key: bool = Field(..., description="Whether this provider requires an API key")
+    configured: bool = Field(..., description="Whether a valid key is currently configured")
+    description: str = Field("", description="Provider description")
+
+
+class ProvidersConfigResponse(BaseModel):
+    providers: List[ProviderInfo]
+    default_provider: str = Field("local", description="Default provider (always 'local')")
+    local_only_mode: bool = Field(..., description="True when no cloud provider key is configured")
+
+
+class ProviderKeyRequest(BaseModel):
+    provider: str = Field(..., description="Provider identifier")
+    api_key: str = Field(..., description="API key for the provider")
+
+
+class ProviderKeyResponse(BaseModel):
+    provider: str
+    status: str
+    configured: bool
+    message: str
+
+
+class ProviderTestRequest(BaseModel):
+    provider: str = Field(..., description="Provider identifier to test")
+    api_key: Optional[str] = Field(None, description="Optional API key to test (overrides stored key)")
+
+
+class ProviderTestResponse(BaseModel):
+    provider: str
+    configured: bool
+    reachable: bool
+    latency_ms: float
+    message: str
 
 class EvidenceItem(BaseModel):
     type: str
@@ -76,6 +131,7 @@ class FindingResponse(BaseModel):
     stage: Optional[str] = "stage_1_text"
     model_provenance: Optional[str] = None
     explanation_details: Optional[ExplanationDetails] = None
+    rule_id: Optional[str] = None
     needs_review: Optional[bool] = False
     status: str = "detected"
     feedback_status: Optional[str] = "unreviewed"
@@ -88,6 +144,9 @@ class StageReport(BaseModel):
     findings_count: int = Field(0, description="Total findings identified by this stage alone")
     findings: List[FindingResponse] = Field(default_factory=list, description="Findings identified by this stage")
     latency_ms: Optional[float] = Field(0.0, description="Inference latency in milliseconds")
+    ad_ms: Optional[float] = Field(None, description="Ad engine latency in milliseconds")
+    rules_ms: Optional[float] = Field(None, description="DOM rules latency in milliseconds")
+    ui_ms: Optional[float] = Field(None, description="UI classifier latency in milliseconds")
     extra_metrics: Optional[Dict[str, Any]] = Field(default_factory=dict, description="Additional stage telemetry")
 
 class MultiStageResults(BaseModel):
@@ -112,6 +171,7 @@ class ScanResponse(BaseModel):
     multimodal_report: Optional[Dict[str, Any]] = None
     page_scan_duration_ms: Optional[float] = None
     qwen_latency_ms: Optional[float] = None
+    summary: Optional[Dict[str, Any]] = Field(None, description="Zero-token rule-based summary attached to every scan")
 
 class FeedbackRequest(BaseModel):
     finding_id: str

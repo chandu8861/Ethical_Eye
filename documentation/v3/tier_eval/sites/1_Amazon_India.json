@@ -1,0 +1,116 @@
+{
+  "idx": 1,
+  "level": "1",
+  "class_code": "1A",
+  "class_name": "E-Commerce",
+  "name": "Amazon India",
+  "url": "https://www.amazon.in/s?k=wireless+headphones",
+  "expected_level": "HIGH",
+  "source_type": "LIVE",
+  "http_status": 200,
+  "block_reason": null,
+  "host_mounted": true,
+  "shadow_highlight_count": 1,
+  "page_load_ms": 8129,
+  "dom_extract_ms": 322,
+  "screenshot_capture_ms": 296,
+  "api_ms": 1187,
+  "rules_ms": 156.4,
+  "text_ms": 415.39,
+  "ui_ms": 446.99,
+  "opencv_ms": 34.26,
+  "total_backend_ms": 1072.58,
+  "ad_ms": 13.13,
+  "qwen_latency_ms": 34.26,
+  "rules_count": 42,
+  "text_ml_count": 21,
+  "ui_gbdt_count": 7,
+  "opencv_signals": 0,
+  "fusion_final_count": 7,
+  "risk_score": 91.8,
+  "risk_level_raw": "high",
+  "predicted_level": "HIGH",
+  "level_match": "EXACT",
+  "top_categories": [
+    "sneaking_and_hidden_costs",
+    "disguised_advertisements",
+    "social_proof",
+    "misdirection",
+    "obstruction"
+  ],
+  "top_3_evidence_snippets": [
+    "[{'type': 'text_snippet', 'value': 'Sponsored', 'source': 'NLP Text Model'}, {'type': 'text_snippet', 'value': 'Price, product page\\n₹1,399\\n₹1,399 \\nM.R.P: ₹2,999\\nM.R.P: \\n₹2,999\\n₹2,999 (53% off)\\n",
+    "[{'type': 'ad_network_signature', 'value': 'Sponsored', 'source': 'Ad_Detector_Engine'}, {'type': 'network_identifier', 'value': 'display_ad', 'source': 'DOM_Attribute'}, {'type': 'ad_network_signatur",
+    "[{'type': 'text', 'value': 'Best Seller', 'source': 'DOM_text'}, {'type': 'text', 'value': '4K+ bought in past month', 'source': 'DOM_text'}, {'type': 'text', 'value': '3K+ bought in past month', 'sou"
+  ],
+  "rule_based_summary": {
+    "executive_verdict": "High Risk (92/100): 7 deceptive pattern(s) involving sneaking and hidden costs, disguised advertisements, social proof. Exercise caution before confirming commitments or payments.",
+    "risk_score": 91.8,
+    "risk_level": "high",
+    "findings_count": 7,
+    "per_category_counts": [
+      {
+        "category": "sneaking_and_hidden_costs",
+        "count": 2,
+        "max_severity": "high",
+        "top_evidence": "Sponsored"
+      },
+      {
+        "category": "disguised_advertisements",
+        "count": 1,
+        "max_severity": "low",
+        "top_evidence": "Sponsored"
+      },
+      {
+        "category": "social_proof",
+        "count": 1,
+        "max_severity": "low",
+        "top_evidence": "Best Seller"
+      },
+      {
+        "category": "misdirection",
+        "count": 1,
+        "max_severity": "medium",
+        "top_evidence": "Sponsored"
+      },
+      {
+        "category": "obstruction",
+        "count": 1,
+        "max_severity": "high",
+        "top_evidence": "tag=input, contrast=1.11"
+      },
+      {
+        "category": "forced_action",
+        "count": 1,
+        "max_severity": "high",
+        "top_evidence": "tag=a, contrast=3.33"
+      }
+    ],
+    "modality_agreement": {
+      "corroborated_findings": 5,
+      "total_findings": 7,
+      "agreement_percent": 71,
+      "unique_detector_signals": 4
+    },
+    "consumer_action_checklist": [
+      "Inspect cart add-ons and fees before paying.",
+      "Assume sponsored-looking content links to an external advertiser.",
+      "Treat viewer/purchase counters as marketing, not verified activity.",
+      "Confirm you are clicking a site control, not a disguised ad.",
+      "Online sign-up should have online cancellation; check consumer rights.",
+      "Look for a guest or continue-without-account option."
+    ]
+  },
+  "executive_summary": "High Behavioral Manipulation: 7 deceptive pattern(s) identified across https://www.amazon.in involving obstruction, social proof, sneaking and hidden costs, disguised advertisements. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "multimodal_report": {
+    "slm_model": "OpenCV Visual Engine (local_fast)",
+    "visual_findings_count": 0,
+    "stages_executed": 3,
+    "fusion_strategy": "tri-stage_hybrid",
+    "inference_time_ms": 34.26
+  },
+  "page_title": "Amazon.in : wireless headphones",
+  "origin": "https://www.amazon.in",
+  "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_1_Amazon_India.jpg",
+  "scan_id": "scan_3cb9e61390ac"
+}

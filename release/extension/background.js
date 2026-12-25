@@ -6,8 +6,100 @@
 
 const BACKEND_BASE = "http://127.0.0.1:8000";
 
+// Persist active scan state per tabId in chrome.storage.session so it survives
+// MV3 30-second service worker sleep. Keyed by tabId.
+const TAB_STATE_PREFIX = "tab_scan_state";
+
 // In-memory tab-scoped scan state map (tabId -> scanData or { status: "DEEP_SCANNING" })
 const tabScans = new Map();
+
+// Serialized screenshot capture mutex queue (>= 600 ms between calls to avoid
+// Chrome's captureVisibleTab rate-limit errors).
+const screenshotQueue = [];
+let screenshotProcessing = false;
+let lastScreenshotTs = 0;
+const SCREENSHOT_MIN_INTERVAL_MS = 600;
+
+// Restricted URL schemes/hosts where captureVisibleTab is not available.
+const RESTRICTED_URL_PATTERNS = [
+  "chrome://",
+  "chrome-extension://",
+  "edge://",
+  "about:",
+  "chrome-webstore://",
+  "pdf",
+];
+
+function isRestrictedUrl(url) {
+  if (!url) return true;
+  const u = String(url).toLowerCase();
+  return RESTRICTED_URL_PATTERNS.some((p) => u.startsWith(p) || u.includes(p));
+}
+
+// --- Retry helper for backend fetch calls ---
+
+async function fetchWithRetry(input, init, retries = 2, backoffMs = 400) {
+  let lastErr;
+  for (let i = 0; i <= retries; i++) {
+    try {
+      const res = await fetch(input, init);
+      if (res.ok) return res;
+      throw new Error(`HTTP ${res.status}`);
+    } catch (err) {
+      lastErr = err;
+      if (i < retries) {
+        await new Promise((r) => setTimeout(r, backoffMs * (i + 1)));
+      }
+    }
+  }
+  throw lastErr;
+}
+
+// --- Health check cache (avoid hammering the backend on every CHECK_BACKEND) ---
+
+const healthCache = { data: null, ts: 0 };
+const HEALTH_CACHE_TTL_MS = 15000;
+
+async function getCachedHealth() {
+  const now = Date.now();
+  if (healthCache.data && now - healthCache.ts < HEALTH_CACHE_TTL_MS) {
+    return healthCache.data;
+  }
+  try {
+    const res = await fetchWithRetry(`${BACKEND_BASE}/api/v1/health`, { method: "GET" }, 1, 300);
+    const data = await res.json();
+    healthCache.data = data;
+    healthCache.ts = now;
+    return data;
+  } catch (_) {
+    return healthCache.data || null;
+  }
+}
+
+// --- chrome.storage.session persistence for tab scan state ---
+
+async function loadTabScanState(tabId) {
+  try {
+    const stored = await chrome.storage.session.get([`${TAB_STATE_PREFIX}_${tabId}`]);
+    return stored[`${TAB_STATE_PREFIX}_${tabId}`] || null;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function saveTabScanState(tabId, scanData) {
+  try {
+    await chrome.storage.session.set({
+      [`${TAB_STATE_PREFIX}_${tabId}`]: scanData,
+    });
+  } catch (_) {}
+}
+
+async function removeTabScanState(tabId) {
+  try {
+    await chrome.storage.session.remove([`${TAB_STATE_PREFIX}_${tabId}`]);
+  } catch (_) {}
+}
 
 // Update extension action badge based on scan results for a specific tab
 function updateBadge(tabId, findingsCount, riskScore, indicatorColor) {
@@ -22,6 +114,22 @@ function updateBadge(tabId, findingsCount, riskScore, indicatorColor) {
     }
     chrome.action.setBadgeBackgroundColor({ tabId, color });
   } else {
+    chrome.action.setBadgeText({ tabId, text: "" });
+  }
+}
+
+// Persist badge-relevant scan state so it survives service worker sleep.
+async function persistTabScan(tabId, scanData) {
+  tabScans.set(tabId, scanData);
+  await saveTabScanState(tabId, scanData);
+}
+
+// Restore badge state for a tab from session storage on activation.
+async function restoreTabScanBadge(tabId) {
+  const scan = tabScans.get(tabId);
+  if (scan && scan.status !== "DEEP_SCANNING") {
+    updateBadge(tabId, scan.findings_count || 0, scan.risk_score || 0, scan.indicator_color);
+  } else if (!scan) {
     chrome.action.setBadgeText({ tabId, text: "" });
   }
 }
@@ -46,13 +154,20 @@ function appendScanHistory(origin, title, findingsCount, riskScore) {
 }
 
 // Listen for tab switching to synchronize badge with active tab
-chrome.tabs.onActivated.addListener((activeInfo) => {
+chrome.tabs.onActivated.addListener(async (activeInfo) => {
   const tabId = activeInfo.tabId;
   const scan = tabScans.get(tabId);
   if (scan && scan.status !== "DEEP_SCANNING") {
     updateBadge(tabId, scan.findings_count || 0, scan.risk_score || 0, scan.indicator_color);
   } else if (!scan) {
-    chrome.action.setBadgeText({ tabId, text: "" });
+    // Restore from session storage if in-memory map was evicted (service worker sleep)
+    const restored = await loadTabScanState(tabId);
+    if (restored) {
+      tabScans.set(tabId, restored);
+      updateBadge(tabId, restored.findings_count || 0, restored.risk_score || 0, restored.indicator_color);
+    } else {
+      chrome.action.setBadgeText({ tabId, text: "" });
+    }
   }
 });
 
@@ -60,6 +175,7 @@ chrome.tabs.onActivated.addListener((activeInfo) => {
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
   if (changeInfo.status === "loading" && changeInfo.url) {
     tabScans.delete(tabId);
+    removeTabScanState(tabId);
     chrome.action.setBadgeText({ tabId, text: "" });
   }
 });
@@ -72,13 +188,10 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   const tabId = sender.tab ? sender.tab.id : message.tabId;
 
   if (message.type === "CHECK_BACKEND") {
-    fetch(`${BACKEND_BASE}/api/v1/health`, { method: "GET", signal: AbortSignal.timeout(1200) })
-      .then((res) => {
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
-      .then((data) => sendResponse({ success: true, data }))
-      .catch((err) => sendResponse({ success: false, error: err.message }));
+    getCachedHealth().then((data) => {
+      if (data) sendResponse({ success: true, data });
+      else sendResponse({ success: false, error: "backend unreachable" });
+    });
     return true; // Keep message channel open for async response
   }
 
@@ -129,12 +242,12 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     const targetTabId = tabId || message.tabId;
 
     if (targetTabId) {
-      tabScans.set(targetTabId, { status: "FAST_SCANNING", origin: payload.origin, startTime: Date.now() });
+      persistTabScan(targetTabId, { status: "FAST_SCANNING", origin: payload.origin, startTime: Date.now() });
       chrome.action.setBadgeText({ tabId: targetTabId, text: "..." });
       chrome.action.setBadgeBackgroundColor({ tabId: targetTabId, color: "#38BDF8" });
     }
 
-    fetch(`${BACKEND_BASE}/api/v1/scan`, {
+    fetchWithRetry(`${BACKEND_BASE}/api/v1/scan`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
@@ -146,7 +259,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       })
       .then((data) => {
         if (targetTabId) {
-          tabScans.set(targetTabId, data);
+          persistTabScan(targetTabId, data);
           updateBadge(targetTabId, data.findings_count, data.risk_score, data.indicator_color);
           chrome.tabs.sendMessage(targetTabId, {
             type: "RENDER_HIGHLIGHTS",
@@ -166,6 +279,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         console.warn("[Ethical Eye] Local backend error:", err);
         if (targetTabId) {
           tabScans.delete(targetTabId);
+          removeTabScanState(targetTabId);
           chrome.action.setBadgeText({ tabId: targetTabId, text: "" });
         }
         try {
@@ -185,23 +299,23 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     const controller = new AbortController();
     if (targetTabId) {
       activeDeepScanControllers.set(targetTabId, controller);
-      tabScans.set(targetTabId, { status: "DEEP_SCANNING", origin: payload.origin, startTime: Date.now() });
+      persistTabScan(targetTabId, { status: "DEEP_SCANNING", origin: payload.origin, startTime: Date.now() });
       chrome.action.setBadgeText({ tabId: targetTabId, text: "..." });
       chrome.action.setBadgeBackgroundColor({ tabId: targetTabId, color: "#6366F1" });
     }
 
-    // Capture full-page multi-viewport stitched screenshot
+    // Capture full-page multi-viewport stitched screenshot (serialized, rate-limited queue).
     captureFullPageScreenshot(targetTabId).then((dataUrl) => {
       if (dataUrl) {
         payload.screenshot = dataUrl;
       }
 
-      fetch(`${BACKEND_BASE}/api/v1/scan_multimodal`, {
+      fetchWithRetry(`${BACKEND_BASE}/api/v1/scan_multimodal`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
         signal: controller.signal
-      })
+      }, 2, 500)
         .then((res) => {
           if (!res.ok) throw new Error(`HTTP error ${res.status}`);
           return res.json();
@@ -209,7 +323,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         .then((data) => {
           if (targetTabId) {
             activeDeepScanControllers.delete(targetTabId);
-            tabScans.set(targetTabId, data);
+            persistTabScan(targetTabId, data);
             updateBadge(targetTabId, data.findings_count, data.risk_score, data.indicator_color);
             // Push updated findings to content script to highlight on page
             chrome.tabs.sendMessage(targetTabId, {
@@ -236,6 +350,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           console.error("[Ethical Eye] Multimodal scan failed:", err);
           if (targetTabId) {
             tabScans.delete(targetTabId);
+            removeTabScanState(targetTabId);
             chrome.action.setBadgeText({ tabId: targetTabId, text: "" });
           }
           sendResponse({ success: false, error: err.message });
@@ -321,10 +436,11 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   }
 });
 
-// Helper to capture visible tab as Promise
-function captureVisibleTabPromise() {
+// Fast single-viewport screenshot capture bypass (no scrolling, no stitching).
+// Used for fast-path scans to reduce latency below 200ms DOM-only target.
+function captureVisibleTabFast() {
   return new Promise((resolve) => {
-    chrome.tabs.captureVisibleTab(null, { format: "jpeg", quality: 65 }, (dataUrl) => {
+    chrome.tabs.captureVisibleTab(null, { format: "jpeg", quality: 60 }, (dataUrl) => {
       if (chrome.runtime.lastError || !dataUrl) {
         resolve(null);
       } else {
@@ -332,6 +448,51 @@ function captureVisibleTabPromise() {
       }
     });
   });
+}
+function captureVisibleTabPromise() {
+  return new Promise((resolve) => {
+    chrome.tabs.captureVisibleTab(null, { format: "jpeg", quality: 75 }, (dataUrl) => {
+      if (chrome.runtime.lastError || !dataUrl) {
+        resolve(null);
+      } else {
+        resolve(dataUrl);
+      }
+    });
+  });
+}
+
+// Serialized screenshot capture mutex queue: enforces >= 600 ms between
+// captureVisibleTab calls to avoid Chrome rate-limit errors.
+async function enqueueScreenshot(tabId) {
+  return new Promise((resolve) => {
+    screenshotQueue.push({ tabId, resolve });
+    processScreenshotQueue();
+  });
+}
+
+async function processScreenshotQueue() {
+  if (screenshotProcessing) return;
+  screenshotProcessing = true;
+  try {
+    while (screenshotQueue.length > 0) {
+      const { tabId, resolve } = screenshotQueue.shift();
+      const now = Date.now();
+      const wait = Math.max(0, SCREENSHOT_MIN_INTERVAL_MS - (now - lastScreenshotTs));
+      if (wait > 0) {
+        await new Promise((r) => setTimeout(r, wait));
+      }
+      try {
+        const dataUrl = await captureVisibleTabPromise();
+        lastScreenshotTs = Date.now();
+        resolve(dataUrl);
+      } catch (e) {
+        console.warn("[Ethical Eye] Screenshot capture failed:", e);
+        resolve(null);
+      }
+    }
+  } finally {
+    screenshotProcessing = false;
+  }
 }
 
 // Stitch multiple viewport frame data URLs into a single continuous vertical image
@@ -350,10 +511,10 @@ async function stitchViewportFrames(frameUrls) {
     const frameWidth = bitmaps[0].width;
     const totalHeight = bitmaps.reduce((acc, b) => acc + b.height, 0);
 
-    // Limit maximum stitched dimensions to 960px width and 1400px height
+    // Limit maximum stitched dimensions to 1024px width and 1400px height
     // This reduces visual patch token volume by ~85%, drastically speeding up NVIDIA NIM inference
     // and completely preventing timeouts on 90B/Nemotron models.
-    const maxWidth = 960;
+    const maxWidth = 1024;
     const maxHeight = 1400;
     const widthScale = frameWidth > maxWidth ? maxWidth / frameWidth : 1.0;
     const heightScale = (totalHeight * widthScale) > maxHeight ? maxHeight / (totalHeight * widthScale) : 1.0;
@@ -389,8 +550,21 @@ async function stitchViewportFrames(frameUrls) {
 
 // Orchestrate full-page multi-viewport capture across the entire document
 async function captureFullPageScreenshot(targetTabId) {
-  if (!targetTabId) return await captureVisibleTabPromise();
+  if (!targetTabId) return await enqueueScreenshot(targetTabId);
   try {
+    // Graceful fallback to DOM-only scan for restricted URLs where
+    // captureVisibleTab is unavailable (chrome://, Web Store, PDF viewer).
+    let tab;
+    try {
+      tab = await new Promise((resolve) => chrome.tabs.get(targetTabId, resolve));
+    } catch (_) {
+      tab = null;
+    }
+    if (!tab || isRestrictedUrl(tab.url)) {
+      console.info("[Ethical Eye] Restricted tab, skipping screenshot (DOM-only scan):", tab && tab.url);
+      return null;
+    }
+
     const metrics = await new Promise((resolve) => {
       chrome.tabs.sendMessage(targetTabId, { type: "GET_PAGE_METRICS" }, (resp) => {
         if (chrome.runtime.lastError || !resp) resolve(null);
@@ -399,7 +573,7 @@ async function captureFullPageScreenshot(targetTabId) {
     });
 
     if (!metrics || metrics.scrollHeight <= metrics.viewportHeight * 1.15) {
-      return await captureVisibleTabPromise();
+      return await enqueueScreenshot(targetTabId);
     }
 
     const { scrollHeight, viewportHeight, scrollY: initialScrollY } = metrics;
@@ -419,7 +593,7 @@ async function captureFullPageScreenshot(targetTabId) {
           setTimeout(resolve, 140);
         });
       });
-      const frame = await captureVisibleTabPromise();
+      const frame = await enqueueScreenshot(targetTabId);
       if (frame) frames.push(frame);
     }
 
@@ -429,9 +603,9 @@ async function captureFullPageScreenshot(targetTabId) {
     if (frames.length > 1) {
       return await stitchViewportFrames(frames);
     }
-    return frames[0] || await captureVisibleTabPromise();
+    return frames[0] || await enqueueScreenshot(targetTabId);
   } catch (err) {
     console.warn("[Ethical Eye] Multi-viewport capture error, using single viewport:", err);
-    return await captureVisibleTabPromise();
+    return await enqueueScreenshot(targetTabId);
   }
 }
