@@ -11,23 +11,23 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 8354,
-  "dom_extract_ms": 459,
-  "screenshot_capture_ms": 418,
-  "api_ms": 462,
-  "rules_ms": 52.8,
-  "text_ms": 168.19,
-  "ui_ms": 52.64,
-  "opencv_ms": 89.75,
-  "total_backend_ms": 379.22,
-  "ad_ms": 6.78,
-  "qwen_latency_ms": 89.75,
+  "page_load_ms": 11125,
+  "dom_extract_ms": 355,
+  "screenshot_capture_ms": 363,
+  "api_ms": 267,
+  "rules_ms": 32.6,
+  "text_ms": 102.1,
+  "ui_ms": 13.21,
+  "opencv_ms": 57.96,
+  "total_backend_ms": 214.43,
+  "ad_ms": 4.19,
+  "qwen_latency_ms": 57.96,
   "rules_count": 0,
   "text_ml_count": 0,
   "ui_gbdt_count": 0,
   "opencv_signals": 1,
-  "yolo_ms": 191.35,
-  "yolo_boxes_count": 2,
+  "yolo_ms": 118.79,
+  "yolo_boxes_count": 1,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
   "fusion_final_count": 1,
@@ -39,7 +39,7 @@
     "false_urgency"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'urgency_badge_density', 'value': '0.2264', 'source': 'OpenCV Visual Engine'}]"
+    "[{'type': 'urgency_badge_density', 'value': '0.1750', 'source': 'OpenCV Visual Engine'}]"
   ],
   "rule_based_summary": {
     "executive_verdict": "Low Risk (18/100): 1 minor cue(s) involving false urgency. Standard caution is recommended.",
@@ -51,7 +51,7 @@
         "category": "false_urgency",
         "count": 1,
         "max_severity": "medium",
-        "top_evidence": "0.2264"
+        "top_evidence": "0.1750"
       }
     ],
     "modality_agreement": {
@@ -70,10 +70,10 @@
     "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 89.75
+    "inference_time_ms": 57.96
   },
   "page_title": "Buy Cosmetics Products & Beauty Products Online in India at Best Price | Nykaa",
   "origin": "https://www.nykaa.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_25_Nykaa.jpg",
-  "scan_id": "scan_bc313fd1bd62"
+  "scan_id": "scan_7bcf5a2a98f5"
 }

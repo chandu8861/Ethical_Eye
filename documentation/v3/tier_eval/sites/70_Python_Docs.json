@@ -11,69 +11,56 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 6045,
-  "dom_extract_ms": 88,
-  "screenshot_capture_ms": 283,
-  "api_ms": 370,
-  "rules_ms": 22.12,
-  "text_ms": 63.35,
-  "ui_ms": 82.98,
-  "opencv_ms": 132.54,
-  "total_backend_ms": 305.43,
-  "ad_ms": 2.38,
-  "qwen_latency_ms": 132.54,
+  "page_load_ms": 6041,
+  "dom_extract_ms": 65,
+  "screenshot_capture_ms": 211,
+  "api_ms": 163,
+  "rules_ms": 13.88,
+  "text_ms": 33.88,
+  "ui_ms": 12.16,
+  "opencv_ms": 74.07,
+  "total_backend_ms": 136.47,
+  "ad_ms": 1.54,
+  "qwen_latency_ms": 74.07,
   "rules_count": 0,
   "text_ml_count": 0,
-  "ui_gbdt_count": 1,
+  "ui_gbdt_count": 0,
   "opencv_signals": 0,
-  "yolo_ms": 242.84,
+  "yolo_ms": 118.39,
   "yolo_boxes_count": 0,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
-  "fusion_final_count": 1,
-  "risk_score": 9.0,
+  "fusion_final_count": 0,
+  "risk_score": 0.0,
   "risk_level_raw": "low",
   "predicted_level": "OKAY",
   "level_match": "EXACT",
-  "top_categories": [
-    "interface_interference"
-  ],
-  "top_3_evidence_snippets": [
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.0', 'source': 'UI Element GBT Model'}]"
-  ],
+  "top_categories": [],
+  "top_3_evidence_snippets": [],
   "rule_based_summary": {
-    "executive_verdict": "Low Risk (9/100): 1 minor cue(s) involving interface interference. Standard caution is recommended.",
-    "risk_score": 9.0,
+    "executive_verdict": "Clean & Transparent: No known deceptive interface patterns were identified. The layout complies with ethical consumer standards.",
+    "risk_score": 0.0,
     "risk_level": "low",
-    "findings_count": 1,
-    "per_category_counts": [
-      {
-        "category": "interface_interference",
-        "count": 1,
-        "max_severity": "medium",
-        "top_evidence": "tag=input, contrast=1.0"
-      }
-    ],
+    "findings_count": 0,
+    "per_category_counts": [],
     "modality_agreement": {
       "corroborated_findings": 0,
-      "total_findings": 1,
+      "total_findings": 0,
       "agreement_percent": 0,
-      "unique_detector_signals": 1
+      "unique_detector_signals": 0
     },
-    "consumer_action_checklist": [
-      "Review this element carefully before proceeding."
-    ]
+    "consumer_action_checklist": []
   },
-  "executive_summary": "Low-Risk / Minor Deceptive Cues: 1 deceptive pattern(s) identified across https://docs.python.org involving interface interference. Standard caution recommended; verify consent toggles and external sponsor links.",
+  "executive_summary": "Clean & Transparent: No known deceptive interface patterns were identified across the scanned page of https://docs.python.org. The layout complies with ethical consumer standards.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 0,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 132.54
+    "inference_time_ms": 74.07
   },
   "page_title": "Python 3.15.3 documentation",
   "origin": "https://docs.python.org",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level3_70_Python_Docs.jpg",
-  "scan_id": "scan_21633cbc16e0"
+  "scan_id": "scan_db471dd28f64"
 }

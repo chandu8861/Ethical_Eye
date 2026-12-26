@@ -11,57 +11,49 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 6172,
-  "dom_extract_ms": 22,
-  "screenshot_capture_ms": 957,
-  "api_ms": 180,
-  "rules_ms": 3.8,
-  "text_ms": 5.48,
-  "ui_ms": 53.59,
-  "opencv_ms": 72.46,
-  "total_backend_ms": 136.06,
-  "ad_ms": 0.28,
-  "qwen_latency_ms": 72.46,
+  "page_load_ms": 8623,
+  "dom_extract_ms": 20,
+  "screenshot_capture_ms": 740,
+  "api_ms": 121,
+  "rules_ms": 1.76,
+  "text_ms": 4.95,
+  "ui_ms": 14.72,
+  "opencv_ms": 74.87,
+  "total_backend_ms": 96.93,
+  "ad_ms": 0.21,
+  "qwen_latency_ms": 74.87,
   "rules_count": 0,
   "text_ml_count": 1,
-  "ui_gbdt_count": 1,
+  "ui_gbdt_count": 0,
   "opencv_signals": 1,
-  "yolo_ms": 160.57,
+  "yolo_ms": 128.94,
   "yolo_boxes_count": 0,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
-  "fusion_final_count": 3,
-  "risk_score": 62.2,
+  "fusion_final_count": 2,
+  "risk_score": 51.6,
   "risk_level_raw": "medium",
   "predicted_level": "MODERATE",
   "level_match": "EXACT",
   "top_categories": [
     "sneaking_and_hidden_costs",
-    "obstruction",
     "false_urgency"
   ],
   "top_3_evidence_snippets": [
     "[{'type': 'text_snippet', 'value': 'Your Ad Choices', 'source': 'NLP Text Model'}]",
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.43', 'source': 'UI Element GBT Model'}]",
     "[{'type': 'urgency_badge_density', 'value': '0.0973', 'source': 'OpenCV Visual Engine'}]"
   ],
   "rule_based_summary": {
-    "executive_verdict": "Moderate Risk (62/100): 3 pattern(s) involving sneaking and hidden costs, obstruction, false urgency. Review terms independently of pressure prompts.",
-    "risk_score": 62.2,
+    "executive_verdict": "Moderate Risk (52/100): 2 pattern(s) involving sneaking and hidden costs, false urgency. Review terms independently of pressure prompts.",
+    "risk_score": 51.6,
     "risk_level": "medium",
-    "findings_count": 3,
+    "findings_count": 2,
     "per_category_counts": [
       {
         "category": "sneaking_and_hidden_costs",
         "count": 1,
         "max_severity": "high",
         "top_evidence": "Your Ad Choices"
-      },
-      {
-        "category": "obstruction",
-        "count": 1,
-        "max_severity": "high",
-        "top_evidence": "tag=input, contrast=1.43"
       },
       {
         "category": "false_urgency",
@@ -72,26 +64,25 @@
     ],
     "modality_agreement": {
       "corroborated_findings": 0,
-      "total_findings": 3,
+      "total_findings": 2,
       "agreement_percent": 0,
-      "unique_detector_signals": 3
+      "unique_detector_signals": 2
     },
     "consumer_action_checklist": [
       "Inspect cart add-ons and fees before paying.",
-      "Online sign-up should have online cancellation; check consumer rights.",
       "Ignore countdown timers; verify whether the deadline resets on refresh."
     ]
   },
-  "executive_summary": "Moderate Deceptive Tactics: 3 deceptive pattern(s) identified across https://www.quora.com involving sneaking and hidden costs, false urgency, obstruction. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
+  "executive_summary": "Moderate Deceptive Tactics: 2 deceptive pattern(s) identified across https://www.quora.com involving sneaking and hidden costs, false urgency. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 72.46
+    "inference_time_ms": 74.87
   },
   "page_title": "Quora - A place to share knowledge and better understand the world",
   "origin": "https://www.quora.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_45_Quora.jpg",
-  "scan_id": "scan_942c4c510540"
+  "scan_id": "scan_1d1b10c6181d"
 }

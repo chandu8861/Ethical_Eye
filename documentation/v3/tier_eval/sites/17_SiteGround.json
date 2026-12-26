@@ -11,22 +11,22 @@
   "block_reason": "HTTP 403",
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 1900,
-  "dom_extract_ms": 19,
-  "screenshot_capture_ms": 210,
-  "api_ms": 116,
-  "rules_ms": 0.91,
-  "text_ms": 12.43,
+  "page_load_ms": 1924,
+  "dom_extract_ms": 13,
+  "screenshot_capture_ms": 130,
+  "api_ms": 87,
+  "rules_ms": 0.48,
+  "text_ms": 6.12,
   "ui_ms": 0.0,
-  "opencv_ms": 63.61,
-  "total_backend_ms": 77.75,
-  "ad_ms": 0.2,
-  "qwen_latency_ms": 63.61,
+  "opencv_ms": 41.1,
+  "total_backend_ms": 48.23,
+  "ad_ms": 0.11,
+  "qwen_latency_ms": 41.1,
   "rules_count": 4,
   "text_ml_count": 2,
   "ui_gbdt_count": 0,
   "opencv_signals": 1,
-  "yolo_ms": 142.0,
+  "yolo_ms": 96.46,
   "yolo_boxes_count": 0,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
@@ -90,16 +90,16 @@
       "Inspect cart add-ons and fees before paying."
     ]
   },
-  "executive_summary": "High Behavioral Manipulation: 8 deceptive pattern(s) identified across file:// involving sneaking and hidden costs, false urgency, disguised advertisements, misdirection. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "executive_summary": "High Behavioral Manipulation: 8 deceptive pattern(s) identified across file:// involving disguised advertisements, sneaking and hidden costs, misdirection, false urgency. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 63.61
+    "inference_time_ms": 41.1
   },
   "page_title": "Deceptive Shopping Page",
   "origin": "file://",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_17_SiteGround.jpg",
-  "scan_id": "scan_127a29c31f82"
+  "scan_id": "scan_a8f76f0a9403"
 }

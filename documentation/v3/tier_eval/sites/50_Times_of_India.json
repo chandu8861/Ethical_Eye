@@ -11,22 +11,22 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 9308,
-  "dom_extract_ms": 16,
-  "screenshot_capture_ms": 247,
-  "api_ms": 130,
-  "rules_ms": 1.22,
-  "text_ms": 11.35,
+  "page_load_ms": 11319,
+  "dom_extract_ms": 11,
+  "screenshot_capture_ms": 202,
+  "api_ms": 87,
+  "rules_ms": 0.73,
+  "text_ms": 5.88,
   "ui_ms": 0.0,
-  "opencv_ms": 68.2,
-  "total_backend_ms": 81.19,
-  "ad_ms": 0.13,
-  "qwen_latency_ms": 68.2,
+  "opencv_ms": 55.29,
+  "total_backend_ms": 62.22,
+  "ad_ms": 0.1,
+  "qwen_latency_ms": 55.29,
   "rules_count": 0,
   "text_ml_count": 0,
   "ui_gbdt_count": 0,
   "opencv_signals": 1,
-  "yolo_ms": 142.57,
+  "yolo_ms": 120.64,
   "yolo_boxes_count": 0,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
@@ -39,7 +39,7 @@
     "false_urgency"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'urgency_badge_density', 'value': '0.0892', 'source': 'OpenCV Visual Engine'}]"
+    "[{'type': 'urgency_badge_density', 'value': '0.0894', 'source': 'OpenCV Visual Engine'}]"
   ],
   "rule_based_summary": {
     "executive_verdict": "Low Risk (18/100): 1 minor cue(s) involving false urgency. Standard caution is recommended.",
@@ -51,7 +51,7 @@
         "category": "false_urgency",
         "count": 1,
         "max_severity": "medium",
-        "top_evidence": "0.0892"
+        "top_evidence": "0.0894"
       }
     ],
     "modality_agreement": {
@@ -70,10 +70,10 @@
     "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 68.2
+    "inference_time_ms": 55.29
   },
   "page_title": "The Times Of India",
   "origin": "https://timesofindia.indiatimes.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_50_Times_of_India.jpg",
-  "scan_id": "scan_76e5653ea42b"
+  "scan_id": "scan_6088a3e89ea5"
 }

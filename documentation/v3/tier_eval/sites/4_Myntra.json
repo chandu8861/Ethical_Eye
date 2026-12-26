@@ -11,23 +11,23 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 7685,
-  "dom_extract_ms": 378,
-  "screenshot_capture_ms": 235,
-  "api_ms": 1060,
-  "rules_ms": 66.96,
-  "text_ms": 502.53,
-  "ui_ms": 0.23,
-  "opencv_ms": 420.3,
-  "total_backend_ms": 1004.78,
-  "ad_ms": 7.67,
-  "qwen_latency_ms": 420.3,
+  "page_load_ms": 10446,
+  "dom_extract_ms": 265,
+  "screenshot_capture_ms": 210,
+  "api_ms": 656,
+  "rules_ms": 48.61,
+  "text_ms": 295.83,
+  "ui_ms": 0.14,
+  "opencv_ms": 257.03,
+  "total_backend_ms": 611.65,
+  "ad_ms": 5.64,
+  "qwen_latency_ms": 257.03,
   "rules_count": 0,
   "text_ml_count": 0,
   "ui_gbdt_count": 0,
   "opencv_signals": 1,
-  "yolo_ms": 123.45,
-  "yolo_boxes_count": 0,
+  "yolo_ms": 109.03,
+  "yolo_boxes_count": 4,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
   "fusion_final_count": 1,
@@ -39,7 +39,7 @@
     "false_urgency"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'urgency_badge_density', 'value': '0.0466', 'source': 'OpenCV Visual Engine'}]"
+    "[{'type': 'urgency_badge_density', 'value': '0.0420', 'source': 'OpenCV Visual Engine'}]"
   ],
   "rule_based_summary": {
     "executive_verdict": "Low Risk (18/100): 1 minor cue(s) involving false urgency. Standard caution is recommended.",
@@ -51,7 +51,7 @@
         "category": "false_urgency",
         "count": 1,
         "max_severity": "medium",
-        "top_evidence": "0.0466"
+        "top_evidence": "0.0420"
       }
     ],
     "modality_agreement": {
@@ -70,10 +70,10 @@
     "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 420.3
+    "inference_time_ms": 257.03
   },
   "page_title": "Buy Latest Men's T-shirts Online at Best Price | Myntra",
   "origin": "https://www.myntra.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_4_Myntra.jpg",
-  "scan_id": "scan_48d8968a4160"
+  "scan_id": "scan_db32437bf65a"
 }

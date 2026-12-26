@@ -11,23 +11,23 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 9336,
-  "dom_extract_ms": 432,
-  "screenshot_capture_ms": 243,
-  "api_ms": 1485,
-  "rules_ms": 143.28,
-  "text_ms": 786.83,
-  "ui_ms": 21.97,
-  "opencv_ms": 456.85,
-  "total_backend_ms": 1426.31,
-  "ad_ms": 11.75,
-  "qwen_latency_ms": 456.85,
+  "page_load_ms": 10015,
+  "dom_extract_ms": 265,
+  "screenshot_capture_ms": 324,
+  "api_ms": 768,
+  "rules_ms": 83.54,
+  "text_ms": 385.71,
+  "ui_ms": 3.57,
+  "opencv_ms": 246.48,
+  "total_backend_ms": 730.66,
+  "ad_ms": 7.53,
+  "qwen_latency_ms": 246.48,
   "rules_count": 0,
   "text_ml_count": 0,
   "ui_gbdt_count": 0,
   "opencv_signals": 1,
-  "yolo_ms": 162.88,
-  "yolo_boxes_count": 5,
+  "yolo_ms": 105.93,
+  "yolo_boxes_count": 2,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
   "fusion_final_count": 1,
@@ -39,7 +39,7 @@
     "false_urgency"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'urgency_badge_density', 'value': '0.0260', 'source': 'OpenCV Visual Engine'}]"
+    "[{'type': 'urgency_badge_density', 'value': '0.0271', 'source': 'OpenCV Visual Engine'}]"
   ],
   "rule_based_summary": {
     "executive_verdict": "Low Risk (18/100): 1 minor cue(s) involving false urgency. Standard caution is recommended.",
@@ -51,7 +51,7 @@
         "category": "false_urgency",
         "count": 1,
         "max_severity": "medium",
-        "top_evidence": "0.0260"
+        "top_evidence": "0.0271"
       }
     ],
     "modality_agreement": {
@@ -70,10 +70,10 @@
     "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 456.85
+    "inference_time_ms": 246.48
   },
   "page_title": "upGrad® Online Courses - India’s Top Upskilling Platform",
   "origin": "https://www.upgrad.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_29_UpGrad.jpg",
-  "scan_id": "scan_1d032570790b"
+  "scan_id": "scan_dc86ef335708"
 }

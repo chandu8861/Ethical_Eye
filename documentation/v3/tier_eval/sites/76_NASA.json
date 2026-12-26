@@ -11,79 +11,78 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 11165,
-  "dom_extract_ms": 259,
-  "screenshot_capture_ms": 236,
-  "api_ms": 1206,
-  "rules_ms": 88.23,
-  "text_ms": 380.52,
-  "ui_ms": 234.15,
-  "opencv_ms": 412.24,
-  "total_backend_ms": 1133.12,
-  "ad_ms": 12.0,
-  "qwen_latency_ms": 412.24,
+  "page_load_ms": 9758,
+  "dom_extract_ms": 187,
+  "screenshot_capture_ms": 272,
+  "api_ms": 809,
+  "rules_ms": 66.88,
+  "text_ms": 297.34,
+  "ui_ms": 72.81,
+  "opencv_ms": 321.87,
+  "total_backend_ms": 767.48,
+  "ad_ms": 5.47,
+  "qwen_latency_ms": 321.87,
   "rules_count": 0,
   "text_ml_count": 1,
-  "ui_gbdt_count": 8,
+  "ui_gbdt_count": 0,
   "opencv_signals": 1,
-  "yolo_ms": 167.22,
+  "yolo_ms": 138.16,
   "yolo_boxes_count": 1,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
-  "fusion_final_count": 3,
-  "risk_score": 67.2,
-  "risk_level_raw": "high",
-  "predicted_level": "HIGH",
+  "fusion_final_count": 2,
+  "risk_score": 61.3,
+  "risk_level_raw": "medium",
+  "predicted_level": "MODERATE",
   "level_match": "OVER_PREDICTED",
   "top_categories": [
-    "obstruction",
-    "sneaking_and_hidden_costs"
+    "sneaking_and_hidden_costs",
+    "obstruction"
   ],
   "top_3_evidence_snippets": [
     "[{'type': 'text_snippet', 'value': '4 min readNASA’s Dragonfly Gears Up to Probe Titan, Element by Elementarticle1 week ago', 'source': 'NLP Text Model'}]",
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.0', 'source': 'UI Element GBT Model'}, {'type': 'geometry_and_contrast', 'value': 'tag=button, contrast=3.67', 'source': 'UI Element ",
-    "[{'type': 'backdrop_dim_ratio', 'value': '0.57', 'source': 'OpenCV Visual Engine'}]"
+    "[{'type': 'backdrop_dim_ratio', 'value': '0.52', 'source': 'OpenCV Visual Engine'}]"
   ],
   "rule_based_summary": {
-    "executive_verdict": "High Risk (67/100): 3 deceptive pattern(s) involving obstruction, sneaking and hidden costs. Exercise caution before confirming commitments or payments.",
-    "risk_score": 67.2,
-    "risk_level": "high",
-    "findings_count": 3,
+    "executive_verdict": "Moderate Risk (61/100): 2 pattern(s) involving sneaking and hidden costs, obstruction. Review terms independently of pressure prompts.",
+    "risk_score": 61.3,
+    "risk_level": "medium",
+    "findings_count": 2,
     "per_category_counts": [
-      {
-        "category": "obstruction",
-        "count": 2,
-        "max_severity": "high",
-        "top_evidence": "tag=input, contrast=1.0"
-      },
       {
         "category": "sneaking_and_hidden_costs",
         "count": 1,
         "max_severity": "high",
         "top_evidence": "4 min readNASA’s Dragonfly Gears Up to Probe Titan, Element by Elementarticle1 week ago"
+      },
+      {
+        "category": "obstruction",
+        "count": 1,
+        "max_severity": "high",
+        "top_evidence": "0.52"
       }
     ],
     "modality_agreement": {
-      "corroborated_findings": 1,
-      "total_findings": 3,
-      "agreement_percent": 33,
-      "unique_detector_signals": 3
+      "corroborated_findings": 0,
+      "total_findings": 2,
+      "agreement_percent": 0,
+      "unique_detector_signals": 2
     },
     "consumer_action_checklist": [
-      "Online sign-up should have online cancellation; check consumer rights.",
-      "Inspect cart add-ons and fees before paying."
+      "Inspect cart add-ons and fees before paying.",
+      "Online sign-up should have online cancellation; check consumer rights."
     ]
   },
-  "executive_summary": "High Behavioral Manipulation: 3 deceptive pattern(s) identified across https://www.nasa.gov involving sneaking and hidden costs, obstruction. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "executive_summary": "Moderate Deceptive Tactics: 2 deceptive pattern(s) identified across https://www.nasa.gov involving obstruction, sneaking and hidden costs. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 412.24
+    "inference_time_ms": 321.87
   },
   "page_title": "NASA",
   "origin": "https://www.nasa.gov",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level3_76_NASA.jpg",
-  "scan_id": "scan_cf5d240d3b36"
+  "scan_id": "scan_f6dafdedb26d"
 }

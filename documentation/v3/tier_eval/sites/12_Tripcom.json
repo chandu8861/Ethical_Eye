@@ -11,87 +11,69 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 8838,
-  "dom_extract_ms": 299,
-  "screenshot_capture_ms": 2634,
-  "api_ms": 1729,
-  "rules_ms": 61.99,
-  "text_ms": 294.14,
-  "ui_ms": 867.36,
-  "opencv_ms": 419.47,
-  "total_backend_ms": 1654.33,
-  "ad_ms": 6.27,
-  "qwen_latency_ms": 419.47,
+  "page_load_ms": 8540,
+  "dom_extract_ms": 78,
+  "screenshot_capture_ms": 684,
+  "api_ms": 292,
+  "rules_ms": 12.02,
+  "text_ms": 49.64,
+  "ui_ms": 76.28,
+  "opencv_ms": 121.47,
+  "total_backend_ms": 262.25,
+  "ad_ms": 1.5,
+  "qwen_latency_ms": 121.47,
   "rules_count": 0,
   "text_ml_count": 2,
-  "ui_gbdt_count": 3,
-  "opencv_signals": 1,
-  "yolo_ms": 174.94,
-  "yolo_boxes_count": 1,
+  "ui_gbdt_count": 0,
+  "opencv_signals": 0,
+  "yolo_ms": 185.4,
+  "yolo_boxes_count": 0,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
-  "fusion_final_count": 3,
-  "risk_score": 51.7,
-  "risk_level_raw": "medium",
-  "predicted_level": "MODERATE",
+  "fusion_final_count": 1,
+  "risk_score": 22.6,
+  "risk_level_raw": "low",
+  "predicted_level": "OKAY",
   "level_match": "UNDER_PREDICTED",
   "top_categories": [
-    "interface_interference",
-    "obstruction",
-    "false_urgency"
+    "interface_interference"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'text_snippet', 'value': '10% off\\nAttractions & Tours\\nClaim all', 'source': 'NLP Text Model'}, {'type': 'text_snippet', 'value': '10% off\\nAttractions & Tours', 'source': 'NLP Text Model'}",
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.0', 'source': 'UI Element GBT Model'}]",
-    "[{'type': 'urgency_badge_density', 'value': '0.1052', 'source': 'OpenCV Visual Engine'}]"
+    "[{'type': 'text_snippet', 'value': '10% off\\nAttractions & Tours\\nClaim all', 'source': 'NLP Text Model'}, {'type': 'text_snippet', 'value': '10% off\\nAttractions & Tours', 'source': 'NLP Text Model'}"
   ],
   "rule_based_summary": {
-    "executive_verdict": "Moderate Risk (52/100): 3 pattern(s) involving interface interference, obstruction, false urgency. Review terms independently of pressure prompts.",
-    "risk_score": 51.7,
-    "risk_level": "medium",
-    "findings_count": 3,
+    "executive_verdict": "Low Risk (23/100): 1 minor cue(s) involving interface interference. Standard caution is recommended.",
+    "risk_score": 22.6,
+    "risk_level": "low",
+    "findings_count": 1,
     "per_category_counts": [
       {
         "category": "interface_interference",
         "count": 1,
         "max_severity": "medium",
         "top_evidence": "10% off\nAttractions & Tours\nClaim all"
-      },
-      {
-        "category": "obstruction",
-        "count": 1,
-        "max_severity": "high",
-        "top_evidence": "tag=input, contrast=1.0"
-      },
-      {
-        "category": "false_urgency",
-        "count": 1,
-        "max_severity": "medium",
-        "top_evidence": "0.1052"
       }
     ],
     "modality_agreement": {
       "corroborated_findings": 1,
-      "total_findings": 3,
-      "agreement_percent": 33,
-      "unique_detector_signals": 3
+      "total_findings": 1,
+      "agreement_percent": 100,
+      "unique_detector_signals": 1
     },
     "consumer_action_checklist": [
-      "Review this element carefully before proceeding.",
-      "Online sign-up should have online cancellation; check consumer rights.",
-      "Ignore countdown timers; verify whether the deadline resets on refresh."
+      "Review this element carefully before proceeding."
     ]
   },
-  "executive_summary": "Moderate Deceptive Tactics: 3 deceptive pattern(s) identified across https://in.trip.com involving false urgency, obstruction, interface interference. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
+  "executive_summary": "Low-Risk / Minor Deceptive Cues: 1 deceptive pattern(s) identified across https://in.trip.com involving interface interference. Standard caution recommended; verify consent toggles and external sponsor links.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
-    "visual_findings_count": 1,
+    "visual_findings_count": 0,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 419.47
+    "inference_time_ms": 121.47
   },
   "page_title": "Trip.com: Book cheap flights, hotels, car rentals, trains and more",
   "origin": "https://in.trip.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_12_Tripcom.jpg",
-  "scan_id": "scan_fc3da0f2e49f"
+  "scan_id": "scan_556ed5988557"
 }

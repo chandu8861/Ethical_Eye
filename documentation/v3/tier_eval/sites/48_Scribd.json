@@ -11,51 +11,49 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 5921,
-  "dom_extract_ms": 98,
-  "screenshot_capture_ms": 225,
-  "api_ms": 612,
-  "rules_ms": 17.33,
-  "text_ms": 84.43,
-  "ui_ms": 333.4,
-  "opencv_ms": 122.36,
-  "total_backend_ms": 560.14,
-  "ad_ms": 1.49,
-  "qwen_latency_ms": 122.36,
+  "page_load_ms": 7576,
+  "dom_extract_ms": 51,
+  "screenshot_capture_ms": 211,
+  "api_ms": 225,
+  "rules_ms": 9.79,
+  "text_ms": 43.15,
+  "ui_ms": 54.93,
+  "opencv_ms": 78.19,
+  "total_backend_ms": 187.86,
+  "ad_ms": 1.06,
+  "qwen_latency_ms": 78.19,
   "rules_count": 0,
   "text_ml_count": 1,
-  "ui_gbdt_count": 4,
+  "ui_gbdt_count": 0,
   "opencv_signals": 1,
-  "yolo_ms": 167.07,
+  "yolo_ms": 102.27,
   "yolo_boxes_count": 5,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
-  "fusion_final_count": 6,
-  "risk_score": 92.6,
+  "fusion_final_count": 3,
+  "risk_score": 68.3,
   "risk_level_raw": "high",
   "predicted_level": "HIGH",
   "level_match": "OVER_PREDICTED",
   "top_categories": [
     "forced_action",
     "disguised_advertisements",
-    "interface_interference",
-    "sneaking_and_hidden_costs",
     "misdirection"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'text_snippet', 'value': 'This website utilizes technologies such as cookies to enable essential site functionality, as well a', 'source': 'NLP Text Model'}, {'type': 'geometry_and_contrast'",
+    "[{'type': 'text_snippet', 'value': 'This website utilizes technologies such as cookies to enable essential site functionality, as well a', 'source': 'NLP Text Model'}]",
     "[{'type': 'ad_network_signature', 'value': 'AdChoices', 'source': 'Ad_Detector_Engine'}, {'type': 'network_identifier', 'value': 'display_ad', 'source': 'DOM_Attribute'}]",
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=p, contrast=1.42', 'source': 'UI Element GBT Model'}]"
+    "[{'type': 'visual_contrast', 'value': 'rendered_contrast=0.00', 'source': 'OpenCV Visual Engine'}]"
   ],
   "rule_based_summary": {
-    "executive_verdict": "High Risk (93/100): 6 deceptive pattern(s) involving forced action, disguised advertisements, interface interference. Exercise caution before confirming commitments or payments.",
-    "risk_score": 92.6,
+    "executive_verdict": "High Risk (68/100): 3 deceptive pattern(s) involving forced action, disguised advertisements, misdirection. Exercise caution before confirming commitments or payments.",
+    "risk_score": 68.3,
     "risk_level": "high",
-    "findings_count": 6,
+    "findings_count": 3,
     "per_category_counts": [
       {
         "category": "forced_action",
-        "count": 2,
+        "count": 1,
         "max_severity": "high",
         "top_evidence": "This website utilizes technologies such as cookies to enable essential site functionality,"
       },
@@ -66,18 +64,6 @@
         "top_evidence": "AdChoices"
       },
       {
-        "category": "interface_interference",
-        "count": 1,
-        "max_severity": "medium",
-        "top_evidence": "tag=button, contrast=1.08"
-      },
-      {
-        "category": "sneaking_and_hidden_costs",
-        "count": 1,
-        "max_severity": "high",
-        "top_evidence": "tag=button, contrast=1.08"
-      },
-      {
         "category": "misdirection",
         "count": 1,
         "max_severity": "high",
@@ -85,29 +71,27 @@
       }
     ],
     "modality_agreement": {
-      "corroborated_findings": 2,
-      "total_findings": 6,
+      "corroborated_findings": 1,
+      "total_findings": 3,
       "agreement_percent": 33,
-      "unique_detector_signals": 4
+      "unique_detector_signals": 3
     },
     "consumer_action_checklist": [
       "Look for a guest or continue-without-account option.",
       "Assume sponsored-looking content links to an external advertiser.",
-      "Review this element carefully before proceeding.",
-      "Inspect cart add-ons and fees before paying.",
       "Confirm you are clicking a site control, not a disguised ad."
     ]
   },
-  "executive_summary": "High Behavioral Manipulation: 6 deceptive pattern(s) identified across https://www.scribd.com involving disguised advertisements, misdirection, forced action, sneaking and hidden costs. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "executive_summary": "High Behavioral Manipulation: 3 deceptive pattern(s) identified across https://www.scribd.com involving disguised advertisements, forced action, misdirection. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 122.36
+    "inference_time_ms": 78.19
   },
   "page_title": "Scribd: Home to the world’s documents.",
   "origin": "https://www.scribd.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_48_Scribd.jpg",
-  "scan_id": "scan_f40c3aea93fb"
+  "scan_id": "scan_37770b5faf97"
 }

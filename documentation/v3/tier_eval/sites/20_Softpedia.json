@@ -11,22 +11,22 @@
   "block_reason": "HTTP 403",
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 2028,
-  "dom_extract_ms": 16,
-  "screenshot_capture_ms": 177,
-  "api_ms": 108,
-  "rules_ms": 1.02,
-  "text_ms": 8.98,
+  "page_load_ms": 1966,
+  "dom_extract_ms": 13,
+  "screenshot_capture_ms": 133,
+  "api_ms": 74,
+  "rules_ms": 0.48,
+  "text_ms": 6.43,
   "ui_ms": 0.0,
-  "opencv_ms": 59.35,
-  "total_backend_ms": 70.19,
-  "ad_ms": 0.26,
-  "qwen_latency_ms": 59.35,
+  "opencv_ms": 40.55,
+  "total_backend_ms": 48.1,
+  "ad_ms": 0.12,
+  "qwen_latency_ms": 40.55,
   "rules_count": 4,
   "text_ml_count": 2,
   "ui_gbdt_count": 0,
   "opencv_signals": 1,
-  "yolo_ms": 141.25,
+  "yolo_ms": 94.41,
   "yolo_boxes_count": 0,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
@@ -90,16 +90,16 @@
       "Inspect cart add-ons and fees before paying."
     ]
   },
-  "executive_summary": "High Behavioral Manipulation: 8 deceptive pattern(s) identified across file:// involving sneaking and hidden costs, false urgency, disguised advertisements, misdirection. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "executive_summary": "High Behavioral Manipulation: 8 deceptive pattern(s) identified across file:// involving disguised advertisements, sneaking and hidden costs, misdirection, false urgency. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 59.35
+    "inference_time_ms": 40.55
   },
   "page_title": "Deceptive Shopping Page",
   "origin": "file://",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_20_Softpedia.jpg",
-  "scan_id": "scan_3d337375201a"
+  "scan_id": "scan_b186c324acdc"
 }

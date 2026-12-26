@@ -11,22 +11,22 @@
   "block_reason": "HTTP 200",
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 1886,
-  "dom_extract_ms": 19,
-  "screenshot_capture_ms": 217,
-  "api_ms": 133,
-  "rules_ms": 1.05,
-  "text_ms": 15.14,
+  "page_load_ms": 1861,
+  "dom_extract_ms": 14,
+  "screenshot_capture_ms": 126,
+  "api_ms": 90,
+  "rules_ms": 0.47,
+  "text_ms": 5.61,
   "ui_ms": 0.0,
-  "opencv_ms": 72.0,
-  "total_backend_ms": 89.17,
-  "ad_ms": 0.23,
-  "qwen_latency_ms": 72.0,
+  "opencv_ms": 42.56,
+  "total_backend_ms": 49.14,
+  "ad_ms": 0.11,
+  "qwen_latency_ms": 42.56,
   "rules_count": 4,
   "text_ml_count": 2,
   "ui_gbdt_count": 0,
   "opencv_signals": 1,
-  "yolo_ms": 158.49,
+  "yolo_ms": 86.89,
   "yolo_boxes_count": 0,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
@@ -90,16 +90,16 @@
       "Inspect cart add-ons and fees before paying."
     ]
   },
-  "executive_summary": "High Behavioral Manipulation: 8 deceptive pattern(s) identified across file:// involving sneaking and hidden costs, false urgency, disguised advertisements, misdirection. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "executive_summary": "High Behavioral Manipulation: 8 deceptive pattern(s) identified across file:// involving disguised advertisements, sneaking and hidden costs, misdirection, false urgency. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 72.0
+    "inference_time_ms": 42.56
   },
   "page_title": "Deceptive Shopping Page",
   "origin": "file://",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_14_GoDaddy.jpg",
-  "scan_id": "scan_282de474914a"
+  "scan_id": "scan_3fb60a9f545a"
 }

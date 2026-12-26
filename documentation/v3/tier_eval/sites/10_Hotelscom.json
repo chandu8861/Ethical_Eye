@@ -11,27 +11,27 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 7997,
-  "dom_extract_ms": 51,
-  "screenshot_capture_ms": 177,
-  "api_ms": 437,
-  "rules_ms": 12.5,
-  "text_ms": 55.5,
-  "ui_ms": 193.3,
-  "opencv_ms": 121.92,
-  "total_backend_ms": 385.41,
-  "ad_ms": 1.22,
-  "qwen_latency_ms": 121.92,
+  "page_load_ms": 10226,
+  "dom_extract_ms": 53,
+  "screenshot_capture_ms": 284,
+  "api_ms": 300,
+  "rules_ms": 9.83,
+  "text_ms": 46.31,
+  "ui_ms": 105.15,
+  "opencv_ms": 80.93,
+  "total_backend_ms": 244.15,
+  "ad_ms": 1.13,
+  "qwen_latency_ms": 80.93,
   "rules_count": 3,
   "text_ml_count": 1,
-  "ui_gbdt_count": 2,
-  "opencv_signals": 1,
-  "yolo_ms": 136.36,
+  "ui_gbdt_count": 0,
+  "opencv_signals": 2,
+  "yolo_ms": 117.97,
   "yolo_boxes_count": 1,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
   "fusion_final_count": 6,
-  "risk_score": 83.1,
+  "risk_score": 81.8,
   "risk_level_raw": "high",
   "predicted_level": "HIGH",
   "level_match": "EXACT",
@@ -39,7 +39,6 @@
     "false_urgency",
     "interface_interference",
     "false_scarcity",
-    "obstruction",
     "misdirection"
   ],
   "top_3_evidence_snippets": [
@@ -48,14 +47,14 @@
     "[{'type': 'text', 'value': 'Last chance', 'source': 'DOM_text'}]"
   ],
   "rule_based_summary": {
-    "executive_verdict": "High Risk (83/100): 6 deceptive pattern(s) involving false urgency, interface interference, false scarcity. Exercise caution before confirming commitments or payments.",
-    "risk_score": 83.1,
+    "executive_verdict": "High Risk (82/100): 6 deceptive pattern(s) involving false urgency, interface interference, false scarcity. Exercise caution before confirming commitments or payments.",
+    "risk_score": 81.8,
     "risk_level": "high",
     "findings_count": 6,
     "per_category_counts": [
       {
         "category": "false_urgency",
-        "count": 2,
+        "count": 3,
         "max_severity": "medium",
         "top_evidence": "Last chance"
       },
@@ -72,42 +71,35 @@
         "top_evidence": "Last chance"
       },
       {
-        "category": "obstruction",
-        "count": 1,
-        "max_severity": "high",
-        "top_evidence": "tag=input, contrast=1.0"
-      },
-      {
         "category": "misdirection",
         "count": 1,
         "max_severity": "high",
-        "top_evidence": "rendered_contrast=0.00"
+        "top_evidence": "rendered_contrast=0.05"
       }
     ],
     "modality_agreement": {
       "corroborated_findings": 0,
       "total_findings": 6,
       "agreement_percent": 0,
-      "unique_detector_signals": 4
+      "unique_detector_signals": 3
     },
     "consumer_action_checklist": [
       "Ignore countdown timers; verify whether the deadline resets on refresh.",
       "Review this element carefully before proceeding.",
       "Don't panic over 'low stock' claims—check actual inventory before buying.",
-      "Online sign-up should have online cancellation; check consumer rights.",
       "Confirm you are clicking a site control, not a disguised ad."
     ]
   },
-  "executive_summary": "High Behavioral Manipulation: 6 deceptive pattern(s) identified across https://www.hotels.com involving misdirection, false urgency, obstruction, false scarcity. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "executive_summary": "High Behavioral Manipulation: 6 deceptive pattern(s) identified across https://www.hotels.com involving interface interference, misdirection, false scarcity, false urgency. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
-    "visual_findings_count": 1,
+    "visual_findings_count": 2,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 121.92
+    "inference_time_ms": 80.93
   },
   "page_title": "Hotels.com - Deals & Discounts for Hotel Reservations from Luxury Hotels to Budget Accommodations",
   "origin": "https://www.hotels.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_10_Hotelscom.jpg",
-  "scan_id": "scan_d037475ce5b3"
+  "scan_id": "scan_072b29672f00"
 }

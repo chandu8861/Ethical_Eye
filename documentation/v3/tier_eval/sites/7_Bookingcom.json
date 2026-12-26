@@ -6,83 +6,100 @@
   "name": "Booking.com",
   "url": "https://www.booking.com/searchresults.html?ss=Bengaluru",
   "expected_level": "HIGH",
-  "source_type": "LIVE",
+  "source_type": "HTML_FIXTURE",
   "http_status": 200,
-  "block_reason": null,
+  "block_reason": "HTTP 202",
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 7388,
-  "dom_extract_ms": 297,
-  "screenshot_capture_ms": 513,
-  "api_ms": 2938,
-  "rules_ms": 99.65,
-  "text_ms": 403.61,
-  "ui_ms": 2016.85,
-  "opencv_ms": 335.48,
-  "total_backend_ms": 2872.32,
-  "ad_ms": 9.78,
-  "qwen_latency_ms": 335.48,
-  "rules_count": 16,
-  "text_ml_count": 0,
-  "ui_gbdt_count": 114,
-  "opencv_signals": 0,
-  "yolo_ms": 129.81,
-  "yolo_boxes_count": 1,
+  "page_load_ms": 1914,
+  "dom_extract_ms": 20,
+  "screenshot_capture_ms": 169,
+  "api_ms": 87,
+  "rules_ms": 0.53,
+  "text_ms": 7.14,
+  "ui_ms": 0.0,
+  "opencv_ms": 49.09,
+  "total_backend_ms": 57.28,
+  "ad_ms": 0.13,
+  "qwen_latency_ms": 49.09,
+  "rules_count": 4,
+  "text_ml_count": 2,
+  "ui_gbdt_count": 0,
+  "opencv_signals": 1,
+  "yolo_ms": 118.19,
+  "yolo_boxes_count": 0,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
-  "fusion_final_count": 2,
-  "risk_score": 23.0,
-  "risk_level_raw": "low",
-  "predicted_level": "OKAY",
-  "level_match": "UNDER_PREDICTED",
+  "fusion_final_count": 8,
+  "risk_score": 94.1,
+  "risk_level_raw": "high",
+  "predicted_level": "HIGH",
+  "level_match": "EXACT",
   "top_categories": [
-    "social_proof",
-    "obstruction"
+    "misdirection",
+    "disguised_advertisements",
+    "false_urgency",
+    "sneaking_and_hidden_costs"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'social_proof_indicator', 'value': 'Very good\\xa0·\\xa0161 reviews', 'source': 'Social_Proof_Rule'}, {'type': 'social_proof_indicator', 'value': 'Fabulous\\xa0·\\xa0639 reviews', 'source': 'Soc",
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.21', 'source': 'UI Element GBT Model'}]"
+    "[{'type': 'text_snippet', 'value': 'Sponsored', 'source': 'NLP Text Model'}]",
+    "[{'type': 'text_snippet', 'value': 'No thanks, I hate saving money', 'source': 'NLP Text Model'}]",
+    "[{'type': 'ad_network_signature', 'value': 'Sponsored', 'source': 'Ad_Detector_Engine'}, {'type': 'network_identifier', 'value': 'display_ad', 'source': 'DOM_Attribute'}]"
   ],
   "rule_based_summary": {
-    "executive_verdict": "Low Risk (23/100): 2 minor cue(s) involving social proof, obstruction. Standard caution is recommended.",
-    "risk_score": 23.0,
-    "risk_level": "low",
-    "findings_count": 2,
+    "executive_verdict": "High Risk (94/100): 8 deceptive pattern(s) involving misdirection, disguised advertisements, false urgency. Exercise caution before confirming commitments or payments.",
+    "risk_score": 94.1,
+    "risk_level": "high",
+    "findings_count": 8,
     "per_category_counts": [
       {
-        "category": "social_proof",
-        "count": 1,
-        "max_severity": "low",
-        "top_evidence": "Very good · 161 reviews"
+        "category": "misdirection",
+        "count": 3,
+        "max_severity": "high",
+        "top_evidence": "No thanks, I hate saving money"
       },
       {
-        "category": "obstruction",
+        "category": "disguised_advertisements",
+        "count": 2,
+        "max_severity": "medium",
+        "top_evidence": "Sponsored"
+      },
+      {
+        "category": "false_urgency",
+        "count": 2,
+        "max_severity": "medium",
+        "top_evidence": "Ends in 00:05:32"
+      },
+      {
+        "category": "sneaking_and_hidden_costs",
         "count": 1,
         "max_severity": "high",
-        "top_evidence": "tag=input, contrast=1.21"
+        "top_evidence": "Sponsored"
       }
     ],
     "modality_agreement": {
-      "corroborated_findings": 1,
-      "total_findings": 2,
-      "agreement_percent": 50,
-      "unique_detector_signals": 2
+      "corroborated_findings": 3,
+      "total_findings": 8,
+      "agreement_percent": 38,
+      "unique_detector_signals": 4
     },
     "consumer_action_checklist": [
-      "Treat viewer/purchase counters as marketing, not verified activity.",
-      "Online sign-up should have online cancellation; check consumer rights."
+      "Confirm you are clicking a site control, not a disguised ad.",
+      "Assume sponsored-looking content links to an external advertiser.",
+      "Ignore countdown timers; verify whether the deadline resets on refresh.",
+      "Inspect cart add-ons and fees before paying."
     ]
   },
-  "executive_summary": "Low-Risk / Minor Deceptive Cues: 2 deceptive pattern(s) identified across https://www.booking.com involving obstruction, social proof. Standard caution recommended; verify consent toggles and external sponsor links.",
+  "executive_summary": "High Behavioral Manipulation: 8 deceptive pattern(s) identified across file:// involving disguised advertisements, sneaking and hidden costs, misdirection, false urgency. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
-    "visual_findings_count": 0,
+    "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 335.48
+    "inference_time_ms": 49.09
   },
-  "page_title": "Booking.com: Search results: Bengaluru. Book your hotel now!",
-  "origin": "https://www.booking.com",
+  "page_title": "Deceptive Shopping Page",
+  "origin": "file://",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_7_Bookingcom.jpg",
-  "scan_id": "scan_7d81f2099c12"
+  "scan_id": "scan_1d1a83b8fdad"
 }

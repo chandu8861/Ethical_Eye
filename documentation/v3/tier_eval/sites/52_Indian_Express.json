@@ -11,87 +11,69 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 7486,
-  "dom_extract_ms": 426,
-  "screenshot_capture_ms": 340,
-  "api_ms": 1823,
-  "rules_ms": 170.8,
-  "text_ms": 958.25,
-  "ui_ms": 73.94,
-  "opencv_ms": 497.78,
-  "total_backend_ms": 1726.86,
-  "ad_ms": 17.32,
-  "qwen_latency_ms": 497.78,
+  "page_load_ms": 9953,
+  "dom_extract_ms": 291,
+  "screenshot_capture_ms": 229,
+  "api_ms": 1188,
+  "rules_ms": 120.07,
+  "text_ms": 587.34,
+  "ui_ms": 20.17,
+  "opencv_ms": 379.75,
+  "total_backend_ms": 1128.85,
+  "ad_ms": 14.47,
+  "qwen_latency_ms": 379.75,
   "rules_count": 2,
   "text_ml_count": 0,
-  "ui_gbdt_count": 2,
-  "opencv_signals": 1,
-  "yolo_ms": 251.71,
+  "ui_gbdt_count": 0,
+  "opencv_signals": 0,
+  "yolo_ms": 128.08,
   "yolo_boxes_count": 1,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
-  "fusion_final_count": 3,
-  "risk_score": 57.6,
-  "risk_level_raw": "medium",
-  "predicted_level": "MODERATE",
-  "level_match": "EXACT",
+  "fusion_final_count": 1,
+  "risk_score": 8.3,
+  "risk_level_raw": "low",
+  "predicted_level": "OKAY",
+  "level_match": "UNDER_PREDICTED",
   "top_categories": [
-    "social_proof",
-    "sneaking_and_hidden_costs",
-    "false_urgency"
+    "social_proof"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'text', 'value': 'TRENDING', 'source': 'DOM_text'}, {'type': 'text', 'value': 'Trending', 'source': 'DOM_text'}]",
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=a, contrast=9.24', 'source': 'UI Element GBT Model'}, {'type': 'geometry_and_contrast', 'value': 'tag=div, contrast=1.0', 'source': 'UI Element GBT Mod",
-    "[{'type': 'urgency_badge_density', 'value': '0.0313', 'source': 'OpenCV Visual Engine'}]"
+    "[{'type': 'text', 'value': 'TRENDING', 'source': 'DOM_text'}, {'type': 'text', 'value': 'Trending', 'source': 'DOM_text'}]"
   ],
   "rule_based_summary": {
-    "executive_verdict": "Moderate Risk (58/100): 3 pattern(s) involving social proof, sneaking and hidden costs, false urgency. Review terms independently of pressure prompts.",
-    "risk_score": 57.6,
-    "risk_level": "medium",
-    "findings_count": 3,
+    "executive_verdict": "Low Risk (8/100): 1 minor cue(s) involving social proof. Standard caution is recommended.",
+    "risk_score": 8.3,
+    "risk_level": "low",
+    "findings_count": 1,
     "per_category_counts": [
       {
         "category": "social_proof",
         "count": 1,
         "max_severity": "low",
         "top_evidence": "TRENDING"
-      },
-      {
-        "category": "sneaking_and_hidden_costs",
-        "count": 1,
-        "max_severity": "high",
-        "top_evidence": "tag=a, contrast=9.24"
-      },
-      {
-        "category": "false_urgency",
-        "count": 1,
-        "max_severity": "medium",
-        "top_evidence": "0.0313"
       }
     ],
     "modality_agreement": {
-      "corroborated_findings": 2,
-      "total_findings": 3,
-      "agreement_percent": 67,
-      "unique_detector_signals": 3
+      "corroborated_findings": 1,
+      "total_findings": 1,
+      "agreement_percent": 100,
+      "unique_detector_signals": 1
     },
     "consumer_action_checklist": [
-      "Treat viewer/purchase counters as marketing, not verified activity.",
-      "Inspect cart add-ons and fees before paying.",
-      "Ignore countdown timers; verify whether the deadline resets on refresh."
+      "Treat viewer/purchase counters as marketing, not verified activity."
     ]
   },
-  "executive_summary": "Moderate Deceptive Tactics: 3 deceptive pattern(s) identified across https://indianexpress.com involving sneaking and hidden costs, false urgency, social proof. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
+  "executive_summary": "Low-Risk / Minor Deceptive Cues: 1 deceptive pattern(s) identified across https://indianexpress.com involving social proof. Standard caution recommended; verify consent toggles and external sponsor links.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
-    "visual_findings_count": 1,
+    "visual_findings_count": 0,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 497.78
+    "inference_time_ms": 379.75
   },
   "page_title": "Latest News Today, Breaking News, India News, Top Headlines | The Indian Express",
   "origin": "https://indianexpress.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_52_Indian_Express.jpg",
-  "scan_id": "scan_92551780a505"
+  "scan_id": "scan_88406abcb314"
 }

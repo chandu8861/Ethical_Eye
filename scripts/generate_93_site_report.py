@@ -20,6 +20,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 EVAL = ROOT / "documentation" / "v3" / "tier_eval"
 RAW = EVAL / "results_raw.jsonl"
+BEFORE_RAW = EVAL / "results_raw.jsonl.before_retrain"
+UI_META = ROOT / "models" / "ui_element_optimized" / "ui_model_metadata.json"
 SMOL = ROOT / "documentation" / "v3" / "smolvlm2_15_site_results.json"
 OUT_CSV = ROOT / "documentation" / "v3" / "all_models_93_sites.csv"
 OUT_MD = ROOT / "documentation" / "v3" / "ALL_MODELS_93_SITE_REPORT.md"
@@ -60,10 +62,10 @@ def g(r, k, default=None):
     return default if v is None else v
 
 
-def load_raw_records():
+def load_raw_records(path=RAW):
     records = []
-    if RAW.exists():
-        for line in RAW.read_text(encoding="utf-8").splitlines():
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
             line = line.strip()
             if line:
                 try:
@@ -380,6 +382,110 @@ def build_md(rows, metrics, smol_records, idx_to_expected):
     else:
         lines.append("- Repo tracked size: could not compute (git unavailable)")
     lines.append("")
+
+    # ---- 6. Before / After (retrained ui_gbdt) ----
+    lines.append("## 6. Before / After — retrained ui_gbdt (threshold 0.38)")
+    lines.append("")
+    if BEFORE_RAW.exists():
+        before_rows = build_rows(load_raw_records(BEFORE_RAW))
+        before_metrics = compute_metrics(before_rows)
+
+        def layer_counts(rs):
+            return {
+                "ui_sum": sum(int(r.get("ui_gbdt_count") or 0) for r in rs),
+                "ui_sites": sum(1 for r in rs if int(r.get("ui_gbdt_count") or 0) > 0),
+                "op_sum": sum(int(r.get("opencv_signals") or 0) for r in rs),
+                "op_sites": sum(1 for r in rs if int(r.get("opencv_signals") or 0) > 0),
+                "yolo_sum": sum(int(r.get("yolo_boxes_count") or 0) for r in rs),
+                "yolo_sites": sum(1 for r in rs if int(r.get("yolo_boxes_count") or 0) > 0),
+            }
+
+        def fmt(v, n=4):
+            return f"{v:.{n}f}" if isinstance(v, (int, float)) else "n/a"
+
+        def row(label, b, a, num_fmt="{:.4f}"):
+            if (isinstance(b, (int, float)) and isinstance(a, (int, float))
+                    and not isinstance(b, bool) and not isinstance(a, bool)):
+                d = a - b
+                if isinstance(b, int) and isinstance(a, int):
+                    lines.append(f"| {label} | {b:d} | {a:d} | {d:+d} |")
+                else:
+                    lines.append(f"| {label} | {num_fmt.format(b)} | {num_fmt.format(a)} | {d:+.4f} |")
+            else:
+                lines.append(f"| {label} | {b} | {a} | n/a |")
+
+        def cm_block(title, m):
+            lines.append(f"**{title}** (rows=predicted, cols=expected; LIVE only)")
+            lines.append("")
+            lines.append("| predicted \\ expected | HIGH | MODERATE | OKAY |")
+            lines.append("|---|---|---|---|")
+            for p in ("HIGH", "MODERATE", "OKAY"):
+                lines.append(f"| {p} | {m['cm'][p]['HIGH']} | {m['cm'][p]['MODERATE']} | {m['cm'][p]['OKAY']} |")
+            lines.append("")
+
+        b_layers = layer_counts(before_rows)
+        a_layers = layer_counts(rows)
+        b_total = before_metrics["total_live"] + before_metrics["total_html_fixture"]
+        a_total = metrics["total_live"] + metrics["total_html_fixture"]
+        b_high_pred = sum(before_metrics["cm"]["HIGH"].values())
+        a_high_pred = sum(metrics["cm"]["HIGH"].values())
+
+        lines.append("Before = `results_raw.jsonl.before_retrain` (same 93-site configuration, pre-retrain ui_gbdt model). "
+                     "After = current `results_raw.jsonl` with the retrained ui_gbdt model (threshold 0.38). "
+                     "The intentional change is the ui_gbdt layer; live-site re-runs cause minor OpenCV/YOLO count variation.")
+        lines.append("")
+        lines.append("| Metric | Before (pre-retrain) | After (threshold 0.38) | Change |")
+        lines.append("|---|---|---|---|")
+        row("Sites scanned", b_total, a_total)
+        row("LIVE / HTML_FIXTURE", f"{before_metrics['total_live']} / {before_metrics['total_html_fixture']}",
+            f"{metrics['total_live']} / {metrics['total_html_fixture']}")
+        row("Exact Accuracy (LIVE)", before_metrics["exact_acc"], metrics["exact_acc"])
+        row("±1 Tolerance Accuracy (LIVE)", before_metrics["tol_acc"], metrics["tol_acc"])
+        row("Precision (HIGH)", before_metrics["prec"], metrics["prec"])
+        row("Recall (HIGH)", before_metrics["rec"], metrics["rec"])
+        row("F1 (HIGH)", before_metrics["f1"], metrics["f1"])
+        row("FPR (HIGH)", before_metrics["fpr"], metrics["fpr"])
+        row("TP / FP / FN / TN",
+            f"{before_metrics['tp']} / {before_metrics['fp']} / {before_metrics['fn']} / {before_metrics['tn']}",
+            f"{metrics['tp']} / {metrics['fp']} / {metrics['fn']} / {metrics['tn']}")
+        row("HIGH-level predictions", b_high_pred, a_high_pred)
+        row("ui_gbdt findings (sum)", b_layers["ui_sum"], a_layers["ui_sum"])
+        row("Sites with ui_gbdt findings > 0", b_layers["ui_sites"], a_layers["ui_sites"])
+        row("OpenCV signals (sum)", b_layers["op_sum"], a_layers["op_sum"])
+        row("Sites with OpenCV signals > 0", b_layers["op_sites"], a_layers["op_sites"])
+        row("YOLO boxes (sum)", b_layers["yolo_sum"], a_layers["yolo_sum"])
+        row("Sites with YOLO boxes > 0", b_layers["yolo_sites"], a_layers["yolo_sites"])
+        lines.append("")
+        cm_block("Before confusion matrix", before_metrics)
+        cm_block("After confusion matrix", metrics)
+
+        if UI_META.exists():
+            try:
+                meta = json.loads(UI_META.read_text(encoding="utf-8"))
+                tm = meta.get("test_metrics", {})
+                lines.append(f"**Retrained model metadata:** threshold `{meta.get('threshold')}`; "
+                             f"test precision {fmt(tm.get('precision'))}, recall {fmt(tm.get('recall'))}, "
+                             f"F1 {fmt(tm.get('f1'))}, FPR {fmt(tm.get('fpr'))} "
+                             f"(TP={tm.get('tp')}, FP={tm.get('fp')}, FN={tm.get('fn')}, TN={tm.get('tn')}). "
+                             "The system-level FPR above includes all detector layers, not just ui_gbdt.")
+                lines.append("")
+            except Exception:
+                pass
+
+        lines.append("**Interpretation:** The retrained model is strongly precision-oriented at threshold 0.38 "
+                     f"(ui_gbdt findings {b_layers['ui_sum']} → {a_layers['ui_sum']}; HIGH-level predictions "
+                     f"{b_high_pred} → {a_high_pred}). System precision improved "
+                     f"{fmt(before_metrics['prec'])} → {fmt(metrics['prec'])} and FPR fell "
+                     f"{fmt(before_metrics['fpr'])} → {fmt(metrics['fpr'])}, while recall moved "
+                     f"{fmt(before_metrics['rec'])} → {fmt(metrics['rec'])} and F1 was "
+                     f"{fmt(before_metrics['f1'])} → {fmt(metrics['f1'])}. Exact accuracy improved "
+                     f"{fmt(before_metrics['exact_acc'])} → {fmt(metrics['exact_acc'])}. The matrix shift is "
+                     "consistent with fewer HIGH predictions and more OKAY/MODERATE correct predictions, "
+                     "at the cost of more HIGH-expected sites predicted OKAY/MODERATE.")
+        lines.append("")
+    else:
+        lines.append("_Before baseline `results_raw.jsonl.before_retrain` not found; Before/After section skipped._")
+        lines.append("")
 
     OUT_MD.write_text("\n".join(lines), encoding="utf-8")
     print(f"Wrote {OUT_CSV} ({len(rows)} rows)")

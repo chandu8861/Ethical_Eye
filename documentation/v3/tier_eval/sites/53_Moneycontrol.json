@@ -11,27 +11,27 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 15574,
-  "dom_extract_ms": 719,
-  "screenshot_capture_ms": 5090,
-  "api_ms": 2951,
-  "rules_ms": 147.22,
-  "text_ms": 567.11,
-  "ui_ms": 1886.05,
-  "opencv_ms": 243.89,
-  "total_backend_ms": 2868.05,
-  "ad_ms": 16.31,
-  "qwen_latency_ms": 243.89,
+  "page_load_ms": 20421,
+  "dom_extract_ms": 377,
+  "screenshot_capture_ms": 564,
+  "api_ms": 949,
+  "rules_ms": 89.7,
+  "text_ms": 316.4,
+  "ui_ms": 303.34,
+  "opencv_ms": 157.52,
+  "total_backend_ms": 880.66,
+  "ad_ms": 8.46,
+  "qwen_latency_ms": 157.52,
   "rules_count": 2,
   "text_ml_count": 3,
-  "ui_gbdt_count": 36,
+  "ui_gbdt_count": 0,
   "opencv_signals": 0,
-  "yolo_ms": 174.43,
-  "yolo_boxes_count": 3,
+  "yolo_ms": 118.87,
+  "yolo_boxes_count": 2,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
-  "fusion_final_count": 7,
-  "risk_score": 90.7,
+  "fusion_final_count": 5,
+  "risk_score": 77.6,
   "risk_level_raw": "high",
   "predicted_level": "HIGH",
   "level_match": "OVER_PREDICTED",
@@ -39,19 +39,18 @@
     "misdirection",
     "sneaking_and_hidden_costs",
     "disguised_advertisements",
-    "social_proof",
-    "interface_interference"
+    "social_proof"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'text_snippet', 'value': 'No thanks', 'source': 'NLP Text Model'}, {'type': 'geometry_and_contrast', 'value': 'tag=button, contrast=1.38', 'source': 'UI Element GBT Model'}]",
+    "[{'type': 'text_snippet', 'value': 'No thanks', 'source': 'NLP Text Model'}]",
     "[{'type': 'text_snippet', 'value': 'Loans up to ₹50 LAKHS', 'source': 'NLP Text Model'}, {'type': 'text_snippet', 'value': 'Advertisement\\nRemove Ad', 'source': 'NLP Text Model'}]",
     "[{'type': 'ad_network_signature', 'value': '.trc_user_exclude_btn{background:url(\"//cdn.taboola.com/libtrc/static/thumbnails/f53921121', 'source': 'Ad_Detector_Engine'}, {'type': 'network_identifier',"
   ],
   "rule_based_summary": {
-    "executive_verdict": "High Risk (91/100): 7 deceptive pattern(s) involving misdirection, sneaking and hidden costs, disguised advertisements. Exercise caution before confirming commitments or payments.",
-    "risk_score": 90.7,
+    "executive_verdict": "High Risk (78/100): 5 deceptive pattern(s) involving misdirection, sneaking and hidden costs, disguised advertisements. Exercise caution before confirming commitments or payments.",
+    "risk_score": 77.6,
     "risk_level": "high",
-    "findings_count": 7,
+    "findings_count": 5,
     "per_category_counts": [
       {
         "category": "misdirection",
@@ -76,45 +75,31 @@
         "count": 1,
         "max_severity": "low",
         "top_evidence": "TRENDING"
-      },
-      {
-        "category": "interface_interference",
-        "count": 1,
-        "max_severity": "medium",
-        "top_evidence": "tag=button, contrast=7.81"
-      },
-      {
-        "category": "obstruction",
-        "count": 1,
-        "max_severity": "high",
-        "top_evidence": "tag=input, contrast=1.42"
       }
     ],
     "modality_agreement": {
-      "corroborated_findings": 5,
-      "total_findings": 7,
-      "agreement_percent": 71,
-      "unique_detector_signals": 5
+      "corroborated_findings": 2,
+      "total_findings": 5,
+      "agreement_percent": 40,
+      "unique_detector_signals": 3
     },
     "consumer_action_checklist": [
       "Confirm you are clicking a site control, not a disguised ad.",
       "Inspect cart add-ons and fees before paying.",
       "Assume sponsored-looking content links to an external advertiser.",
-      "Treat viewer/purchase counters as marketing, not verified activity.",
-      "Review this element carefully before proceeding.",
-      "Online sign-up should have online cancellation; check consumer rights."
+      "Treat viewer/purchase counters as marketing, not verified activity."
     ]
   },
-  "executive_summary": "High Behavioral Manipulation: 7 deceptive pattern(s) identified across https://www.moneycontrol.com involving disguised advertisements, social proof, obstruction, misdirection. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "executive_summary": "High Behavioral Manipulation: 5 deceptive pattern(s) identified across https://www.moneycontrol.com involving social proof, disguised advertisements, sneaking and hidden costs, misdirection. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 0,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 243.89
+    "inference_time_ms": 157.52
   },
   "page_title": "Business News: Stock and Share Market News, Economy and Finance News, Sensex, Nifty, Global Market, NSE, BSE Live IPO News - Moneycontrol.com",
   "origin": "https://www.moneycontrol.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_53_Moneycontrol.jpg",
-  "scan_id": "scan_7b839c6f2971"
+  "scan_id": "scan_a5a4c01bc6a1"
 }
