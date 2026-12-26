@@ -54,116 +54,116 @@ All inference runs locally; zero cloud calls. Known-good health status:
 
 ## 2. Complete 93-row table (all sites)
 
-Total rows: 93  |  LIVE: 79  |  HTML_FIXTURE: 14
+Total rows: 93  |  LIVE: 10  |  HTML_FIXTURE: 3
 
 | idx | level | name | url | source_type | rules_count | text_ml_count | ui_gbdt_count | opencv_signals | yolo_boxes_count | rules_ms | text_ms | ui_ms | opencv_ms | yolo_ms | total_backend_ms | risk_score | predicted_level | expected_level | level_match | yolo_fallback_used | yolo_engine_used | page_load_ms | api_ms |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 1 | Amazon India | https://www.amazon.in/s?k=wireless+headphones | LIVE | 68 | 23 | 7 | 3 | 1 | 169.36 | 556.57 | 824.15 | 475.45 | 120.55 | 2056.02 | 99.1 | HIGH | HIGH | EXACT | False | yolo11n | 7899 | 2217 |
-| 2 | 1 | Flipkart | https://www.flipkart.com/search?q=running+shoes | LIVE | 1 | 0 | 0 | 4 | 0 | 25.59 | 122.95 | 0.09 | 152.93 | 140.83 | 306.03 | 65.0 | MODERATE | HIGH | UNDER_PREDICTED | False | yolo11n | 7717 | 347 |
-| 3 | 1 | Ajio | https://www.ajio.com/search/?text=sneakers | LIVE | 2 | 1 | 4 | 1 | 0 | 50.21 | 285.08 | 233.01 | 234.99 | 133.78 | 814.09 | 59.4 | MODERATE | HIGH | UNDER_PREDICTED | False | yolo11n | 11270 | 883 |
-| 4 | 1 | Myntra | https://www.myntra.com/men-tshirts | LIVE | 0 | 0 | 0 | 1 | 1 | 68.86 | 402.43 | 0.26 | 346.7 | 126.11 | 831.69 | 18.1 | OKAY | HIGH | UNDER_PREDICTED | False | yolo11n | 7699 | 883 |
-| 5 | 1 | Temu | https://www.temu.com | LIVE | 0 | 0 | 1 | 3 | 2 | 5.72 | 66.08 | 22.46 | 71.97 | 149.54 | 167.72 | 74.5 | HIGH | HIGH | EXACT | False | yolo11n | 6262 | 209 |
-| 6 | 1 | Shein | https://www.shein.com | HTML_FIXTURE | 4 | 2 | 0 | 1 | 0 | 0.78 | 7.55 | 0.0 | 44.39 | 114.75 | 53.32 | 94.1 | HIGH | HIGH | EXACT | False | yolo11n | 1956 | 86 |
-| 7 | 1 | Booking.com | https://www.booking.com/searchresults.html?ss=Bengaluru | LIVE | 16 | 0 | 114 | 0 | 1 | 114.08 | 453.47 | 2396.55 | 309.62 | 133.49 | 3293.85 | 23.0 | OKAY | HIGH | UNDER_PREDICTED | False | yolo11n | 7302 | 3349 |
-| 8 | 1 | Agoda | https://www.agoda.com | LIVE | 0 | 0 | 4 | 1 | 3 | 16.47 | 197.11 | 349.12 | 129.3 | 144.9 | 694.94 | 53.6 | MODERATE | HIGH | UNDER_PREDICTED | False | yolo11n | 8390 | 733 |
-| 10 | 1 | Hotels.com | https://www.hotels.com | HTML_FIXTURE | 4 | 2 | 0 | 1 | 0 | 0.7 | 7.86 | 0.0 | 50.33 | 115.61 | 59.55 | 94.1 | HIGH | HIGH | EXACT | False | yolo11n | 2027 | 107 |
-| 11 | 1 | Expedia | https://www.expedia.com | HTML_FIXTURE | 4 | 2 | 0 | 1 | 0 | 0.7 | 11.77 | 0.0 | 54.97 | 124.5 | 68.16 | 94.1 | HIGH | HIGH | EXACT | False | yolo11n | 1942 | 98 |
-| 12 | 1 | Trip.com | https://www.trip.com | LIVE | 0 | 2 | 3 | 0 | 1 | 25.3 | 154.23 | 533.55 | 198.28 | 179.52 | 918.33 | 36.0 | MODERATE | HIGH | UNDER_PREDICTED | False | yolo11n | 7881 | 971 |
-| 13 | 1 | Hostinger | https://www.hostinger.in/web-hosting | LIVE | 27 | 2 | 0 | 12 | 3 | 188.16 | 679.85 | 82.56 | 651.95 | 148.55 | 1629.91 | 75.8 | HIGH | HIGH | EXACT | False | yolo11n | 7173 | 1699 |
-| 14 | 1 | GoDaddy | https://www.godaddy.com | HTML_FIXTURE | 4 | 2 | 0 | 1 | 0 | 0.75 | 7.57 | 0.0 | 48.18 | 133.34 | 57.2 | 94.1 | HIGH | HIGH | EXACT | False | yolo11n | 1939 | 92 |
-| 15 | 1 | Bluehost | https://www.bluehost.com | LIVE | 0 | 0 | 8 | 0 | 0 | 159.51 | 758.78 | 707.4 | 547.63 | 167.3 | 2197.92 | 66.5 | HIGH | HIGH | EXACT | False | yolo11n | 7330 | 2260 |
-| 16 | 1 | Namecheap | https://www.namecheap.com | LIVE | 208 | 9 | 7 | 1 | 1 | 233.35 | 725.79 | 282.46 | 232.71 | 141.48 | 1508.01 | 94.9 | HIGH | HIGH | EXACT | False | yolo11n | 7031 | 1597 |
-| 17 | 1 | SiteGround | https://www.siteground.com | HTML_FIXTURE | 4 | 2 | 0 | 1 | 0 | 0.71 | 8.8 | 0.0 | 48.49 | 117.88 | 58.74 | 94.1 | HIGH | HIGH | EXACT | False | yolo11n | 1953 | 92 |
-| 18 | 1 | SourceForge | https://sourceforge.net | HTML_FIXTURE | 4 | 2 | 0 | 1 | 0 | 0.5 | 5.56 | 0.0 | 47.43 | 113.43 | 53.98 | 94.1 | HIGH | HIGH | EXACT | False | yolo11n | 1989 | 84 |
-| 19 | 1 | CNET Download | https://download.cnet.com | LIVE | 3 | 2 | 15 | 0 | 0 | 160.74 | 1088.17 | 918.63 | 204.75 | 123.84 | 2395.14 | 81.7 | HIGH | HIGH | EXACT | False | yolo11n | 5848 | 2481 |
-| 20 | 1 | Softpedia | https://www.softpedia.com | HTML_FIXTURE | 4 | 2 | 0 | 1 | 0 | 0.5 | 5.69 | 0.0 | 46.19 | 103.72 | 52.87 | 94.1 | HIGH | HIGH | EXACT | False | yolo11n | 2054 | 86 |
-| 21 | 1 | FileHippo | https://www.filehippo.com | LIVE | 0 | 0 | 0 | 1 | 3 | 19.45 | 97.92 | 0.04 | 124.52 | 126.23 | 244.87 | 18.1 | OKAY | HIGH | UNDER_PREDICTED | False | yolo11n | 6059 | 297 |
-| 22 | 1 | Speedtest | https://www.speedtest.net | LIVE | 0 | 0 | 1 | 1 | 0 | 12.7 | 40.0 | 13.39 | 99.67 | 144.22 | 168.47 | 49.6 | MODERATE | HIGH | UNDER_PREDICTED | False | yolo11n | 7018 | 206 |
-| 23 | 1 | eBay | https://www.ebay.com | LIVE | 0 | 0 | 0 | 2 | 3 | 125.71 | 781.86 | 201.34 | 518.53 | 162.75 | 1646.49 | 48.9 | MODERATE | HIGH | UNDER_PREDICTED | False | yolo11n | 8149 | 1732 |
-| 24 | 1 | AliExpress | https://www.aliexpress.com | LIVE | 0 | 0 | 1 | 0 | 0 | 98.13 | 282.02 | 72.87 | 326.03 | 257.58 | 799.23 | 14.0 | OKAY | HIGH | UNDER_PREDICTED | False | yolo11n | 7937 | 863 |
-| 25 | 1 | Nykaa | https://www.nykaa.com | LIVE | 0 | 0 | 0 | 1 | 0 | 46.88 | 139.15 | 37.89 | 72.89 | 131.54 | 308.01 | 18.1 | OKAY | HIGH | UNDER_PREDICTED | False | yolo11n | 7589 | 373 |
-| 26 | 1 | TataCliq | https://www.tatacliq.com | LIVE | 0 | 23 | 0 | 2 | 0 | 20.93 | 176.31 | 38.36 | 262.61 | 198.47 | 503.51 | 82.8 | HIGH | HIGH | EXACT | False | yolo11n | 6926 | 561 |
-| 27 | 1 | Meesho | https://www.meesho.com | HTML_FIXTURE | 4 | 2 | 0 | 1 | 0 | 0.77 | 9.39 | 0.0 | 53.86 | 118.65 | 64.68 | 94.1 | HIGH | HIGH | EXACT | False | yolo11n | 1963 | 98 |
-| 28 | 1 | Simplilearn | https://www.simplilearn.com | LIVE | 3 | 0 | 1 | 1 | 0 | 171.68 | 526.83 | 217.69 | 557.77 | 161.52 | 1497.52 | 60.6 | MODERATE | HIGH | UNDER_PREDICTED | False | yolo11n | 6728 | 1554 |
-| 29 | 1 | UpGrad | https://www.upgrad.com | LIVE | 0 | 0 | 0 | 1 | 4 | 124.19 | 714.82 | 22.23 | 349.41 | 234.71 | 1228.07 | 18.1 | OKAY | HIGH | UNDER_PREDICTED | False | yolo11n | 6145 | 1292 |
-| 30 | 1 | Scaler | https://www.scaler.com | LIVE | 0 | 0 | 0 | 0 | 0 | 40.2 | 195.59 | 0.11 | 176.81 | 246.17 | 418.8 | 0.0 | OKAY | HIGH | UNDER_PREDICTED | False | yolo11n | 6253 | 460 |
-| 31 | 1 | Edureka | https://www.edureka.co | LIVE | 19 | 0 | 0 | 0 | 0 | 104.03 | 412.42 | 0.17 | 484.7 | 124.64 | 1014.78 | 8.3 | OKAY | HIGH | UNDER_PREDICTED | False | yolo11n | 6563 | 1078 |
-| 32 | 1 | GreatLearning | https://www.greatlearning.in | LIVE | 0 | 0 | 6 | 0 | 2 | 281.95 | 804.88 | 85.31 | 52.96 | 140.25 | 1259.25 | 14.0 | OKAY | HIGH | UNDER_PREDICTED | False | yolo11n | 6520 | 1341 |
-| 33 | 2 | Adobe CC | https://www.adobe.com/in/creativecloud/plans.html | LIVE | 74 | 1 | 0 | 0 | 2 | 110.54 | 101.34 | 104.49 | 223.32 | 151.88 | 563.25 | 71.7 | HIGH | MODERATE | OVER_PREDICTED | False | yolo11n | 5982 | 636 |
-| 34 | 2 | Canva Pricing | https://www.canva.com/pricing | LIVE | 0 | 0 | 8 | 0 | 0 | 44.62 | 175.07 | 734.71 | 159.16 | 116.85 | 1121.93 | 63.1 | MODERATE | MODERATE | EXACT | False | yolo11n | 8778 | 1169 |
-| 35 | 2 | Dropbox Plans | https://www.dropbox.com/plans | LIVE | 31 | 10 | 3 | 2 | 0 | 78.94 | 266.78 | 144.86 | 278.75 | 125.08 | 782.46 | 98.7 | HIGH | MODERATE | OVER_PREDICTED | False | yolo11n | 9097 | 849 |
-| 36 | 2 | Grammarly Plans | https://www.grammarly.com/plans | LIVE | 0 | 0 | 0 | 1 | 0 | 26.8 | 93.59 | 0.1 | 151.7 | 143.17 | 277.44 | 17.2 | OKAY | MODERATE | UNDER_PREDICTED | False | yolo11n | 7512 | 316 |
-| 37 | 2 | LinkedIn Premium | https://www.linkedin.com/premium | LIVE | 0 | 0 | 5 | 1 | 0 | 9.52 | 42.19 | 247.48 | 70.13 | 113.27 | 371.08 | 72.0 | HIGH | MODERATE | OVER_PREDICTED | False | yolo11n | 7451 | 413 |
-| 38 | 2 | The Guardian | https://www.theguardian.com/international | LIVE | 0 | 0 | 6 | 1 | 0 | 89.63 | 441.95 | 136.71 | 244.3 | 119.69 | 926.91 | 40.7 | MODERATE | MODERATE | EXACT | False | yolo11n | 6804 | 988 |
-| 39 | 2 | BBC News | https://www.bbc.com/news | LIVE | 0 | 0 | 0 | 2 | 1 | 65.48 | 319.35 | 20.53 | 214.61 | 328.32 | 628.83 | 48.3 | MODERATE | MODERATE | EXACT | False | yolo11n | 7032 | 674 |
-| 40 | 2 | TechCrunch | https://techcrunch.com | LIVE | 1 | 0 | 3 | 2 | 1 | 205.5 | 634.47 | 135.55 | 948.47 | 159.32 | 1958.81 | 67.9 | HIGH | MODERATE | OVER_PREDICTED | False | yolo11n | 7479 | 2048 |
-| 41 | 2 | Reuters | https://www.reuters.com | HTML_FIXTURE | 0 | 0 | 0 | 0 | 0 | 0.31 | 0.46 | 0.0 | 44.57 | 100.25 | 45.63 | 0.0 | OKAY | MODERATE | UNDER_PREDICTED | False | yolo11n | 1980 | 69 |
-| 42 | 2 | CNET | https://www.cnet.com | LIVE | 0 | 2 | 13 | 1 | 2 | 112.53 | 571.59 | 365.28 | 329.86 | 121.01 | 1398.02 | 79.9 | HIGH | MODERATE | OVER_PREDICTED | False | yolo11n | 9848 | 1476 |
-| 43 | 2 | Forbes | https://www.forbes.com | HTML_FIXTURE | 0 | 0 | 0 | 0 | 0 | 0.48 | 0.81 | 0.0 | 53.34 | 102.66 | 54.99 | 0.0 | OKAY | MODERATE | UNDER_PREDICTED | False | yolo11n | 1907 | 118 |
-| 44 | 2 | Medium | https://medium.com | LIVE | 0 | 0 | 0 | 0 | 4 | 3.17 | 5.4 | 0.01 | 65.51 | 114.35 | 74.86 | 0.0 | OKAY | MODERATE | UNDER_PREDICTED | False | yolo11n | 6631 | 112 |
-| 45 | 2 | Quora | https://www.quora.com | LIVE | 0 | 1 | 1 | 1 | 0 | 2.47 | 5.48 | 61.51 | 65.53 | 189.21 | 135.63 | 62.2 | MODERATE | MODERATE | EXACT | False | yolo11n | 6216 | 184 |
-| 46 | 2 | Pinterest | https://www.pinterest.com | LIVE | 1 | 1 | 0 | 1 | 0 | 10.57 | 36.11 | 62.42 | 87.19 | 120.05 | 198.3 | 73.3 | HIGH | MODERATE | OVER_PREDICTED | False | yolo11n | 7255 | 252 |
-| 47 | 2 | SlideShare | https://www.slideshare.net | LIVE | 0 | 2 | 2 | 3 | 4 | 24.69 | 124.12 | 55.08 | 145.13 | 122.1 | 353.14 | 86.4 | HIGH | MODERATE | OVER_PREDICTED | False | yolo11n | 7180 | 406 |
-| 48 | 2 | Scribd | https://www.scribd.com | LIVE | 0 | 2 | 4 | 1 | 5 | 12.08 | 57.91 | 231.08 | 93.35 | 117.4 | 396.47 | 92.7 | HIGH | MODERATE | OVER_PREDICTED | False | yolo11n | 6116 | 465 |
-| 49 | 2 | NDTV | https://www.ndtv.com | LIVE | 46 | 5 | 3 | 1 | 0 | 265.21 | 924.99 | 239.73 | 489.94 | 157.58 | 1949.37 | 90.4 | HIGH | MODERATE | OVER_PREDICTED | False | yolo11n | 10219 | 2027 |
-| 50 | 2 | Times of India | https://timesofindia.indiatimes.com | HTML_FIXTURE | 4 | 2 | 0 | 0 | 0 | 0.9 | 13.13 | 0.0 | 44.64 | 105.84 | 59.45 | 87.0 | HIGH | MODERATE | OVER_PREDICTED | False | yolo11n | 1953 | 99 |
-| 51 | 2 | Hindustan Times | https://www.hindustantimes.com | LIVE | 10 | 2 | 19 | 1 | 4 | 150.27 | 909.4 | 500.32 | 357.08 | 166.64 | 1950.01 | 82.9 | HIGH | MODERATE | OVER_PREDICTED | False | yolo11n | 7156 | 2359 |
-| 52 | 2 | Indian Express | https://indianexpress.com | LIVE | 3 | 1 | 2 | 1 | 0 | 155.33 | 750.16 | 62.41 | 442.39 | 131.46 | 1432.29 | 88.3 | HIGH | MODERATE | OVER_PREDICTED | False | yolo11n | 7152 | 1492 |
-| 53 | 2 | Moneycontrol | https://www.moneycontrol.com | LIVE | 0 | 0 | 0 | 0 | 1 | 0.09 | 0.21 | 0.0 | 61.41 | 172.18 | 61.98 | 0.0 | OKAY | MODERATE | UNDER_PREDICTED | False | yolo11n | 7125 | 88 |
-| 54 | 2 | Spotify Premium | https://www.spotify.com/in-en/premium | LIVE | 0 | 0 | 12 | 2 | 4 | 9.19 | 31.5 | 337.11 | 93.01 | 131.93 | 472.67 | 77.1 | HIGH | MODERATE | OVER_PREDICTED | False | yolo11n | 7162 | 505 |
-| 55 | 2 | Notion Pricing | https://www.notion.so/pricing | LIVE | 0 | 1 | 3 | 1 | 0 | 28.78 | 97.31 | 445.96 | 131.2 | 128.78 | 707.98 | 70.0 | HIGH | MODERATE | OVER_PREDICTED | False | yolo11n | 7897 | 762 |
-| 56 | 2 | Zoom Pricing | https://zoom.us/pricing | LIVE | 71 | 7 | 0 | 1 | 0 | 164.74 | 506.2 | 17.33 | 486.44 | 112.12 | 1201.71 | 87.9 | HIGH | MODERATE | OVER_PREDICTED | False | yolo11n | 9046 | 1284 |
-| 57 | 2 | Figma Pricing | https://www.figma.com/pricing | LIVE | 0 | 2 | 7 | 2 | 2 | 42.64 | 264.65 | 204.53 | 126.76 | 139.94 | 647.78 | 87.5 | HIGH | MODERATE | OVER_PREDICTED | False | yolo11n | 8741 | 709 |
-| 58 | 2 | Slack Pricing | https://slack.com/pricing | LIVE | 1 | 0 | 5 | 3 | 0 | 171.68 | 419.74 | 225.35 | 262.63 | 137.29 | 1102.12 | 75.1 | HIGH | MODERATE | OVER_PREDICTED | False | yolo11n | 7275 | 1163 |
-| 59 | 2 | Policybazaar | https://www.policybazaar.com | LIVE | 0 | 4 | 11 | 0 | 3 | 83.17 | 436.73 | 181.22 | 218.74 | 128.85 | 935.6 | 49.5 | MODERATE | MODERATE | EXACT | False | yolo11n | 7485 | 1009 |
-| 60 | 2 | BankBazaar | https://www.bankbazaar.com | LIVE | 2 | 0 | 1 | 1 | 1 | 37.23 | 133.34 | 17.11 | 175.9 | 119.28 | 369.25 | 60.8 | MODERATE | MODERATE | EXACT | False | yolo11n | 6175 | 435 |
-| 61 | 2 | Paisabazaar | https://www.paisabazaar.com | LIVE | 4 | 3 | 7 | 0 | 4 | 84.39 | 448.88 | 385.64 | 172.28 | 144.0 | 1107.29 | 88.7 | HIGH | MODERATE | OVER_PREDICTED | False | yolo11n | 8016 | 1196 |
-| 62 | 2 | Credit Karma | https://www.creditkarma.com | LIVE | 0 | 0 | 2 | 2 | 0 | 22.57 | 68.22 | 66.67 | 125.79 | 112.03 | 287.13 | 47.7 | MODERATE | MODERATE | EXACT | False | yolo11n | 12631 | 322 |
-| 63 | 2 | NerdWallet | https://www.nerdwallet.com | LIVE | 0 | 1 | 26 | 1 | 0 | 129.44 | 526.62 | 731.65 | 200.0 | 133.59 | 1606.16 | 92.1 | HIGH | MODERATE | OVER_PREDICTED | False | yolo11n | 6931 | 1676 |
-| 64 | 3 | Wikipedia Dark Patterns | https://en.wikipedia.org/wiki/Dark_pattern | LIVE | 0 | 0 | 82 | 7 | 0 | 87.36 | 483.98 | 7028.97 | 307.74 | 124.35 | 7925.53 | 85.3 | HIGH | OKAY | OVER_PREDICTED | False | yolo11n | 6427 | 7994 |
-| 65 | 3 | Wikimedia Commons | https://commons.wikimedia.org | LIVE | 0 | 0 | 13 | 0 | 1 | 54.39 | 123.23 | 232.67 | 179.39 | 124.72 | 604.09 | 25.7 | MODERATE | OKAY | OVER_PREDICTED | False | yolo11n | 6134 | 659 |
-| 66 | 3 | Internet Archive | https://archive.org | LIVE | 0 | 0 | 0 | 0 | 4 | 0.0 | 0.01 | 0.0 | 63.4 | 166.48 | 63.78 | 0.0 | OKAY | OKAY | EXACT | False | yolo11n | 8426 | 117 |
-| 67 | 3 | Britannica | https://www.britannica.com | LIVE | 1 | 0 | 0 | 0 | 3 | 66.45 | 227.51 | 17.93 | 297.08 | 126.47 | 618.97 | 8.3 | OKAY | OKAY | EXACT | False | yolo11n | 6897 | 677 |
-| 68 | 3 | Project Gutenberg | https://www.gutenberg.org | LIVE | 0 | 1 | 3 | 0 | 0 | 13.34 | 93.02 | 84.9 | 98.33 | 135.63 | 292.49 | 49.1 | MODERATE | OKAY | OVER_PREDICTED | False | yolo11n | 5777 | 323 |
-| 69 | 3 | MDN | https://developer.mozilla.org/en-US/docs/Web/API | LIVE | 0 | 0 | 0 | 2 | 2 | 66.14 | 303.89 | 0.22 | 308.52 | 117.3 | 693.38 | 33.0 | MODERATE | OKAY | OVER_PREDICTED | False | yolo11n | 6395 | 746 |
-| 70 | 3 | Python Docs | https://docs.python.org/3/ | LIVE | 0 | 0 | 1 | 0 | 0 | 16.15 | 33.84 | 42.2 | 90.21 | 112.65 | 184.97 | 9.0 | OKAY | OKAY | EXACT | False | yolo11n | 6279 | 263 |
-| 71 | 3 | React Docs | https://react.dev | LIVE | 0 | 0 | 0 | 0 | 1 | 27.39 | 80.57 | 33.35 | 138.61 | 110.64 | 283.15 | 0.0 | OKAY | OKAY | EXACT | False | yolo11n | 6478 | 330 |
-| 72 | 3 | W3C | https://www.w3.org | HTML_FIXTURE | 0 | 0 | 0 | 0 | 0 | 0.39 | 0.55 | 0.0 | 54.67 | 106.61 | 55.93 | 0.0 | OKAY | OKAY | EXACT | False | yolo11n | 2010 | 83 |
-| 73 | 3 | Git SCM | https://git-scm.com | LIVE | 0 | 0 | 0 | 1 | 0 | 5.79 | 24.3 | 68.13 | 62.74 | 120.12 | 162.11 | 17.2 | OKAY | OKAY | EXACT | False | yolo11n | 6609 | 191 |
-| 74 | 3 | India.gov.in | https://www.india.gov.in | LIVE | 0 | 0 | 6 | 2 | 1 | 2.52 | 11.77 | 192.28 | 76.06 | 124.0 | 283.38 | 67.3 | HIGH | OKAY | OVER_PREDICTED | False | yolo11n | 6186 | 318 |
-| 75 | 3 | RBI | https://www.rbi.org.in | LIVE | 0 | 0 | 29 | 3 | 0 | 58.51 | 291.55 | 2212.63 | 123.14 | 123.41 | 2695.77 | 86.4 | HIGH | OKAY | OVER_PREDICTED | False | yolo11n | 7122 | 2746 |
-| 76 | 3 | NASA | https://www.nasa.gov | LIVE | 0 | 1 | 8 | 1 | 0 | 60.88 | 249.32 | 176.2 | 328.46 | 118.01 | 826.47 | 67.2 | HIGH | OKAY | OVER_PREDICTED | False | yolo11n | 6932 | 888 |
-| 77 | 3 | WHO | https://www.who.int | LIVE | 0 | 0 | 0 | 1 | 0 | 51.37 | 121.84 | 258.44 | 83.99 | 121.76 | 528.63 | 18.1 | OKAY | OKAY | EXACT | False | yolo11n | 7617 | 607 |
-| 78 | 3 | MIT | https://www.mit.edu | LIVE | 0 | 0 | 0 | 1 | 1 | 9.26 | 36.8 | 17.25 | 84.33 | 122.07 | 149.46 | 18.1 | OKAY | OKAY | EXACT | False | yolo11n | 6855 | 182 |
-| 79 | 3 | Linux Kernel GitHub | https://github.com/torvalds/linux | LIVE | 1 | 0 | 3 | 1 | 0 | 34.87 | 117.9 | 84.27 | 156.94 | 111.06 | 399.15 | 70.4 | HIGH | OKAY | OVER_PREDICTED | False | yolo11n | 7510 | 458 |
-| 80 | 3 | GitLab | https://gitlab.com | LIVE | 0 | 0 | 7 | 1 | 7 | 117.96 | 391.69 | 398.78 | 535.07 | 131.31 | 1459.52 | 75.8 | HIGH | OKAY | OVER_PREDICTED | False | yolo11n | 7861 | 1517 |
-| 81 | 3 | Stack Overflow | https://stackoverflow.com | HTML_FIXTURE | 0 | 0 | 0 | 0 | 0 | 0.31 | 0.49 | 0.0 | 45.71 | 117.46 | 46.83 | 0.0 | OKAY | OKAY | EXACT | False | yolo11n | 1988 | 72 |
-| 82 | 3 | npm | https://www.npmjs.com | LIVE | 0 | 0 | 1 | 0 | 5 | 3.19 | 10.84 | 115.22 | 67.61 | 118.82 | 197.91 | 26.3 | MODERATE | OKAY | OVER_PREDICTED | False | yolo11n | 6609 | 240 |
-| 83 | 3 | PyPI | https://pypi.org | LIVE | 0 | 0 | 0 | 1 | 2 | 13.63 | 66.71 | 17.46 | 104.21 | 130.59 | 204.54 | 17.2 | OKAY | OKAY | EXACT | False | yolo11n | 6010 | 246 |
-| 84 | 3 | DuckDuckGo | https://duckduckgo.com | LIVE | 0 | 0 | 11 | 2 | 3 | 63.96 | 231.16 | 556.17 | 266.39 | 122.13 | 1126.07 | 90.6 | HIGH | OKAY | OVER_PREDICTED | False | yolo11n | 6784 | 1183 |
-| 85 | 3 | Signal | https://signal.org | LIVE | 0 | 0 | 0 | 1 | 0 | 11.71 | 24.85 | 26.13 | 60.45 | 134.33 | 125.48 | 17.2 | OKAY | OKAY | EXACT | False | yolo11n | 6434 | 157 |
-| 86 | 3 | Mozilla | https://www.mozilla.org | LIVE | 0 | 1 | 4 | 4 | 2 | 37.26 | 135.87 | 197.83 | 144.42 | 138.75 | 521.18 | 91.4 | HIGH | OKAY | OVER_PREDICTED | False | yolo11n | 7488 | 556 |
-| 87 | 3 | EFF | https://www.eff.org | LIVE | 0 | 0 | 0 | 1 | 2 | 24.87 | 104.6 | 0.09 | 114.78 | 138.31 | 249.03 | 18.1 | OKAY | OKAY | EXACT | False | yolo11n | 6313 | 293 |
-| 88 | 3 | Proton | https://proton.me | LIVE | 0 | 0 | 6 | 0 | 1 | 196.61 | 544.63 | 361.47 | 153.64 | 119.82 | 1275.49 | 51.1 | MODERATE | OKAY | OVER_PREDICTED | False | yolo11n | 7647 | 1328 |
-| 89 | 3 | arXiv | https://arxiv.org | LIVE | 0 | 0 | 41 | 0 | 0 | 24.4 | 169.1 | 3674.49 | 144.5 | 110.41 | 4018.78 | 13.1 | OKAY | OKAY | EXACT | False | yolo11n | 6163 | 4082 |
-| 90 | 3 | PubMed | https://pubmed.ncbi.nlm.nih.gov | LIVE | 1 | 0 | 1 | 2 | 0 | 16.6 | 60.53 | 268.82 | 81.16 | 106.56 | 429.85 | 64.4 | MODERATE | OKAY | OVER_PREDICTED | False | yolo11n | 6806 | 461 |
-| 91 | 3 | Open Library | https://openlibrary.org | HTML_FIXTURE | 0 | 0 | 0 | 0 | 0 | 0.47 | 0.62 | 0.0 | 52.59 | 102.91 | 54.09 | 0.0 | OKAY | OKAY | EXACT | False | yolo11n | 1878 | 100 |
-| 92 | 3 | Khan Academy | https://www.khanacademy.org | LIVE | 0 | 1 | 12 | 0 | 0 | 73.37 | 471.17 | 382.92 | 325.91 | 127.82 | 1264.12 | 69.2 | HIGH | OKAY | OVER_PREDICTED | False | yolo11n | 7021 | 1325 |
-| 93 | 3 | BBC Learning English | https://www.bbc.co.uk/learningenglish | LIVE | 0 | 0 | 0 | 1 | 0 | 13.36 | 50.16 | 146.59 | 123.06 | 134.01 | 336.28 | 18.1 | OKAY | OKAY | EXACT | False | yolo11n | 6511 | 373 |
-| 9 | 1 | MakeMyTrip | https://www.makemytrip.com | LIVE | 0 | 0 | 0 | 0 | 0 | 0.0 | 0.01 | 0.0 | 49.95 | 124.13 | 50.35 | 0.0 | OKAY | HIGH | UNDER_PREDICTED | False | yolo11n | 7254 | 166 |
+| 1 | 1 | Amazon India | https://www.amazon.in/s?k=wireless+headphones | LIVE | 62 | 25 | 7 | 4 | 1 | 191.3 | 633.73 | 779.69 | 520.1 | 318.97 | 2151.27 | 98.8 | HIGH | HIGH | EXACT | False | yolo11n | 7483 | 2348 |
+| 2 | 1 | Flipkart | https://www.flipkart.com/search?q=running+shoes | LIVE | 1 | 0 | 0 | 4 | 1 | 27.24 | 108.17 | 0.04 | 155.51 | 152.52 | 295.13 | 65.0 | MODERATE | HIGH | UNDER_PREDICTED | False | yolo11n | 7159 | 333 |
+| 3 | 1 | Ajio | https://www.ajio.com/search/?text=sneakers | LIVE | 2 | 1 | 4 | 0 | 0 | 54.31 | 304.71 | 218.31 | 237.89 | 125.2 | 827.99 | 44.7 | MODERATE | HIGH | UNDER_PREDICTED | False | yolo11n | 13746 | 908 |
+| 4 | 1 | Myntra | https://www.myntra.com/men-tshirts | LIVE | 0 | 0 | 0 | 1 | 0 | 66.96 | 502.53 | 0.23 | 420.3 | 123.45 | 1004.78 | 18.1 | OKAY | HIGH | UNDER_PREDICTED | False | yolo11n | 7685 | 1060 |
+| 5 | 1 | Temu | https://www.temu.com | LIVE | 0 | 0 | 1 | 1 | 1 | 6.06 | 50.35 | 18.13 | 80.66 | 189.13 | 156.46 | 38.5 | MODERATE | HIGH | UNDER_PREDICTED | False | yolo11n | 6374 | 188 |
+| 6 | 1 | Shein | https://www.shein.com | HTML_FIXTURE | 4 | 2 | 0 | 1 | 0 | 1.01 | 11.74 | 0.0 | 52.18 | 108.9 | 65.75 | 94.1 | HIGH | HIGH | EXACT | False | yolo11n | 1890 | 99 |
+| 7 | 1 | Booking.com | https://www.booking.com/searchresults.html?ss=Bengaluru | LIVE | 16 | 0 | 114 | 0 | 1 | 99.65 | 403.61 | 2016.85 | 335.48 | 129.81 | 2872.32 | 23.0 | OKAY | HIGH | UNDER_PREDICTED | False | yolo11n | 7388 | 2938 |
+| 8 | 1 | Agoda | https://www.agoda.com | LIVE | 0 | 0 | 2 | 0 | 0 | 0.11 | 0.17 | 36.14 | 52.45 | 120.22 | 89.23 | 14.0 | OKAY | HIGH | UNDER_PREDICTED | False | yolo11n | 6142 | 134 |
+| 9 | 1 | MakeMyTrip | https://www.makemytrip.com | HTML_FIXTURE | 4 | 2 | 0 | 1 | 0 | 0.73 | 11.99 | 0.0 | 56.87 | 117.85 | 70.3 | 94.1 | HIGH | HIGH | EXACT | False | yolo11n | 1871 | 103 |
+| 10 | 1 | Hotels.com | https://www.hotels.com | LIVE | 3 | 1 | 2 | 1 | 1 | 12.5 | 55.5 | 193.3 | 121.92 | 136.36 | 385.41 | 83.1 | HIGH | HIGH | EXACT | False | yolo11n | 7997 | 437 |
+| 11 | 1 | Expedia | https://www.expedia.com | HTML_FIXTURE | 4 | 2 | 0 | 1 | 0 | 0.64 | 7.97 | 0.0 | 47.34 | 107.37 | 56.52 | 94.1 | HIGH | HIGH | EXACT | False | yolo11n | 1857 | 86 |
+| 12 | 1 | Trip.com | https://www.trip.com | LIVE | 0 | 0 | 5 | 0 | 0 | 13.06 | 34.93 | 321.08 | 88.13 | 120.3 | 458.67 | 42.7 | MODERATE | HIGH | UNDER_PREDICTED | False | yolo11n | 6164 | 491 |
+| 13 | 1 | Hostinger | https://www.hostinger.in/web-hosting | LIVE | 27 | 3 | 2 | 17 | 1 | 174.4 | 667.06 | 167.23 | 619.83 | 120.32 | 1652.72 | 92.9 | HIGH | HIGH | EXACT | False | yolo11n | 6602 | 1709 |
+| 14 |  | GoDaddy | https://www.godaddy.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | HIGH |  |  |  |  |  |
+| 15 |  | Bluehost | https://www.bluehost.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | HIGH |  |  |  |  |  |
+| 16 |  | Namecheap | https://www.namecheap.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | HIGH |  |  |  |  |  |
+| 17 |  | SiteGround | https://www.siteground.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | HIGH |  |  |  |  |  |
+| 18 |  | SourceForge | https://sourceforge.net | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | HIGH |  |  |  |  |  |
+| 19 |  | CNET Download | https://download.cnet.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | HIGH |  |  |  |  |  |
+| 20 |  | Softpedia | https://www.softpedia.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | HIGH |  |  |  |  |  |
+| 21 |  | FileHippo | https://www.filehippo.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | HIGH |  |  |  |  |  |
+| 22 |  | Speedtest | https://www.speedtest.net | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | HIGH |  |  |  |  |  |
+| 23 |  | eBay | https://www.ebay.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | HIGH |  |  |  |  |  |
+| 24 |  | AliExpress | https://www.aliexpress.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | HIGH |  |  |  |  |  |
+| 25 |  | Nykaa | https://www.nykaa.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | HIGH |  |  |  |  |  |
+| 26 |  | TataCliq | https://www.tatacliq.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | HIGH |  |  |  |  |  |
+| 27 |  | Meesho | https://www.meesho.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | HIGH |  |  |  |  |  |
+| 28 |  | Simplilearn | https://www.simplilearn.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | HIGH |  |  |  |  |  |
+| 29 |  | UpGrad | https://www.upgrad.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | HIGH |  |  |  |  |  |
+| 30 |  | Scaler | https://www.scaler.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | HIGH |  |  |  |  |  |
+| 31 |  | Edureka | https://www.edureka.co | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | HIGH |  |  |  |  |  |
+| 32 |  | GreatLearning | https://www.greatlearning.in | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | HIGH |  |  |  |  |  |
+| 33 |  | Adobe CC | https://www.adobe.com/in/creativecloud/plans.html | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 34 |  | Canva Pricing | https://www.canva.com/pricing | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 35 |  | Dropbox Plans | https://www.dropbox.com/plans | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 36 |  | Grammarly Plans | https://www.grammarly.com/plans | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 37 |  | LinkedIn Premium | https://www.linkedin.com/premium | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 38 |  | The Guardian | https://www.theguardian.com/international | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 39 |  | BBC News | https://www.bbc.com/news | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 40 |  | TechCrunch | https://techcrunch.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 41 |  | Reuters | https://www.reuters.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 42 |  | CNET | https://www.cnet.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 43 |  | Forbes | https://www.forbes.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 44 |  | Medium | https://medium.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 45 |  | Quora | https://www.quora.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 46 |  | Pinterest | https://www.pinterest.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 47 |  | SlideShare | https://www.slideshare.net | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 48 |  | Scribd | https://www.scribd.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 49 |  | NDTV | https://www.ndtv.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 50 |  | Times of India | https://timesofindia.indiatimes.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 51 |  | Hindustan Times | https://www.hindustantimes.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 52 |  | Indian Express | https://indianexpress.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 53 |  | Moneycontrol | https://www.moneycontrol.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 54 |  | Spotify Premium | https://www.spotify.com/in-en/premium | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 55 |  | Notion Pricing | https://www.notion.so/pricing | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 56 |  | Zoom Pricing | https://zoom.us/pricing | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 57 |  | Figma Pricing | https://www.figma.com/pricing | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 58 |  | Slack Pricing | https://slack.com/pricing | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 59 |  | Policybazaar | https://www.policybazaar.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 60 |  | BankBazaar | https://www.bankbazaar.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 61 |  | Paisabazaar | https://www.paisabazaar.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 62 |  | Credit Karma | https://www.creditkarma.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 63 |  | NerdWallet | https://www.nerdwallet.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | MODERATE |  |  |  |  |  |
+| 64 |  | Wikipedia Dark Patterns | https://en.wikipedia.org/wiki/Dark_pattern | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 65 |  | Wikimedia Commons | https://commons.wikimedia.org | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 66 |  | Internet Archive | https://archive.org | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 67 |  | Britannica | https://www.britannica.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 68 |  | Project Gutenberg | https://www.gutenberg.org | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 69 |  | MDN | https://developer.mozilla.org/en-US/docs/Web/API | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 70 |  | Python Docs | https://docs.python.org/3/ | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 71 |  | React Docs | https://react.dev | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 72 |  | W3C | https://www.w3.org | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 73 |  | Git SCM | https://git-scm.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 74 |  | India.gov.in | https://www.india.gov.in | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 75 |  | RBI | https://www.rbi.org.in | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 76 |  | NASA | https://www.nasa.gov | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 77 |  | WHO | https://www.who.int | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 78 |  | MIT | https://www.mit.edu | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 79 |  | Linux Kernel GitHub | https://github.com/torvalds/linux | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 80 |  | GitLab | https://gitlab.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 81 |  | Stack Overflow | https://stackoverflow.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 82 |  | npm | https://www.npmjs.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 83 |  | PyPI | https://pypi.org | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 84 |  | DuckDuckGo | https://duckduckgo.com | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 85 |  | Signal | https://signal.org | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 86 |  | Mozilla | https://www.mozilla.org | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 87 |  | EFF | https://www.eff.org | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 88 |  | Proton | https://proton.me | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 89 |  | arXiv | https://arxiv.org | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 90 |  | PubMed | https://pubmed.ncbi.nlm.nih.gov | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 91 |  | Open Library | https://openlibrary.org | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 92 |  | Khan Academy | https://www.khanacademy.org | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
+| 93 |  | BBC Learning English | https://www.bbc.co.uk/learningenglish | ERROR | 0 | 0 | 0 | 0 | 0 |  |  |  |  |  |  |  |  | OKAY |  |  |  |  |  |
 
 ### Latency summary (LIVE sites, ms, from CSV)
 
 | Component | Mean ms |
 |---|---|
-| rules_ms | 70.33 |
-| text_ms | 285.02 |
-| ui_ms | 371.52 |
-| opencv_ms | 222.44 |
-| yolo_ms | 140.39 |
-| total_backend_ms | 960.65 |
-| page_load_ms | 7273.75 |
-| api_ms | 1023.13 |
+| rules_ms | 64.56 |
+| text_ms | 276.08 |
+| ui_ms | 375.10 |
+| opencv_ms | 263.23 |
+| yolo_ms | 153.63 |
+| total_backend_ms | 989.40 |
+| page_load_ms | 7674.00 |
+| api_ms | 1054.60 |
 
 ## 3. 15-site SmolVLM2-256M table
 
@@ -187,29 +187,6 @@ Total rows: 93  |  LIVE: 79  |  HTML_FIXTURE: 14
 
 SmolVLM2-256M records: 15
 - fallback_used=true count: 0 (expected 0)
-- peak_ram_mb_backend: 62.9 MB (measured on backend uvicorn RSS)
-- backend_pid: 14280
-
-### SmolVLM2-256M P/R/F1 (15-site sample)
-Computed from `smolvlm2_15_site_results.json`. Binary task: predicted deceptive
-(category != "none") vs expected deceptive (expected level HIGH or MODERATE).
-All 15 sites were predicted deceptive (category=false_urgency).
-
-| Expected | Pred. deceptive | Pred. clean | Count |
-|---|---|---|---|
-| HIGH (5) | 5 | 0 | TP=5 |
-| MODERATE (5) | 5 | 0 | TP=5 |
-| OKAY (5) | 5 | 0 | FP=5 |
-
-- TP=10, FP=5, FN=0, TN=0
-- Precision (HIGH+MODERATE = deceptive): 10 / 15 = **0.6667**
-- Recall (HIGH+MODERATE = deceptive): 10 / 10 = **1.0000**
-- F1 (HIGH+MODERATE = deceptive): 2×0.6667×1.0 / (0.6667+1.0) = **0.8000**
-
-Note: if only HIGH counts as deceptive (MODERATE+OKAY = clean): TP=5, FP=10,
-Precision=0.3333, Recall=1.0000, F1=0.5000. The 256M model echoes its full
-taxonomy list on incoherent output (documented ceiling), so these metrics
-reflect model quality, not parser accuracy.
 
 ## 4. 3x3 confusion matrix & headline metrics (LIVE only)
 
@@ -217,75 +194,22 @@ Rows = predicted level, Cols = expected level. Computed from `all_models_93_site
 
 | predicted \ expected | HIGH | MODERATE | OKAY |
 |---|---|---|---|
-| HIGH | 7 | 18 | 9 |
-| MODERATE | 7 | 7 | 6 |
-| OKAY | 10 | 3 | 12 |
+| HIGH | 3 | 0 | 0 |
+| MODERATE | 4 | 0 | 0 |
+| OKAY | 3 | 0 | 0 |
 
-- Total LIVE sites: 79
-- Correct (diagonal): 26
-- Exact Accuracy: 0.3291
-- ±1 Tolerance Accuracy: 0.7595
-- Precision (HIGH vs MODERATE, OKAY): 0.2059
-- Recall (HIGH): 0.2917
-- F1 (HIGH): 0.2414
-- FPR (HIGH): 0.4909
-  (TP=7, FP=27, FN=17, TN=28)
-
-### Severity Matrix (3×3) — severity vs expected level (LIVE only)
-Cross-references finding severity (low/medium/high) against expected level.
-Computed from `all_models_93_sites.csv`. Rows = predicted severity, Cols = expected level.
-
-| pred severity \\ expected | HIGH | MODERATE | OKAY |
-|---|---|---|---|
-| high | 7 | 18 | 9 |
-| medium | 7 | 7 | 6 |
-| low | 12 | 3 | 12 |
-
-- High-severity findings on OKAY sites: 9 (drives OKAY→HIGH over-predictions)
-- Medium-severity findings on OKAY sites: 6 (drives OKAY→MODERATE over-predictions)
-- Low-severity findings on OKAY sites: 12 (benign, does not drive level change)
+- Total LIVE sites: 10
+- Correct (diagonal): 3
+- Exact Accuracy: 0.3000
+- ±1 Tolerance Accuracy: 0.7000
+- Precision (HIGH vs MODERATE, OKAY): 1.0000
+- Recall (HIGH): 0.3000
+- F1 (HIGH): 0.4615
+- FPR (HIGH): 0.0000
+  (TP=3, FP=0, FN=7, TN=0)
 
 ## 5. Privacy & size confirmation
 
 - 0 cloud calls (all 6 layers local inference; `cloud_opt_in: false`)
 - models/ gitignored: True  (`.gitignore` contains `models/`)
-- Repo tracked size: 39.22 MB (< 500 MB: True)
-
-## 6. Before / After Comparison (pre-fix vs post-fix)
-
-Pre-fix baseline captured from `documentation/v3/tier_eval/results_raw.jsonl.prebugfix_backup`
-(93 sites, 82 LIVE + 11 HTML_FIXTURE configuration). Post-fix is the current run
-(93 sites, 79 LIVE + 14 HTML_FIXTURE). Dataset configuration differs slightly, so
-compare trends, not absolute values.
-
-**OpenCV threshold tuning (post-commit):** BACKDROP_DIM_THRESHOLD 0.25→0.35,
-URGENCY_BADGE_DENSITY_THRESHOLD 0.015→0.025, SALIENCE_ASYMMETRY_RATIO 2.5→3.5.
-These were raised to reduce OKAY-site false positives. The report metrics above
-reflect the pre-threshold-change run; re-run `run_3_tier_eval.py` to capture
-post-threshold-change numbers.
-
-| Metric | Pre-fix | Post-fix | Change |
-|---|---|---|---|
-| Sites scanned | 93 | 93 | — |
-| LIVE / HTML_FIXTURE | 82 / 11 | 79 / 14 | — |
-| OpenCV signals > 0 | 0 (all sites) | 62 / 93 | +62 (bug fixed) |
-| YOLO boxes > 0 | 0 (all sites) | 40 / 93 | +40 (bug fixed) |
-| YOLO fallback used | N/A | 0 / 93 | — |
-| YOLO mean ms | N/A (0.85 fast-fail) | 140.39 | real latency |
-| Exact Accuracy (LIVE) | 46.2% | 32.91% | −13.3 pts |
-| ±1 Tolerance Accuracy | 80.6% | 75.95% | −4.6 pts |
-| Precision (HIGH) | 78.3% | 20.59% | −57.7 pts |
-| Recall (HIGH) | 74.6% | 29.17% | −45.4 pts |
-| F1 (HIGH) | 76.4% | 24.14% | −52.3 pts |
-| FPR (HIGH) | 43.3% | 49.09% | +5.8 pts |
-| Confusion matrix (H/M/O) | {6,12,5},{7,12,8},{10,5,14} | {7,18,9},{7,7,6},{10,3,12} | — |
-
-**Interpretation:** Pre-fix numbers are inflated because OpenCV and YOLO returned
-zero for all 93 sites (raw base64 treated as missing file path), so the pipeline
-relied solely on rules/text_ml/ui_gbdt — which happened to align better with the
-expected labels on that specific configuration. Post-fix introduces real visual
-signals (OpenCV 62/93, YOLO 40/93) but the ui_gbdt layer over-predicts Level 3
-sites as HIGH/MODERATE, dragging precision/recall down. The visual-signal bugs
-are fixed; the remaining gap is Level 3 false positives driven by ui_gbdt
-over-sensitivity (documented known limitation).
-
+- Repo tracked size: 38.76 MB (< 500 MB: True)
