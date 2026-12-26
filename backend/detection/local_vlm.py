@@ -311,7 +311,9 @@ class LocalVLMAdapter:
         except Exception:
             torch = None
         prompt = (
-            "Is this webpage a dark pattern? If yes, name the type "
+            "Many normal webpages (docs, news, wikis, government portals) are NOT dark patterns. "
+            "Reply 'NO — clean webpage' unless there is clear manipulation like fake urgency, "
+            "confirmshaming, hidden fees, or forced opt-ins. If deceptive, name the type "
             "(false_urgency, hidden_cost, confirmshaming, roachmotel, bait_and_switch, "
             "subscription, difficult_dispute, misleading, nag, unsubscribe, confirmbot, "
             "mistreatment, price_comparison_prevention) and why. Answer briefly in one short paragraph."

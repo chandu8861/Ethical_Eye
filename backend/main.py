@@ -49,6 +49,7 @@ from backend.detection.api_key_manager import api_key_manager
 from ml.inference import inference_engine
 from backend.detection.visual_yolo import YOLO11nDetector
 from backend.detection.local_vlm import LocalVLMAdapter
+from ml.nvidia_vision import nvidia_vision_engine, AVAILABLE_MODELS
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
