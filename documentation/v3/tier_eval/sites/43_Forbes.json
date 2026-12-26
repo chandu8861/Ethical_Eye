@@ -6,96 +6,61 @@
   "name": "Forbes",
   "url": "https://www.forbes.com",
   "expected_level": "MODERATE",
-  "source_type": "LIVE",
+  "source_type": "HTML_FIXTURE",
   "http_status": 200,
-  "block_reason": null,
+  "block_reason": "HTTP 403",
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 11470,
-  "dom_extract_ms": 377,
-  "screenshot_capture_ms": 411,
-  "api_ms": 793,
-  "rules_ms": 103.59,
-  "text_ms": 533.32,
-  "ui_ms": 54.65,
-  "opencv_ms": 11.0,
-  "total_backend_ms": 720.73,
-  "ad_ms": 11.61,
-  "qwen_latency_ms": 11.0,
-  "rules_count": 1,
-  "text_ml_count": 1,
-  "ui_gbdt_count": 1,
+  "page_load_ms": 1963,
+  "dom_extract_ms": 13,
+  "screenshot_capture_ms": 137,
+  "api_ms": 30,
+  "rules_ms": 0.36,
+  "text_ms": 0.47,
+  "ui_ms": 0.0,
+  "opencv_ms": 4.44,
+  "total_backend_ms": 5.53,
+  "ad_ms": 0.05,
+  "qwen_latency_ms": 4.44,
+  "rules_count": 0,
+  "text_ml_count": 0,
+  "ui_gbdt_count": 0,
   "opencv_signals": 0,
-  "fusion_final_count": 4,
-  "risk_score": 54.9,
-  "risk_level_raw": "medium",
-  "predicted_level": "MODERATE",
-  "level_match": "EXACT",
-  "top_categories": [
-    "interface_interference",
-    "disguised_advertisements",
-    "social_proof",
-    "obstruction"
-  ],
-  "top_3_evidence_snippets": [
-    "[{'type': 'text_snippet', 'value': 'Ends Soon! Join Forbes for just $49.99 your first year (less than $1/week)! Subscribe now.', 'source': 'NLP Text Model'}]",
-    "[{'type': 'ad_network_signature', 'value': 'newMini CrosswordQuick solve. Big win.Play Now', 'source': 'Ad_Detector_Engine'}, {'type': 'network_identifier', 'value': 'display_ad', 'source': 'DOM_Attri",
-    "[{'type': 'text', 'value': 'Trending', 'source': 'DOM_text'}]"
-  ],
+  "yolo_ms": 0.44,
+  "yolo_boxes_count": 0,
+  "yolo_fallback_used": false,
+  "yolo_engine_used": "yolo11n",
+  "fusion_final_count": 0,
+  "risk_score": 0.0,
+  "risk_level_raw": "low",
+  "predicted_level": "OKAY",
+  "level_match": "UNDER_PREDICTED",
+  "top_categories": [],
+  "top_3_evidence_snippets": [],
   "rule_based_summary": {
-    "executive_verdict": "Moderate Risk (55/100): 4 pattern(s) involving interface interference, disguised advertisements, social proof. Review terms independently of pressure prompts.",
-    "risk_score": 54.9,
-    "risk_level": "medium",
-    "findings_count": 4,
-    "per_category_counts": [
-      {
-        "category": "interface_interference",
-        "count": 1,
-        "max_severity": "medium",
-        "top_evidence": "Ends Soon! Join Forbes for just $49.99 your first year (less than $1/week)! Subscribe now."
-      },
-      {
-        "category": "disguised_advertisements",
-        "count": 1,
-        "max_severity": "low",
-        "top_evidence": "newMini CrosswordQuick solve. Big win.Play Now"
-      },
-      {
-        "category": "social_proof",
-        "count": 1,
-        "max_severity": "low",
-        "top_evidence": "Trending"
-      },
-      {
-        "category": "obstruction",
-        "count": 1,
-        "max_severity": "high",
-        "top_evidence": "tag=input, contrast=1.0"
-      }
-    ],
+    "executive_verdict": "Clean & Transparent: No known deceptive interface patterns were identified. The layout complies with ethical consumer standards.",
+    "risk_score": 0.0,
+    "risk_level": "low",
+    "findings_count": 0,
+    "per_category_counts": [],
     "modality_agreement": {
-      "corroborated_findings": 1,
-      "total_findings": 4,
-      "agreement_percent": 25,
-      "unique_detector_signals": 4
+      "corroborated_findings": 0,
+      "total_findings": 0,
+      "agreement_percent": 0,
+      "unique_detector_signals": 0
     },
-    "consumer_action_checklist": [
-      "Review this element carefully before proceeding.",
-      "Assume sponsored-looking content links to an external advertiser.",
-      "Treat viewer/purchase counters as marketing, not verified activity.",
-      "Online sign-up should have online cancellation; check consumer rights."
-    ]
+    "consumer_action_checklist": []
   },
-  "executive_summary": "Moderate Deceptive Tactics: 4 deceptive pattern(s) identified across https://www.forbes.com involving social proof, obstruction, disguised advertisements, interface interference. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
+  "executive_summary": "Clean & Transparent: No known deceptive interface patterns were identified across the scanned page of file://. The layout complies with ethical consumer standards.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 0,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 11.0
+    "inference_time_ms": 4.44
   },
-  "page_title": "Forbes",
-  "origin": "https://www.forbes.com",
+  "page_title": "Clean Page",
+  "origin": "file://",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_43_Forbes.jpg",
-  "scan_id": "scan_3455f03c64a2"
+  "scan_id": "scan_0e909794d45d"
 }

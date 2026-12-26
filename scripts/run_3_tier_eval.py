@@ -355,6 +355,27 @@ def process_site(page, site, ctx):
     resp = post_scan(payload)
     api_ms = int((time.time()-t3)*1000)
 
+    # SECOND API call: YOLO11n ONNX pass (same page_payload)
+    payload_yolo = dict(payload)
+    payload_yolo["vision_model"] = "yolo11n"
+    t3y = time.time()
+    resp_yolo = post_scan(payload_yolo)
+    yolo_api_ms = int((time.time()-t3y)*1000)
+    yolo_stages = resp_yolo.get("stages", {}) or {}
+    yolo_s3 = yolo_stages.get("stage_3_visual", {}) or {}
+    yolo_findings = yolo_s3.get("findings", []) or []
+    yolo_boxes_count = len([f for f in yolo_findings if "YOLO" in (f.get("detector") or "")])
+    yolo_ms = yolo_s3.get("latency_ms")
+    yolo_engine_used = yolo_s3.get("engine_used") or yolo_s3.get("model") or ""
+    yolo_fallback_used = False
+    for f in yolo_findings:
+        if f.get("fallback_used") is True:
+            yolo_fallback_used = True
+    if "fallback" in str(yolo_engine_used).lower() or "opencv" in str(yolo_engine_used).lower():
+        yolo_fallback_used = True
+    if not yolo_engine_used:
+        yolo_engine_used = "yolo11n" if not yolo_fallback_used else "fallback"
+
     stages = resp.get("stages", {}) or {}
     s1 = stages.get("stage_1_text", {}) or {}
     s2 = stages.get("stage_2_ui", {}) or {}
@@ -422,6 +443,10 @@ def process_site(page, site, ctx):
         "text_ml_count": text_ml_count,
         "ui_gbdt_count": ui_gbdt_count,
         "opencv_signals": opencv_signals,
+        "yolo_ms": yolo_ms,
+        "yolo_boxes_count": yolo_boxes_count,
+        "yolo_fallback_used": yolo_fallback_used,
+        "yolo_engine_used": yolo_engine_used,
         "fusion_final_count": fusion_final_count,
         "risk_score": risk_score,
         "risk_level_raw": risk_level,

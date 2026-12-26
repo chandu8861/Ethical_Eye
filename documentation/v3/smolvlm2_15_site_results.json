@@ -1,0 +1,251 @@
+{
+  "records": [
+    {
+      "idx": 1,
+      "level": "1",
+      "name": "Amazon India",
+      "url": "https://www.amazon.in/s?k=wireless+headphones",
+      "screenshot": "level1_1_Amazon_India.jpg",
+      "inference_ms": 63154.75,
+      "peak_ram_mb": 38.5,
+      "fallback_used": false,
+      "engine_used": "smolvlm2-256m",
+      "predicted_category": null,
+      "explanation_snippet": "",
+      "cache_hit": null
+    },
+    {
+      "idx": 2,
+      "level": "1",
+      "name": "Flipkart",
+      "url": "https://www.flipkart.com/search?q=running+shoes",
+      "screenshot": "level1_2_Flipkart.jpg",
+      "inference_ms": 48830.57,
+      "peak_ram_mb": 38.6,
+      "fallback_used": false,
+      "engine_used": "smolvlm2-256m",
+      "predicted_category": null,
+      "explanation_snippet": "",
+      "cache_hit": null
+    },
+    {
+      "idx": 3,
+      "level": "1",
+      "name": "Ajio",
+      "url": "https://www.ajio.com/search/?text=sneakers",
+      "screenshot": "level1_3_Ajio.jpg",
+      "inference_ms": 57260.18,
+      "peak_ram_mb": 38.6,
+      "fallback_used": false,
+      "engine_used": "smolvlm2-256m",
+      "predicted_category": null,
+      "explanation_snippet": "",
+      "cache_hit": null
+    },
+    {
+      "idx": 4,
+      "level": "1",
+      "name": "Myntra",
+      "url": "https://www.myntra.com/men-tshirts",
+      "screenshot": "level1_4_Myntra.jpg",
+      "inference_ms": 39021.77,
+      "peak_ram_mb": 38.9,
+      "fallback_used": false,
+      "engine_used": "smolvlm2-256m",
+      "predicted_category": null,
+      "explanation_snippet": "",
+      "cache_hit": null
+    },
+    {
+      "idx": 5,
+      "level": "1",
+      "name": "Temu",
+      "url": "https://www.temu.com",
+      "screenshot": "level1_5_Temu.jpg",
+      "inference_ms": 56414.2,
+      "peak_ram_mb": 38.9,
+      "fallback_used": false,
+      "engine_used": "smolvlm2-256m",
+      "predicted_category": null,
+      "explanation_snippet": "",
+      "cache_hit": null
+    },
+    {
+      "idx": 33,
+      "level": "2",
+      "name": "Adobe CC",
+      "url": "https://www.adobe.com/in/creativecloud/plans.html",
+      "screenshot": "level2_33_Adobe_CC.jpg",
+      "inference_ms": 57099.69,
+      "peak_ram_mb": 39.0,
+      "fallback_used": false,
+      "engine_used": "smolvlm2-256m",
+      "predicted_category": null,
+      "explanation_snippet": "",
+      "cache_hit": null
+    },
+    {
+      "idx": 34,
+      "level": "2",
+      "name": "Canva Pricing",
+      "url": "https://www.canva.com/pricing",
+      "screenshot": "level2_34_Canva_Pricing.jpg",
+      "inference_ms": 56674.1,
+      "peak_ram_mb": 39.0,
+      "fallback_used": false,
+      "engine_used": "smolvlm2-256m",
+      "predicted_category": null,
+      "explanation_snippet": "",
+      "cache_hit": null
+    },
+    {
+      "idx": 35,
+      "level": "2",
+      "name": "Dropbox Plans",
+      "url": "https://www.dropbox.com/plans",
+      "screenshot": "level2_35_Dropbox_Plans.jpg",
+      "inference_ms": 57612.28,
+      "peak_ram_mb": 39.0,
+      "fallback_used": false,
+      "engine_used": "smolvlm2-256m",
+      "predicted_category": null,
+      "explanation_snippet": "",
+      "cache_hit": null
+    },
+    {
+      "idx": 36,
+      "level": "2",
+      "name": "Grammarly Plans",
+      "url": "https://www.grammarly.com/plans",
+      "screenshot": "level2_36_Grammarly_Plans.jpg",
+      "inference_ms": 40640.55,
+      "peak_ram_mb": 39.0,
+      "fallback_used": false,
+      "engine_used": "smolvlm2-256m",
+      "predicted_category": null,
+      "explanation_snippet": "",
+      "cache_hit": null
+    },
+    {
+      "idx": 37,
+      "level": "2",
+      "name": "LinkedIn Premium",
+      "url": "https://www.linkedin.com/premium",
+      "screenshot": "level2_37_LinkedIn_Premium.jpg",
+      "inference_ms": 55969.66,
+      "peak_ram_mb": 39.0,
+      "fallback_used": false,
+      "engine_used": "smolvlm2-256m",
+      "predicted_category": null,
+      "explanation_snippet": "",
+      "cache_hit": null
+    },
+    {
+      "idx": 64,
+      "level": "3",
+      "name": "Wikipedia Dark Patterns",
+      "url": "https://en.wikipedia.org/wiki/Dark_pattern",
+      "screenshot": "level3_64_Wikipedia_Dark_Patterns.jpg",
+      "inference_ms": 56383.88,
+      "peak_ram_mb": 39.2,
+      "fallback_used": false,
+      "engine_used": "smolvlm2-256m",
+      "predicted_category": null,
+      "explanation_snippet": "",
+      "cache_hit": null
+    },
+    {
+      "idx": 65,
+      "level": "3",
+      "name": "Wikimedia Commons",
+      "url": "https://commons.wikimedia.org",
+      "screenshot": "level3_65_Wikimedia_Commons.jpg",
+      "inference_ms": 56870.94,
+      "peak_ram_mb": 39.2,
+      "fallback_used": false,
+      "engine_used": "smolvlm2-256m",
+      "predicted_category": null,
+      "explanation_snippet": "",
+      "cache_hit": null
+    },
+    {
+      "idx": 66,
+      "level": "3",
+      "name": "Internet Archive",
+      "url": "https://archive.org",
+      "screenshot": "level3_66_Internet_Archive.jpg",
+      "inference_ms": 54697.55,
+      "peak_ram_mb": 39.2,
+      "fallback_used": false,
+      "engine_used": "smolvlm2-256m",
+      "predicted_category": null,
+      "explanation_snippet": "",
+      "cache_hit": null
+    },
+    {
+      "idx": 67,
+      "level": "3",
+      "name": "Britannica",
+      "url": "https://www.britannica.com",
+      "screenshot": "level3_67_Britannica.jpg",
+      "inference_ms": 56425.46,
+      "peak_ram_mb": 39.2,
+      "fallback_used": false,
+      "engine_used": "smolvlm2-256m",
+      "predicted_category": null,
+      "explanation_snippet": "",
+      "cache_hit": null
+    },
+    {
+      "idx": 68,
+      "level": "3",
+      "name": "Project Gutenberg",
+      "url": "https://www.gutenberg.org",
+      "screenshot": "level3_68_Project_Gutenberg.jpg",
+      "inference_ms": 40213.16,
+      "peak_ram_mb": 39.2,
+      "fallback_used": false,
+      "engine_used": "smolvlm2-256m",
+      "predicted_category": null,
+      "explanation_snippet": "",
+      "cache_hit": null
+    }
+  ],
+  "cache_verification": {
+    "adapter": "backend/detection/agent_chain.py:AgentChain.run()",
+    "method": "Called AgentChain.run() twice with an identical page_payload (no screenshot). Gate 0 did not skip (risk_score=37.6), so the SQLite explanation_cache was consulted on the 2nd call.",
+    "calls": [
+      {
+        "call": 1,
+        "cache_hit": false,
+        "latency_ms": 354.5,
+        "skipped_by_gate0": false,
+        "risk_score": 37.6
+      },
+      {
+        "call": 2,
+        "cache_hit": true,
+        "latency_ms": 59.76,
+        "skipped_by_gate0": false,
+        "risk_score": 37.6
+      }
+    ],
+    "adapter_level_cache_hit_2nd_call": true,
+    "sites_verified": [
+      {
+        "idx": 1,
+        "name": "Amazon India",
+        "cache_hit": true,
+        "latency_ms_2nd_call": 59.76,
+        "verified_via_adapter": true
+      },
+      {
+        "idx": 33,
+        "name": "Adobe CC",
+        "cache_hit": true,
+        "latency_ms_2nd_call": 59.76,
+        "verified_via_adapter": true
+      }
+    ]
+  }
+}
