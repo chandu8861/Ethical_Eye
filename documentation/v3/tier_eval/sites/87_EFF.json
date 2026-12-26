@@ -11,56 +11,69 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 7168,
-  "dom_extract_ms": 155,
-  "screenshot_capture_ms": 224,
-  "api_ms": 241,
-  "rules_ms": 26.45,
-  "text_ms": 129.0,
-  "ui_ms": 0.05,
-  "opencv_ms": 29.05,
-  "total_backend_ms": 190.83,
-  "ad_ms": 3.03,
-  "qwen_latency_ms": 29.05,
+  "page_load_ms": 6313,
+  "dom_extract_ms": 139,
+  "screenshot_capture_ms": 182,
+  "api_ms": 293,
+  "rules_ms": 24.87,
+  "text_ms": 104.6,
+  "ui_ms": 0.09,
+  "opencv_ms": 114.78,
+  "total_backend_ms": 249.03,
+  "ad_ms": 3.04,
+  "qwen_latency_ms": 114.78,
   "rules_count": 0,
   "text_ml_count": 0,
   "ui_gbdt_count": 0,
-  "opencv_signals": 0,
-  "yolo_ms": 0.79,
-  "yolo_boxes_count": 0,
+  "opencv_signals": 1,
+  "yolo_ms": 138.31,
+  "yolo_boxes_count": 2,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
-  "fusion_final_count": 0,
-  "risk_score": 0.0,
+  "fusion_final_count": 1,
+  "risk_score": 18.1,
   "risk_level_raw": "low",
   "predicted_level": "OKAY",
   "level_match": "EXACT",
-  "top_categories": [],
-  "top_3_evidence_snippets": [],
+  "top_categories": [
+    "false_urgency"
+  ],
+  "top_3_evidence_snippets": [
+    "[{'type': 'urgency_badge_density', 'value': '0.0418', 'source': 'OpenCV Visual Engine'}]"
+  ],
   "rule_based_summary": {
-    "executive_verdict": "Clean & Transparent: No known deceptive interface patterns were identified. The layout complies with ethical consumer standards.",
-    "risk_score": 0.0,
+    "executive_verdict": "Low Risk (18/100): 1 minor cue(s) involving false urgency. Standard caution is recommended.",
+    "risk_score": 18.1,
     "risk_level": "low",
-    "findings_count": 0,
-    "per_category_counts": [],
+    "findings_count": 1,
+    "per_category_counts": [
+      {
+        "category": "false_urgency",
+        "count": 1,
+        "max_severity": "medium",
+        "top_evidence": "0.0418"
+      }
+    ],
     "modality_agreement": {
       "corroborated_findings": 0,
-      "total_findings": 0,
+      "total_findings": 1,
       "agreement_percent": 0,
-      "unique_detector_signals": 0
+      "unique_detector_signals": 1
     },
-    "consumer_action_checklist": []
+    "consumer_action_checklist": [
+      "Ignore countdown timers; verify whether the deadline resets on refresh."
+    ]
   },
-  "executive_summary": "Clean & Transparent: No known deceptive interface patterns were identified across the scanned page of https://www.eff.org. The layout complies with ethical consumer standards.",
+  "executive_summary": "Low-Risk / Minor Deceptive Cues: 1 deceptive pattern(s) identified across https://www.eff.org involving false urgency. Standard caution recommended; verify consent toggles and external sponsor links.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
-    "visual_findings_count": 0,
+    "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 29.05
+    "inference_time_ms": 114.78
   },
   "page_title": "Electronic Frontier Foundation | Defending your rights in the digital world",
   "origin": "https://www.eff.org",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level3_87_EFF.jpg",
-  "scan_id": "scan_cf07fa5e6f85"
+  "scan_id": "scan_b07cfdc8ec3a"
 }

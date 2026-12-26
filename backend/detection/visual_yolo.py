@@ -144,18 +144,12 @@ class YOLO11nDetector:
             if isinstance(image_input, Image.Image):
                 img = image_input.convert("RGB")
             elif isinstance(image_input, (str, Path)):
-                s = str(image_input).strip()
-                if s.startswith("data:image"):
-                    import base64
-                    import re
+                # Reuse the shared decoder: accepts file path, data URL, or raw base64.
+                from backend.detection.visual_opencv import _decode_image_source
 
-                    b64 = re.sub(r"^data:image/[^;]+;base64,", "", s)
-                    pad = len(b64) % 4
-                    if pad:
-                        b64 += "=" * (4 - pad)
-                    img = Image.open(BytesIO(base64.b64decode(b64))).convert("RGB")
-                else:
-                    img = Image.open(s).convert("RGB")
+                img = _decode_image_source(str(image_input))
+                if img is None:
+                    return None
             else:
                 return None
             arr = np.array(img)
@@ -172,7 +166,10 @@ class YOLO11nDetector:
         canvas = np.full((INPUT_SIZE, INPUT_SIZE, 3), 114, dtype=np.uint8)
         top, left = (INPUT_SIZE - nh) // 2, (INPUT_SIZE - nw) // 2
         canvas[top:top + nh, left:left + nw] = resized
-        blob = canvas.astype(np.float32) / 255.0
+        # The ONNX graph expects raw 0-255 RGB NCHW (not /255-normalized, not BGR).
+        # Feeding /255 or BGR yields zero detections on all pages.
+        canvas_rgb = canvas[:, :, ::-1]
+        blob = canvas_rgb.astype(np.float32)
         blob = np.transpose(blob, (2, 0, 1))[None]
         return blob, scale, (top, left)
 

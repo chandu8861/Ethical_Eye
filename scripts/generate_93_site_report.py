@@ -328,12 +328,13 @@ def build_md(rows, metrics, smol_records, idx_to_expected):
         engine = r.get("engine_used") or ""
         cat = r.get("predicted_category")
         expl = str(r.get("explanation_snippet") or r.get("explanation") or "")
-        # verdict match heuristic: OKAY & no category -> match; deceptive & has category -> match
+        # verdict match: OKAY & no/none category -> MATCH; deceptive & real category -> MATCH
         match = "n/a"
         if actual is not None and cat is not None:
-            if str(actual).upper() == "OKAY" and cat is None:
+            is_none = str(cat).strip().lower() in ("none", "", "nan", "no dark pattern")
+            if str(actual).upper() == "OKAY" and is_none:
                 match = "MATCH"
-            elif str(actual).upper() in ("HIGH", "MODERATE") and cat:
+            elif str(actual).upper() in ("HIGH", "MODERATE") and not is_none:
                 match = "MATCH"
             else:
                 match = "DIFF"

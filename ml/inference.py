@@ -665,7 +665,7 @@ class EthicalEyeInferenceEngine:
         findings = []
         elements = elements or page_data.get("elements", [])
         chosen_engine = (vision_model or "local_fast").lower().strip()
-        is_local = chosen_engine in ["local_qwen", "qwen", "local", "local_fast", "local_vlm"]
+        is_local = chosen_engine in ["local_qwen", "qwen", "local", "local_fast", "local_vlm", "yolo11n", "local_yolo"]
         active_model_name = "Visual Layout & Contrast Engine"
 
         if screenshot:

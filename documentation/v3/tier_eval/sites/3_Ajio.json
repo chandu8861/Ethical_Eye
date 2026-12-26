@@ -11,34 +11,35 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 7834,
-  "dom_extract_ms": 346,
-  "screenshot_capture_ms": 319,
-  "api_ms": 657,
-  "rules_ms": 44.29,
-  "text_ms": 252.5,
-  "ui_ms": 251.53,
-  "opencv_ms": 9.87,
-  "total_backend_ms": 569.3,
-  "ad_ms": 5.49,
-  "qwen_latency_ms": 9.87,
+  "page_load_ms": 11270,
+  "dom_extract_ms": 209,
+  "screenshot_capture_ms": 187,
+  "api_ms": 883,
+  "rules_ms": 50.21,
+  "text_ms": 285.08,
+  "ui_ms": 233.01,
+  "opencv_ms": 234.99,
+  "total_backend_ms": 814.09,
+  "ad_ms": 6.24,
+  "qwen_latency_ms": 234.99,
   "rules_count": 2,
   "text_ml_count": 1,
   "ui_gbdt_count": 4,
-  "opencv_signals": 0,
-  "yolo_ms": 0.83,
+  "opencv_signals": 1,
+  "yolo_ms": 133.78,
   "yolo_boxes_count": 0,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
-  "fusion_final_count": 3,
-  "risk_score": 44.7,
+  "fusion_final_count": 4,
+  "risk_score": 59.4,
   "risk_level_raw": "medium",
   "predicted_level": "MODERATE",
   "level_match": "UNDER_PREDICTED",
   "top_categories": [
     "false_scarcity",
     "social_proof",
-    "obstruction"
+    "obstruction",
+    "false_urgency"
   ],
   "top_3_evidence_snippets": [
     "[{'type': 'text_snippet', 'value': 'ONLY', 'source': 'NLP Text Model'}]",
@@ -46,10 +47,10 @@
     "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.0', 'source': 'UI Element GBT Model'}]"
   ],
   "rule_based_summary": {
-    "executive_verdict": "Moderate Risk (45/100): 3 pattern(s) involving false scarcity, social proof, obstruction. Review terms independently of pressure prompts.",
-    "risk_score": 44.7,
+    "executive_verdict": "Moderate Risk (59/100): 4 pattern(s) involving false scarcity, social proof, obstruction. Review terms independently of pressure prompts.",
+    "risk_score": 59.4,
     "risk_level": "medium",
-    "findings_count": 3,
+    "findings_count": 4,
     "per_category_counts": [
       {
         "category": "false_scarcity",
@@ -68,30 +69,37 @@
         "count": 1,
         "max_severity": "high",
         "top_evidence": "tag=input, contrast=1.0"
+      },
+      {
+        "category": "false_urgency",
+        "count": 1,
+        "max_severity": "medium",
+        "top_evidence": "0.0290"
       }
     ],
     "modality_agreement": {
       "corroborated_findings": 1,
-      "total_findings": 3,
-      "agreement_percent": 33,
-      "unique_detector_signals": 3
+      "total_findings": 4,
+      "agreement_percent": 25,
+      "unique_detector_signals": 4
     },
     "consumer_action_checklist": [
       "Don't panic over 'low stock' claims—check actual inventory before buying.",
       "Treat viewer/purchase counters as marketing, not verified activity.",
-      "Online sign-up should have online cancellation; check consumer rights."
+      "Online sign-up should have online cancellation; check consumer rights.",
+      "Ignore countdown timers; verify whether the deadline resets on refresh."
     ]
   },
-  "executive_summary": "Moderate Deceptive Tactics: 3 deceptive pattern(s) identified across https://www.ajio.com involving false scarcity, social proof, obstruction. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
+  "executive_summary": "Moderate Deceptive Tactics: 4 deceptive pattern(s) identified across https://www.ajio.com involving social proof, obstruction, false scarcity, false urgency. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
-    "visual_findings_count": 0,
+    "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 9.87
+    "inference_time_ms": 234.99
   },
   "page_title": "Best Offers on Sneakers upto 20-71% off - Limited period sale | AJIO",
   "origin": "https://www.ajio.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_3_Ajio.jpg",
-  "scan_id": "scan_be801537ff36"
+  "scan_id": "scan_b918b837cfb3"
 }

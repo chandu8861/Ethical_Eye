@@ -6,12 +6,12 @@
       "name": "Amazon India",
       "url": "https://www.amazon.in/s?k=wireless+headphones",
       "screenshot": "level1_1_Amazon_India.jpg",
-      "inference_ms": 63154.75,
-      "peak_ram_mb": 38.5,
+      "inference_ms": 31146.71,
+      "peak_ram_mb": 62.7,
       "fallback_used": false,
       "engine_used": "smolvlm2-256m",
-      "predicted_category": null,
-      "explanation_snippet": "",
+      "predicted_category": "false_urgency",
+      "explanation_snippet": "[{'type': 'visual_evidence', 'value': 'DECEPTIVE (75%): Dark pattern detected', 'source': 'Local VLM (SmolVLM2-256M)'}]",
       "cache_hit": null
     },
     {
@@ -20,12 +20,12 @@
       "name": "Flipkart",
       "url": "https://www.flipkart.com/search?q=running+shoes",
       "screenshot": "level1_2_Flipkart.jpg",
-      "inference_ms": 48830.57,
-      "peak_ram_mb": 38.6,
+      "inference_ms": 31941.3,
+      "peak_ram_mb": 62.7,
       "fallback_used": false,
       "engine_used": "smolvlm2-256m",
-      "predicted_category": null,
-      "explanation_snippet": "",
+      "predicted_category": "false_urgency",
+      "explanation_snippet": "[{'type': 'visual_evidence', 'value': 'DECEPTIVE (75%): Dark pattern detected', 'source': 'Local VLM (SmolVLM2-256M)'}]",
       "cache_hit": null
     },
     {
@@ -34,12 +34,12 @@
       "name": "Ajio",
       "url": "https://www.ajio.com/search/?text=sneakers",
       "screenshot": "level1_3_Ajio.jpg",
-      "inference_ms": 57260.18,
-      "peak_ram_mb": 38.6,
+      "inference_ms": 31137.47,
+      "peak_ram_mb": 62.7,
       "fallback_used": false,
       "engine_used": "smolvlm2-256m",
-      "predicted_category": null,
-      "explanation_snippet": "",
+      "predicted_category": "false_urgency",
+      "explanation_snippet": "[{'type': 'visual_evidence', 'value': 'DECEPTIVE (75%): Dark pattern detected', 'source': 'Local VLM (SmolVLM2-256M)'}]",
       "cache_hit": null
     },
     {
@@ -48,12 +48,12 @@
       "name": "Myntra",
       "url": "https://www.myntra.com/men-tshirts",
       "screenshot": "level1_4_Myntra.jpg",
-      "inference_ms": 39021.77,
-      "peak_ram_mb": 38.9,
+      "inference_ms": 26078.06,
+      "peak_ram_mb": 62.7,
       "fallback_used": false,
       "engine_used": "smolvlm2-256m",
-      "predicted_category": null,
-      "explanation_snippet": "",
+      "predicted_category": "false_urgency",
+      "explanation_snippet": "[{'type': 'visual_evidence', 'value': 'DECEPTIVE (75%): Dark pattern detected', 'source': 'Local VLM (SmolVLM2-256M)'}]",
       "cache_hit": null
     },
     {
@@ -62,12 +62,12 @@
       "name": "Temu",
       "url": "https://www.temu.com",
       "screenshot": "level1_5_Temu.jpg",
-      "inference_ms": 56414.2,
-      "peak_ram_mb": 38.9,
+      "inference_ms": 25258.7,
+      "peak_ram_mb": 62.7,
       "fallback_used": false,
       "engine_used": "smolvlm2-256m",
-      "predicted_category": null,
-      "explanation_snippet": "",
+      "predicted_category": "false_urgency",
+      "explanation_snippet": "[{'type': 'visual_evidence', 'value': 'DECEPTIVE (75%): Dark pattern detected', 'source': 'Local VLM (SmolVLM2-256M)'}]",
       "cache_hit": null
     },
     {
@@ -76,12 +76,12 @@
       "name": "Adobe CC",
       "url": "https://www.adobe.com/in/creativecloud/plans.html",
       "screenshot": "level2_33_Adobe_CC.jpg",
-      "inference_ms": 57099.69,
-      "peak_ram_mb": 39.0,
+      "inference_ms": 25159.33,
+      "peak_ram_mb": 62.7,
       "fallback_used": false,
       "engine_used": "smolvlm2-256m",
-      "predicted_category": null,
-      "explanation_snippet": "",
+      "predicted_category": "false_urgency",
+      "explanation_snippet": "[{'type': 'visual_evidence', 'value': 'DECEPTIVE (75%): Dark pattern detected', 'source': 'Local VLM (SmolVLM2-256M)'}]",
       "cache_hit": null
     },
     {
@@ -90,12 +90,12 @@
       "name": "Canva Pricing",
       "url": "https://www.canva.com/pricing",
       "screenshot": "level2_34_Canva_Pricing.jpg",
-      "inference_ms": 56674.1,
-      "peak_ram_mb": 39.0,
+      "inference_ms": 25607.26,
+      "peak_ram_mb": 62.7,
       "fallback_used": false,
       "engine_used": "smolvlm2-256m",
-      "predicted_category": null,
-      "explanation_snippet": "",
+      "predicted_category": "false_urgency",
+      "explanation_snippet": "[{'type': 'visual_evidence', 'value': 'DECEPTIVE (75%): Dark pattern detected', 'source': 'Local VLM (SmolVLM2-256M)'}]",
       "cache_hit": null
     },
     {
@@ -104,12 +104,12 @@
       "name": "Dropbox Plans",
       "url": "https://www.dropbox.com/plans",
       "screenshot": "level2_35_Dropbox_Plans.jpg",
-      "inference_ms": 57612.28,
-      "peak_ram_mb": 39.0,
+      "inference_ms": 26946.62,
+      "peak_ram_mb": 62.8,
       "fallback_used": false,
       "engine_used": "smolvlm2-256m",
-      "predicted_category": null,
-      "explanation_snippet": "",
+      "predicted_category": "false_urgency",
+      "explanation_snippet": "[{'type': 'visual_evidence', 'value': 'DECEPTIVE (75%): Dark pattern detected', 'source': 'Local VLM (SmolVLM2-256M)'}]",
       "cache_hit": null
     },
     {
@@ -118,12 +118,12 @@
       "name": "Grammarly Plans",
       "url": "https://www.grammarly.com/plans",
       "screenshot": "level2_36_Grammarly_Plans.jpg",
-      "inference_ms": 40640.55,
-      "peak_ram_mb": 39.0,
+      "inference_ms": 27196.58,
+      "peak_ram_mb": 62.8,
       "fallback_used": false,
       "engine_used": "smolvlm2-256m",
-      "predicted_category": null,
-      "explanation_snippet": "",
+      "predicted_category": "false_urgency",
+      "explanation_snippet": "[{'type': 'visual_evidence', 'value': 'DECEPTIVE (75%): Dark pattern detected', 'source': 'Local VLM (SmolVLM2-256M)'}]",
       "cache_hit": null
     },
     {
@@ -132,12 +132,12 @@
       "name": "LinkedIn Premium",
       "url": "https://www.linkedin.com/premium",
       "screenshot": "level2_37_LinkedIn_Premium.jpg",
-      "inference_ms": 55969.66,
-      "peak_ram_mb": 39.0,
+      "inference_ms": 27538.43,
+      "peak_ram_mb": 62.9,
       "fallback_used": false,
       "engine_used": "smolvlm2-256m",
-      "predicted_category": null,
-      "explanation_snippet": "",
+      "predicted_category": "false_urgency",
+      "explanation_snippet": "[{'type': 'visual_evidence', 'value': 'DECEPTIVE (75%): Dark pattern detected', 'source': 'Local VLM (SmolVLM2-256M)'}]",
       "cache_hit": null
     },
     {
@@ -146,12 +146,12 @@
       "name": "Wikipedia Dark Patterns",
       "url": "https://en.wikipedia.org/wiki/Dark_pattern",
       "screenshot": "level3_64_Wikipedia_Dark_Patterns.jpg",
-      "inference_ms": 56383.88,
-      "peak_ram_mb": 39.2,
+      "inference_ms": 35124.14,
+      "peak_ram_mb": 62.9,
       "fallback_used": false,
       "engine_used": "smolvlm2-256m",
-      "predicted_category": null,
-      "explanation_snippet": "",
+      "predicted_category": "false_urgency",
+      "explanation_snippet": "[{'type': 'visual_evidence', 'value': 'DECEPTIVE (75%): Dark pattern detected', 'source': 'Local VLM (SmolVLM2-256M)'}]",
       "cache_hit": null
     },
     {
@@ -160,12 +160,12 @@
       "name": "Wikimedia Commons",
       "url": "https://commons.wikimedia.org",
       "screenshot": "level3_65_Wikimedia_Commons.jpg",
-      "inference_ms": 56870.94,
-      "peak_ram_mb": 39.2,
+      "inference_ms": 27665.45,
+      "peak_ram_mb": 62.9,
       "fallback_used": false,
       "engine_used": "smolvlm2-256m",
-      "predicted_category": null,
-      "explanation_snippet": "",
+      "predicted_category": "false_urgency",
+      "explanation_snippet": "[{'type': 'visual_evidence', 'value': 'DECEPTIVE (75%): Dark pattern detected', 'source': 'Local VLM (SmolVLM2-256M)'}]",
       "cache_hit": null
     },
     {
@@ -174,12 +174,12 @@
       "name": "Internet Archive",
       "url": "https://archive.org",
       "screenshot": "level3_66_Internet_Archive.jpg",
-      "inference_ms": 54697.55,
-      "peak_ram_mb": 39.2,
+      "inference_ms": 27515.72,
+      "peak_ram_mb": 62.9,
       "fallback_used": false,
       "engine_used": "smolvlm2-256m",
-      "predicted_category": null,
-      "explanation_snippet": "",
+      "predicted_category": "false_urgency",
+      "explanation_snippet": "[{'type': 'visual_evidence', 'value': 'DECEPTIVE (75%): Dark pattern detected', 'source': 'Local VLM (SmolVLM2-256M)'}]",
       "cache_hit": null
     },
     {
@@ -188,12 +188,12 @@
       "name": "Britannica",
       "url": "https://www.britannica.com",
       "screenshot": "level3_67_Britannica.jpg",
-      "inference_ms": 56425.46,
-      "peak_ram_mb": 39.2,
+      "inference_ms": 26787.75,
+      "peak_ram_mb": 62.9,
       "fallback_used": false,
       "engine_used": "smolvlm2-256m",
-      "predicted_category": null,
-      "explanation_snippet": "",
+      "predicted_category": "false_urgency",
+      "explanation_snippet": "[{'type': 'visual_evidence', 'value': 'DECEPTIVE (75%): Dark pattern detected', 'source': 'Local VLM (SmolVLM2-256M)'}]",
       "cache_hit": null
     },
     {
@@ -202,50 +202,65 @@
       "name": "Project Gutenberg",
       "url": "https://www.gutenberg.org",
       "screenshot": "level3_68_Project_Gutenberg.jpg",
-      "inference_ms": 40213.16,
-      "peak_ram_mb": 39.2,
+      "inference_ms": 26492.93,
+      "peak_ram_mb": 62.9,
       "fallback_used": false,
       "engine_used": "smolvlm2-256m",
-      "predicted_category": null,
-      "explanation_snippet": "",
+      "predicted_category": "false_urgency",
+      "explanation_snippet": "[{'type': 'visual_evidence', 'value': 'DECEPTIVE (75%): Dark pattern detected', 'source': 'Local VLM (SmolVLM2-256M)'}]",
       "cache_hit": null
     }
   ],
-  "cache_verification": {
-    "adapter": "backend/detection/agent_chain.py:AgentChain.run()",
-    "method": "Called AgentChain.run() twice with an identical page_payload (no screenshot). Gate 0 did not skip (risk_score=37.6), so the SQLite explanation_cache was consulted on the 2nd call.",
-    "calls": [
-      {
-        "call": 1,
-        "cache_hit": false,
-        "latency_ms": 354.5,
-        "skipped_by_gate0": false,
-        "risk_score": 37.6
-      },
-      {
-        "call": 2,
-        "cache_hit": true,
-        "latency_ms": 59.76,
-        "skipped_by_gate0": false,
-        "risk_score": 37.6
-      }
-    ],
-    "adapter_level_cache_hit_2nd_call": true,
-    "sites_verified": [
-      {
-        "idx": 1,
-        "name": "Amazon India",
-        "cache_hit": true,
-        "latency_ms_2nd_call": 59.76,
-        "verified_via_adapter": true
-      },
-      {
-        "idx": 33,
-        "name": "Adobe CC",
-        "cache_hit": true,
-        "latency_ms_2nd_call": 59.76,
-        "verified_via_adapter": true
-      }
-    ]
-  }
+  "cache_verification": [
+    {
+      "idx": 1,
+      "name": "Amazon India",
+      "cache_hit": null,
+      "r2_keys": [
+        "executive_summary",
+        "explanation",
+        "findings",
+        "findings_count",
+        "indicator_color",
+        "model_version",
+        "multimodal_report",
+        "operating_mode",
+        "page_scan_duration_ms",
+        "page_title",
+        "qwen_latency_ms",
+        "risk_level",
+        "risk_score",
+        "scan_id",
+        "stages",
+        "summary",
+        "website_origin"
+      ]
+    },
+    {
+      "idx": 33,
+      "name": "Adobe CC",
+      "cache_hit": null,
+      "r2_keys": [
+        "executive_summary",
+        "explanation",
+        "findings",
+        "findings_count",
+        "indicator_color",
+        "model_version",
+        "multimodal_report",
+        "operating_mode",
+        "page_scan_duration_ms",
+        "page_title",
+        "qwen_latency_ms",
+        "risk_level",
+        "risk_score",
+        "scan_id",
+        "stages",
+        "summary",
+        "website_origin"
+      ]
+    }
+  ],
+  "peak_ram_mb_backend": 62.9,
+  "backend_pid": 14280
 }

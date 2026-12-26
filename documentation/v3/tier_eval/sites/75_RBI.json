@@ -11,32 +11,33 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 7439,
-  "dom_extract_ms": 265,
-  "screenshot_capture_ms": 280,
-  "api_ms": 3757,
-  "rules_ms": 82.39,
-  "text_ms": 397.77,
-  "ui_ms": 3185.88,
-  "opencv_ms": 12.52,
-  "total_backend_ms": 3693.78,
-  "ad_ms": 9.82,
-  "qwen_latency_ms": 12.52,
+  "page_load_ms": 7122,
+  "dom_extract_ms": 203,
+  "screenshot_capture_ms": 199,
+  "api_ms": 2746,
+  "rules_ms": 58.51,
+  "text_ms": 291.55,
+  "ui_ms": 2212.63,
+  "opencv_ms": 123.14,
+  "total_backend_ms": 2695.77,
+  "ad_ms": 6.55,
+  "qwen_latency_ms": 123.14,
   "rules_count": 0,
   "text_ml_count": 0,
   "ui_gbdt_count": 29,
-  "opencv_signals": 0,
-  "yolo_ms": 1.23,
+  "opencv_signals": 3,
+  "yolo_ms": 123.41,
   "yolo_boxes_count": 0,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
-  "fusion_final_count": 3,
-  "risk_score": 47.5,
-  "risk_level_raw": "medium",
-  "predicted_level": "MODERATE",
+  "fusion_final_count": 6,
+  "risk_score": 86.4,
+  "risk_level_raw": "high",
+  "predicted_level": "HIGH",
   "level_match": "OVER_PREDICTED",
   "top_categories": [
     "obstruction",
+    "misdirection",
     "interface_interference",
     "forced_action"
   ],
@@ -46,16 +47,22 @@
     "[{'type': 'geometry_and_contrast', 'value': 'tag=a, contrast=1.0', 'source': 'UI Element GBT Model'}]"
   ],
   "rule_based_summary": {
-    "executive_verdict": "Moderate Risk (48/100): 3 pattern(s) involving obstruction, interface interference, forced action. Review terms independently of pressure prompts.",
-    "risk_score": 47.5,
-    "risk_level": "medium",
-    "findings_count": 3,
+    "executive_verdict": "High Risk (86/100): 6 deceptive pattern(s) involving obstruction, misdirection, interface interference. Exercise caution before confirming commitments or payments.",
+    "risk_score": 86.4,
+    "risk_level": "high",
+    "findings_count": 6,
     "per_category_counts": [
       {
         "category": "obstruction",
-        "count": 1,
+        "count": 2,
         "max_severity": "high",
         "top_evidence": "tag=input, contrast=1.32"
+      },
+      {
+        "category": "misdirection",
+        "count": 2,
+        "max_severity": "high",
+        "top_evidence": "3.57x"
       },
       {
         "category": "interface_interference",
@@ -72,26 +79,27 @@
     ],
     "modality_agreement": {
       "corroborated_findings": 1,
-      "total_findings": 3,
-      "agreement_percent": 33,
-      "unique_detector_signals": 1
+      "total_findings": 6,
+      "agreement_percent": 17,
+      "unique_detector_signals": 2
     },
     "consumer_action_checklist": [
       "Online sign-up should have online cancellation; check consumer rights.",
+      "Confirm you are clicking a site control, not a disguised ad.",
       "Review this element carefully before proceeding.",
       "Look for a guest or continue-without-account option."
     ]
   },
-  "executive_summary": "Moderate Deceptive Tactics: 3 deceptive pattern(s) identified across https://www.rbi.org.in involving forced action, interface interference, obstruction. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
+  "executive_summary": "High Behavioral Manipulation: 6 deceptive pattern(s) identified across https://www.rbi.org.in involving interface interference, forced action, misdirection, obstruction. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
-    "visual_findings_count": 0,
+    "visual_findings_count": 3,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 12.52
+    "inference_time_ms": 123.14
   },
   "page_title": "Home | Official website of Reserve Bank of India",
   "origin": "https://www.rbi.org.in",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level3_75_RBI.jpg",
-  "scan_id": "scan_e627a1562e24"
+  "scan_id": "scan_c2adef646eef"
 }

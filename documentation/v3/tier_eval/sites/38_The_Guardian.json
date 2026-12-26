@@ -11,43 +11,45 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 6755,
-  "dom_extract_ms": 265,
-  "screenshot_capture_ms": 297,
-  "api_ms": 1015,
-  "rules_ms": 121.59,
-  "text_ms": 541.43,
-  "ui_ms": 251.34,
-  "opencv_ms": 32.16,
-  "total_backend_ms": 963.56,
-  "ad_ms": 12.35,
-  "qwen_latency_ms": 32.16,
+  "page_load_ms": 6804,
+  "dom_extract_ms": 224,
+  "screenshot_capture_ms": 223,
+  "api_ms": 988,
+  "rules_ms": 89.63,
+  "text_ms": 441.95,
+  "ui_ms": 136.71,
+  "opencv_ms": 244.3,
+  "total_backend_ms": 926.91,
+  "ad_ms": 9.0,
+  "qwen_latency_ms": 244.3,
   "rules_count": 0,
   "text_ml_count": 0,
   "ui_gbdt_count": 6,
-  "opencv_signals": 0,
-  "yolo_ms": 0.86,
+  "opencv_signals": 1,
+  "yolo_ms": 119.69,
   "yolo_boxes_count": 0,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
-  "fusion_final_count": 2,
-  "risk_score": 23.7,
-  "risk_level_raw": "low",
-  "predicted_level": "OKAY",
-  "level_match": "UNDER_PREDICTED",
+  "fusion_final_count": 3,
+  "risk_score": 40.7,
+  "risk_level_raw": "medium",
+  "predicted_level": "MODERATE",
+  "level_match": "EXACT",
   "top_categories": [
     "interface_interference",
-    "obstruction"
+    "obstruction",
+    "misdirection"
   ],
   "top_3_evidence_snippets": [
     "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.0', 'source': 'UI Element GBT Model'}]",
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.0', 'source': 'UI Element GBT Model'}]"
+    "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.0', 'source': 'UI Element GBT Model'}]",
+    "[{'type': 'salience_ratio', 'value': '5.80x', 'source': 'OpenCV Visual Engine'}]"
   ],
   "rule_based_summary": {
-    "executive_verdict": "Low Risk (24/100): 2 minor cue(s) involving interface interference, obstruction. Standard caution is recommended.",
-    "risk_score": 23.7,
-    "risk_level": "low",
-    "findings_count": 2,
+    "executive_verdict": "Moderate Risk (41/100): 3 pattern(s) involving interface interference, obstruction, misdirection. Review terms independently of pressure prompts.",
+    "risk_score": 40.7,
+    "risk_level": "medium",
+    "findings_count": 3,
     "per_category_counts": [
       {
         "category": "interface_interference",
@@ -60,29 +62,36 @@
         "count": 1,
         "max_severity": "high",
         "top_evidence": "tag=input, contrast=1.0"
+      },
+      {
+        "category": "misdirection",
+        "count": 1,
+        "max_severity": "medium",
+        "top_evidence": "5.80x"
       }
     ],
     "modality_agreement": {
       "corroborated_findings": 0,
-      "total_findings": 2,
+      "total_findings": 3,
       "agreement_percent": 0,
-      "unique_detector_signals": 1
+      "unique_detector_signals": 2
     },
     "consumer_action_checklist": [
       "Review this element carefully before proceeding.",
-      "Online sign-up should have online cancellation; check consumer rights."
+      "Online sign-up should have online cancellation; check consumer rights.",
+      "Confirm you are clicking a site control, not a disguised ad."
     ]
   },
-  "executive_summary": "Low-Risk / Minor Deceptive Cues: 2 deceptive pattern(s) identified across https://www.theguardian.com involving interface interference, obstruction. Standard caution recommended; verify consent toggles and external sponsor links.",
+  "executive_summary": "Moderate Deceptive Tactics: 3 deceptive pattern(s) identified across https://www.theguardian.com involving interface interference, misdirection, obstruction. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
-    "visual_findings_count": 0,
+    "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 32.16
+    "inference_time_ms": 244.3
   },
   "page_title": "Latest news, sport and opinion from the Guardian",
   "origin": "https://www.theguardian.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_38_The_Guardian.jpg",
-  "scan_id": "scan_aecb5dab4716"
+  "scan_id": "scan_add01414ab36"
 }

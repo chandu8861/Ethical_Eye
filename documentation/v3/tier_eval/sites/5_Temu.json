@@ -11,56 +11,95 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 6730,
-  "dom_extract_ms": 7,
-  "screenshot_capture_ms": 236,
-  "api_ms": 49,
-  "rules_ms": 0.48,
-  "text_ms": 0.3,
-  "ui_ms": 0.0,
-  "opencv_ms": 8.46,
-  "total_backend_ms": 9.55,
-  "ad_ms": 0.07,
-  "qwen_latency_ms": 8.46,
+  "page_load_ms": 6262,
+  "dom_extract_ms": 53,
+  "screenshot_capture_ms": 321,
+  "api_ms": 209,
+  "rules_ms": 5.72,
+  "text_ms": 66.08,
+  "ui_ms": 22.46,
+  "opencv_ms": 71.97,
+  "total_backend_ms": 167.72,
+  "ad_ms": 0.78,
+  "qwen_latency_ms": 71.97,
   "rules_count": 0,
   "text_ml_count": 0,
-  "ui_gbdt_count": 0,
-  "opencv_signals": 0,
-  "yolo_ms": 0.28,
-  "yolo_boxes_count": 0,
+  "ui_gbdt_count": 1,
+  "opencv_signals": 3,
+  "yolo_ms": 149.54,
+  "yolo_boxes_count": 2,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
-  "fusion_final_count": 0,
-  "risk_score": 0.0,
-  "risk_level_raw": "low",
-  "predicted_level": "OKAY",
-  "level_match": "UNDER_PREDICTED",
-  "top_categories": [],
-  "top_3_evidence_snippets": [],
+  "fusion_final_count": 4,
+  "risk_score": 74.5,
+  "risk_level_raw": "high",
+  "predicted_level": "HIGH",
+  "level_match": "EXACT",
+  "top_categories": [
+    "interface_interference",
+    "obstruction",
+    "false_urgency",
+    "misdirection"
+  ],
+  "top_3_evidence_snippets": [
+    "[{'type': 'geometry_and_contrast', 'value': 'tag=button, contrast=2.71', 'source': 'UI Element GBT Model'}]",
+    "[{'type': 'backdrop_dim_ratio', 'value': '0.45', 'source': 'OpenCV Visual Engine'}]",
+    "[{'type': 'urgency_badge_density', 'value': '0.0171', 'source': 'OpenCV Visual Engine'}]"
+  ],
   "rule_based_summary": {
-    "executive_verdict": "Clean & Transparent: No known deceptive interface patterns were identified. The layout complies with ethical consumer standards.",
-    "risk_score": 0.0,
-    "risk_level": "low",
-    "findings_count": 0,
-    "per_category_counts": [],
+    "executive_verdict": "High Risk (74/100): 4 deceptive pattern(s) involving interface interference, obstruction, false urgency. Exercise caution before confirming commitments or payments.",
+    "risk_score": 74.5,
+    "risk_level": "high",
+    "findings_count": 4,
+    "per_category_counts": [
+      {
+        "category": "interface_interference",
+        "count": 1,
+        "max_severity": "medium",
+        "top_evidence": "tag=button, contrast=2.71"
+      },
+      {
+        "category": "obstruction",
+        "count": 1,
+        "max_severity": "high",
+        "top_evidence": "0.45"
+      },
+      {
+        "category": "false_urgency",
+        "count": 1,
+        "max_severity": "medium",
+        "top_evidence": "0.0171"
+      },
+      {
+        "category": "misdirection",
+        "count": 1,
+        "max_severity": "medium",
+        "top_evidence": "5.62x"
+      }
+    ],
     "modality_agreement": {
       "corroborated_findings": 0,
-      "total_findings": 0,
+      "total_findings": 4,
       "agreement_percent": 0,
-      "unique_detector_signals": 0
+      "unique_detector_signals": 2
     },
-    "consumer_action_checklist": []
+    "consumer_action_checklist": [
+      "Review this element carefully before proceeding.",
+      "Online sign-up should have online cancellation; check consumer rights.",
+      "Ignore countdown timers; verify whether the deadline resets on refresh.",
+      "Confirm you are clicking a site control, not a disguised ad."
+    ]
   },
-  "executive_summary": "Clean & Transparent: No known deceptive interface patterns were identified across the scanned page of https://www.temu.com. The layout complies with ethical consumer standards.",
+  "executive_summary": "High Behavioral Manipulation: 4 deceptive pattern(s) identified across https://www.temu.com involving interface interference, misdirection, obstruction, false urgency. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
-    "visual_findings_count": 0,
+    "visual_findings_count": 3,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 8.46
+    "inference_time_ms": 71.97
   },
-  "page_title": "Security verification",
+  "page_title": "Temu | Login",
   "origin": "https://www.temu.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_5_Temu.jpg",
-  "scan_id": "scan_770f486a86d3"
+  "scan_id": "scan_e3d8b683ef0a"
 }

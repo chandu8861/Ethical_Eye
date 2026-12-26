@@ -11,43 +11,45 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 14865,
-  "dom_extract_ms": 418,
-  "screenshot_capture_ms": 218,
-  "api_ms": 684,
-  "rules_ms": 25.81,
-  "text_ms": 81.23,
-  "ui_ms": 510.11,
-  "opencv_ms": 21.7,
-  "total_backend_ms": 642.85,
-  "ad_ms": 2.03,
-  "qwen_latency_ms": 21.7,
+  "page_load_ms": 7897,
+  "dom_extract_ms": 146,
+  "screenshot_capture_ms": 233,
+  "api_ms": 762,
+  "rules_ms": 28.78,
+  "text_ms": 97.31,
+  "ui_ms": 445.96,
+  "opencv_ms": 131.2,
+  "total_backend_ms": 707.98,
+  "ad_ms": 2.84,
+  "qwen_latency_ms": 131.2,
   "rules_count": 0,
   "text_ml_count": 1,
   "ui_gbdt_count": 3,
-  "opencv_signals": 0,
-  "yolo_ms": 0.79,
+  "opencv_signals": 1,
+  "yolo_ms": 128.78,
   "yolo_boxes_count": 0,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
-  "fusion_final_count": 2,
-  "risk_score": 48.4,
-  "risk_level_raw": "medium",
-  "predicted_level": "MODERATE",
-  "level_match": "EXACT",
+  "fusion_final_count": 3,
+  "risk_score": 70.0,
+  "risk_level_raw": "high",
+  "predicted_level": "HIGH",
+  "level_match": "OVER_PREDICTED",
   "top_categories": [
     "sneaking_and_hidden_costs",
-    "obstruction"
+    "obstruction",
+    "misdirection"
   ],
   "top_3_evidence_snippets": [
     "[{'type': 'text_snippet', 'value': 'Select payment mode:\\nPay monthly\\nPay yearly\\nSave up to 20% with yearly\\nPrice in\\nUSD', 'source': 'NLP Text Model'}]",
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.0', 'source': 'UI Element GBT Model'}]"
+    "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.0', 'source': 'UI Element GBT Model'}]",
+    "[{'type': 'visual_contrast', 'value': 'rendered_contrast=0.02', 'source': 'OpenCV Visual Engine'}]"
   ],
   "rule_based_summary": {
-    "executive_verdict": "Moderate Risk (48/100): 2 pattern(s) involving sneaking and hidden costs, obstruction. Review terms independently of pressure prompts.",
-    "risk_score": 48.4,
-    "risk_level": "medium",
-    "findings_count": 2,
+    "executive_verdict": "High Risk (70/100): 3 deceptive pattern(s) involving sneaking and hidden costs, obstruction, misdirection. Exercise caution before confirming commitments or payments.",
+    "risk_score": 70.0,
+    "risk_level": "high",
+    "findings_count": 3,
     "per_category_counts": [
       {
         "category": "sneaking_and_hidden_costs",
@@ -60,29 +62,36 @@
         "count": 1,
         "max_severity": "high",
         "top_evidence": "tag=input, contrast=1.0"
+      },
+      {
+        "category": "misdirection",
+        "count": 1,
+        "max_severity": "high",
+        "top_evidence": "rendered_contrast=0.02"
       }
     ],
     "modality_agreement": {
       "corroborated_findings": 0,
-      "total_findings": 2,
+      "total_findings": 3,
       "agreement_percent": 0,
-      "unique_detector_signals": 2
+      "unique_detector_signals": 3
     },
     "consumer_action_checklist": [
       "Inspect cart add-ons and fees before paying.",
-      "Online sign-up should have online cancellation; check consumer rights."
+      "Online sign-up should have online cancellation; check consumer rights.",
+      "Confirm you are clicking a site control, not a disguised ad."
     ]
   },
-  "executive_summary": "Moderate Deceptive Tactics: 2 deceptive pattern(s) identified across https://www.notion.com involving sneaking and hidden costs, obstruction. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
+  "executive_summary": "High Behavioral Manipulation: 3 deceptive pattern(s) identified across https://www.notion.com involving misdirection, obstruction, sneaking and hidden costs. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
-    "visual_findings_count": 0,
+    "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 21.7
+    "inference_time_ms": 131.2
   },
   "page_title": "Notion Pricing Plans: Free, Plus, Business, & Enterprise.",
   "origin": "https://www.notion.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_55_Notion_Pricing.jpg",
-  "scan_id": "scan_22c0691b8b81"
+  "scan_id": "scan_b818b9754774"
 }

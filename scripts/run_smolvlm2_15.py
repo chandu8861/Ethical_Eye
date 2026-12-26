@@ -12,6 +12,28 @@ API = "http://127.0.0.1:8000"
 SCR = ROOT / "documentation" / "v3" / "tier_eval" / "screenshots"
 OUT = ROOT / "documentation" / "v3" / "smolvlm2_15_site_results.json"
 
+# The VLM model loads in the BACKEND process, so peak RSS must be measured there.
+def _backend_proc():
+    for p in psutil.process_iter(["pid", "cmdline"]):
+        try:
+            cl = " ".join(p.info.get("cmdline") or [])
+            if "uvicorn" in cl and "backend.main:app" in cl and "8000" in cl:
+                return psutil.Process(p.info["pid"])
+        except Exception:
+            pass
+    return None
+
+_BE = _backend_proc()
+_SCRIPT = psutil.Process()
+def _rss_mb():
+    proc = _BE if _BE is not None else _SCRIPT
+    try:
+        return proc.memory_info().rss / (1024 * 1024)
+    except Exception:
+        return 0.0
+
+PEAK_RAM_MB = 0.0
+
 matrix = build_matrix()
 by_level = {"1": [], "2": [], "3": []}
 for s in matrix:
@@ -55,12 +77,13 @@ for site in sample:
         "vision_model": "local_vlm",
         "cloud_opt_in": False,
     }
-    proc = psutil.Process()
-    ram_before = proc.memory_info().rss / (1024*1024)
+    ram_before = _rss_mb()
     t0 = time.time()
     resp = post(payload)
     elapsed = time.time() - t0
-    ram_after = proc.memory_info().rss / (1024*1024)
+    ram_after = _rss_mb()
+    peak_ram_mb = round(max(ram_before, ram_after), 1)
+    PEAK_RAM_MB = max(PEAK_RAM_MB, peak_ram_mb)
     stages = resp.get("stages", {}) or {}
     s3 = stages.get("stage_3_visual", {}) or {}
     findings = resp.get("findings", []) or []
@@ -93,7 +116,7 @@ for site in sample:
         "url": site["url"],
         "screenshot": str(shot.name),
         "inference_ms": inference_ms,
-        "peak_ram_mb": round(max(ram_before, ram_after), 1),
+        "peak_ram_mb": peak_ram_mb,
         "fallback_used": fallback_used,
         "engine_used": engine_used,
         "predicted_category": top_cat,
@@ -119,7 +142,12 @@ for site in (sample[0], sample[5]):
     cache_results.append({"idx": site["idx"], "name": site["name"], "cache_hit": hit, "r2_keys": sorted(r2.keys())})
     print(f"CACHE {site['name']}: cache_hit={hit}", flush=True)
 
-OUT.write_text(json.dumps({"records": records, "cache_verification": cache_results}, indent=2, ensure_ascii=False), encoding="utf-8")
+OUT.write_text(json.dumps({
+    "records": records,
+    "cache_verification": cache_results,
+    "peak_ram_mb_backend": round(PEAK_RAM_MB, 1),
+    "backend_pid": _BE.pid if _BE is not None else None,
+}, indent=2, ensure_ascii=False), encoding="utf-8")
 
 bad = [r for r in records if r["fallback_used"] is not False or r["engine_used"] != "smolvlm2-256m"]
 print("\nTOTAL:", len(records))

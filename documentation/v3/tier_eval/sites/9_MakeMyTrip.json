@@ -9,72 +9,58 @@
   "source_type": "LIVE",
   "http_status": 200,
   "block_reason": null,
-  "host_mounted": true,
-  "shadow_highlight_count": 1,
-  "page_load_ms": 6853,
-  "dom_extract_ms": 315,
-  "screenshot_capture_ms": 454,
-  "api_ms": 1853,
-  "rules_ms": 127.94,
-  "text_ms": 1302.84,
-  "ui_ms": 299.88,
-  "opencv_ms": 27.14,
-  "total_backend_ms": 1776.72,
-  "ad_ms": 11.07,
-  "qwen_latency_ms": 27.14,
+  "host_mounted": false,
+  "shadow_highlight_count": 0,
+  "page_load_ms": 7254,
+  "dom_extract_ms": 10,
+  "screenshot_capture_ms": 202,
+  "api_ms": 166,
+  "rules_ms": 0.0,
+  "text_ms": 0.01,
+  "ui_ms": 0.0,
+  "opencv_ms": 49.95,
+  "total_backend_ms": 50.35,
+  "ad_ms": 0.08,
+  "qwen_latency_ms": 49.95,
   "rules_count": 0,
-  "text_ml_count": 28,
-  "ui_gbdt_count": 1,
+  "text_ml_count": 0,
+  "ui_gbdt_count": 0,
   "opencv_signals": 0,
-  "yolo_ms": 0.7,
+  "yolo_ms": 124.13,
   "yolo_boxes_count": 0,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
-  "fusion_final_count": 2,
-  "risk_score": 56.1,
-  "risk_level_raw": "medium",
-  "predicted_level": "MODERATE",
+  "fusion_final_count": 0,
+  "risk_score": 0.0,
+  "risk_level_raw": "low",
+  "predicted_level": "OKAY",
   "level_match": "UNDER_PREDICTED",
-  "top_categories": [
-    "sneaking_and_hidden_costs"
-  ],
-  "top_3_evidence_snippets": [
-    "[{'type': 'text_snippet', 'value': \"INTL FLIGHTS\\nT&C'S APPLY\\n\\nUp to 40% OFF* on Trips\\n\\nfor the 1st Long Weekend of 2027\", 'source': 'NLP Text Model'}, {'type': 'text_snippet', 'value': \"INTL FLIG",
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=a, contrast=2.37', 'source': 'UI Element GBT Model'}]"
-  ],
+  "top_categories": [],
+  "top_3_evidence_snippets": [],
   "rule_based_summary": {
-    "executive_verdict": "Moderate Risk (56/100): 2 pattern(s) involving sneaking and hidden costs. Review terms independently of pressure prompts.",
-    "risk_score": 56.1,
-    "risk_level": "medium",
-    "findings_count": 2,
-    "per_category_counts": [
-      {
-        "category": "sneaking_and_hidden_costs",
-        "count": 2,
-        "max_severity": "high",
-        "top_evidence": "INTL FLIGHTS\nT&C'S APPLY\n\nUp to 40% OFF* on Trips\n\nfor the 1st Long Weekend of 2027"
-      }
-    ],
+    "executive_verdict": "Clean & Transparent: No known deceptive interface patterns were identified. The layout complies with ethical consumer standards.",
+    "risk_score": 0.0,
+    "risk_level": "low",
+    "findings_count": 0,
+    "per_category_counts": [],
     "modality_agreement": {
-      "corroborated_findings": 1,
-      "total_findings": 2,
-      "agreement_percent": 50,
-      "unique_detector_signals": 2
+      "corroborated_findings": 0,
+      "total_findings": 0,
+      "agreement_percent": 0,
+      "unique_detector_signals": 0
     },
-    "consumer_action_checklist": [
-      "Inspect cart add-ons and fees before paying."
-    ]
+    "consumer_action_checklist": []
   },
-  "executive_summary": "Moderate Deceptive Tactics: 2 deceptive pattern(s) identified across https://www.makemytrip.com involving sneaking and hidden costs. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
+  "executive_summary": "Clean & Transparent: No known deceptive interface patterns were identified across the scanned page of https://www.makemytrip.com. The layout complies with ethical consumer standards.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 0,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 27.14
+    "inference_time_ms": 49.95
   },
-  "page_title": "MakeMyTrip - #1 Travel Website 50% OFF on Hotels, Flights & Holiday",
+  "page_title": "",
   "origin": "https://www.makemytrip.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_9_MakeMyTrip.jpg",
-  "scan_id": "scan_8ba91d4827bd"
+  "scan_id": "scan_530ab0c68ab4"
 }

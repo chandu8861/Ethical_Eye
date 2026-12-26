@@ -28,6 +28,14 @@ logger = logging.getLogger(__name__)
 ROOT_DIR = Path(__file__).resolve().parents[2]
 MODELS_DIR = ROOT_DIR / "models"
 
+# Dark-pattern taxonomy the local VLM is prompted to emit (incl. the negative class).
+SMOLVLM2_TAXONOMY = [
+    "none", "false_urgency", "hidden_cost", "confirmshaming", "roachmotel",
+    "bait_and_switch", "subscription", "difficult_dispute", "misleading",
+    "nag", "unsubscribe", "confirmbot", "mistreatment",
+    "price_comparison_prevention",
+]
+
 # Candidate on-disk weight locations (all gitignored; user-supplied).
 LFM25_VL_CANDIDATES = [
     MODELS_DIR / "lfm2.5-vl-450m" / "LFM2.5-VL-450M-Q4_0.gguf",
@@ -303,10 +311,11 @@ class LocalVLMAdapter:
         except Exception:
             torch = None
         prompt = (
-            "You are a dark pattern detection assistant. Respond with ONLY a valid JSON array. "
-            f"No prose, no markdown. Analyze the webpage screenshot and return up to {top_k} items. "
-            'Each item: {"category": string, "title": string, "evidence": string}. '
-            f"Page text: {page_text[:400]}"
+            "Is this webpage a dark pattern? If yes, name the type "
+            "(false_urgency, hidden_cost, confirmshaming, roachmotel, bait_and_switch, "
+            "subscription, difficult_dispute, misleading, nag, unsubscribe, confirmbot, "
+            "mistreatment, price_comparison_prevention) and why. Answer briefly in one short paragraph."
+            f" Page text: {page_text[:250]}"
         )
         try:
             messages = [
@@ -327,7 +336,7 @@ class LocalVLMAdapter:
             if torch is not None:
                 inputs = {k: v for k, v in inputs.items()}
                 with torch.no_grad():
-                    generated = self.model.generate(**inputs, max_new_tokens=128)
+                    generated = self.model.generate(**inputs, max_new_tokens=96)
                 text = self.processor.batch_decode(generated, skip_special_tokens=True)[0]
             else:
                 text = ""
@@ -338,7 +347,7 @@ class LocalVLMAdapter:
             "model": "SmolVLM2-256M",
             "provider": "local_vlm",
             "raw_text": text,
-            "findings": self._parse_vlm_json(text),
+            "findings": self._parse_vlm_verdict(text),
             "latency_ms": latency_ms,
         }
 
@@ -392,6 +401,130 @@ class LocalVLMAdapter:
                 }
             )
         return findings
+
+    @staticmethod
+    def _parse_vlm_verdict(text: str) -> List[Dict[str, Any]]:
+        """Parse the SmolVLM2 verdict (structured one-liner or free prose) into
+        a single finding.
+
+        Always returns exactly one finding (category "none" when not deceptive)
+        so downstream consumers always receive a category + explanation. The
+        256M model often answers in prose rather than the strict format, so this
+        is prose-aware: it detects "not a dark pattern"/"no" first, then a
+        taxonomy keyword, extracts an explicit confidence when present, and uses
+        the model text (trimmed to 15 words) as the explanation. A strictly
+        formatted one-liner is also handled (DEP:... CATEGORY:... CONF:...).
+        """
+        import re as _re
+        raw = (text or "").strip()
+        low = raw.lower()
+        taxonomy = SMOLVLM2_TAXONOMY
+
+        # --- keyword / cue detection (word-boundary, prose-safe) ---
+
+        def _kw_cat():
+            for t in taxonomy:
+                if t and t != "none" and _re.search(r"\b" + _re.escape(t).replace("_", "[ _]") + r"\b", low):
+                    return t
+            return None
+
+        def _cue_cat():
+            rules = [
+                (r"\b(countdown|timer|urgency|pressure|pressuring|limited time|act now|while supplies last)\b", "false_urgency"),
+                (r"\b(hidden|concealed|disclosed later|surprise)\b[^.]{0,40}\b(fee|cost|charge|price)\b", "hidden_cost"),
+                (r"\b(guilt|guilt-?trip|confirmshame|shame|feel bad|awkward)\b", "confirmshaming"),
+                (r"\b(pre-?checked|pre ticked|default(?:ed)? (on|checked))\b", "roachmotel"),
+                (r"\b(opt out|opt-out|unsubscribe|subscribe (trap|chest|trick))\b", "subscription"),
+                (r"\b(roach|bait and switch|difficult (cancel|dispute|refund|delete))\b", "roachmotel"),
+                (r"\b(misleading|fake (button|popup|countdown|message|banner))\b", "misleading"),
+            ]
+            for pat, cat in rules:
+                if _re.search(pat, low):
+                    return cat
+            return None
+
+        kw_cat = _kw_cat()
+        cue_cat = _cue_cat()
+
+        # --- deceptive: explicit format first, then prose (negative wins) ---
+        dm = _re.search(r"deceptive\s*:\s*(yes|no)", low)
+        if dm:
+            deceptive = dm.group(1) == "yes"
+        else:
+            neg = _re.search(
+                r"not a dark pattern|no dark pattern|no,? (it is|it's|this is|that is) not|"
+                r"(it is|it's|this is|that is) not|doesn'?t (use|have|contain|show) a dark|is not a dark|isn'?t a dark|"
+                r"not deceptive|no deceptive|no (dark )?(pattern|manipul|elements|visual|ui|behavior)"
+                r"|no (pressure|urgency|coercion|obligation)|clean"
+                r"|nothing (suggest|indicate|reveal)s? (a )?dark|no (dark )?(sign|evidence|indicator)s?",
+                low,
+            )
+            pos = _re.search(
+                r"\byes\b|is a dark pattern|dark pattern (found|present|uses|detect|is)|"
+                r"uses? a dark|deceptive|has a dark|there is a dark|the dark pattern|"
+                r"a dark (pattern|element|visual|ui|behavior)",
+                low,
+            )
+            if neg:
+                deceptive = False
+            elif kw_cat or cue_cat or pos:
+                deceptive = True
+            else:
+                deceptive = False
+
+        # --- category: CATEGORY: field, else taxonomy keyword, else cue, else none ---
+        cm = _re.search(r"category\s*:\s*([^|\n]+)", low)
+        cat_raw = cm.group(1).strip() if cm else ""
+        cat_norm = None
+        for t in taxonomy:
+            if t and (t in cat_raw or (cat_raw and cat_raw in t)):
+                cat_norm = t
+                break
+        if cat_norm is None:
+            cat_norm = kw_cat or cue_cat or "none"
+        if not deceptive:
+            cat_norm = "none"
+
+        # --- CONF: explicit float if present, else heuristic ---
+        conf_m = _re.search(r"conf\s*:\s*([01](?:\.\d+)?)", low)
+        if conf_m:
+            try:
+                conf = float(conf_m.group(1))
+            except ValueError:
+                conf = 0.75 if deceptive else 0.2
+        else:
+            conf = 0.75 if deceptive else 0.2
+        conf = max(0.0, min(1.0, conf))
+
+        # --- REASON: REASON: field if present, else the model text (trimmed) ---
+        rm = _re.search(r"reason\s*:\s*(.+)$", raw, _re.IGNORECASE | _re.DOTALL)
+        reason = rm.group(1).strip() if (rm and rm.group(1).strip()) else raw
+        reason = _re.split(r"\n", reason)[0].strip()
+        reason = _re.sub(r"^[\s\-*|>#]+", "", reason)
+        reason = _re.sub(r"^(user|assistant)\s*:\s*", "", reason, flags=_re.IGNORECASE)
+        words = reason.split()
+        if len(words) > 15:
+            reason = " ".join(words[:15])
+        if not reason:
+            # model output genuinely empty
+            reason = "Dark pattern detected" if deceptive else "No dark pattern detected in visual cues"
+
+        severity = "low" if not deceptive else ("high" if cat_norm != "none" else "medium")
+        return [
+            {
+                "pattern_category": cat_norm,
+                "title": "Dark Pattern Detected" if deceptive else "No Dark Pattern Detected",
+                "evidence_text": (
+                    (f"DECEPTIVE ({int(round(conf * 100))}%): " if deceptive else f"No deceptive pattern (conf {int(round(conf * 100))}%): ")
+                    + reason
+                )[:300],
+                "bbox": None,
+                "confidence": round(conf, 3),
+                "severity": severity,
+                "detector": "Local VLM (SmolVLM2-256M)",
+                "stage": "stage_3_visual",
+            }
+        ]
 
 
 # Module-level singleton adapter.

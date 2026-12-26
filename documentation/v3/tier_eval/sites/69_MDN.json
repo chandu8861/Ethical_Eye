@@ -11,56 +11,69 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 6670,
-  "dom_extract_ms": 273,
-  "screenshot_capture_ms": 201,
-  "api_ms": 374,
-  "rules_ms": 52.5,
-  "text_ms": 241.09,
-  "ui_ms": 0.25,
-  "opencv_ms": 10.97,
-  "total_backend_ms": 315.68,
-  "ad_ms": 5.26,
-  "qwen_latency_ms": 10.97,
+  "page_load_ms": 6395,
+  "dom_extract_ms": 332,
+  "screenshot_capture_ms": 204,
+  "api_ms": 746,
+  "rules_ms": 66.14,
+  "text_ms": 303.89,
+  "ui_ms": 0.22,
+  "opencv_ms": 308.52,
+  "total_backend_ms": 693.38,
+  "ad_ms": 7.29,
+  "qwen_latency_ms": 308.52,
   "rules_count": 0,
   "text_ml_count": 0,
   "ui_gbdt_count": 0,
-  "opencv_signals": 0,
-  "yolo_ms": 0.96,
-  "yolo_boxes_count": 0,
+  "opencv_signals": 2,
+  "yolo_ms": 117.3,
+  "yolo_boxes_count": 2,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
-  "fusion_final_count": 0,
-  "risk_score": 0.0,
-  "risk_level_raw": "low",
-  "predicted_level": "OKAY",
-  "level_match": "EXACT",
-  "top_categories": [],
-  "top_3_evidence_snippets": [],
+  "fusion_final_count": 1,
+  "risk_score": 33.0,
+  "risk_level_raw": "medium",
+  "predicted_level": "MODERATE",
+  "level_match": "OVER_PREDICTED",
+  "top_categories": [
+    "misdirection"
+  ],
+  "top_3_evidence_snippets": [
+    "[{'type': 'visual_contrast', 'value': 'rendered_contrast=0.01', 'source': 'OpenCV Visual Engine'}]"
+  ],
   "rule_based_summary": {
-    "executive_verdict": "Clean & Transparent: No known deceptive interface patterns were identified. The layout complies with ethical consumer standards.",
-    "risk_score": 0.0,
-    "risk_level": "low",
-    "findings_count": 0,
-    "per_category_counts": [],
+    "executive_verdict": "Moderate Risk (33/100): 1 pattern(s) involving misdirection. Review terms independently of pressure prompts.",
+    "risk_score": 33.0,
+    "risk_level": "medium",
+    "findings_count": 1,
+    "per_category_counts": [
+      {
+        "category": "misdirection",
+        "count": 1,
+        "max_severity": "high",
+        "top_evidence": "rendered_contrast=0.01"
+      }
+    ],
     "modality_agreement": {
       "corroborated_findings": 0,
-      "total_findings": 0,
+      "total_findings": 1,
       "agreement_percent": 0,
-      "unique_detector_signals": 0
+      "unique_detector_signals": 1
     },
-    "consumer_action_checklist": []
+    "consumer_action_checklist": [
+      "Confirm you are clicking a site control, not a disguised ad."
+    ]
   },
-  "executive_summary": "Clean & Transparent: No known deceptive interface patterns were identified across the scanned page of https://developer.mozilla.org. The layout complies with ethical consumer standards.",
+  "executive_summary": "Moderate Deceptive Tactics: 1 deceptive pattern(s) identified across https://developer.mozilla.org involving misdirection. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
-    "visual_findings_count": 0,
+    "visual_findings_count": 2,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 10.97
+    "inference_time_ms": 308.52
   },
   "page_title": "Web APIs | MDN",
   "origin": "https://developer.mozilla.org",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level3_69_MDN.jpg",
-  "scan_id": "scan_40e3f766b24d"
+  "scan_id": "scan_48f7d1ee7f2e"
 }

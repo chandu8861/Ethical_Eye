@@ -14,6 +14,7 @@ or OpenCV error, never raise to the caller.
 """
 from __future__ import annotations
 
+import base64
 import logging
 import re
 from io import BytesIO
@@ -31,9 +32,9 @@ JPEG_QUALITY = 0.75
 ROI_PADDING = 32
 ROI_MAX_EDGE = 512
 
-BACKDROP_DIM_THRESHOLD = 0.20
-URGENCY_BADGE_DENSITY_THRESHOLD = 0.008
-SALIENCE_ASYMMETRY_RATIO = 1.8
+BACKDROP_DIM_THRESHOLD = 0.25
+URGENCY_BADGE_DENSITY_THRESHOLD = 0.015
+SALIENCE_ASYMMETRY_RATIO = 2.5
 
 # OpenCV hue is 0..180. Red wraps at both ends.
 RED_ORANGE_HUE_LO = 0
@@ -43,8 +44,47 @@ LOW_SAT = 90
 LOW_VAL = 70
 
 
+def _decode_image_source(source: str) -> Optional[Image.Image]:
+    """Decode an image from a file path, data URL, or raw base64 string.
+
+    Accepts:
+      - an existing file path (absolute or repo-relative), or
+      - a data URL: data:image/<type>;base64,<payload>, or
+      - raw base64 with no prefix (the common case when a screenshot is
+        sent over the API as a bare base64 string).
+
+    Returns a PIL RGB Image, or None if the source cannot be decoded.
+    """
+    s = (source or "").strip()
+    if not s:
+        return None
+    if s.startswith("data:image"):
+        b64 = re.sub(r"^data:image/[^,]*;base64,", "", s, flags=re.IGNORECASE)
+    else:
+        # Prefer a real file path when it exists; otherwise treat as base64.
+        p = Path(s)
+        if not p.is_absolute():
+            p = Path(__file__).resolve().parents[2] / p
+        if p.exists():
+            try:
+                return Image.open(p).convert("RGB")
+            except Exception:
+                return None
+        b64 = s
+    try:
+        if "," in b64 and not s.startswith("data:image"):
+            b64 = b64.split(",", 1)[1]
+        pad = len(b64) % 4
+        if pad:
+            b64 += "=" * (4 - pad)
+        return Image.open(BytesIO(base64.b64decode(b64))).convert("RGB")
+    except Exception as e:
+        logger.warning("Could not decode image source: %s", e)
+        return None
+
+
 def load_image(image_input: Any) -> Optional[np.ndarray]:
-    """Accept a PIL Image, filesystem path, or base64 data URL -> BGR numpy array.
+    """Accept a PIL Image, filesystem path, data URL, or raw base64 -> BGR numpy array.
 
     The longest edge is downscaled to MAX_EDGE for CPU speed.
     Returns None if the image cannot be decoded.
@@ -55,20 +95,9 @@ def load_image(image_input: Any) -> Optional[np.ndarray]:
         if isinstance(image_input, Image.Image):
             img = image_input.convert("RGB")
         elif isinstance(image_input, (str, Path)):
-            s = str(image_input).strip()
-            if s.startswith("data:image"):
-                import base64
-
-                b64 = re.sub(r"^data:image/[^;]+;base64,", "", s)
-                pad = len(b64) % 4
-                if pad:
-                    b64 += "=" * (4 - pad)
-                img = Image.open(BytesIO(base64.b64decode(b64))).convert("RGB")
-            else:
-                p = Path(s)
-                if not p.is_absolute():
-                    p = Path(__file__).resolve().parents[2] / p
-                img = Image.open(p).convert("RGB")
+            img = _decode_image_source(str(image_input))
+            if img is None:
+                return None
         else:
             return None
 
