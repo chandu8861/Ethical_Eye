@@ -11,95 +11,69 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 6926,
-  "dom_extract_ms": 136,
-  "screenshot_capture_ms": 216,
-  "api_ms": 561,
-  "rules_ms": 20.93,
-  "text_ms": 176.31,
-  "ui_ms": 38.36,
-  "opencv_ms": 262.61,
-  "total_backend_ms": 503.51,
-  "ad_ms": 2.72,
-  "qwen_latency_ms": 262.61,
+  "page_load_ms": 7368,
+  "dom_extract_ms": 81,
+  "screenshot_capture_ms": 247,
+  "api_ms": 373,
+  "rules_ms": 18.9,
+  "text_ms": 95.79,
+  "ui_ms": 47.95,
+  "opencv_ms": 143.97,
+  "total_backend_ms": 309.86,
+  "ad_ms": 1.54,
+  "qwen_latency_ms": 143.97,
   "rules_count": 0,
-  "text_ml_count": 23,
+  "text_ml_count": 0,
   "ui_gbdt_count": 0,
-  "opencv_signals": 2,
-  "yolo_ms": 198.47,
+  "opencv_signals": 1,
+  "yolo_ms": 183.49,
   "yolo_boxes_count": 0,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
-  "fusion_final_count": 4,
-  "risk_score": 82.8,
-  "risk_level_raw": "high",
-  "predicted_level": "HIGH",
-  "level_match": "EXACT",
+  "fusion_final_count": 1,
+  "risk_score": 33.0,
+  "risk_level_raw": "medium",
+  "predicted_level": "MODERATE",
+  "level_match": "UNDER_PREDICTED",
   "top_categories": [
-    "interface_interference",
-    "sneaking_and_hidden_costs",
-    "false_urgency",
     "misdirection"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'text_snippet', 'value': 'MIN. 50% OFF', 'source': 'NLP Text Model'}, {'type': 'text_snippet', 'value': 'MIN. 50% + 10% OFF*', 'source': 'NLP Text Model'}, {'type': 'text_snippet', 'value': ",
-    "[{'type': 'text_snippet', 'value': 'UP TO 40% + 10% OFF*', 'source': 'NLP Text Model'}, {'type': 'text_snippet', 'value': 'UP TO 50% OFF', 'source': 'NLP Text Model'}, {'type': 'text_snippet', 'value'",
-    "[{'type': 'urgency_badge_density', 'value': '0.0592', 'source': 'OpenCV Visual Engine'}]"
+    "[{'type': 'visual_contrast', 'value': 'rendered_contrast=0.13', 'source': 'OpenCV Visual Engine'}]"
   ],
   "rule_based_summary": {
-    "executive_verdict": "High Risk (83/100): 4 deceptive pattern(s) involving interface interference, sneaking and hidden costs, false urgency. Exercise caution before confirming commitments or payments.",
-    "risk_score": 82.8,
-    "risk_level": "high",
-    "findings_count": 4,
+    "executive_verdict": "Moderate Risk (33/100): 1 pattern(s) involving misdirection. Review terms independently of pressure prompts.",
+    "risk_score": 33.0,
+    "risk_level": "medium",
+    "findings_count": 1,
     "per_category_counts": [
-      {
-        "category": "interface_interference",
-        "count": 1,
-        "max_severity": "medium",
-        "top_evidence": "MIN. 50% OFF"
-      },
-      {
-        "category": "sneaking_and_hidden_costs",
-        "count": 1,
-        "max_severity": "high",
-        "top_evidence": "UP TO 40% + 10% OFF*"
-      },
-      {
-        "category": "false_urgency",
-        "count": 1,
-        "max_severity": "medium",
-        "top_evidence": "0.0592"
-      },
       {
         "category": "misdirection",
         "count": 1,
         "max_severity": "high",
-        "top_evidence": "rendered_contrast=0.00"
+        "top_evidence": "rendered_contrast=0.13"
       }
     ],
     "modality_agreement": {
-      "corroborated_findings": 2,
-      "total_findings": 4,
-      "agreement_percent": 50,
-      "unique_detector_signals": 2
+      "corroborated_findings": 0,
+      "total_findings": 1,
+      "agreement_percent": 0,
+      "unique_detector_signals": 1
     },
     "consumer_action_checklist": [
-      "Review this element carefully before proceeding.",
-      "Inspect cart add-ons and fees before paying.",
-      "Ignore countdown timers; verify whether the deadline resets on refresh.",
       "Confirm you are clicking a site control, not a disguised ad."
     ]
   },
-  "executive_summary": "High Behavioral Manipulation: 4 deceptive pattern(s) identified across https://www.tatacliq.com involving interface interference, misdirection, false urgency, sneaking and hidden costs. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "executive_summary": "Moderate Deceptive Tactics: 1 deceptive pattern(s) identified across https://www.tatacliq.com involving misdirection. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
-    "visual_findings_count": 2,
+    "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 262.61
+    "inference_time_ms": 143.97
   },
-  "page_title": "Online Fashion & Lifestyle Shopping for Women, Men & Kids in India - Tata CLiQ",
+  "page_title": "Online Shopping Site in India - Upto 60% Off On Mobiles, Electronics & Fashion at Tata CLiQ",
   "origin": "https://www.tatacliq.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_26_TataCliq.jpg",
-  "scan_id": "scan_7d498013030a"
+  "scan_id": "scan_17daafa1044c"
 }

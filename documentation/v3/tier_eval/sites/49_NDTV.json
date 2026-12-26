@@ -11,27 +11,27 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 10219,
-  "dom_extract_ms": 1039,
-  "screenshot_capture_ms": 1618,
-  "api_ms": 2027,
-  "rules_ms": 265.21,
-  "text_ms": 924.99,
-  "ui_ms": 239.73,
-  "opencv_ms": 489.94,
-  "total_backend_ms": 1949.37,
-  "ad_ms": 17.49,
-  "qwen_latency_ms": 489.94,
+  "page_load_ms": 13877,
+  "dom_extract_ms": 922,
+  "screenshot_capture_ms": 2132,
+  "api_ms": 3244,
+  "rules_ms": 370.52,
+  "text_ms": 1550.93,
+  "ui_ms": 241.23,
+  "opencv_ms": 858.5,
+  "total_backend_ms": 3091.87,
+  "ad_ms": 26.71,
+  "qwen_latency_ms": 858.5,
   "rules_count": 46,
-  "text_ml_count": 5,
+  "text_ml_count": 2,
   "ui_gbdt_count": 3,
   "opencv_signals": 1,
-  "yolo_ms": 157.58,
-  "yolo_boxes_count": 0,
+  "yolo_ms": 222.68,
+  "yolo_boxes_count": 3,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
   "fusion_final_count": 7,
-  "risk_score": 90.4,
+  "risk_score": 90.3,
   "risk_level_raw": "high",
   "predicted_level": "HIGH",
   "level_match": "OVER_PREDICTED",
@@ -43,13 +43,13 @@
     "false_urgency"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'text_snippet', 'value': 'Sponsored\\nDiscover Low-Density 3 BHKs in Yelahanka\\nDivyasree\\nGet Quote', 'source': 'NLP Text Model'}, {'type': 'network_identifier', 'value': 'taboola', 'source'",
-    "[{'type': 'ad_network_signature', 'value': 'Sponsored\\nDiscover Low-Density 3 BHKs in Yelahanka\\nDivyasree\\nGet Quote', 'source': 'Ad_Detector_Engine'}, {'type': 'network_identifier', 'value': 'displa",
-    "[{'type': 'ad_network_signature', 'value': 'Meet Juhi Bhatt, Mumbai-Based Influencer Engaged To Ranveer Allahbadia\\nDiscover\\n\"Sunil Gav', 'source': 'Ad_Detector_Engine'}, {'type': 'network_identifier"
+    "[{'type': 'text_snippet', 'value': 'Sponsored', 'source': 'NLP Text Model'}, {'type': 'text_snippet', 'value': 'Trade Anthropic from Day 1\\nAnthropic (ANT.NAS) is now on IC. Trade its price as it rise",
+    "[{'type': 'ad_network_signature', 'value': 'Sponsored\\nBellary: Best Public Speaking Course for Children\\nPlanet Spark\\nLearn More', 'source': 'Ad_Detector_Engine'}, {'type': 'network_identifier', 'va",
+    "[{'type': 'ad_network_signature', 'value': 'Video | Woman Techie Beheaded In Coimbatore, Police Hunt For Suspect And Missing Head\\nDisc', 'source': 'Ad_Detector_Engine'}, {'type': 'network_identifier'"
   ],
   "rule_based_summary": {
     "executive_verdict": "High Risk (90/100): 7 deceptive pattern(s) involving sneaking and hidden costs, disguised advertisements, misdirection. Exercise caution before confirming commitments or payments.",
-    "risk_score": 90.4,
+    "risk_score": 90.3,
     "risk_level": "high",
     "findings_count": 7,
     "per_category_counts": [
@@ -57,13 +57,13 @@
         "category": "sneaking_and_hidden_costs",
         "count": 2,
         "max_severity": "high",
-        "top_evidence": "Sponsored\nDiscover Low-Density 3 BHKs in Yelahanka\nDivyasree\nGet Quote"
+        "top_evidence": "Sponsored"
       },
       {
         "category": "disguised_advertisements",
         "count": 2,
         "max_severity": "medium",
-        "top_evidence": "Sponsored\nDiscover Low-Density 3 BHKs in Yelahanka\nDivyasree\nGet Quote"
+        "top_evidence": "Sponsored\nBellary: Best Public Speaking Course for Children\nPlanet Spark\nLearn More"
       },
       {
         "category": "misdirection",
@@ -81,7 +81,7 @@
         "category": "false_urgency",
         "count": 1,
         "max_severity": "medium",
-        "top_evidence": "0.0519"
+        "top_evidence": "0.0490"
       }
     ],
     "modality_agreement": {
@@ -98,16 +98,16 @@
       "Ignore countdown timers; verify whether the deadline resets on refresh."
     ]
   },
-  "executive_summary": "High Behavioral Manipulation: 7 deceptive pattern(s) identified across https://www.ndtv.com involving misdirection, false urgency, obstruction, sneaking and hidden costs. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "executive_summary": "High Behavioral Manipulation: 7 deceptive pattern(s) identified across https://www.ndtv.com involving false urgency, disguised advertisements, obstruction, misdirection. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 489.94
+    "inference_time_ms": 858.5
   },
   "page_title": "Get Latest News, India News, Breaking News, Today's News - NDTV.com",
   "origin": "https://www.ndtv.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_49_NDTV.jpg",
-  "scan_id": "scan_e52ff7fa4e99"
+  "scan_id": "scan_121d5b4e121d"
 }

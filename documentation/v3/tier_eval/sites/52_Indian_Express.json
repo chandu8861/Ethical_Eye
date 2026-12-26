@@ -11,66 +11,46 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 7152,
-  "dom_extract_ms": 395,
-  "screenshot_capture_ms": 272,
-  "api_ms": 1492,
-  "rules_ms": 155.33,
-  "text_ms": 750.16,
-  "ui_ms": 62.41,
-  "opencv_ms": 442.39,
-  "total_backend_ms": 1432.29,
-  "ad_ms": 16.39,
-  "qwen_latency_ms": 442.39,
-  "rules_count": 3,
-  "text_ml_count": 1,
+  "page_load_ms": 7486,
+  "dom_extract_ms": 426,
+  "screenshot_capture_ms": 340,
+  "api_ms": 1823,
+  "rules_ms": 170.8,
+  "text_ms": 958.25,
+  "ui_ms": 73.94,
+  "opencv_ms": 497.78,
+  "total_backend_ms": 1726.86,
+  "ad_ms": 17.32,
+  "qwen_latency_ms": 497.78,
+  "rules_count": 2,
+  "text_ml_count": 0,
   "ui_gbdt_count": 2,
   "opencv_signals": 1,
-  "yolo_ms": 131.46,
-  "yolo_boxes_count": 0,
+  "yolo_ms": 251.71,
+  "yolo_boxes_count": 1,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
-  "fusion_final_count": 6,
-  "risk_score": 88.3,
-  "risk_level_raw": "high",
-  "predicted_level": "HIGH",
-  "level_match": "OVER_PREDICTED",
+  "fusion_final_count": 3,
+  "risk_score": 57.6,
+  "risk_level_raw": "medium",
+  "predicted_level": "MODERATE",
+  "level_match": "EXACT",
   "top_categories": [
-    "sneaking_and_hidden_costs",
-    "disguised_advertisements",
-    "misdirection",
     "social_proof",
+    "sneaking_and_hidden_costs",
     "false_urgency"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'text_snippet', 'value': 'SPONSORED', 'source': 'NLP Text Model'}]",
-    "[{'type': 'ad_network_signature', 'value': 'SPONSORED', 'source': 'Ad_Detector_Engine'}, {'type': 'network_identifier', 'value': 'display_ad', 'source': 'DOM_Attribute'}]",
-    "[{'type': 'dom_ad_signal', 'value': 'SPONSORED', 'source': 'Ad_Detector_Rule'}]"
+    "[{'type': 'text', 'value': 'TRENDING', 'source': 'DOM_text'}, {'type': 'text', 'value': 'Trending', 'source': 'DOM_text'}]",
+    "[{'type': 'geometry_and_contrast', 'value': 'tag=a, contrast=9.24', 'source': 'UI Element GBT Model'}, {'type': 'geometry_and_contrast', 'value': 'tag=div, contrast=1.0', 'source': 'UI Element GBT Mod",
+    "[{'type': 'urgency_badge_density', 'value': '0.0313', 'source': 'OpenCV Visual Engine'}]"
   ],
   "rule_based_summary": {
-    "executive_verdict": "High Risk (88/100): 6 deceptive pattern(s) involving sneaking and hidden costs, disguised advertisements, misdirection. Exercise caution before confirming commitments or payments.",
-    "risk_score": 88.3,
-    "risk_level": "high",
-    "findings_count": 6,
+    "executive_verdict": "Moderate Risk (58/100): 3 pattern(s) involving social proof, sneaking and hidden costs, false urgency. Review terms independently of pressure prompts.",
+    "risk_score": 57.6,
+    "risk_level": "medium",
+    "findings_count": 3,
     "per_category_counts": [
-      {
-        "category": "sneaking_and_hidden_costs",
-        "count": 2,
-        "max_severity": "high",
-        "top_evidence": "SPONSORED"
-      },
-      {
-        "category": "disguised_advertisements",
-        "count": 1,
-        "max_severity": "low",
-        "top_evidence": "SPONSORED"
-      },
-      {
-        "category": "misdirection",
-        "count": 1,
-        "max_severity": "medium",
-        "top_evidence": "SPONSORED"
-      },
       {
         "category": "social_proof",
         "count": 1,
@@ -78,36 +58,40 @@
         "top_evidence": "TRENDING"
       },
       {
+        "category": "sneaking_and_hidden_costs",
+        "count": 1,
+        "max_severity": "high",
+        "top_evidence": "tag=a, contrast=9.24"
+      },
+      {
         "category": "false_urgency",
         "count": 1,
         "max_severity": "medium",
-        "top_evidence": "0.0307"
+        "top_evidence": "0.0313"
       }
     ],
     "modality_agreement": {
-      "corroborated_findings": 3,
-      "total_findings": 6,
-      "agreement_percent": 50,
-      "unique_detector_signals": 5
+      "corroborated_findings": 2,
+      "total_findings": 3,
+      "agreement_percent": 67,
+      "unique_detector_signals": 3
     },
     "consumer_action_checklist": [
-      "Inspect cart add-ons and fees before paying.",
-      "Assume sponsored-looking content links to an external advertiser.",
-      "Confirm you are clicking a site control, not a disguised ad.",
       "Treat viewer/purchase counters as marketing, not verified activity.",
+      "Inspect cart add-ons and fees before paying.",
       "Ignore countdown timers; verify whether the deadline resets on refresh."
     ]
   },
-  "executive_summary": "High Behavioral Manipulation: 6 deceptive pattern(s) identified across https://indianexpress.com involving misdirection, social proof, false urgency, sneaking and hidden costs. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "executive_summary": "Moderate Deceptive Tactics: 3 deceptive pattern(s) identified across https://indianexpress.com involving sneaking and hidden costs, false urgency, social proof. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 442.39
+    "inference_time_ms": 497.78
   },
   "page_title": "Latest News Today, Breaking News, India News, Top Headlines | The Indian Express",
   "origin": "https://indianexpress.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_52_Indian_Express.jpg",
-  "scan_id": "scan_49d8bfc29fb2"
+  "scan_id": "scan_92551780a505"
 }

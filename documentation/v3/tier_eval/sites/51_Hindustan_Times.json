@@ -11,23 +11,23 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 7156,
-  "dom_extract_ms": 562,
-  "screenshot_capture_ms": 980,
-  "api_ms": 2359,
-  "rules_ms": 150.27,
-  "text_ms": 909.4,
-  "ui_ms": 500.32,
-  "opencv_ms": 357.08,
-  "total_backend_ms": 1950.01,
-  "ad_ms": 18.43,
-  "qwen_latency_ms": 357.08,
+  "page_load_ms": 10184,
+  "dom_extract_ms": 710,
+  "screenshot_capture_ms": 6830,
+  "api_ms": 1713,
+  "rules_ms": 135.96,
+  "text_ms": 532.65,
+  "ui_ms": 434.95,
+  "opencv_ms": 509.44,
+  "total_backend_ms": 1636.36,
+  "ad_ms": 12.89,
+  "qwen_latency_ms": 509.44,
   "rules_count": 10,
-  "text_ml_count": 2,
+  "text_ml_count": 1,
   "ui_gbdt_count": 19,
   "opencv_signals": 1,
-  "yolo_ms": 166.64,
-  "yolo_boxes_count": 4,
+  "yolo_ms": 170.25,
+  "yolo_boxes_count": 2,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
   "fusion_final_count": 5,
@@ -42,7 +42,7 @@
     "false_urgency"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'text_snippet', 'value': 'Print Ad Rates', 'source': 'NLP Text Model'}, {'type': 'text_snippet', 'value': 'Ministries can now spend up to ₹1 cr on events without FinMin nod', 'source': 'NLP ",
+    "[{'type': 'text_snippet', 'value': 'Print Ad Rates', 'source': 'NLP Text Model'}]",
     "[{'type': 'text', 'value': 'TRENDING', 'source': 'DOM_text'}, {'type': 'text', 'value': 'Trending', 'source': 'DOM_text'}]",
     "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.0', 'source': 'UI Element GBT Model'}]"
   ],
@@ -74,13 +74,13 @@
         "category": "false_urgency",
         "count": 1,
         "max_severity": "medium",
-        "top_evidence": "0.0524"
+        "top_evidence": "0.0362"
       }
     ],
     "modality_agreement": {
-      "corroborated_findings": 3,
+      "corroborated_findings": 2,
       "total_findings": 5,
-      "agreement_percent": 60,
+      "agreement_percent": 40,
       "unique_detector_signals": 4
     },
     "consumer_action_checklist": [
@@ -90,16 +90,16 @@
       "Ignore countdown timers; verify whether the deadline resets on refresh."
     ]
   },
-  "executive_summary": "High Behavioral Manipulation: 5 deceptive pattern(s) identified across https://www.hindustantimes.com involving false urgency, social proof, obstruction, sneaking and hidden costs. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "executive_summary": "High Behavioral Manipulation: 5 deceptive pattern(s) identified across https://www.hindustantimes.com involving sneaking and hidden costs, false urgency, obstruction, social proof. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 357.08
+    "inference_time_ms": 509.44
   },
   "page_title": "Hindustan Times: Breaking News, Latest News, India News, World News & Cricket Today's Headlines | Hindustan Times",
   "origin": "https://www.hindustantimes.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_51_Hindustan_Times.jpg",
-  "scan_id": "scan_788532b99182"
+  "scan_id": "scan_fbe5051dac72"
 }

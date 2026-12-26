@@ -11,22 +11,22 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 9848,
-  "dom_extract_ms": 316,
-  "screenshot_capture_ms": 215,
-  "api_ms": 1476,
-  "rules_ms": 112.53,
-  "text_ms": 571.59,
-  "ui_ms": 365.28,
-  "opencv_ms": 329.86,
-  "total_backend_ms": 1398.02,
-  "ad_ms": 12.3,
-  "qwen_latency_ms": 329.86,
+  "page_load_ms": 13482,
+  "dom_extract_ms": 361,
+  "screenshot_capture_ms": 256,
+  "api_ms": 1865,
+  "rules_ms": 132.33,
+  "text_ms": 680.21,
+  "ui_ms": 529.89,
+  "opencv_ms": 438.24,
+  "total_backend_ms": 1799.34,
+  "ad_ms": 11.95,
+  "qwen_latency_ms": 438.24,
   "rules_count": 0,
   "text_ml_count": 2,
-  "ui_gbdt_count": 13,
+  "ui_gbdt_count": 12,
   "opencv_signals": 1,
-  "yolo_ms": 121.01,
+  "yolo_ms": 179.13,
   "yolo_boxes_count": 2,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
@@ -74,7 +74,7 @@
         "category": "false_urgency",
         "count": 1,
         "max_severity": "medium",
-        "top_evidence": "0.0897"
+        "top_evidence": "0.0701"
       }
     ],
     "modality_agreement": {
@@ -90,16 +90,16 @@
       "Ignore countdown timers; verify whether the deadline resets on refresh."
     ]
   },
-  "executive_summary": "High Behavioral Manipulation: 4 deceptive pattern(s) identified across https://www.cnet.com involving false urgency, forced action, obstruction, sneaking and hidden costs. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "executive_summary": "High Behavioral Manipulation: 4 deceptive pattern(s) identified across https://www.cnet.com involving sneaking and hidden costs, false urgency, obstruction, forced action. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 329.86
+    "inference_time_ms": 438.24
   },
   "page_title": "CNET: Product reviews, advice, how-tos and the latest news - CNET",
   "origin": "https://www.cnet.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_42_CNET.jpg",
-  "scan_id": "scan_5cea8bda71b5"
+  "scan_id": "scan_878d4d7d1b5a"
 }

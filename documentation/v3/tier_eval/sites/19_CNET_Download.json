@@ -11,22 +11,22 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 5848,
-  "dom_extract_ms": 423,
-  "screenshot_capture_ms": 234,
-  "api_ms": 2481,
-  "rules_ms": 160.74,
-  "text_ms": 1088.17,
-  "ui_ms": 918.63,
-  "opencv_ms": 204.75,
-  "total_backend_ms": 2395.14,
-  "ad_ms": 15.65,
-  "qwen_latency_ms": 204.75,
+  "page_load_ms": 5807,
+  "dom_extract_ms": 414,
+  "screenshot_capture_ms": 213,
+  "api_ms": 2691,
+  "rules_ms": 193.48,
+  "text_ms": 1086.35,
+  "ui_ms": 1006.53,
+  "opencv_ms": 307.94,
+  "total_backend_ms": 2619.67,
+  "ad_ms": 17.92,
+  "qwen_latency_ms": 307.94,
   "rules_count": 3,
-  "text_ml_count": 2,
+  "text_ml_count": 1,
   "ui_gbdt_count": 15,
   "opencv_signals": 0,
-  "yolo_ms": 123.84,
+  "yolo_ms": 137.13,
   "yolo_boxes_count": 0,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
@@ -43,7 +43,7 @@
     "obstruction"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'text_snippet', 'value': 'Pirate Spin Clash:Slots CasinoFreeExciting Slot Adventure on the High Seas', 'source': 'NLP Text Model'}, {'type': 'text_snippet', 'value': 'Jackpot Heist SlotFreeE",
+    "[{'type': 'text_snippet', 'value': 'Pirate Spin Clash:Slots CasinoFreeExciting Slot Adventure on the High Seas', 'source': 'NLP Text Model'}]",
     "[{'type': 'ad_network_signature', 'value': 'DOWNLOAD NOW', 'source': 'Ad_Detector_Engine'}, {'type': 'network_identifier', 'value': 'display_ad', 'source': 'DOM_Attribute'}, {'type': 'ad_network_signa",
     "[{'type': 'dom_ad_signal', 'value': 'SPONSORED\\n\\nAdobe Stock\\nTRIAL VERSION\\n\\nA huge content library with new resources added daily, plus AI', 'source': 'Ad_Detector_Rule'}, {'type': 'dom_ad_signal'"
   ],
@@ -91,9 +91,9 @@
       }
     ],
     "modality_agreement": {
-      "corroborated_findings": 3,
+      "corroborated_findings": 2,
       "total_findings": 6,
-      "agreement_percent": 50,
+      "agreement_percent": 33,
       "unique_detector_signals": 4
     },
     "consumer_action_checklist": [
@@ -105,16 +105,16 @@
       "Review this element carefully before proceeding."
     ]
   },
-  "executive_summary": "High Behavioral Manipulation: 6 deceptive pattern(s) identified across https://download.cnet.com involving interface interference, misdirection, social proof, obstruction. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "executive_summary": "High Behavioral Manipulation: 6 deceptive pattern(s) identified across https://download.cnet.com involving disguised advertisements, social proof, obstruction, misdirection. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 0,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 204.75
+    "inference_time_ms": 307.94
   },
   "page_title": "Free Software Downloads and Reviews for Windows, Android, Mac, and iOS - CNET Download",
   "origin": "https://download.cnet.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_19_CNET_Download.jpg",
-  "scan_id": "scan_f7f57d5485e4"
+  "scan_id": "scan_a3b7c3ed5916"
 }

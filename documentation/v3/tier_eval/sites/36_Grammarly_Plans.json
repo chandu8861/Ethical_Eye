@@ -11,23 +11,23 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 7512,
-  "dom_extract_ms": 147,
-  "screenshot_capture_ms": 182,
-  "api_ms": 316,
-  "rules_ms": 26.8,
-  "text_ms": 93.59,
+  "page_load_ms": 12436,
+  "dom_extract_ms": 161,
+  "screenshot_capture_ms": 234,
+  "api_ms": 383,
+  "rules_ms": 33.27,
+  "text_ms": 151.36,
   "ui_ms": 0.1,
-  "opencv_ms": 151.7,
-  "total_backend_ms": 277.44,
-  "ad_ms": 2.77,
-  "qwen_latency_ms": 151.7,
+  "opencv_ms": 136.29,
+  "total_backend_ms": 327.74,
+  "ad_ms": 3.22,
+  "qwen_latency_ms": 136.29,
   "rules_count": 0,
   "text_ml_count": 0,
   "ui_gbdt_count": 0,
   "opencv_signals": 1,
-  "yolo_ms": 143.17,
-  "yolo_boxes_count": 0,
+  "yolo_ms": 159.6,
+  "yolo_boxes_count": 1,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
   "fusion_final_count": 1,
@@ -39,7 +39,7 @@
     "misdirection"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'salience_ratio', 'value': '2.81x', 'source': 'OpenCV Visual Engine'}]"
+    "[{'type': 'salience_ratio', 'value': '9.63x', 'source': 'OpenCV Visual Engine'}]"
   ],
   "rule_based_summary": {
     "executive_verdict": "Low Risk (17/100): 1 minor cue(s) involving misdirection. Standard caution is recommended.",
@@ -51,7 +51,7 @@
         "category": "misdirection",
         "count": 1,
         "max_severity": "medium",
-        "top_evidence": "2.81x"
+        "top_evidence": "9.63x"
       }
     ],
     "modality_agreement": {
@@ -70,10 +70,10 @@
     "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 151.7
+    "inference_time_ms": 136.29
   },
   "page_title": "Grammarly Prices and Plans | Grammarly",
   "origin": "https://www.grammarly.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_36_Grammarly_Plans.jpg",
-  "scan_id": "scan_0e5b5da7ba71"
+  "scan_id": "scan_b624e820c868"
 }

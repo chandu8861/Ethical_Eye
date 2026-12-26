@@ -11,44 +11,45 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 7031,
-  "dom_extract_ms": 343,
-  "screenshot_capture_ms": 193,
-  "api_ms": 1597,
-  "rules_ms": 233.35,
-  "text_ms": 725.79,
-  "ui_ms": 282.46,
-  "opencv_ms": 232.71,
-  "total_backend_ms": 1508.01,
-  "ad_ms": 20.17,
-  "qwen_latency_ms": 232.71,
-  "rules_count": 208,
-  "text_ml_count": 9,
+  "page_load_ms": 8744,
+  "dom_extract_ms": 439,
+  "screenshot_capture_ms": 239,
+  "api_ms": 2134,
+  "rules_ms": 336.57,
+  "text_ms": 998.31,
+  "ui_ms": 314.68,
+  "opencv_ms": 304.61,
+  "total_backend_ms": 2023.01,
+  "ad_ms": 45.79,
+  "qwen_latency_ms": 304.61,
+  "rules_count": 256,
+  "text_ml_count": 5,
   "ui_gbdt_count": 7,
   "opencv_signals": 1,
-  "yolo_ms": 141.48,
-  "yolo_boxes_count": 1,
+  "yolo_ms": 162.34,
+  "yolo_boxes_count": 0,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
   "fusion_final_count": 9,
-  "risk_score": 94.9,
+  "risk_score": 95.8,
   "risk_level_raw": "high",
   "predicted_level": "HIGH",
   "level_match": "EXACT",
   "top_categories": [
     "sneaking_and_hidden_costs",
     "interface_interference",
-    "false_urgency",
-    "obstruction"
+    "price_comparison_prevention",
+    "obstruction",
+    "false_urgency"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'text_snippet', 'value': 'Free LLCUS ONLY', 'source': 'NLP Text Model'}, {'type': 'text_snippet', 'value': 'Rs0.00\\nfor 30 days\\nBilled yearly\\nRenews at Rs3890.42/year\\nThen Rs324.20/mo\\nTr",
-    "[{'type': 'text_snippet', 'value': 'Rs0.00\\nfor 30 days\\nThen Rs211.80/mo 1st yr\\nTry 30 Days Free', 'source': 'NLP Text Model'}]",
-    "[{'type': 'text_snippet', 'value': 'Free trial\\nPrivate Email\\nExpand\\nBest for teams on the move\\nStay connected everywhere with more stora', 'source': 'NLP Text Model'}, {'type': 'text_snippet', 'va"
+    "[{'type': 'text_snippet', 'value': 'Free LLCUS ONLY', 'source': 'NLP Text Model'}]",
+    "[{'type': 'text_snippet', 'value': '62% off after trial    30 days free          Shared Hosting    Stellar Plus   Best for growing busin', 'source': 'NLP Text Model'}, {'type': 'text_snippet', 'value'",
+    "[{'type': 'text', 'value': 'after trial', 'source': 'DOM_text'}]"
   ],
   "rule_based_summary": {
-    "executive_verdict": "High Risk (95/100): 9 deceptive pattern(s) involving sneaking and hidden costs, interface interference, false urgency. Exercise caution before confirming commitments or payments.",
-    "risk_score": 94.9,
+    "executive_verdict": "High Risk (96/100): 9 deceptive pattern(s) involving sneaking and hidden costs, interface interference, price comparison prevention. Exercise caution before confirming commitments or payments.",
+    "risk_score": 95.8,
     "risk_level": "high",
     "findings_count": 9,
     "per_category_counts": [
@@ -56,7 +57,7 @@
         "category": "sneaking_and_hidden_costs",
         "count": 4,
         "max_severity": "high",
-        "top_evidence": "Free trial\nPrivate Email\nExpand\nBest for teams on the move\nStay connected everywhere with "
+        "top_evidence": "62% off after trial    30 days free          Shared Hosting    Stellar Plus   Best for gro"
       },
       {
         "category": "interface_interference",
@@ -65,16 +66,22 @@
         "top_evidence": "Free LLCUS ONLY"
       },
       {
-        "category": "false_urgency",
-        "count": 2,
+        "category": "price_comparison_prevention",
+        "count": 1,
         "max_severity": "medium",
-        "top_evidence": "Rs0.00\nfor 30 days\nThen Rs211.80/mo 1st yr\nTry 30 Days Free"
+        "top_evidence": "text=24% off\n.web coming soon\nDomains\n.com\nClaim your .web early\nGet a .com by Jan 7 "
       },
       {
         "category": "obstruction",
         "count": 1,
         "max_severity": "high",
         "top_evidence": "tag=input, contrast=1.0"
+      },
+      {
+        "category": "false_urgency",
+        "count": 1,
+        "max_severity": "medium",
+        "top_evidence": "0.0282"
       }
     ],
     "modality_agreement": {
@@ -86,20 +93,21 @@
     "consumer_action_checklist": [
       "Inspect cart add-ons and fees before paying.",
       "Review this element carefully before proceeding.",
-      "Ignore countdown timers; verify whether the deadline resets on refresh.",
-      "Online sign-up should have online cancellation; check consumer rights."
+      "Compare the final price across competing vendors.",
+      "Online sign-up should have online cancellation; check consumer rights.",
+      "Ignore countdown timers; verify whether the deadline resets on refresh."
     ]
   },
-  "executive_summary": "High Behavioral Manipulation: 9 deceptive pattern(s) identified across https://www.namecheap.com involving interface interference, obstruction, false urgency, sneaking and hidden costs. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "executive_summary": "High Behavioral Manipulation: 9 deceptive pattern(s) identified across https://www.namecheap.com involving price comparison prevention, false urgency, obstruction, sneaking and hidden costs. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 232.71
+    "inference_time_ms": 304.61
   },
   "page_title": "Buy a domain name - Register cheap domain names from $0.99 - Namecheap",
   "origin": "https://www.namecheap.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_16_Namecheap.jpg",
-  "scan_id": "scan_8f0c46d9ca74"
+  "scan_id": "scan_4124959f2cf7"
 }

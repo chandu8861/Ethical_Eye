@@ -11,22 +11,22 @@
   "block_reason": "HTTP 403",
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 1989,
-  "dom_extract_ms": 15,
-  "screenshot_capture_ms": 148,
-  "api_ms": 84,
-  "rules_ms": 0.5,
-  "text_ms": 5.56,
+  "page_load_ms": 2024,
+  "dom_extract_ms": 24,
+  "screenshot_capture_ms": 218,
+  "api_ms": 115,
+  "rules_ms": 0.82,
+  "text_ms": 7.97,
   "ui_ms": 0.0,
-  "opencv_ms": 47.43,
-  "total_backend_ms": 53.98,
-  "ad_ms": 0.14,
-  "qwen_latency_ms": 47.43,
+  "opencv_ms": 60.89,
+  "total_backend_ms": 70.43,
+  "ad_ms": 0.15,
+  "qwen_latency_ms": 60.89,
   "rules_count": 4,
   "text_ml_count": 2,
   "ui_gbdt_count": 0,
   "opencv_signals": 1,
-  "yolo_ms": 113.43,
+  "yolo_ms": 131.93,
   "yolo_boxes_count": 0,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
@@ -90,16 +90,16 @@
       "Inspect cart add-ons and fees before paying."
     ]
   },
-  "executive_summary": "High Behavioral Manipulation: 8 deceptive pattern(s) identified across file:// involving misdirection, disguised advertisements, false urgency, sneaking and hidden costs. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "executive_summary": "High Behavioral Manipulation: 8 deceptive pattern(s) identified across file:// involving sneaking and hidden costs, false urgency, disguised advertisements, misdirection. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 47.43
+    "inference_time_ms": 60.89
   },
   "page_title": "Deceptive Shopping Page",
   "origin": "file://",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_18_SourceForge.jpg",
-  "scan_id": "scan_03134bf422e6"
+  "scan_id": "scan_da23ff7664b5"
 }

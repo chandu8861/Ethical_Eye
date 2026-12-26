@@ -11,22 +11,22 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 6216,
-  "dom_extract_ms": 17,
-  "screenshot_capture_ms": 1133,
-  "api_ms": 184,
-  "rules_ms": 2.47,
+  "page_load_ms": 6172,
+  "dom_extract_ms": 22,
+  "screenshot_capture_ms": 957,
+  "api_ms": 180,
+  "rules_ms": 3.8,
   "text_ms": 5.48,
-  "ui_ms": 61.51,
-  "opencv_ms": 65.53,
-  "total_backend_ms": 135.63,
+  "ui_ms": 53.59,
+  "opencv_ms": 72.46,
+  "total_backend_ms": 136.06,
   "ad_ms": 0.28,
-  "qwen_latency_ms": 65.53,
+  "qwen_latency_ms": 72.46,
   "rules_count": 0,
   "text_ml_count": 1,
   "ui_gbdt_count": 1,
   "opencv_signals": 1,
-  "yolo_ms": 189.21,
+  "yolo_ms": 160.57,
   "yolo_boxes_count": 0,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
@@ -82,16 +82,16 @@
       "Ignore countdown timers; verify whether the deadline resets on refresh."
     ]
   },
-  "executive_summary": "Moderate Deceptive Tactics: 3 deceptive pattern(s) identified across https://www.quora.com involving false urgency, obstruction, sneaking and hidden costs. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
+  "executive_summary": "Moderate Deceptive Tactics: 3 deceptive pattern(s) identified across https://www.quora.com involving sneaking and hidden costs, false urgency, obstruction. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 65.53
+    "inference_time_ms": 72.46
   },
   "page_title": "Quora - A place to share knowledge and better understand the world",
   "origin": "https://www.quora.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_45_Quora.jpg",
-  "scan_id": "scan_a76f221e7822"
+  "scan_id": "scan_942c4c510540"
 }

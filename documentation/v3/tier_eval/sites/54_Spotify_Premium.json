@@ -11,23 +11,23 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 7162,
-  "dom_extract_ms": 61,
-  "screenshot_capture_ms": 268,
-  "api_ms": 505,
-  "rules_ms": 9.19,
-  "text_ms": 31.5,
-  "ui_ms": 337.11,
-  "opencv_ms": 93.01,
-  "total_backend_ms": 472.67,
-  "ad_ms": 0.95,
-  "qwen_latency_ms": 93.01,
+  "page_load_ms": 8040,
+  "dom_extract_ms": 76,
+  "screenshot_capture_ms": 369,
+  "api_ms": 649,
+  "rules_ms": 11.41,
+  "text_ms": 48.53,
+  "ui_ms": 413.81,
+  "opencv_ms": 121.57,
+  "total_backend_ms": 598.05,
+  "ad_ms": 1.25,
+  "qwen_latency_ms": 121.57,
   "rules_count": 0,
   "text_ml_count": 0,
   "ui_gbdt_count": 12,
   "opencv_signals": 2,
-  "yolo_ms": 131.93,
-  "yolo_boxes_count": 4,
+  "yolo_ms": 138.17,
+  "yolo_boxes_count": 3,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
   "fusion_final_count": 4,
@@ -43,7 +43,7 @@
   "top_3_evidence_snippets": [
     "[{'type': 'geometry_and_contrast', 'value': 'tag=button, contrast=13.2', 'source': 'UI Element GBT Model'}]",
     "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.0', 'source': 'UI Element GBT Model'}, {'type': 'geometry_and_contrast', 'value': 'tag=button, contrast=13.2', 'source': 'UI Element ",
-    "[{'type': 'backdrop_dim_ratio', 'value': '0.51', 'source': 'OpenCV Visual Engine'}]"
+    "[{'type': 'backdrop_dim_ratio', 'value': '0.49', 'source': 'OpenCV Visual Engine'}]"
   ],
   "rule_based_summary": {
     "executive_verdict": "High Risk (77/100): 4 deceptive pattern(s) involving obstruction, interface interference, misdirection. Exercise caution before confirming commitments or payments.",
@@ -82,16 +82,16 @@
       "Confirm you are clicking a site control, not a disguised ad."
     ]
   },
-  "executive_summary": "High Behavioral Manipulation: 4 deceptive pattern(s) identified across https://www.spotify.com involving interface interference, misdirection, obstruction. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "executive_summary": "High Behavioral Manipulation: 4 deceptive pattern(s) identified across https://www.spotify.com involving obstruction, interface interference, misdirection. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 2,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 93.01
+    "inference_time_ms": 121.57
   },
   "page_title": "Spotify Premium (India) - Try 3 months for ₹99",
   "origin": "https://www.spotify.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_54_Spotify_Premium.jpg",
-  "scan_id": "scan_6120a7369eb5"
+  "scan_id": "scan_bf3b253b4055"
 }

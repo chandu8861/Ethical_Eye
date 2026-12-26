@@ -11,23 +11,23 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 12631,
-  "dom_extract_ms": 96,
-  "screenshot_capture_ms": 171,
-  "api_ms": 322,
-  "rules_ms": 22.57,
-  "text_ms": 68.22,
-  "ui_ms": 66.67,
-  "opencv_ms": 125.79,
-  "total_backend_ms": 287.13,
-  "ad_ms": 2.56,
-  "qwen_latency_ms": 125.79,
+  "page_load_ms": 15484,
+  "dom_extract_ms": 104,
+  "screenshot_capture_ms": 225,
+  "api_ms": 330,
+  "rules_ms": 24.1,
+  "text_ms": 79.19,
+  "ui_ms": 34.67,
+  "opencv_ms": 141.92,
+  "total_backend_ms": 283.62,
+  "ad_ms": 2.12,
+  "qwen_latency_ms": 141.92,
   "rules_count": 0,
   "text_ml_count": 0,
   "ui_gbdt_count": 2,
   "opencv_signals": 2,
-  "yolo_ms": 112.03,
-  "yolo_boxes_count": 0,
+  "yolo_ms": 197.67,
+  "yolo_boxes_count": 5,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
   "fusion_final_count": 3,
@@ -42,8 +42,8 @@
   ],
   "top_3_evidence_snippets": [
     "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.38', 'source': 'UI Element GBT Model'}]",
-    "[{'type': 'urgency_badge_density', 'value': '0.0444', 'source': 'OpenCV Visual Engine'}]",
-    "[{'type': 'salience_ratio', 'value': '10.76x', 'source': 'OpenCV Visual Engine'}]"
+    "[{'type': 'urgency_badge_density', 'value': '0.0290', 'source': 'OpenCV Visual Engine'}]",
+    "[{'type': 'salience_ratio', 'value': '9.67x', 'source': 'OpenCV Visual Engine'}]"
   ],
   "rule_based_summary": {
     "executive_verdict": "Moderate Risk (48/100): 3 pattern(s) involving obstruction, false urgency, misdirection. Review terms independently of pressure prompts.",
@@ -61,13 +61,13 @@
         "category": "false_urgency",
         "count": 1,
         "max_severity": "medium",
-        "top_evidence": "0.0444"
+        "top_evidence": "0.0290"
       },
       {
         "category": "misdirection",
         "count": 1,
         "max_severity": "medium",
-        "top_evidence": "10.76x"
+        "top_evidence": "9.67x"
       }
     ],
     "modality_agreement": {
@@ -82,16 +82,16 @@
       "Confirm you are clicking a site control, not a disguised ad."
     ]
   },
-  "executive_summary": "Moderate Deceptive Tactics: 3 deceptive pattern(s) identified across https://www.creditkarma.com involving misdirection, obstruction, false urgency. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
+  "executive_summary": "Moderate Deceptive Tactics: 3 deceptive pattern(s) identified across https://www.creditkarma.com involving false urgency, obstruction, misdirection. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 2,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 125.79
+    "inference_time_ms": 141.92
   },
   "page_title": "Credit scores, reports and much more - Intuit Credit Karma",
   "origin": "https://www.creditkarma.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_62_Credit_Karma.jpg",
-  "scan_id": "scan_f40139ab19bb"
+  "scan_id": "scan_013057ff9fde"
 }

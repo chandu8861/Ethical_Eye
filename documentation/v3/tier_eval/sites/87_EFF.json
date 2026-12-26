@@ -11,23 +11,23 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 6313,
-  "dom_extract_ms": 139,
-  "screenshot_capture_ms": 182,
-  "api_ms": 293,
-  "rules_ms": 24.87,
-  "text_ms": 104.6,
-  "ui_ms": 0.09,
-  "opencv_ms": 114.78,
-  "total_backend_ms": 249.03,
-  "ad_ms": 3.04,
-  "qwen_latency_ms": 114.78,
+  "page_load_ms": 6318,
+  "dom_extract_ms": 170,
+  "screenshot_capture_ms": 259,
+  "api_ms": 434,
+  "rules_ms": 32.29,
+  "text_ms": 168.88,
+  "ui_ms": 0.08,
+  "opencv_ms": 168.42,
+  "total_backend_ms": 376.99,
+  "ad_ms": 3.66,
+  "qwen_latency_ms": 168.42,
   "rules_count": 0,
   "text_ml_count": 0,
   "ui_gbdt_count": 0,
   "opencv_signals": 1,
-  "yolo_ms": 138.31,
-  "yolo_boxes_count": 2,
+  "yolo_ms": 148.01,
+  "yolo_boxes_count": 1,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
   "fusion_final_count": 1,
@@ -39,7 +39,7 @@
     "false_urgency"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'urgency_badge_density', 'value': '0.0418', 'source': 'OpenCV Visual Engine'}]"
+    "[{'type': 'urgency_badge_density', 'value': '0.0417', 'source': 'OpenCV Visual Engine'}]"
   ],
   "rule_based_summary": {
     "executive_verdict": "Low Risk (18/100): 1 minor cue(s) involving false urgency. Standard caution is recommended.",
@@ -51,7 +51,7 @@
         "category": "false_urgency",
         "count": 1,
         "max_severity": "medium",
-        "top_evidence": "0.0418"
+        "top_evidence": "0.0417"
       }
     ],
     "modality_agreement": {
@@ -70,10 +70,10 @@
     "visual_findings_count": 1,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 114.78
+    "inference_time_ms": 168.42
   },
   "page_title": "Electronic Frontier Foundation | Defending your rights in the digital world",
   "origin": "https://www.eff.org",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level3_87_EFF.jpg",
-  "scan_id": "scan_b07cfdc8ec3a"
+  "scan_id": "scan_5d9b87f0836f"
 }

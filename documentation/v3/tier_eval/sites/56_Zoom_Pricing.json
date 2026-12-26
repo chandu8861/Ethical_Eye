@@ -11,34 +11,33 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 9046,
-  "dom_extract_ms": 715,
-  "screenshot_capture_ms": 619,
-  "api_ms": 1284,
-  "rules_ms": 164.74,
-  "text_ms": 506.2,
-  "ui_ms": 17.33,
-  "opencv_ms": 486.44,
-  "total_backend_ms": 1201.71,
-  "ad_ms": 16.71,
-  "qwen_latency_ms": 486.44,
+  "page_load_ms": 12105,
+  "dom_extract_ms": 643,
+  "screenshot_capture_ms": 540,
+  "api_ms": 1497,
+  "rules_ms": 185.67,
+  "text_ms": 537.62,
+  "ui_ms": 21.56,
+  "opencv_ms": 621.25,
+  "total_backend_ms": 1392.43,
+  "ad_ms": 16.45,
+  "qwen_latency_ms": 621.25,
   "rules_count": 71,
   "text_ml_count": 7,
   "ui_gbdt_count": 0,
-  "opencv_signals": 1,
-  "yolo_ms": 112.12,
+  "opencv_signals": 0,
+  "yolo_ms": 207.63,
   "yolo_boxes_count": 0,
   "yolo_fallback_used": false,
   "yolo_engine_used": "yolo11n",
-  "fusion_final_count": 5,
-  "risk_score": 87.9,
+  "fusion_final_count": 4,
+  "risk_score": 82.3,
   "risk_level_raw": "high",
   "predicted_level": "HIGH",
   "level_match": "OVER_PREDICTED",
   "top_categories": [
     "sneaking_and_hidden_costs",
-    "interface_interference",
-    "misdirection"
+    "interface_interference"
   ],
   "top_3_evidence_snippets": [
     "[{'type': 'text_snippet', 'value': 'Limited AI capabilities', 'source': 'NLP Text Model'}]",
@@ -46,10 +45,10 @@
     "[{'type': 'text', 'value': 'billed annually', 'source': 'DOM_text'}]"
   ],
   "rule_based_summary": {
-    "executive_verdict": "High Risk (88/100): 5 deceptive pattern(s) involving sneaking and hidden costs, interface interference, misdirection. Exercise caution before confirming commitments or payments.",
-    "risk_score": 87.9,
+    "executive_verdict": "High Risk (82/100): 4 deceptive pattern(s) involving sneaking and hidden costs, interface interference. Exercise caution before confirming commitments or payments.",
+    "risk_score": 82.3,
     "risk_level": "high",
-    "findings_count": 5,
+    "findings_count": 4,
     "per_category_counts": [
       {
         "category": "sneaking_and_hidden_costs",
@@ -62,36 +61,29 @@
         "count": 1,
         "max_severity": "medium",
         "top_evidence": "Limited AI capabilities"
-      },
-      {
-        "category": "misdirection",
-        "count": 1,
-        "max_severity": "medium",
-        "top_evidence": "2.55x"
       }
     ],
     "modality_agreement": {
       "corroborated_findings": 2,
-      "total_findings": 5,
-      "agreement_percent": 40,
-      "unique_detector_signals": 3
+      "total_findings": 4,
+      "agreement_percent": 50,
+      "unique_detector_signals": 2
     },
     "consumer_action_checklist": [
       "Inspect cart add-ons and fees before paying.",
-      "Review this element carefully before proceeding.",
-      "Confirm you are clicking a site control, not a disguised ad."
+      "Review this element carefully before proceeding."
     ]
   },
-  "executive_summary": "High Behavioral Manipulation: 5 deceptive pattern(s) identified across https://zoom.us involving interface interference, misdirection, sneaking and hidden costs. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "executive_summary": "High Behavioral Manipulation: 4 deceptive pattern(s) identified across https://zoom.us involving sneaking and hidden costs, interface interference. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
-    "visual_findings_count": 1,
+    "visual_findings_count": 0,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 486.44
+    "inference_time_ms": 621.25
   },
   "page_title": "Zoom Workplace Pricing - Zoom",
   "origin": "https://zoom.us",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_56_Zoom_Pricing.jpg",
-  "scan_id": "scan_fab8bd3601bc"
+  "scan_id": "scan_5d4971e280f0"
 }
