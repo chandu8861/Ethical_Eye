@@ -32,9 +32,9 @@ JPEG_QUALITY = 0.75
 ROI_PADDING = 32
 ROI_MAX_EDGE = 512
 
-BACKDROP_DIM_THRESHOLD = 0.25
-URGENCY_BADGE_DENSITY_THRESHOLD = 0.015
-SALIENCE_ASYMMETRY_RATIO = 2.5
+BACKDROP_DIM_THRESHOLD = 0.35
+URGENCY_BADGE_DENSITY_THRESHOLD = 0.025
+SALIENCE_ASYMMETRY_RATIO = 3.5
 
 # OpenCV hue is 0..180. Red wraps at both ends.
 RED_ORANGE_HUE_LO = 0
@@ -217,7 +217,11 @@ def check_rendered_contrast(
 
     Catches gradient/image backgrounds that DOM CSS contrast checks miss.
     Only runs for elements that expose rendered left/top/width/height.
+    Each flagged element also produces an ROI crop (JPEG bytes, base64-encoded
+    in the finding) for Stage 3 AI verification.
     """
+    import base64 as _b64
+
     if not elements:
         return []
     findings: List[Dict[str, Any]] = []
@@ -245,6 +249,9 @@ def check_rendered_contrast(
         if contrast < 0.18 and len(text) > 1 and any(
             k in text.lower() for k in ["cancel", "decline", "reject", "no thanks", "opt out", "close"]
         ):
+            # Produce an ROI crop for Stage 3 VLM verification.
+            crop_bytes = crop_roi(img, (x, y, bw, bh))
+            roi_b64 = _b64.b64encode(crop_bytes).decode("ascii") if crop_bytes else ""
             findings.append(
                 {
                     "pattern_category": "misdirection",
@@ -266,6 +273,7 @@ def check_rendered_contrast(
                     "element_selector": el.get("selector"),
                     "suggested_action": "Look carefully for grayed-out opt-out links before confirming.",
                     "modality": "visual",
+                    "roi_crop_b64": roi_b64,
                 }
             )
     return findings
