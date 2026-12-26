@@ -1,6 +1,6 @@
 # Ethical Eye: Production-Ready Multimodal Dark Pattern Detection Browser Extension
 
-**Version:** 3.0.0
+**Version:** 3.1.0
 
 **Ethical Eye** is a fully functional, privacy-preserving browser extension and local AI detection system designed to identify, classify, explain, highlight, and audit deceptive design patterns (dark patterns) across modern websites and single-page applications.
 
@@ -375,7 +375,7 @@ Metrics and evaluation data for Ethical Eye are stored in the `documentation/` d
 
 | Report | Path | Summary |
 |--------|------|---------|
-| **3-Tier Evaluation Report** | `documentation/v3/tier_eval/THREE_TIER_EVALUATION_REPORT.md` | 93-site evaluation (80 LIVE / 12 HTML_FIXTURE): Exact Tier Accuracy 46.2%, ±1 Tolerance 80.6%, Binary Accuracy 68.8%, F1 76.4% |
+| **3-Tier Evaluation Report** | `documentation/v3/tier_eval/THREE_TIER_EVALUATION_REPORT.md` | 93-site evaluation (80 LIVE / 13 HTML_FIXTURE): Exact Tier Accuracy 45.00%, ±1 Tolerance 80.00%, Precision (HIGH) 31.25%, FPR (HIGH) 19.64%, F1 (HIGH) 25.00% |
 | **LIVE 20-Site Sweep** | `documentation/v3/live_20/LIVE_20_SWEEP_RESULTS.md` | 20 live websites, all HTTP 200, 0 blocked |
 | **Verified Model Metrics** | `documentation/verified_metrics_summary.md` | Model architecture precision/recall/F1 on held-out splits |
 
