@@ -6,96 +6,61 @@
   "name": "Reuters",
   "url": "https://www.reuters.com",
   "expected_level": "MODERATE",
-  "source_type": "LIVE",
+  "source_type": "HTML_FIXTURE",
   "http_status": 200,
-  "block_reason": null,
+  "block_reason": "HTTP 401",
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 8910,
-  "dom_extract_ms": 1125,
-  "screenshot_capture_ms": 2517,
-  "api_ms": 1636,
-  "rules_ms": 351.93,
-  "text_ms": 1132.68,
-  "ui_ms": 16.44,
-  "opencv_ms": 15.63,
-  "total_backend_ms": 1568.46,
-  "ad_ms": 43.05,
-  "qwen_latency_ms": 15.63,
-  "rules_count": 2,
-  "text_ml_count": 1,
+  "page_load_ms": 1951,
+  "dom_extract_ms": 13,
+  "screenshot_capture_ms": 158,
+  "api_ms": 74,
+  "rules_ms": 0.32,
+  "text_ms": 0.48,
+  "ui_ms": 0.0,
+  "opencv_ms": 47.39,
+  "total_backend_ms": 48.49,
+  "ad_ms": 0.05,
+  "qwen_latency_ms": 47.39,
+  "rules_count": 0,
+  "text_ml_count": 0,
   "ui_gbdt_count": 0,
   "opencv_signals": 0,
-  "fusion_final_count": 4,
-  "risk_score": 73.8,
-  "risk_level_raw": "high",
-  "predicted_level": "HIGH",
-  "level_match": "OVER_PREDICTED",
-  "top_categories": [
-    "sneaking_and_hidden_costs",
-    "disguised_advertisements",
-    "misdirection",
-    "false_urgency"
-  ],
-  "top_3_evidence_snippets": [
-    "[{'type': 'text_snippet', 'value': 'Sponsored Content', 'source': 'NLP Text Model'}]",
-    "[{'type': 'ad_network_signature', 'value': 'Sponsored Content', 'source': 'Ad_Detector_Engine'}, {'type': 'network_identifier', 'value': 'display_ad', 'source': 'DOM_Attribute'}]",
-    "[{'type': 'dom_ad_signal', 'value': 'Sponsored Content', 'source': 'Ad_Detector_Rule'}]"
-  ],
+  "yolo_ms": 116.13,
+  "yolo_boxes_count": 0,
+  "yolo_fallback_used": false,
+  "yolo_engine_used": "yolo11n",
+  "fusion_final_count": 0,
+  "risk_score": 0.0,
+  "risk_level_raw": "low",
+  "predicted_level": "OKAY",
+  "level_match": "UNDER_PREDICTED",
+  "top_categories": [],
+  "top_3_evidence_snippets": [],
   "rule_based_summary": {
-    "executive_verdict": "High Risk (74/100): 4 deceptive pattern(s) involving sneaking and hidden costs, disguised advertisements, misdirection. Exercise caution before confirming commitments or payments.",
-    "risk_score": 73.8,
-    "risk_level": "high",
-    "findings_count": 4,
-    "per_category_counts": [
-      {
-        "category": "sneaking_and_hidden_costs",
-        "count": 1,
-        "max_severity": "high",
-        "top_evidence": "Sponsored Content"
-      },
-      {
-        "category": "disguised_advertisements",
-        "count": 1,
-        "max_severity": "low",
-        "top_evidence": "Sponsored Content"
-      },
-      {
-        "category": "misdirection",
-        "count": 1,
-        "max_severity": "medium",
-        "top_evidence": "Sponsored Content"
-      },
-      {
-        "category": "false_urgency",
-        "count": 1,
-        "max_severity": "medium",
-        "top_evidence": "00:00"
-      }
-    ],
+    "executive_verdict": "Clean & Transparent: No known deceptive interface patterns were identified. The layout complies with ethical consumer standards.",
+    "risk_score": 0.0,
+    "risk_level": "low",
+    "findings_count": 0,
+    "per_category_counts": [],
     "modality_agreement": {
-      "corroborated_findings": 1,
-      "total_findings": 4,
-      "agreement_percent": 25,
-      "unique_detector_signals": 3
+      "corroborated_findings": 0,
+      "total_findings": 0,
+      "agreement_percent": 0,
+      "unique_detector_signals": 0
     },
-    "consumer_action_checklist": [
-      "Inspect cart add-ons and fees before paying.",
-      "Assume sponsored-looking content links to an external advertiser.",
-      "Confirm you are clicking a site control, not a disguised ad.",
-      "Ignore countdown timers; verify whether the deadline resets on refresh."
-    ]
+    "consumer_action_checklist": []
   },
-  "executive_summary": "High Behavioral Manipulation: 4 deceptive pattern(s) identified across https://www.reuters.com involving misdirection, false urgency, disguised advertisements, sneaking and hidden costs. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "executive_summary": "Clean & Transparent: No known deceptive interface patterns were identified across the scanned page of file://. The layout complies with ethical consumer standards.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 0,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 15.63
+    "inference_time_ms": 47.39
   },
-  "page_title": "Reuters | Breaking International News & Views",
-  "origin": "https://www.reuters.com",
+  "page_title": "Clean Page",
+  "origin": "file://",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_41_Reuters.jpg",
-  "scan_id": "scan_6cafdf93fc99"
+  "scan_id": "scan_323419dda695"
 }

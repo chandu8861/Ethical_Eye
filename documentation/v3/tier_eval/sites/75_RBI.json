@@ -11,83 +11,79 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 8989,
-  "dom_extract_ms": 239,
-  "screenshot_capture_ms": 270,
-  "api_ms": 3067,
-  "rules_ms": 61.86,
-  "text_ms": 263.72,
-  "ui_ms": 2652.47,
-  "opencv_ms": 4.96,
-  "total_backend_ms": 2995.27,
-  "ad_ms": 8.06,
-  "qwen_latency_ms": 4.96,
+  "page_load_ms": 8675,
+  "dom_extract_ms": 169,
+  "screenshot_capture_ms": 181,
+  "api_ms": 947,
+  "rules_ms": 43.39,
+  "text_ms": 189.93,
+  "ui_ms": 569.11,
+  "opencv_ms": 93.77,
+  "total_backend_ms": 904.23,
+  "ad_ms": 4.83,
+  "qwen_latency_ms": 93.77,
   "rules_count": 0,
   "text_ml_count": 0,
-  "ui_gbdt_count": 29,
-  "opencv_signals": 0,
+  "ui_gbdt_count": 0,
+  "opencv_signals": 3,
+  "yolo_ms": 114.94,
+  "yolo_boxes_count": 0,
+  "yolo_fallback_used": false,
+  "yolo_engine_used": "yolo11n",
   "fusion_final_count": 3,
-  "risk_score": 47.5,
-  "risk_level_raw": "medium",
-  "predicted_level": "MODERATE",
+  "risk_score": 66.7,
+  "risk_level_raw": "high",
+  "predicted_level": "HIGH",
   "level_match": "OVER_PREDICTED",
   "top_categories": [
-    "obstruction",
-    "interface_interference",
-    "forced_action"
+    "misdirection",
+    "obstruction"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.32', 'source': 'UI Element GBT Model'}, {'type': 'geometry_and_contrast', 'value': 'tag=a, contrast=1.0', 'source': 'UI Element GBT M",
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=a, contrast=21.0', 'source': 'UI Element GBT Model'}]",
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=a, contrast=1.0', 'source': 'UI Element GBT Model'}]"
+    "[{'type': 'backdrop_dim_ratio', 'value': '0.96', 'source': 'OpenCV Visual Engine'}]",
+    "[{'type': 'salience_ratio', 'value': '3.57x', 'source': 'OpenCV Visual Engine'}]",
+    "[{'type': 'visual_contrast', 'value': 'rendered_contrast=0.00', 'source': 'OpenCV Visual Engine'}]"
   ],
   "rule_based_summary": {
-    "executive_verdict": "Moderate Risk (48/100): 3 pattern(s) involving obstruction, interface interference, forced action. Review terms independently of pressure prompts.",
-    "risk_score": 47.5,
-    "risk_level": "medium",
+    "executive_verdict": "High Risk (67/100): 3 deceptive pattern(s) involving misdirection, obstruction. Exercise caution before confirming commitments or payments.",
+    "risk_score": 66.7,
+    "risk_level": "high",
     "findings_count": 3,
     "per_category_counts": [
+      {
+        "category": "misdirection",
+        "count": 2,
+        "max_severity": "high",
+        "top_evidence": "3.57x"
+      },
       {
         "category": "obstruction",
         "count": 1,
         "max_severity": "high",
-        "top_evidence": "tag=input, contrast=1.32"
-      },
-      {
-        "category": "interface_interference",
-        "count": 1,
-        "max_severity": "medium",
-        "top_evidence": "tag=a, contrast=21.0"
-      },
-      {
-        "category": "forced_action",
-        "count": 1,
-        "max_severity": "high",
-        "top_evidence": "tag=a, contrast=1.0"
+        "top_evidence": "0.96"
       }
     ],
     "modality_agreement": {
-      "corroborated_findings": 1,
+      "corroborated_findings": 0,
       "total_findings": 3,
-      "agreement_percent": 33,
+      "agreement_percent": 0,
       "unique_detector_signals": 1
     },
     "consumer_action_checklist": [
-      "Online sign-up should have online cancellation; check consumer rights.",
-      "Review this element carefully before proceeding.",
-      "Look for a guest or continue-without-account option."
+      "Confirm you are clicking a site control, not a disguised ad.",
+      "Online sign-up should have online cancellation; check consumer rights."
     ]
   },
-  "executive_summary": "Moderate Deceptive Tactics: 3 deceptive pattern(s) identified across https://www.rbi.org.in involving obstruction, forced action, interface interference. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
+  "executive_summary": "High Behavioral Manipulation: 3 deceptive pattern(s) identified across https://www.rbi.org.in involving obstruction, misdirection. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
-    "visual_findings_count": 0,
+    "visual_findings_count": 3,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 4.96
+    "inference_time_ms": 93.77
   },
   "page_title": "Home | Official website of Reserve Bank of India",
   "origin": "https://www.rbi.org.in",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level3_75_RBI.jpg",
-  "scan_id": "scan_70fc046d32a8"
+  "scan_id": "scan_799a10b2650b"
 }

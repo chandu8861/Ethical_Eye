@@ -1,0 +1,94 @@
+idx,level,name,url,source_type,rules_count,text_ml_count,ui_gbdt_count,opencv_signals,yolo_boxes_count,rules_ms,text_ms,ui_ms,opencv_ms,yolo_ms,total_backend_ms,risk_score,predicted_level,expected_level,level_match,yolo_fallback_used,yolo_engine_used,page_load_ms,api_ms
+1,1,Amazon India,https://www.amazon.in/s?k=wireless+headphones,LIVE,64,24,0,6,0,132.29,428.06,279.37,404.56,388.56,1266.85,93.5,HIGH,HIGH,EXACT,False,yolo11n,7631,1411
+2,1,Flipkart,https://www.flipkart.com/search?q=running+shoes,LIVE,1,0,0,3,1,20.03,83.85,0.03,116.76,129.53,224.2,52.4,MODERATE,HIGH,UNDER_PREDICTED,False,yolo11n,10133,273
+3,1,Ajio,https://www.ajio.com/search/?text=sneakers,LIVE,2,1,0,1,0,44.42,211.91,60.41,256.97,126.93,587.24,47.9,MODERATE,HIGH,UNDER_PREDICTED,False,yolo11n,9325,644
+4,1,Myntra,https://www.myntra.com/men-tshirts,LIVE,0,0,0,1,4,48.61,295.83,0.14,257.03,109.03,611.65,18.1,OKAY,HIGH,UNDER_PREDICTED,False,yolo11n,10446,656
+5,1,Temu,https://www.temu.com,LIVE,0,0,0,2,0,0.17,0.22,0.0,53.92,93.66,54.5,34.8,MODERATE,HIGH,UNDER_PREDICTED,False,yolo11n,9356,78
+6,1,Shein,https://www.shein.com,HTML_FIXTURE,4,2,0,1,0,0.51,5.88,0.0,42.63,81.48,49.71,94.1,HIGH,HIGH,EXACT,False,yolo11n,1874,104
+7,1,Booking.com,https://www.booking.com/searchresults.html?ss=Bengaluru,HTML_FIXTURE,4,2,0,1,0,0.53,7.14,0.0,49.09,118.19,57.28,94.1,HIGH,HIGH,EXACT,False,yolo11n,1914,87
+8,1,Agoda,https://www.agoda.com,LIVE,0,0,0,0,1,27.19,140.87,43.4,143.62,107.44,359.39,0.0,OKAY,HIGH,UNDER_PREDICTED,False,yolo11n,12861,409
+9,1,MakeMyTrip,https://www.makemytrip.com,LIVE,0,29,0,1,0,90.91,598.06,47.03,356.28,103.51,1107.14,61.8,MODERATE,HIGH,UNDER_PREDICTED,False,yolo11n,9378,1168
+10,1,Hotels.com,https://www.hotels.com,LIVE,3,1,0,2,1,9.83,46.31,105.15,80.93,117.97,244.15,81.8,HIGH,HIGH,EXACT,False,yolo11n,10226,300
+11,1,Expedia,https://www.expedia.com,HTML_FIXTURE,4,2,0,1,0,0.48,5.55,0.0,44.4,92.33,50.89,94.1,HIGH,HIGH,EXACT,False,yolo11n,1860,76
+12,1,Trip.com,https://www.trip.com,LIVE,0,2,0,0,0,12.02,49.64,76.28,121.47,185.4,262.25,22.6,OKAY,HIGH,UNDER_PREDICTED,False,yolo11n,8540,292
+13,1,Hostinger,https://www.hostinger.in/web-hosting,LIVE,27,2,0,12,3,152.28,443.86,19.64,565.48,107.54,1200.8,75.8,HIGH,HIGH,EXACT,False,yolo11n,10586,1279
+14,1,GoDaddy,https://www.godaddy.com,HTML_FIXTURE,4,2,0,1,0,0.47,5.61,0.0,42.56,86.89,49.14,94.1,HIGH,HIGH,EXACT,False,yolo11n,1861,90
+15,1,Bluehost,https://www.bluehost.com,LIVE,0,0,0,0,0,112.26,496.26,105.87,346.09,142.28,1078.92,0.0,OKAY,HIGH,UNDER_PREDICTED,False,yolo11n,11246,1515
+16,1,Namecheap,https://www.namecheap.com,LIVE,256,5,0,2,0,158.55,454.73,46.54,143.19,95.98,831.9,90.1,HIGH,HIGH,EXACT,False,yolo11n,8326,909
+17,1,SiteGround,https://www.siteground.com,HTML_FIXTURE,4,2,0,1,0,0.48,6.12,0.0,41.1,96.46,48.23,94.1,HIGH,HIGH,EXACT,False,yolo11n,1924,87
+18,1,SourceForge,https://sourceforge.net,HTML_FIXTURE,4,2,0,1,0,0.48,5.69,0.0,42.32,92.83,48.96,94.1,HIGH,HIGH,EXACT,False,yolo11n,1966,75
+19,1,CNET Download,https://download.cnet.com,LIVE,1,1,0,0,0,115.45,566.06,174.79,149.87,119.16,1022.32,53.1,MODERATE,HIGH,UNDER_PREDICTED,False,yolo11n,9018,1073
+20,1,Softpedia,https://www.softpedia.com,HTML_FIXTURE,4,2,0,1,0,0.48,6.43,0.0,40.55,94.41,48.1,94.1,HIGH,HIGH,EXACT,False,yolo11n,1966,74
+21,1,FileHippo,https://www.filehippo.com,LIVE,0,0,0,1,2,13.1,59.57,0.02,91.14,102.34,165.97,18.1,OKAY,HIGH,UNDER_PREDICTED,False,yolo11n,7358,208
+22,1,Speedtest,https://www.speedtest.net,LIVE,0,0,0,1,0,8.67,27.0,3.44,73.8,90.48,114.48,17.2,OKAY,HIGH,UNDER_PREDICTED,False,yolo11n,7855,148
+23,1,eBay,https://www.ebay.com,LIVE,0,0,0,0,1,92.46,437.71,30.68,298.72,90.72,873.33,0.0,OKAY,HIGH,UNDER_PREDICTED,False,yolo11n,11077,939
+24,1,AliExpress,https://www.aliexpress.com,LIVE,0,0,0,0,0,77.97,193.52,16.57,268.6,109.08,568.02,0.0,OKAY,HIGH,UNDER_PREDICTED,False,yolo11n,9095,692
+25,1,Nykaa,https://www.nykaa.com,LIVE,0,0,0,1,1,32.6,102.1,13.21,57.96,118.79,214.43,18.1,OKAY,HIGH,UNDER_PREDICTED,False,yolo11n,11125,267
+26,1,TataCliq,https://www.tatacliq.com,LIVE,0,23,0,2,0,17.4,128.42,20.53,200.32,121.2,370.86,82.8,HIGH,HIGH,EXACT,False,yolo11n,9147,407
+27,1,Meesho,https://www.meesho.com,HTML_FIXTURE,4,2,0,1,0,0.51,5.38,0.0,40.34,100.61,46.75,94.1,HIGH,HIGH,EXACT,False,yolo11n,1939,75
+28,1,Simplilearn,https://www.simplilearn.com,LIVE,3,0,0,0,0,128.95,472.87,35.42,459.74,114.9,1114.09,8.3,OKAY,HIGH,UNDER_PREDICTED,False,yolo11n,8085,1161
+29,1,UpGrad,https://www.upgrad.com,LIVE,0,0,0,1,2,83.54,385.71,3.57,246.48,105.93,730.66,18.1,OKAY,HIGH,UNDER_PREDICTED,False,yolo11n,10015,768
+30,1,Scaler,https://www.scaler.com,LIVE,0,0,0,0,1,28.01,146.6,0.04,130.14,109.87,308.35,0.0,OKAY,HIGH,UNDER_PREDICTED,False,yolo11n,8078,359
+31,1,Edureka,https://www.edureka.co,LIVE,19,0,0,0,0,111.71,331.88,0.18,427.94,105.91,885.59,8.3,OKAY,HIGH,UNDER_PREDICTED,False,yolo11n,6350,941
+32,1,GreatLearning,https://www.greatlearning.in,LIVE,0,0,0,0,2,236.4,539.43,28.24,56.92,112.31,885.1,0.0,OKAY,HIGH,UNDER_PREDICTED,False,yolo11n,9588,946
+33,2,Adobe CC,https://www.adobe.com/in/creativecloud/plans.html,LIVE,74,1,0,0,2,52.88,80.75,15.66,172.0,131.06,333.43,71.7,HIGH,MODERATE,OVER_PREDICTED,False,yolo11n,7635,403
+34,2,Canva Pricing,https://www.canva.com/pricing,LIVE,0,0,0,0,0,31.95,122.39,196.18,152.28,117.97,508.44,0.0,OKAY,MODERATE,UNDER_PREDICTED,False,yolo11n,8009,548
+35,2,Dropbox Plans,https://www.dropbox.com/plans,LIVE,31,10,0,0,1,53.26,152.82,22.92,194.74,100.79,431.95,91.7,HIGH,MODERATE,OVER_PREDICTED,False,yolo11n,13269,492
+36,2,Grammarly Plans,https://www.grammarly.com/plans,LIVE,3,0,0,1,2,18.84,70.26,0.06,86.12,111.46,179.21,50.9,MODERATE,MODERATE,EXACT,False,yolo11n,6881,221
+37,2,LinkedIn Premium,https://www.linkedin.com/premium,LIVE,0,0,0,1,0,6.27,41.85,63.31,60.34,103.34,173.01,17.2,OKAY,MODERATE,UNDER_PREDICTED,False,yolo11n,8023,198
+38,2,The Guardian,https://www.theguardian.com/international,LIVE,0,0,0,1,0,79.74,327.47,34.57,183.99,101.03,637.29,17.2,OKAY,MODERATE,UNDER_PREDICTED,False,yolo11n,7777,687
+39,2,BBC News,https://www.bbc.com/news,LIVE,0,0,0,2,2,46.9,212.87,5.47,164.77,107.99,436.22,48.3,MODERATE,MODERATE,EXACT,False,yolo11n,8179,488
+40,2,TechCrunch,https://techcrunch.com,LIVE,1,0,0,0,1,150.81,370.99,13.1,668.0,121.91,1224.78,30.9,MODERATE,MODERATE,EXACT,False,yolo11n,8730,1306
+41,2,Reuters,https://www.reuters.com,HTML_FIXTURE,0,0,0,0,0,0.32,0.48,0.0,47.39,116.13,48.49,0.0,OKAY,MODERATE,UNDER_PREDICTED,False,yolo11n,1951,74
+42,2,CNET,https://www.cnet.com,LIVE,0,2,0,1,2,81.3,453.93,78.67,265.63,118.13,891.68,52.0,MODERATE,MODERATE,EXACT,False,yolo11n,7431,940
+43,2,Forbes,https://www.forbes.com,HTML_FIXTURE,0,0,0,0,0,0.31,0.59,0.0,45.61,111.41,46.77,0.0,OKAY,MODERATE,UNDER_PREDICTED,False,yolo11n,2127,102
+44,2,Medium,https://medium.com,LIVE,0,0,0,0,4,2.07,3.9,0.0,52.86,109.63,59.42,0.0,OKAY,MODERATE,UNDER_PREDICTED,False,yolo11n,6544,101
+45,2,Quora,https://www.quora.com,LIVE,0,1,0,1,0,1.76,4.95,14.72,74.87,128.94,96.93,51.6,MODERATE,MODERATE,EXACT,False,yolo11n,8623,121
+46,2,Pinterest,https://www.pinterest.com,LIVE,1,1,0,1,3,6.46,28.48,16.87,66.94,99.26,119.97,73.3,HIGH,MODERATE,OVER_PREDICTED,False,yolo11n,8117,155
+47,2,SlideShare,https://www.slideshare.net,LIVE,0,2,0,2,4,23.07,117.05,16.73,115.33,112.46,275.54,69.1,HIGH,MODERATE,OVER_PREDICTED,False,yolo11n,10649,316
+48,2,Scribd,https://www.scribd.com,LIVE,0,1,0,1,5,9.79,43.15,54.93,78.19,102.27,187.86,68.3,HIGH,MODERATE,OVER_PREDICTED,False,yolo11n,7576,225
+49,2,NDTV,https://www.ndtv.com,LIVE,45,5,0,1,1,128.21,580.35,37.62,400.49,144.0,1170.54,80.9,HIGH,MODERATE,OVER_PREDICTED,False,yolo11n,15090,1255
+50,2,Times of India,https://timesofindia.indiatimes.com,LIVE,0,0,0,1,0,0.73,5.88,0.0,55.29,120.64,62.22,18.1,OKAY,MODERATE,UNDER_PREDICTED,False,yolo11n,11319,87
+51,2,Hindustan Times,https://www.hindustantimes.com,LIVE,11,1,0,1,3,119.35,707.46,125.74,385.35,125.68,1356.59,59.5,MODERATE,MODERATE,EXACT,False,yolo11n,10441,1408
+52,2,Indian Express,https://indianexpress.com,LIVE,2,0,0,0,1,120.07,587.34,20.17,379.75,128.08,1128.85,8.3,OKAY,MODERATE,UNDER_PREDICTED,False,yolo11n,9953,1188
+53,2,Moneycontrol,https://www.moneycontrol.com,LIVE,2,3,0,0,2,89.7,316.4,303.34,157.52,118.87,880.66,77.6,HIGH,MODERATE,OVER_PREDICTED,False,yolo11n,20421,949
+54,2,Spotify Premium,https://www.spotify.com/in-en/premium,LIVE,0,0,0,2,5,7.53,28.65,70.37,118.18,103.14,226.48,59.0,MODERATE,MODERATE,EXACT,False,yolo11n,8422,268
+55,2,Notion Pricing,https://www.notion.so/pricing,LIVE,0,1,0,1,0,19.3,95.61,95.64,115.92,103.31,331.0,60.8,MODERATE,MODERATE,EXACT,False,yolo11n,8242,370
+56,2,Zoom Pricing,https://zoom.us/pricing,LIVE,71,7,0,0,0,109.75,315.62,3.93,368.96,98.3,816.1,82.3,HIGH,MODERATE,OVER_PREDICTED,False,yolo11n,10784,877
+57,2,Figma Pricing,https://www.figma.com/pricing,LIVE,0,2,0,2,2,38.67,209.43,56.79,118.84,107.06,431.68,60.3,MODERATE,MODERATE,EXACT,False,yolo11n,10681,474
+58,2,Slack Pricing,https://slack.com/pricing,LIVE,1,0,0,3,0,115.69,346.29,47.05,193.42,106.56,720.35,59.9,MODERATE,MODERATE,EXACT,False,yolo11n,8830,765
+59,2,Policybazaar,https://www.policybazaar.com,LIVE,0,4,0,0,3,57.94,315.18,39.93,155.62,99.75,579.89,37.5,MODERATE,MODERATE,EXACT,False,yolo11n,10562,642
+60,2,BankBazaar,https://www.bankbazaar.com,LIVE,2,0,0,0,0,24.56,84.79,3.42,132.42,104.0,249.39,34.9,MODERATE,MODERATE,EXACT,False,yolo11n,6565,291
+61,2,Paisabazaar,https://www.paisabazaar.com,LIVE,4,3,0,0,3,67.34,257.04,76.96,117.13,109.67,530.54,73.9,HIGH,MODERATE,OVER_PREDICTED,False,yolo11n,9304,578
+62,2,Credit Karma,https://www.creditkarma.com,LIVE,0,0,0,2,2,14.06,51.28,6.75,89.88,107.57,164.6,34.8,MODERATE,MODERATE,EXACT,False,yolo11n,11331,193
+63,2,NerdWallet,https://www.nerdwallet.com,LIVE,0,1,0,0,0,95.27,432.54,158.64,160.67,102.42,860.01,36.6,MODERATE,MODERATE,EXACT,False,yolo11n,9360,924
+64,3,Wikipedia Dark Patterns,https://en.wikipedia.org/wiki/Dark_pattern,LIVE,0,0,0,7,0,60.92,236.48,1536.28,252.64,120.83,2097.43,33.0,MODERATE,OKAY,OVER_PREDICTED,False,yolo11n,7284,2150
+65,3,Wikimedia Commons,https://commons.wikimedia.org,LIVE,0,0,0,0,1,40.64,99.78,51.55,130.34,105.86,331.8,0.0,OKAY,OKAY,EXACT,False,yolo11n,7782,383
+66,3,Internet Archive,https://archive.org,LIVE,0,0,0,0,4,0.0,0.0,0.0,54.81,105.41,54.99,0.0,OKAY,OKAY,EXACT,False,yolo11n,9641,102
+67,3,Britannica,https://www.britannica.com,LIVE,1,0,0,0,3,51.38,170.92,3.88,237.22,134.75,470.62,8.3,OKAY,OKAY,EXACT,False,yolo11n,8396,510
+68,3,Project Gutenberg,https://www.gutenberg.org,LIVE,0,1,0,0,0,9.71,73.86,18.93,84.08,105.51,188.89,37.1,MODERATE,OKAY,OVER_PREDICTED,False,yolo11n,5727,226
+69,3,MDN,https://developer.mozilla.org/en-US/docs/Web/API,LIVE,0,0,0,2,2,44.8,208.21,0.14,207.02,108.14,469.28,33.0,MODERATE,OKAY,OVER_PREDICTED,False,yolo11n,6167,525
+70,3,Python Docs,https://docs.python.org/3/,LIVE,0,0,0,0,0,13.88,33.88,12.16,74.07,118.39,136.47,0.0,OKAY,OKAY,EXACT,False,yolo11n,6041,163
+71,3,React Docs,https://react.dev,LIVE,0,0,0,0,1,21.23,71.31,7.96,120.11,97.07,223.74,0.0,OKAY,OKAY,EXACT,False,yolo11n,6230,285
+72,3,W3C,https://www.w3.org,HTML_FIXTURE,0,0,0,0,0,0.49,0.65,0.0,46.18,97.75,47.73,0.0,OKAY,OKAY,EXACT,False,yolo11n,1973,80
+73,3,Git SCM,https://git-scm.com,LIVE,0,0,0,1,0,3.82,21.14,14.71,55.67,104.37,96.14,17.2,OKAY,OKAY,EXACT,False,yolo11n,6094,119
+74,3,India.gov.in,https://www.india.gov.in,LIVE,0,0,0,2,1,2.53,12.38,49.58,54.22,107.83,119.38,48.3,MODERATE,OKAY,OVER_PREDICTED,False,yolo11n,9001,154
+75,3,RBI,https://www.rbi.org.in,LIVE,0,0,0,3,0,43.39,189.93,569.11,93.77,114.94,904.23,66.7,HIGH,OKAY,OVER_PREDICTED,False,yolo11n,8675,947
+76,3,NASA,https://www.nasa.gov,LIVE,0,1,0,1,1,66.88,297.34,72.81,321.87,138.16,767.48,61.3,MODERATE,OKAY,OVER_PREDICTED,False,yolo11n,9758,809
+77,3,WHO,https://www.who.int,LIVE,0,0,0,1,0,38.6,96.01,57.99,66.75,104.76,268.68,18.1,OKAY,OKAY,EXACT,False,yolo11n,11245,333
+78,3,MIT,https://www.mit.edu,LIVE,0,0,0,1,0,6.41,26.32,3.64,63.15,99.0,100.94,18.1,OKAY,OKAY,EXACT,False,yolo11n,7100,153
+79,3,Linux Kernel GitHub,https://github.com/torvalds/linux,LIVE,1,0,0,1,0,28.94,96.66,14.58,120.14,102.11,265.34,41.5,MODERATE,OKAY,OVER_PREDICTED,False,yolo11n,8271,315
+80,3,GitLab,https://gitlab.com,LIVE,0,0,0,1,3,83.17,278.73,73.4,404.71,126.25,851.48,18.1,OKAY,OKAY,EXACT,False,yolo11n,7344,912
+81,3,Stack Overflow,https://stackoverflow.com,HTML_FIXTURE,0,0,0,0,0,0.47,0.61,0.0,47.5,134.52,48.96,0.0,OKAY,OKAY,EXACT,False,yolo11n,1954,74
+82,3,npm,https://www.npmjs.com,LIVE,0,0,0,0,5,2.25,12.36,26.31,56.22,110.34,98.0,0.0,OKAY,OKAY,EXACT,False,yolo11n,6555,125
+83,3,PyPI,https://pypi.org,LIVE,0,0,0,0,2,11.2,58.63,6.71,100.19,150.61,178.9,0.0,OKAY,OKAY,EXACT,False,yolo11n,7089,204
+84,3,DuckDuckGo,https://duckduckgo.com,LIVE,0,0,0,1,3,46.73,155.69,110.75,208.49,106.09,528.34,17.2,OKAY,OKAY,EXACT,False,yolo11n,8161,585
+85,3,Signal,https://signal.org,LIVE,0,0,0,1,0,10.27,20.81,6.25,58.51,105.92,97.84,17.2,OKAY,OKAY,EXACT,False,yolo11n,6169,132
+86,3,Mozilla,https://www.mozilla.org,LIVE,0,1,0,5,3,37.17,146.07,67.83,133.5,108.73,389.88,68.6,HIGH,OKAY,OVER_PREDICTED,False,yolo11n,8256,424
+87,3,EFF,https://www.eff.org,LIVE,0,0,0,1,2,17.53,72.39,0.04,91.72,107.88,185.29,18.1,OKAY,OKAY,EXACT,False,yolo11n,7222,234
+88,3,Proton,https://proton.me,LIVE,0,0,0,0,1,156.11,416.24,69.44,123.72,99.51,781.36,0.0,OKAY,OKAY,EXACT,False,yolo11n,8378,829
+89,3,arXiv,https://arxiv.org,LIVE,0,0,0,0,0,22.33,100.93,1016.11,146.46,110.0,1290.59,0.0,OKAY,OKAY,EXACT,False,yolo11n,6052,1330
+90,3,PubMed,https://pubmed.ncbi.nlm.nih.gov,LIVE,1,0,0,2,0,13.63,46.4,67.6,67.74,146.51,197.57,52.4,MODERATE,OKAY,OVER_PREDICTED,False,yolo11n,7666,248
+91,3,Open Library,https://openlibrary.org,HTML_FIXTURE,0,0,0,0,0,0.48,0.83,0.0,49.0,119.03,50.72,0.0,OKAY,OKAY,EXACT,False,yolo11n,1852,82
+92,3,Khan Academy,https://www.khanacademy.org,LIVE,0,1,0,0,0,52.51,335.06,57.66,173.35,105.24,625.35,38.3,MODERATE,OKAY,OVER_PREDICTED,False,yolo11n,7609,665
+93,3,BBC Learning English,https://www.bbc.co.uk/learningenglish,LIVE,0,0,0,0,0,11.28,42.29,27.83,91.32,115.26,175.6,0.0,OKAY,OKAY,EXACT,False,yolo11n,6348,223

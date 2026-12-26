@@ -11,65 +11,78 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 11572,
-  "dom_extract_ms": 103,
-  "screenshot_capture_ms": 262,
-  "api_ms": 240,
-  "rules_ms": 23.91,
-  "text_ms": 98.06,
-  "ui_ms": 62.56,
-  "opencv_ms": 11.59,
-  "total_backend_ms": 200.02,
-  "ad_ms": 2.22,
-  "qwen_latency_ms": 11.59,
+  "page_load_ms": 11331,
+  "dom_extract_ms": 69,
+  "screenshot_capture_ms": 190,
+  "api_ms": 193,
+  "rules_ms": 14.06,
+  "text_ms": 51.28,
+  "ui_ms": 6.75,
+  "opencv_ms": 89.88,
+  "total_backend_ms": 164.6,
+  "ad_ms": 1.49,
+  "qwen_latency_ms": 89.88,
   "rules_count": 0,
   "text_ml_count": 0,
-  "ui_gbdt_count": 2,
-  "opencv_signals": 0,
-  "fusion_final_count": 1,
-  "risk_score": 14.0,
-  "risk_level_raw": "low",
-  "predicted_level": "OKAY",
-  "level_match": "UNDER_PREDICTED",
+  "ui_gbdt_count": 0,
+  "opencv_signals": 2,
+  "yolo_ms": 107.57,
+  "yolo_boxes_count": 2,
+  "yolo_fallback_used": false,
+  "yolo_engine_used": "yolo11n",
+  "fusion_final_count": 2,
+  "risk_score": 34.8,
+  "risk_level_raw": "medium",
+  "predicted_level": "MODERATE",
+  "level_match": "EXACT",
   "top_categories": [
-    "obstruction"
+    "false_urgency",
+    "misdirection"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.38', 'source': 'UI Element GBT Model'}]"
+    "[{'type': 'urgency_badge_density', 'value': '0.0296', 'source': 'OpenCV Visual Engine'}]",
+    "[{'type': 'salience_ratio', 'value': '10.33x', 'source': 'OpenCV Visual Engine'}]"
   ],
   "rule_based_summary": {
-    "executive_verdict": "Low Risk (14/100): 1 minor cue(s) involving obstruction. Standard caution is recommended.",
-    "risk_score": 14.0,
-    "risk_level": "low",
-    "findings_count": 1,
+    "executive_verdict": "Moderate Risk (35/100): 2 pattern(s) involving false urgency, misdirection. Review terms independently of pressure prompts.",
+    "risk_score": 34.8,
+    "risk_level": "medium",
+    "findings_count": 2,
     "per_category_counts": [
       {
-        "category": "obstruction",
+        "category": "false_urgency",
         "count": 1,
-        "max_severity": "high",
-        "top_evidence": "tag=input, contrast=1.38"
+        "max_severity": "medium",
+        "top_evidence": "0.0296"
+      },
+      {
+        "category": "misdirection",
+        "count": 1,
+        "max_severity": "medium",
+        "top_evidence": "10.33x"
       }
     ],
     "modality_agreement": {
       "corroborated_findings": 0,
-      "total_findings": 1,
+      "total_findings": 2,
       "agreement_percent": 0,
       "unique_detector_signals": 1
     },
     "consumer_action_checklist": [
-      "Online sign-up should have online cancellation; check consumer rights."
+      "Ignore countdown timers; verify whether the deadline resets on refresh.",
+      "Confirm you are clicking a site control, not a disguised ad."
     ]
   },
-  "executive_summary": "Low-Risk / Minor Deceptive Cues: 1 deceptive pattern(s) identified across https://www.creditkarma.com involving obstruction. Standard caution recommended; verify consent toggles and external sponsor links.",
+  "executive_summary": "Moderate Deceptive Tactics: 2 deceptive pattern(s) identified across https://www.creditkarma.com involving misdirection, false urgency. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
-    "visual_findings_count": 0,
+    "visual_findings_count": 2,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 11.59
+    "inference_time_ms": 89.88
   },
   "page_title": "Credit scores, reports and much more - Intuit Credit Karma",
   "origin": "https://www.creditkarma.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_62_Credit_Karma.jpg",
-  "scan_id": "scan_112115910ac6"
+  "scan_id": "scan_b8efea9d9805"
 }

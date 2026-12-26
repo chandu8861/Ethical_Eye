@@ -11,41 +11,43 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 9122,
-  "dom_extract_ms": 328,
-  "screenshot_capture_ms": 323,
-  "api_ms": 980,
-  "rules_ms": 151.79,
-  "text_ms": 438.02,
-  "ui_ms": 266.24,
-  "opencv_ms": 8.42,
-  "total_backend_ms": 885.11,
-  "ad_ms": 14.93,
-  "qwen_latency_ms": 8.42,
+  "page_load_ms": 8830,
+  "dom_extract_ms": 269,
+  "screenshot_capture_ms": 236,
+  "api_ms": 765,
+  "rules_ms": 115.69,
+  "text_ms": 346.29,
+  "ui_ms": 47.05,
+  "opencv_ms": 193.42,
+  "total_backend_ms": 720.35,
+  "ad_ms": 11.54,
+  "qwen_latency_ms": 193.42,
   "rules_count": 1,
   "text_ml_count": 0,
-  "ui_gbdt_count": 5,
-  "opencv_signals": 0,
-  "fusion_final_count": 3,
-  "risk_score": 55.2,
+  "ui_gbdt_count": 0,
+  "opencv_signals": 3,
+  "yolo_ms": 106.56,
+  "yolo_boxes_count": 0,
+  "yolo_fallback_used": false,
+  "yolo_engine_used": "yolo11n",
+  "fusion_final_count": 2,
+  "risk_score": 59.9,
   "risk_level_raw": "medium",
   "predicted_level": "MODERATE",
   "level_match": "EXACT",
   "top_categories": [
     "sneaking_and_hidden_costs",
-    "interface_interference",
-    "obstruction"
+    "misdirection"
   ],
   "top_3_evidence_snippets": [
     "[{'type': 'text', 'value': 'we want to add new users to our workspace. how will that be billed?', 'source': 'DOM_text'}]",
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=button, contrast=1.25', 'source': 'UI Element GBT Model'}, {'type': 'geometry_and_contrast', 'value': 'tag=button, contrast=11.24', 'source': 'UI Eleme",
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.0', 'source': 'UI Element GBT Model'}, {'type': 'geometry_and_contrast', 'value': 'tag=button, contrast=11.24', 'source': 'UI Element"
+    "[{'type': 'visual_contrast', 'value': 'rendered_contrast=0.00', 'source': 'OpenCV Visual Engine'}]"
   ],
   "rule_based_summary": {
-    "executive_verdict": "Moderate Risk (55/100): 3 pattern(s) involving sneaking and hidden costs, interface interference, obstruction. Review terms independently of pressure prompts.",
-    "risk_score": 55.2,
+    "executive_verdict": "Moderate Risk (60/100): 2 pattern(s) involving sneaking and hidden costs, misdirection. Review terms independently of pressure prompts.",
+    "risk_score": 59.9,
     "risk_level": "medium",
-    "findings_count": 3,
+    "findings_count": 2,
     "per_category_counts": [
       {
         "category": "sneaking_and_hidden_costs",
@@ -54,40 +56,33 @@
         "top_evidence": "we want to add new users to our workspace. how will that be billed?"
       },
       {
-        "category": "interface_interference",
-        "count": 1,
-        "max_severity": "medium",
-        "top_evidence": "tag=button, contrast=1.25"
-      },
-      {
-        "category": "obstruction",
+        "category": "misdirection",
         "count": 1,
         "max_severity": "high",
-        "top_evidence": "tag=input, contrast=1.0"
+        "top_evidence": "rendered_contrast=0.00"
       }
     ],
     "modality_agreement": {
-      "corroborated_findings": 2,
-      "total_findings": 3,
-      "agreement_percent": 67,
+      "corroborated_findings": 0,
+      "total_findings": 2,
+      "agreement_percent": 0,
       "unique_detector_signals": 2
     },
     "consumer_action_checklist": [
       "Inspect cart add-ons and fees before paying.",
-      "Review this element carefully before proceeding.",
-      "Online sign-up should have online cancellation; check consumer rights."
+      "Confirm you are clicking a site control, not a disguised ad."
     ]
   },
-  "executive_summary": "Moderate Deceptive Tactics: 3 deceptive pattern(s) identified across https://slack.com involving obstruction, sneaking and hidden costs, interface interference. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
+  "executive_summary": "Moderate Deceptive Tactics: 2 deceptive pattern(s) identified across https://slack.com involving sneaking and hidden costs, misdirection. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
-    "visual_findings_count": 0,
+    "visual_findings_count": 3,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 8.42
+    "inference_time_ms": 193.42
   },
   "page_title": "Slack pricing for subscriptions: Find the right fit for your team | Slack",
   "origin": "https://slack.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_58_Slack_Pricing.jpg",
-  "scan_id": "scan_1e473329fa8f"
+  "scan_id": "scan_97c83fff6b5d"
 }

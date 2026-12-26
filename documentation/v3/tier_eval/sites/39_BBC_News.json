@@ -11,52 +11,78 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 8533,
-  "dom_extract_ms": 113,
-  "screenshot_capture_ms": 365,
-  "api_ms": 473,
-  "rules_ms": 72.84,
-  "text_ms": 292.23,
-  "ui_ms": 17.95,
-  "opencv_ms": 13.3,
-  "total_backend_ms": 403.83,
-  "ad_ms": 5.54,
-  "qwen_latency_ms": 13.3,
+  "page_load_ms": 8179,
+  "dom_extract_ms": 156,
+  "screenshot_capture_ms": 218,
+  "api_ms": 488,
+  "rules_ms": 46.9,
+  "text_ms": 212.87,
+  "ui_ms": 5.47,
+  "opencv_ms": 164.77,
+  "total_backend_ms": 436.22,
+  "ad_ms": 4.72,
+  "qwen_latency_ms": 164.77,
   "rules_count": 0,
   "text_ml_count": 0,
   "ui_gbdt_count": 0,
-  "opencv_signals": 0,
-  "fusion_final_count": 0,
-  "risk_score": 0.0,
-  "risk_level_raw": "low",
-  "predicted_level": "OKAY",
-  "level_match": "UNDER_PREDICTED",
-  "top_categories": [],
-  "top_3_evidence_snippets": [],
+  "opencv_signals": 2,
+  "yolo_ms": 107.99,
+  "yolo_boxes_count": 2,
+  "yolo_fallback_used": false,
+  "yolo_engine_used": "yolo11n",
+  "fusion_final_count": 2,
+  "risk_score": 48.3,
+  "risk_level_raw": "medium",
+  "predicted_level": "MODERATE",
+  "level_match": "EXACT",
+  "top_categories": [
+    "false_urgency",
+    "misdirection"
+  ],
+  "top_3_evidence_snippets": [
+    "[{'type': 'urgency_badge_density', 'value': '0.0519', 'source': 'OpenCV Visual Engine'}]",
+    "[{'type': 'visual_contrast', 'value': 'rendered_contrast=0.01', 'source': 'OpenCV Visual Engine'}]"
+  ],
   "rule_based_summary": {
-    "executive_verdict": "Clean & Transparent: No known deceptive interface patterns were identified. The layout complies with ethical consumer standards.",
-    "risk_score": 0.0,
-    "risk_level": "low",
-    "findings_count": 0,
-    "per_category_counts": [],
+    "executive_verdict": "Moderate Risk (48/100): 2 pattern(s) involving false urgency, misdirection. Review terms independently of pressure prompts.",
+    "risk_score": 48.3,
+    "risk_level": "medium",
+    "findings_count": 2,
+    "per_category_counts": [
+      {
+        "category": "false_urgency",
+        "count": 1,
+        "max_severity": "medium",
+        "top_evidence": "0.0519"
+      },
+      {
+        "category": "misdirection",
+        "count": 1,
+        "max_severity": "high",
+        "top_evidence": "rendered_contrast=0.01"
+      }
+    ],
     "modality_agreement": {
       "corroborated_findings": 0,
-      "total_findings": 0,
+      "total_findings": 2,
       "agreement_percent": 0,
-      "unique_detector_signals": 0
+      "unique_detector_signals": 1
     },
-    "consumer_action_checklist": []
+    "consumer_action_checklist": [
+      "Ignore countdown timers; verify whether the deadline resets on refresh.",
+      "Confirm you are clicking a site control, not a disguised ad."
+    ]
   },
-  "executive_summary": "Clean & Transparent: No known deceptive interface patterns were identified across the scanned page of https://www.bbc.com. The layout complies with ethical consumer standards.",
+  "executive_summary": "Moderate Deceptive Tactics: 2 deceptive pattern(s) identified across https://www.bbc.com involving misdirection, false urgency. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
-    "visual_findings_count": 0,
+    "visual_findings_count": 2,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 13.3
+    "inference_time_ms": 164.77
   },
   "page_title": "BBC News - Breaking news, video and the latest top stories from the U.S. and around the world",
   "origin": "https://www.bbc.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level2_39_BBC_News.jpg",
-  "scan_id": "scan_2f56805c9f9d"
+  "scan_id": "scan_2681a84b0c24"
 }

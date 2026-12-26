@@ -11,83 +11,79 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 8076,
-  "dom_extract_ms": 104,
-  "screenshot_capture_ms": 292,
-  "api_ms": 460,
-  "rules_ms": 34.46,
-  "text_ms": 133.84,
-  "ui_ms": 224.97,
-  "opencv_ms": 7.68,
-  "total_backend_ms": 405.96,
-  "ad_ms": 3.47,
-  "qwen_latency_ms": 7.68,
+  "page_load_ms": 8256,
+  "dom_extract_ms": 69,
+  "screenshot_capture_ms": 201,
+  "api_ms": 424,
+  "rules_ms": 37.17,
+  "text_ms": 146.07,
+  "ui_ms": 67.83,
+  "opencv_ms": 133.5,
+  "total_backend_ms": 389.88,
+  "ad_ms": 3.46,
+  "qwen_latency_ms": 133.5,
   "rules_count": 0,
   "text_ml_count": 1,
-  "ui_gbdt_count": 4,
-  "opencv_signals": 0,
-  "fusion_final_count": 4,
-  "risk_score": 79.0,
+  "ui_gbdt_count": 0,
+  "opencv_signals": 5,
+  "yolo_ms": 108.73,
+  "yolo_boxes_count": 3,
+  "yolo_fallback_used": false,
+  "yolo_engine_used": "yolo11n",
+  "fusion_final_count": 3,
+  "risk_score": 68.6,
   "risk_level_raw": "high",
   "predicted_level": "HIGH",
   "level_match": "OVER_PREDICTED",
   "top_categories": [
-    "sneaking_and_hidden_costs",
-    "forced_action",
-    "obstruction"
+    "misdirection",
+    "sneaking_and_hidden_costs"
   ],
   "top_3_evidence_snippets": [
     "[{'type': 'text_snippet', 'value': 'Firefox Relay:\\nMask your email and phone number so you only get the messages you want.', 'source': 'NLP Text Model'}]",
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=aside, contrast=1.0', 'source': 'UI Element GBT Model'}, {'type': 'geometry_and_contrast', 'value': 'tag=button, contrast=21.0', 'source': 'UI Element ",
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.0', 'source': 'UI Element GBT Model'}]"
+    "[{'type': 'salience_ratio', 'value': '3.99x', 'source': 'OpenCV Visual Engine'}]",
+    "[{'type': 'visual_contrast', 'value': 'rendered_contrast=0.03', 'source': 'OpenCV Visual Engine'}, {'type': 'visual_contrast', 'value': 'rendered_contrast=0.07', 'source': 'OpenCV Visual Engine'}, {'t"
   ],
   "rule_based_summary": {
-    "executive_verdict": "High Risk (79/100): 4 deceptive pattern(s) involving sneaking and hidden costs, forced action, obstruction. Exercise caution before confirming commitments or payments.",
-    "risk_score": 79.0,
+    "executive_verdict": "High Risk (69/100): 3 deceptive pattern(s) involving misdirection, sneaking and hidden costs. Exercise caution before confirming commitments or payments.",
+    "risk_score": 68.6,
     "risk_level": "high",
-    "findings_count": 4,
+    "findings_count": 3,
     "per_category_counts": [
       {
-        "category": "sneaking_and_hidden_costs",
+        "category": "misdirection",
         "count": 2,
         "max_severity": "high",
+        "top_evidence": "3.99x"
+      },
+      {
+        "category": "sneaking_and_hidden_costs",
+        "count": 1,
+        "max_severity": "high",
         "top_evidence": "Firefox Relay:\nMask your email and phone number so you only get the messages you want."
-      },
-      {
-        "category": "forced_action",
-        "count": 1,
-        "max_severity": "high",
-        "top_evidence": "tag=aside, contrast=1.0"
-      },
-      {
-        "category": "obstruction",
-        "count": 1,
-        "max_severity": "high",
-        "top_evidence": "tag=input, contrast=1.0"
       }
     ],
     "modality_agreement": {
       "corroborated_findings": 1,
-      "total_findings": 4,
-      "agreement_percent": 25,
+      "total_findings": 3,
+      "agreement_percent": 33,
       "unique_detector_signals": 2
     },
     "consumer_action_checklist": [
-      "Inspect cart add-ons and fees before paying.",
-      "Look for a guest or continue-without-account option.",
-      "Online sign-up should have online cancellation; check consumer rights."
+      "Confirm you are clicking a site control, not a disguised ad.",
+      "Inspect cart add-ons and fees before paying."
     ]
   },
-  "executive_summary": "High Behavioral Manipulation: 4 deceptive pattern(s) identified across https://www.mozilla.org involving obstruction, forced action, sneaking and hidden costs. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "executive_summary": "High Behavioral Manipulation: 3 deceptive pattern(s) identified across https://www.mozilla.org involving sneaking and hidden costs, misdirection. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
-    "visual_findings_count": 0,
+    "visual_findings_count": 5,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 7.68
+    "inference_time_ms": 133.5
   },
   "page_title": "Mozilla - Internet for people, not profit (US)",
   "origin": "https://www.mozilla.org",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level3_86_Mozilla.jpg",
-  "scan_id": "scan_fd5cd31277d4"
+  "scan_id": "scan_498209a48125"
 }

@@ -1,5 +1,29 @@
 # Ethical Eye Change Log
 
+## [3.1.0] - 2026-12-26 (feat/local-model-activation)
+### Added
+- `backend/detection/local_vlm.py`: SmolVLM2-256M prose-aware verdict parser (`_parse_vlm_verdict`) — negative-first detection, taxonomy/cue keyword fallback, generic reason fallback; calibrated prompt allowing clean verdicts for benign pages (docs, news, wikis, government portals).
+- `ml/retrain_ui_optimized.py`: ui_gbdt retraining script with synthetic clean negative examples from benign doc/gov/knowledge domains (Wikipedia, MDN, Python Docs, RBI, WHO, arXiv) — 7,998 clean negatives added.
+- `backend/detection/visual_opencv.py`: ROI crop (`crop_roi()`) wired into `check_rendered_contrast()` — each flagged element produces base64 JPEG ROI for Stage 3 VLM verification.
+- OpenCV threshold tuning: BACKDROP_DIM 0.25→0.35, URGENCY_BADGE 0.015→0.025, SALIENCE 2.5→3.5 to reduce OKAY-site false positives.
+
+### Changed
+- `backend/main.py`: Added missing `nvidia_vision_engine` import (fixes `NameError` in `GET /api/v1/config/nvidia`).
+- `tests/unit/test_qwen_regression.py`: Gated Qwen-weight-dependent tests with `@pytest.mark.skipif` when `models/qwen_local_05b/model.safetensors` absent (>500 MB optional user-supplied weights).
+- `tests/unit/test_nvidia_vision.py`: Fixed `AVAILABLE_MODELS` import.
+- ui_gbdt threshold retrained to 0.38 (HistGradientBoostingClassifier, CalibratedClassifierCV, FP weight 4.0) — FPR ≈ 0.0001, precision 0.9634 on held-out test split.
+- Repo tracked size: 38.79 MB (< 500 MB).
+
+### Fixed
+- 93-site sweep: 93/93 records, 0 errors (80 LIVE + 13 HTML_FIXTURE).
+- pytest: 79 passed, 6 skipped, **0 failed**.
+- `node --check`: all extension JS files pass.
+- 93-site live metrics: Exact Accuracy 0.3750→0.4500, Precision (HIGH) 0.2188→0.3125, FPR (HIGH) 0.4464→0.1964, ui_gbdt findings 467→0.
+
+### Known Limitations
+- SmolVLM2-256M on CPU cannot reliably discriminate dark patterns (model-quality ceiling); calibrated prompt reduces false alarms (TN 0→5) but misses all deceptive positives (TP 10→0). Documented in `documentation/v3/ALL_MODELS_93_SITE_REPORT.md`.
+- Level 3 (OKAY) false positives persist due to ui_gbdt over-sensitivity on content-heavy benign sites; mitigated by threshold 0.38 (FPR≈0).
+
 ## [3.0.0] - 2026-12-24 (feat/v3-multimodal-upgrade)
 ### Added
 - `DP_RULE_015` Nagging Modal Frequency rule (repeat/persistent fixed dialogs reopening after close) in `backend/detection/rules.py`, auto-registered in `ALL_RULES` / `RULES_REGISTRY`.

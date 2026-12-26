@@ -11,74 +11,69 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 6962,
-  "dom_extract_ms": 277,
-  "screenshot_capture_ms": 225,
-  "api_ms": 806,
-  "rules_ms": 136.24,
-  "text_ms": 474.58,
-  "ui_ms": 122.46,
-  "opencv_ms": 10.14,
-  "total_backend_ms": 760.69,
-  "ad_ms": 12.38,
-  "qwen_latency_ms": 10.14,
+  "page_load_ms": 8085,
+  "dom_extract_ms": 248,
+  "screenshot_capture_ms": 352,
+  "api_ms": 1161,
+  "rules_ms": 128.95,
+  "text_ms": 472.87,
+  "ui_ms": 35.42,
+  "opencv_ms": 459.74,
+  "total_backend_ms": 1114.09,
+  "ad_ms": 12.03,
+  "qwen_latency_ms": 459.74,
   "rules_count": 3,
   "text_ml_count": 0,
-  "ui_gbdt_count": 1,
+  "ui_gbdt_count": 0,
   "opencv_signals": 0,
-  "fusion_final_count": 2,
-  "risk_score": 46.9,
-  "risk_level_raw": "medium",
-  "predicted_level": "MODERATE",
+  "yolo_ms": 114.9,
+  "yolo_boxes_count": 0,
+  "yolo_fallback_used": false,
+  "yolo_engine_used": "yolo11n",
+  "fusion_final_count": 1,
+  "risk_score": 8.3,
+  "risk_level_raw": "low",
+  "predicted_level": "OKAY",
   "level_match": "UNDER_PREDICTED",
   "top_categories": [
-    "social_proof",
-    "forced_action"
+    "social_proof"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'text', 'value': 'Trending', 'source': 'DOM_text'}]",
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=button, contrast=18.43', 'source': 'UI Element GBT Model'}]"
+    "[{'type': 'text', 'value': 'Trending', 'source': 'DOM_text'}]"
   ],
   "rule_based_summary": {
-    "executive_verdict": "Moderate Risk (47/100): 2 pattern(s) involving social proof, forced action. Review terms independently of pressure prompts.",
-    "risk_score": 46.9,
-    "risk_level": "medium",
-    "findings_count": 2,
+    "executive_verdict": "Low Risk (8/100): 1 minor cue(s) involving social proof. Standard caution is recommended.",
+    "risk_score": 8.3,
+    "risk_level": "low",
+    "findings_count": 1,
     "per_category_counts": [
       {
         "category": "social_proof",
         "count": 1,
         "max_severity": "low",
         "top_evidence": "Trending"
-      },
-      {
-        "category": "forced_action",
-        "count": 1,
-        "max_severity": "high",
-        "top_evidence": "tag=button, contrast=18.43"
       }
     ],
     "modality_agreement": {
       "corroborated_findings": 0,
-      "total_findings": 2,
+      "total_findings": 1,
       "agreement_percent": 0,
-      "unique_detector_signals": 2
+      "unique_detector_signals": 1
     },
     "consumer_action_checklist": [
-      "Treat viewer/purchase counters as marketing, not verified activity.",
-      "Look for a guest or continue-without-account option."
+      "Treat viewer/purchase counters as marketing, not verified activity."
     ]
   },
-  "executive_summary": "Moderate Deceptive Tactics: 2 deceptive pattern(s) identified across https://www.simplilearn.com involving social proof, forced action. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
+  "executive_summary": "Low-Risk / Minor Deceptive Cues: 1 deceptive pattern(s) identified across https://www.simplilearn.com involving social proof. Standard caution recommended; verify consent toggles and external sponsor links.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
     "visual_findings_count": 0,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 10.14
+    "inference_time_ms": 459.74
   },
   "page_title": "Simplilearn | Courses & Certifications for the AI-First World",
   "origin": "https://www.simplilearn.com",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level1_28_Simplilearn.jpg",
-  "scan_id": "scan_f55ce63709bd"
+  "scan_id": "scan_03e1a0a08db9"
 }

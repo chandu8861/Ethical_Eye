@@ -11,91 +11,69 @@
   "block_reason": null,
   "host_mounted": true,
   "shadow_highlight_count": 1,
-  "page_load_ms": 6731,
-  "dom_extract_ms": 514,
-  "screenshot_capture_ms": 364,
-  "api_ms": 9205,
-  "rules_ms": 117.91,
-  "text_ms": 553.27,
-  "ui_ms": 8415.91,
-  "opencv_ms": 14.46,
-  "total_backend_ms": 9123.45,
-  "ad_ms": 12.11,
-  "qwen_latency_ms": 14.46,
+  "page_load_ms": 7284,
+  "dom_extract_ms": 260,
+  "screenshot_capture_ms": 221,
+  "api_ms": 2150,
+  "rules_ms": 60.92,
+  "text_ms": 236.48,
+  "ui_ms": 1536.28,
+  "opencv_ms": 252.64,
+  "total_backend_ms": 2097.43,
+  "ad_ms": 6.56,
+  "qwen_latency_ms": 252.64,
   "rules_count": 0,
   "text_ml_count": 0,
-  "ui_gbdt_count": 82,
-  "opencv_signals": 0,
-  "fusion_final_count": 4,
-  "risk_score": 71.7,
-  "risk_level_raw": "high",
-  "predicted_level": "HIGH",
+  "ui_gbdt_count": 0,
+  "opencv_signals": 7,
+  "yolo_ms": 120.83,
+  "yolo_boxes_count": 0,
+  "yolo_fallback_used": false,
+  "yolo_engine_used": "yolo11n",
+  "fusion_final_count": 1,
+  "risk_score": 33.0,
+  "risk_level_raw": "medium",
+  "predicted_level": "MODERATE",
   "level_match": "OVER_PREDICTED",
   "top_categories": [
-    "interface_interference",
-    "obstruction",
-    "sneaking_and_hidden_costs",
-    "forced_action"
+    "misdirection"
   ],
   "top_3_evidence_snippets": [
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.0', 'source': 'UI Element GBT Model'}, {'type': 'geometry_and_contrast', 'value': 'tag=a, contrast=3.91', 'source': 'UI Element GBT M",
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=input, contrast=1.0', 'source': 'UI Element GBT Model'}, {'type': 'geometry_and_contrast', 'value': 'tag=a, contrast=3.91', 'source': 'UI Element GBT M",
-    "[{'type': 'geometry_and_contrast', 'value': 'tag=a, contrast=3.91', 'source': 'UI Element GBT Model'}]"
+    "[{'type': 'visual_contrast', 'value': 'rendered_contrast=0.00', 'source': 'OpenCV Visual Engine'}, {'type': 'visual_contrast', 'value': 'rendered_contrast=0.04', 'source': 'OpenCV Visual Engine'}, {'t"
   ],
   "rule_based_summary": {
-    "executive_verdict": "High Risk (72/100): 4 deceptive pattern(s) involving interface interference, obstruction, sneaking and hidden costs. Exercise caution before confirming commitments or payments.",
-    "risk_score": 71.7,
-    "risk_level": "high",
-    "findings_count": 4,
+    "executive_verdict": "Moderate Risk (33/100): 1 pattern(s) involving misdirection. Review terms independently of pressure prompts.",
+    "risk_score": 33.0,
+    "risk_level": "medium",
+    "findings_count": 1,
     "per_category_counts": [
       {
-        "category": "interface_interference",
-        "count": 1,
-        "max_severity": "medium",
-        "top_evidence": "tag=input, contrast=1.0"
-      },
-      {
-        "category": "obstruction",
+        "category": "misdirection",
         "count": 1,
         "max_severity": "high",
-        "top_evidence": "tag=input, contrast=1.0"
-      },
-      {
-        "category": "sneaking_and_hidden_costs",
-        "count": 1,
-        "max_severity": "high",
-        "top_evidence": "tag=a, contrast=3.91"
-      },
-      {
-        "category": "forced_action",
-        "count": 1,
-        "max_severity": "high",
-        "top_evidence": "tag=a, contrast=3.91"
+        "top_evidence": "rendered_contrast=0.00"
       }
     ],
     "modality_agreement": {
-      "corroborated_findings": 2,
-      "total_findings": 4,
-      "agreement_percent": 50,
+      "corroborated_findings": 1,
+      "total_findings": 1,
+      "agreement_percent": 100,
       "unique_detector_signals": 1
     },
     "consumer_action_checklist": [
-      "Review this element carefully before proceeding.",
-      "Online sign-up should have online cancellation; check consumer rights.",
-      "Inspect cart add-ons and fees before paying.",
-      "Look for a guest or continue-without-account option."
+      "Confirm you are clicking a site control, not a disguised ad."
     ]
   },
-  "executive_summary": "High Behavioral Manipulation: 4 deceptive pattern(s) identified across https://en.wikipedia.org involving obstruction, forced action, sneaking and hidden costs, interface interference. Exercise extreme caution: check for pre-selected optional fees, disguised partner ad widgets, and countdown timers before confirming commitments or making payments.",
+  "executive_summary": "Moderate Deceptive Tactics: 1 deceptive pattern(s) identified across https://en.wikipedia.org involving misdirection. Review itemized billing terms and confirm choices independently of high-pressure prompts or emotional decline copy.",
   "multimodal_report": {
     "slm_model": "OpenCV Visual Engine (local_fast)",
-    "visual_findings_count": 0,
+    "visual_findings_count": 7,
     "stages_executed": 3,
     "fusion_strategy": "tri-stage_hybrid",
-    "inference_time_ms": 14.46
+    "inference_time_ms": 252.64
   },
   "page_title": "Dark pattern - Wikipedia",
   "origin": "https://en.wikipedia.org",
   "screenshot_path": "C:\\Users\\chand\\Projects\\Ethical_Eye\\documentation\\v3\\tier_eval\\screenshots\\level3_64_Wikipedia_Dark_Patterns.jpg",
-  "scan_id": "scan_d9aa23e7660d"
+  "scan_id": "scan_ee8461e87488"
 }
