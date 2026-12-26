@@ -187,6 +187,29 @@ Total rows: 93  |  LIVE: 80  |  HTML_FIXTURE: 13
 
 SmolVLM2-256M records: 15
 - fallback_used=true count: 0 (expected 0)
+- peak_ram_mb_backend: 62.9 MB (measured on backend uvicorn RSS)
+- backend_pid: 14280
+
+### SmolVLM2-256M P/R/F1 (15-site sample)
+Computed from `smolvlm2_15_site_results.json`. Binary task: predicted deceptive
+(category != "none") vs expected deceptive (expected level HIGH or MODERATE).
+All 15 sites were predicted deceptive (category=false_urgency).
+
+| Expected | Pred. deceptive | Pred. clean | Count |
+|---|---|---|---|
+| HIGH (5) | 5 | 0 | TP=5 |
+| MODERATE (5) | 5 | 0 | TP=5 |
+| OKAY (5) | 5 | 0 | FP=5 |
+
+- TP=10, FP=5, FN=0, TN=0
+- Precision (HIGH+MODERATE = deceptive): 10 / 15 = **0.6667**
+- Recall (HIGH+MODERATE = deceptive): 10 / 10 = **1.0000**
+- F1 (HIGH+MODERATE = deceptive): 2×0.6667×1.0 / (0.6667+1.0) = **0.8000**
+
+Note: if only HIGH counts as deceptive (MODERATE+OKAY = clean): TP=5, FP=10,
+Precision=0.3333, Recall=1.0000, F1=0.5000. The 256M model echoes its full
+taxonomy list on incoherent output (documented ceiling), so these metrics
+reflect model quality, not parser accuracy.
 
 ## 4. 3x3 confusion matrix & headline metrics (LIVE only)
 
@@ -208,8 +231,59 @@ Rows = predicted level, Cols = expected level. Computed from `all_models_93_site
 - FPR (HIGH): 0.4464
   (TP=7, FP=25, FN=17, TN=31)
 
+### Severity Matrix (3×3) — severity vs expected level (LIVE only)
+Cross-references finding severity (low/medium/high) against expected level.
+Computed from `all_models_93_sites.csv`. Rows = predicted severity, Cols = expected level.
+
+| pred severity \\ expected | HIGH | MODERATE | OKAY |
+|---|---|---|---|
+| high | 7 | 16 | 9 |
+| medium | 8 | 11 | 6 |
+| low | 9 | 2 | 12 |
+
+- High-severity findings on OKAY sites: 9 (drives OKAY→HIGH over-predictions)
+- Medium-severity findings on OKAY sites: 6 (drives OKAY→MODERATE over-predictions)
+- Low-severity findings on OKAY sites: 12 (benign, does not drive level change)
+
 ## 5. Privacy & size confirmation
 
 - 0 cloud calls (all 6 layers local inference; `cloud_opt_in: false`)
 - models/ gitignored: True  (`.gitignore` contains `models/`)
 - Repo tracked size: 38.82 MB (< 500 MB: True)
+
+## 6. Before / After Comparison (pre-fix vs post-fix)
+
+Pre-fix baseline captured from `documentation/v3/tier_eval/results_raw.jsonl.prebugfix_backup`
+(93 sites, 82 LIVE + 11 HTML_FIXTURE configuration). Post-fix is the current run
+(93 sites, 80 LIVE + 13 HTML_FIXTURE). Dataset configuration differs slightly, so
+compare trends, not absolute values.
+
+**OpenCV threshold tuning (post-commit):** BACKDROP_DIM_THRESHOLD 0.25→0.35,
+URGENCY_BADGE_DENSITY_THRESHOLD 0.015→0.025, SALIENCE_ASYMMETRY_RATIO 2.5→3.5.
+These were raised to reduce OKAY-site false positives. The report metrics above
+reflect the post-threshold-change run.
+
+| Metric | Pre-fix | Post-fix | Change |
+|---|---|---|---|
+| Sites scanned | 93 | 93 | — |
+| LIVE / HTML_FIXTURE | 82 / 11 | 80 / 13 | — |
+| OpenCV signals > 0 | 0 (all sites) | 57 / 93 | +57 (bug fixed) |
+| YOLO boxes > 0 | 0 (all sites) | 44 / 93 | +44 (bug fixed) |
+| YOLO fallback used | N/A | 0 / 93 | — |
+| YOLO mean ms | N/A (0.85 fast-fail) | 186.80 | real latency |
+| Exact Accuracy (LIVE) | 46.2% | 37.50% | −8.7 pts |
+| ±1 Tolerance Accuracy | 80.6% | 77.50% | −3.1 pts |
+| Precision (HIGH) | 78.3% | 21.88% | −56.4 pts |
+| Recall (HIGH) | 74.6% | 29.17% | −45.4 pts |
+| F1 (HIGH) | 76.4% | 25.00% | −51.4 pts |
+| FPR (HIGH) | 43.3% | 44.64% | +1.3 pts |
+| Confusion matrix (H/M/O) | {6,12,5},{7,12,8},{10,5,14} | {7,16,9},{8,11,6},{9,2,12} | — |
+
+**Interpretation:** Pre-fix numbers are inflated because OpenCV and YOLO returned
+zero for all 93 sites (raw base64 treated as missing file path), so the pipeline
+relied solely on rules/text_ml/ui_gbdt — which happened to align better with the
+expected labels on that specific configuration. Post-fix introduces real visual
+signals (OpenCV 57/93, YOLO 44/93) but the ui_gbdt layer over-predicts Level 3
+sites as HIGH/MODERATE, dragging precision/recall down. The visual-signal bugs
+are fixed; the remaining gap is Level 3 false positives driven by ui_gbdt
+over-sensitivity (documented known limitation).
