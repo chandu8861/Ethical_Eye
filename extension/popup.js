@@ -85,6 +85,8 @@
   let currentScanStages = null;
   let activeStageTab = "all";
   let activeCategoryFilter = null;
+  let activeSeverityFilter = "all";
+  let severityFilterBar = null;
 
   /**
    * Initialize DOM references and attach listeners once loaded.
@@ -152,6 +154,7 @@
     stageInfoBanner = document.getElementById("stage-info-banner");
     stageBannerDesc = document.getElementById("stage-banner-desc");
     stageBannerModel = document.getElementById("stage-banner-model");
+    severityFilterBar = document.getElementById("severity-filter-bar");
   }
 
   /**
@@ -448,6 +451,7 @@
     if (isFastScanning || isDeepScanning) return;
     isFastScanning = true;
     fastScanStartTime = performance.now();
+    clearActiveFilters();
 
     // Immediately trigger visual feedback
     setScanningVisualState();
@@ -591,8 +595,47 @@
     return false;
   }
 
+  function saveActiveFilters() {
+    if (!chrome?.storage?.local || !activeTabId) return;
+    chrome.storage.local.set({
+      [`filter_${activeTabId}`]: {
+        stage: activeStageTab,
+        severity: activeSeverityFilter,
+        category: activeCategoryFilter
+      }
+    });
+  }
+
+  function clearActiveFilters() {
+    activeStageTab = "all";
+    activeSeverityFilter = "all";
+    activeCategoryFilter = null;
+    if (chrome?.storage?.local && activeTabId) {
+      chrome.storage.local.remove([`filter_${activeTabId}`]);
+    }
+  }
+
+  function syncFilterButtonsUI() {
+    if (stageTabsContainer) {
+      stageTabsContainer.querySelectorAll(".stage-tab-btn").forEach(b => {
+        b.classList.toggle("active-stage-tab", b.dataset.tab === activeStageTab);
+      });
+    }
+    if (severityFilterBar) {
+      severityFilterBar.querySelectorAll(".sev-filter-btn").forEach(b => {
+        b.classList.toggle("active-sev-filter", b.dataset.severity === activeSeverityFilter);
+      });
+    }
+    if (categoryPills) {
+      categoryPills.querySelectorAll(".cat-pill").forEach(p => {
+        const pCat = p.dataset.category || p.textContent.replace(/ /g, "_");
+        p.classList.toggle("active-pill", Boolean(activeCategoryFilter && pCat === activeCategoryFilter));
+      });
+    }
+  }
+
   /**
-   * Apply active pipeline stage and category filter.
+   * Apply active pipeline stage, category, and severity filter.
    */
   function applyStageFilter() {
     let items;
@@ -616,6 +659,16 @@
 
     if (activeCategoryFilter) {
       items = items.filter(f => (f.pattern_category || "").toLowerCase() === activeCategoryFilter.toLowerCase());
+    }
+
+    updateSeverityCounts(items);
+
+    if (activeSeverityFilter && activeSeverityFilter !== "all") {
+      items = items.filter(f => {
+        const sev = String(f.severity || "medium").toLowerCase();
+        if (activeSeverityFilter === "high") return sev === "high" || sev === "critical";
+        return sev === activeSeverityFilter;
+      });
     }
 
     if (stageInfoBanner && stageBannerDesc && stageBannerModel) {
@@ -646,16 +699,48 @@
     }
 
     renderFindingsListItems(items);
+
+    // Sync on-page highlights with the active stage / severity / category filter
+    if (activeTabId && chrome?.tabs?.sendMessage && (!toggleHighlights || toggleHighlights.checked)) {
+      chrome.tabs.sendMessage(activeTabId, {
+        type: "RENDER_HIGHLIGHTS",
+        findings: items
+      }, () => {
+        if (chrome.runtime.lastError) {}
+      });
+    }
   }
 
   /**
-   * Render findings list items (supporting interactive stage/category filtering and click-to-locate).
+   * Update counts on severity filter pills.
+   */
+  function updateSeverityCounts(items) {
+    const list = Array.isArray(items) ? items : [];
+    const highCount = list.filter(f => {
+      const s = String(f.severity || "medium").toLowerCase();
+      return s === "high" || s === "critical";
+    }).length;
+    const medCount = list.filter(f => String(f.severity || "medium").toLowerCase() === "medium").length;
+    const lowCount = list.filter(f => String(f.severity || "medium").toLowerCase() === "low").length;
+
+    const elAll = document.getElementById("sev-count-all");
+    const elHigh = document.getElementById("sev-count-high");
+    const elMed = document.getElementById("sev-count-medium");
+    const elLow = document.getElementById("sev-count-low");
+    if (elAll) elAll.textContent = String(list.length);
+    if (elHigh) elHigh.textContent = String(highCount);
+    if (elMed) elMed.textContent = String(medCount);
+    if (elLow) elLow.textContent = String(lowCount);
+  }
+
+  /**
+   * Render findings list items (supporting interactive stage/category/severity filtering and click-to-locate).
    */
   function renderFindingsListItems(items) {
     if (!findingsList) return;
     findingsList.innerHTML = "";
     if (!items || items.length === 0) {
-      findingsList.innerHTML = '<div class="empty-state">No findings matching active stage/category filter.</div>';
+      findingsList.innerHTML = '<div class="empty-state">No findings matching active filter.</div>';
       return;
     }
     items.forEach((f) => {
@@ -665,19 +750,19 @@
 
       const categoryText = (f.pattern_category || "dark_pattern").replace(/_/g, " ");
       const confScore = Math.round((typeof f.confidence === "number" ? f.confidence : 0.8) * 100);
-      const severityLevel = f.severity || "medium";
-      const stageBadge = f.stage ? `<span class="finding-detector-badge">Stage ${f.stage}</span>` : "";
-      const modelBadge = f.model_provenance || f.detector ? `<span class="finding-detector-badge">${escapeHtml(f.model_provenance || f.detector)}</span>` : "";
-      const reviewNotice = f.needs_review ? `<span style="font-size:9px;color:#f59e0b;margin-left:4px;">⚠ Needs Review</span>` : "";
+      const rawSev = String(f.severity || "medium").toLowerCase();
+      const severityLevel = rawSev === "critical" ? "high" : rawSev;
+      const severityLabel = rawSev === "critical" ? "Critical" : rawSev === "high" ? "High" : rawSev === "low" ? "Low" : "Medium";
+      const reviewNotice = f.needs_review ? ` • ⚠ Review` : "";
 
       item.innerHTML = `
         <div class="finding-item-info">
           <span class="finding-item-title">${escapeHtml(f.title || categoryText)}</span>
-          <span class="finding-item-meta">${escapeHtml(categoryText)} • ${confScore}% conf ${stageBadge} ${modelBadge} ${reviewNotice}</span>
+          <span class="finding-item-meta">${escapeHtml(categoryText)} • ${confScore}% confidence${reviewNotice}</span>
         </div>
-        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-          <span class="finding-item-badge badge-${severityLevel}-chip">${escapeHtml(severityLevel)}</span>
-          <button class="btn-locate-chip" title="Scroll down to this element on page and highlight it">🎯 Locate</button>
+        <div class="finding-item-actions">
+          <span class="finding-item-badge badge-${severityLevel}-chip">${escapeHtml(severityLabel)}</span>
+          <button class="btn-locate-chip" title="Scroll to this element on page">🎯 Locate</button>
         </div>
       `;
 
@@ -728,16 +813,6 @@
     const findings = Array.isArray(scan.findings) ? scan.findings : [];
     currentScanFindings = findings;
     currentScanStages = scan.stages || null;
-
-    // Immediately synchronize and render highlights on active tab
-    if (activeTabId && chrome?.tabs?.sendMessage && findings.length > 0) {
-      chrome.tabs.sendMessage(activeTabId, {
-        type: "RENDER_HIGHLIGHTS",
-        findings: findings
-      }, () => {
-        if (chrome.runtime.lastError) {}
-      });
-    }
 
     // 1. Numerical Score & Count
     if (riskScoreEl) riskScoreEl.textContent = String(score);
@@ -844,25 +919,23 @@
       const avgConf = Math.round((totalConf / findings.length) * 100);
       if (confidenceValEl) confidenceValEl.textContent = `${avgConf}%`;
 
-      activeCategoryFilter = null;
-
       // Render category pills with interactive filter toggle
       if (categoryPills && categoriesSection) {
         categoryPills.innerHTML = "";
         uniqueCategories.forEach((cat) => {
           const pill = document.createElement("span");
           pill.className = "cat-pill";
+          pill.dataset.category = cat;
           pill.title = "Click to filter findings by " + String(cat).replace(/_/g, " ");
           pill.textContent = String(cat).replace(/_/g, " ");
           pill.addEventListener("click", () => {
             if (activeCategoryFilter === cat) {
               activeCategoryFilter = null;
-              categoryPills.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active-pill"));
             } else {
               activeCategoryFilter = cat;
-              categoryPills.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active-pill"));
-              pill.classList.add("active-pill");
             }
+            syncFilterButtonsUI();
+            saveActiveFilters();
             applyStageFilter();
           });
           categoryPills.appendChild(pill);
@@ -870,10 +943,35 @@
         categoriesSection.style.display = "flex";
       }
 
-      applyStageFilter();
+      // Restore persisted tab filter if available (e.g., when re-opening popup)
+      if (chrome?.storage?.local && activeTabId) {
+        const filterKey = `filter_${activeTabId}`;
+        chrome.storage.local.get([filterKey], (stored) => {
+          const saved = stored && stored[filterKey];
+          if (saved) {
+            activeStageTab = saved.stage || "all";
+            activeSeverityFilter = saved.severity || "all";
+            activeCategoryFilter = saved.category || null;
+            if (activeCategoryFilter && !uniqueCategories.has(activeCategoryFilter)) {
+              activeCategoryFilter = null;
+            }
+          }
+          syncFilterButtonsUI();
+          applyStageFilter();
+          if (findingsList && findingsList.querySelector(".empty-state") && findings.length > 0 && (activeSeverityFilter !== "all" || activeStageTab !== "all" || activeCategoryFilter)) {
+            clearActiveFilters();
+            syncFilterButtonsUI();
+            applyStageFilter();
+          }
+        });
+      } else {
+        syncFilterButtonsUI();
+        applyStageFilter();
+      }
     } else {
       if (confidenceValEl) confidenceValEl.textContent = "--";
       if (categoriesSection) categoriesSection.style.display = "none";
+      updateSeverityCounts([]);
       if (findingsList) {
         findingsList.innerHTML = '<div class="empty-state">No known dark patterns detected on this page. Note: Does not guarantee site safety; exercise standard caution.</div>';
       }
@@ -893,6 +991,13 @@
     resetDeepScanningButton();
     currentScanFindings = [];
     currentScanStages = null;
+    activeSeverityFilter = "all";
+    if (severityFilterBar) {
+      severityFilterBar.querySelectorAll(".sev-filter-btn").forEach(b => {
+        b.classList.toggle("active-sev-filter", b.dataset.severity === "all");
+      });
+    }
+    updateSeverityCounts([]);
 
     if (riskScoreEl) riskScoreEl.textContent = "--";
     if (findingsCountEl) findingsCountEl.textContent = "0";
@@ -959,6 +1064,18 @@
         if (activeTabId && chrome?.tabs?.sendMessage) {
           startFastScan();
         }
+      });
+    }
+
+    // 1b. Severity Filter Pills
+    if (severityFilterBar) {
+      severityFilterBar.querySelectorAll(".sev-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSeverityFilter = btn.dataset.severity || "all";
+          syncFilterButtonsUI();
+          saveActiveFilters();
+          applyStageFilter();
+        });
       });
     }
 
@@ -1054,7 +1171,7 @@
       btnCleanReload.addEventListener("click", () => {
         btnCleanReload.style.transform = "rotate(360deg)";
         if (chrome?.runtime?.sendMessage) {
-          chrome.runtime.sendMessage({ type: "RESET_AND_CLEAN_RELOAD", tabId: activeTabId }, () => {
+          chrome.runtime.sendMessage({ type: "RESET_AND_CLEAN_RELOAD", tabId: activeTabId, origin: activeOrigin }, () => {
             if (activeOrigin && chrome?.storage?.local) {
               chrome.storage.local.remove([`scan_${activeOrigin}`]);
             }
@@ -1136,9 +1253,15 @@
     if (toggleHighlights) {
       toggleHighlights.addEventListener("change", (e) => {
         if (activeTabId && chrome?.tabs?.sendMessage) {
+          const isVisible = Boolean(e.target.checked);
           chrome.tabs.sendMessage(activeTabId, {
             type: "TOGGLE_HIGHLIGHTS",
-            visible: Boolean(e.target.checked)
+            visible: isVisible
+          }, () => {
+            if (chrome.runtime.lastError) {}
+            if (isVisible && currentScanFindings.length > 0) {
+              applyStageFilter();
+            }
           });
         }
       });
@@ -1167,6 +1290,7 @@
           activeStageTab = tab;
           stageTabs.forEach(({ el: b }) => b?.classList.remove("active-stage-tab"));
           el.classList.add("active-stage-tab");
+          saveActiveFilters();
           applyStageFilter();
         });
       }

@@ -84,11 +84,46 @@ class HFSentenceEmbedder:
             self._cache[t_clean] = emb
         return emb
 
-# Severity weights
+# Severity weights (fallback when category is unmapped)
 SEVERITY_WEIGHTS = {
-    "low": 10.0,
-    "medium": 25.0,
-    "high": 45.0
+    "low": 6.0,
+    "medium": 16.0,
+    "high": 38.0,
+    "critical": 45.0
+}
+
+# Granular per-category risk weights so medium/high risks are weighted by actual consumer harm
+CATEGORY_RISK_WEIGHT = {
+    # Critical / High-harm categories
+    "sneaking": 42.0,
+    "sneaking_and_hidden_costs": 42.0,
+    "hidden_fees": 42.0,
+    "hidden_costs": 42.0,
+    "obstruction": 42.0,
+    "roach_motel": 42.0,
+    "forced_action": 40.0,
+    "bait_and_switch": 40.0,
+    "privacy_manipulation": 40.0,
+    "confirmshaming": 34.0,
+    "misleading_button_hierarchy": 34.0,
+    # Medium-harm categories (tiered: severe vs moderate vs mild)
+    "false_urgency": 22.0,
+    "false_scarcity": 22.0,
+    "trick_wording": 22.0,
+    "disguised_advertisements": 15.0,
+    "price_comparison_prevention": 15.0,
+    "intermediate_currency": 15.0,
+    "preselected_options": 18.0,
+    "emotional_steering": 14.0,
+    "interface_interference": 9.0,
+    "misdirection": 9.0,
+    # Low-harm categories
+    "social_proof": 6.0,
+    "nagging": 6.0,
+    "other": 3.0,
+    "non_deceptive": 0.0,
+    "non_deceptive_controls": 0.0,
+    "insufficient_evidence": 1.0,
 }
 
 # 19 Dark Pattern Taxonomy Plain-English Definitions
@@ -208,6 +243,22 @@ class EthicalEyeInferenceEngine:
             except Exception as e:
                 logger.warning("Could not load TF-IDF vectorizer: %s", e)
 
+        # Fallback to TF-IDF optimized or baseline classifiers when HF text model is absent
+        if self.text_binary_clf is None and self.text_vectorizer is not None:
+            bin_name = "binary_model.joblib" if (text_dir / "binary_model.joblib").exists() else "binary_classifier.joblib"
+            mc_name = "multiclass_model.joblib" if (text_dir / "multiclass_model.joblib").exists() else "multiclass_classifier.joblib"
+            if (text_dir / bin_name).exists():
+                try:
+                    self.text_binary_clf = joblib.load(text_dir / bin_name)
+                    if (text_dir / mc_name).exists():
+                        self.text_multiclass_clf = joblib.load(text_dir / mc_name)
+                    if (text_dir / "threshold_config.json").exists():
+                        with open(text_dir / "threshold_config.json", "r", encoding="utf-8") as f:
+                            self.text_threshold_config = json.load(f)
+                    logger.info("Loaded TF-IDF text classifier from %s", text_dir)
+                except Exception as e:
+                    logger.warning("Could not load TF-IDF text classifier: %s", e)
+
         # 2. UI Element Model Loading
         ui_dir = UI_OPT_DIR if (UI_OPT_DIR / "ui_preprocessor.joblib").exists() else UI_BASE_DIR
         try:
@@ -241,8 +292,9 @@ class EthicalEyeInferenceEngine:
 
     def predict_text(self, text: str, mode: str = "balanced") -> Dict[str, Any]:
         """Classify isolated text string with calibrated operating threshold"""
+        threshold = self.get_text_threshold(mode)
         if not text or not text.strip() or not self.text_binary_clf:
-            return {"is_deceptive": 0, "confidence": 0.0, "category": "non_deceptive"}
+            return {"is_deceptive": 0, "confidence": 0.0, "category": "non_deceptive", "threshold_used": threshold}
             
         t_lower = text.lower().strip()
         
@@ -311,7 +363,7 @@ class EthicalEyeInferenceEngine:
             except Exception as e:
                 logger.warning("TF-IDF text inference error: %s", e)
 
-        return {"is_deceptive": 0, "confidence": 0.0, "category": "non_deceptive"}
+        return {"is_deceptive": 0, "confidence": 0.0, "category": "non_deceptive", "threshold_used": threshold}
 
     def predict_ui_element(self, element: Dict[str, Any], mode: str = "balanced") -> Dict[str, Any]:
         """Classify element using structured DOM, geometry, and style attributes"""
@@ -831,7 +883,11 @@ class EthicalEyeInferenceEngine:
 
     def calculate_page_risk(self, findings: List[Dict[str, Any]]) -> Dict[str, Any]:
         """
-        Calculate page-level risk score from 0 to 100 based on findings, severities, and unique pattern categories.
+        Calculate calibrated page-level risk score from 0 to 100 based on:
+        1. Granular category harm weight (critical/high vs tiered medium vs low)
+        2. Non-linear confidence weighting (borderline <0.50 confidence is heavily discounted)
+        3. Diminishing returns for repeated findings within the same category
+        4. Category diversity & critical-finding presence
         - 0-25: Low estimated risk (Green)
         - 26-65: Moderate estimated risk (Yellow)
         - 66-100: High estimated risk (Red)
@@ -843,21 +899,58 @@ class EthicalEyeInferenceEngine:
                 "indicator_color": "green",
                 "explanation": "No deceptive patterns detected on this page."
             }
-            
-        score = 0.0
-        unique_categories = set()
-        
+
+        by_category: Dict[str, List[float]] = {}
+        has_high_or_critical = False
+        confidences: List[float] = []
+
         for f in findings:
-            sev = f.get("severity", "medium").lower()
-            conf = float(f.get("confidence", 0.7))
-            weight = SEVERITY_WEIGHTS.get(sev, 25.0)
-            score += weight * conf
-            unique_categories.add(f.get("pattern_category"))
-            
-        diversity_multiplier = 1.0 + (len(unique_categories) - 1) * 0.15
-        total_score = min(100.0, score * diversity_multiplier)
-        total_score = round(total_score, 1)
-        
+            sev = str(f.get("severity", "medium")).lower()
+            if sev in ("high", "critical"):
+                has_high_or_critical = True
+            conf = max(0.0, min(1.0, float(f.get("confidence", 0.7))))
+            confidences.append(conf)
+
+            # Non-linear confidence scaling: borderline (<0.50) signals contribute minimally
+            if conf < 0.50:
+                eff_conf = (conf ** 2) * 0.6
+            elif conf < 0.70:
+                eff_conf = conf * 0.65
+            else:
+                eff_conf = conf
+
+            cat = str(f.get("pattern_category") or "unknown").lower().strip()
+            weight = CATEGORY_RISK_WEIGHT.get(cat, SEVERITY_WEIGHTS.get(sev, 16.0))
+            if sev == "critical":
+                weight = max(weight, 44.0)
+            elif sev == "high":
+                weight = max(weight, 32.0)
+
+            by_category.setdefault(cat, []).append(weight * eff_conf)
+
+        score = 0.0
+        for cat_scores in by_category.values():
+            cat_scores.sort(reverse=True)
+            cat_total = 0.0
+            for idx, val in enumerate(cat_scores):
+                decay = 1.0 if idx == 0 else max(0.05, 0.45 ** idx)
+                cat_total += val * decay
+            score += cat_total
+
+        diversity_multiplier = 1.0 + min(0.35, max(0, len(by_category) - 1) * 0.10)
+        total_score = score * diversity_multiplier
+
+        avg_conf = sum(confidences) / len(confidences)
+        if not has_high_or_critical:
+            if avg_conf < 0.55:
+                total_score = min(total_score, 22.0)
+            elif avg_conf < 0.70:
+                total_score = min(total_score, 48.0)
+            else:
+                total_score = min(total_score, 62.0)
+
+        total_score = round(min(100.0, total_score), 1)
+
         if total_score <= 25.0:
             level = "low"
             color = "green"
@@ -870,7 +963,7 @@ class EthicalEyeInferenceEngine:
             level = "high"
             color = "red"
             explanation = "High estimated risk. Severe or coercive patterns detected on this page."
-            
+
         return {
             "risk_score": total_score,
             "risk_level": level,

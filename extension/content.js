@@ -168,7 +168,7 @@
         required: Boolean(el.required),
         role: el.getAttribute("role") || null,
         aria_label: el.getAttribute("aria-label") || null,
-        class_name: el.className || null,
+        class_name: typeof el.className === "string" ? (el.className || null) : (el.getAttribute("class") || null),
         width: Math.round(rect.width),
         height: Math.round(rect.height),
         font_size: parseFloat(style.fontSize) || 14,
@@ -369,11 +369,14 @@
     }
 
     const sev = finding.severity || "medium";
-    const stage = finding.stage || 1;
+    const stage = finding.stage || "stage_1_text";
     const stageLabels = {
       1: "Stage 1: Textual NLP",
       2: "Stage 2: UI & Ad Engine",
-      3: "Stage 3: Visual SLM"
+      3: "Stage 3: Visual SLM",
+      stage_1_text: "Stage 1: Textual NLP",
+      stage_2_ui: "Stage 2: UI & Ad Engine",
+      stage_3_visual: "Stage 3: Visual SLM"
     };
     const stageName = stageLabels[stage] || `Stage ${stage}`;
     const modelBadge = finding.model_provenance || finding.detector || "Model Fusion";
@@ -385,8 +388,11 @@
       model_evidence: (finding.evidence || []).map(e => `${e.type}: ${e.value} (${e.source})`),
       consumer_advisory: finding.suggested_action || "Review carefully before proceeding."
     };
+    const detectedText = details.what_was_detected || details.what_detected || targetEl?.innerText || "Deceptive element copy/UI structure";
+    const advisoryText = details.consumer_action || details.consumer_advisory || finding.suggested_action || "Exercise caution before proceeding.";
+    const evidenceItems = details.model_evidence || (finding.evidence || []).map(e => `${e.type}: ${e.value} (${e.source})`);
 
-    const evidenceHtml = (details.model_evidence || [])
+    const evidenceHtml = evidenceItems
       .map(ev => `<div class="ee-evidence-pill"><strong>[Signal]</strong> ${escapeHtml(ev)}</div>`)
       .join("");
 
@@ -408,7 +414,7 @@
 
         <div class="ee-section">
           <div class="ee-section-lbl">What Was Detected</div>
-          <div class="ee-detected-box">${escapeHtml(details.what_detected || targetEl?.innerText || "Deceptive element copy/UI structure")}</div>
+          <div class="ee-detected-box">${escapeHtml(detectedText)}</div>
         </div>
 
         <div class="ee-section">
@@ -429,7 +435,7 @@
 
         <div class="ee-section">
           <div class="ee-section-lbl">Consumer Protection Advisory</div>
-          <div class="ee-advisory-box">🛡 ${escapeHtml(details.consumer_advisory || finding.suggested_action || "Exercise caution before proceeding.")}</div>
+          <div class="ee-advisory-box">🛡 ${escapeHtml(advisoryText)}</div>
         </div>
 
         <div class="ee-modal-actions">
@@ -479,9 +485,6 @@
         closeModal();
         if (targetEl && targetEl.__ee_click_handler) {
           targetEl.__ee_temporarily_unblocked = true;
-          setTimeout(() => {
-            delete targetEl.__ee_temporarily_unblocked;
-          }, 3500);
         }
       });
     }
@@ -512,13 +515,15 @@
         el.removeEventListener("click", el.__ee_click_handler, true);
         delete el.__ee_click_handler;
       }
+      if ("__ee_prev_position" in el) {
+        el.style.position = el.__ee_prev_position;
+        delete el.__ee_prev_position;
+      }
       delete el.__ee_temporarily_unblocked;
       el.classList.remove("ethical-eye-highlight", "ethical-eye-high", "ethical-eye-medium", "ethical-eye-low");
-      const b = el.querySelector(".ethical-eye-badge");
-      if (b) b.remove();
-      const t = el.querySelector(".ethical-eye-tag");
-      if (t) t.remove();
+      el.removeAttribute("data-finding-id");
     });
+    document.querySelectorAll(".ethical-eye-badge, .ethical-eye-tag").forEach(n => n.remove());
     if (popoverEl) popoverEl.style.display = "none";
     if (modalBackdropEl) {
       modalBackdropEl.remove();
@@ -679,7 +684,12 @@
       }
 
       try {
-        if (!clearFirst && el.classList.contains("ethical-eye-highlight")) return;
+        if (el.classList.contains("ethical-eye-highlight")) return;
+
+        // Void/replaced elements (input, select, textarea, img) cannot render child tags/badges;
+        // anchor the visual container to their label or parentElement when available.
+        const isVoidElement = ["INPUT", "SELECT", "TEXTAREA", "IMG"].includes(el.tagName);
+        const anchorEl = isVoidElement ? (el.closest("label") || el.parentElement || el) : el;
 
         const sev = finding.severity || "medium";
         el.classList.add("ethical-eye-highlight", `ethical-eye-${sev}`);
@@ -687,42 +697,54 @@
           el.setAttribute("data-finding-id", finding.finding_id);
         }
 
-        // Click interceptor: intercept clicks to prevent accidental navigation or dark pattern actions
-        const clickInterceptor = (e) => {
-          if (el.__ee_temporarily_unblocked) return;
-          e.preventDefault();
-          e.stopPropagation();
-          e.stopImmediatePropagation();
-          showExplanationModal(finding, el);
-        };
-        el.__ee_click_handler = clickInterceptor;
-        el.addEventListener("click", clickInterceptor, true);
+        // Only intercept clicks on high-severity elements; medium/low remain usable with clickable tag & badge
+        if (sev === "high") {
+          const clickInterceptor = (e) => {
+            if (el.__ee_temporarily_unblocked) return;
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            showExplanationModal(finding, el);
+          };
+          el.__ee_click_handler = clickInterceptor;
+          el.addEventListener("click", clickInterceptor, true);
+        }
 
-        // 1. Floating Pattern Tag
-        const tag = document.createElement("span");
-        tag.className = `ethical-eye-tag tag-${sev}`;
-        const shortTitle = (finding.title || finding.pattern_category || "Dark Pattern").slice(0, 32);
-        tag.textContent = `⚠ ${shortTitle}`;
-        tag.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          showExplanationModal(finding, el);
-        });
-        el.appendChild(tag);
+        if (!anchorEl.querySelector(":scope > .ethical-eye-tag")) {
+          const computedPos = window.getComputedStyle(anchorEl).position;
+          if (computedPos === "static") {
+            anchorEl.__ee_prev_position = anchorEl.style.position;
+            anchorEl.style.position = "relative";
+          }
 
-        // 2. Clickable Badge Indicator
-        const badge = document.createElement("span");
-        badge.className = `ethical-eye-badge badge-${sev}`;
-        badge.innerHTML = "!";
-        badge.title = `${finding.title} (Click for full explanation)`;
-        badge.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          showExplanationModal(finding, el);
-        });
+          const rect = anchorEl.getBoundingClientRect();
+          const nearTop = rect.top < 28;
 
-        el.style.position = el.style.position === "static" || !el.style.position ? "relative" : el.style.position;
-        el.appendChild(badge);
+          // 1. Clickable Pattern Tag
+          const tag = document.createElement("span");
+          tag.className = `ethical-eye-tag tag-${sev}${nearTop ? " ethical-eye-tag-inside" : ""}`;
+          const shortTitle = (finding.title || finding.pattern_category || "Dark Pattern").slice(0, 32);
+          tag.textContent = `⚠ ${shortTitle}`;
+          tag.title = "Click for explanation & details";
+          tag.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            showExplanationModal(finding, el);
+          });
+          anchorEl.appendChild(tag);
+
+          // 2. Clickable Badge Indicator
+          const badge = document.createElement("span");
+          badge.className = `ethical-eye-badge badge-${sev}${nearTop ? " ethical-eye-badge-inside" : ""}`;
+          badge.innerHTML = "!";
+          badge.title = `${finding.title} (Click for full explanation)`;
+          badge.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            showExplanationModal(finding, el);
+          });
+          anchorEl.appendChild(badge);
+        }
       } catch (err) {
         console.warn("[Ethical Eye] Selector match error:", err);
       }
@@ -817,8 +839,12 @@
 
   let hasScanned = false;
 
-  // Restore any persisted findings on initial load
-  restoreTabFindings();
+  // On page load / refresh, clear any stale persisted highlights so the page starts clean
+  try {
+    sessionStorage.removeItem("ethical_eye_persisted_findings");
+    sessionStorage.removeItem("ethical_eye_persisted_stages");
+    sessionStorage.removeItem("ethical_eye_persisted_url");
+  } catch (_) {}
 
   // Debounced MutationObserver to maintain persistent highlights on dynamically loaded DOM elements
   let debounceTimer = null;
@@ -871,12 +897,10 @@
         sessionStorage.removeItem("ethical_eye_persisted_stages");
         sessionStorage.removeItem("ethical_eye_persisted_url");
       } catch (_) {}
-      scanPage("balanced", (data) => {
-        try {
-          sendResponse({ status: "reset_completed", data: data });
-        } catch (_) {}
-      });
-      return true;
+      try {
+        sendResponse({ status: "reset_completed" });
+      } catch (_) {}
+      return false;
     } else if (msg.type === "RENDER_HIGHLIGHTS") {
       if (Array.isArray(msg.findings)) {
         currentFindings = msg.findings;

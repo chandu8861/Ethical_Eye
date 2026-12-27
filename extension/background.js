@@ -56,11 +56,26 @@ chrome.tabs.onActivated.addListener((activeInfo) => {
   }
 });
 
-// Listen for tab navigation to reset tab-scoped state
+// Listen for tab navigation or page refresh to reset tab-scoped state and cached origin scan
 chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-  if (changeInfo.status === "loading" && changeInfo.url) {
+  if (changeInfo.status === "loading") {
+    if (activeDeepScanControllers.has(tabId)) {
+      activeDeepScanControllers.get(tabId).abort();
+      activeDeepScanControllers.delete(tabId);
+    }
     tabScans.delete(tabId);
     chrome.action.setBadgeText({ tabId, text: "" });
+    chrome.storage.local.remove([`filter_${tabId}`]);
+
+    const targetUrl = changeInfo.url || tab?.url;
+    if (targetUrl) {
+      try {
+        const origin = new URL(targetUrl).origin;
+        if (origin && origin !== "null") {
+          chrome.storage.local.remove([`scan_${origin}`]);
+        }
+      } catch (_) {}
+    }
   }
 });
 
@@ -100,6 +115,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (targetTabId) {
       tabScans.delete(targetTabId);
       chrome.action.setBadgeText({ tabId: targetTabId, text: "" });
+      chrome.storage.local.remove([`filter_${targetTabId}`]);
     }
     sendResponse({ success: true, cancelled: true });
     return false;
@@ -115,6 +131,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
       }
       tabScans.delete(targetTabId);
       chrome.action.setBadgeText({ tabId: targetTabId, text: "" });
+      chrome.storage.local.remove([`filter_${targetTabId}`]);
     }
     if (message.origin) {
       chrome.storage.local.remove([`scan_${message.origin}`]);

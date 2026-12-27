@@ -11,10 +11,13 @@
     <header class="header">
       <div class="brand">
         <div class="logo-eye"></div>
-        <span class="brand-title">Ethical Eye</span>
+        <div class="brand-group">
+          <span class="brand-title">Ethical Eye</span>
+          <span class="site-domain-inline" id="site-domain">Inspecting page...</span>
+        </div>
       </div>
       <div class="header-right">
-        <button class="icon-btn" id="btn-clean-reload" title="Clean Reload: Reset tab cache & clear highlights">🔄</button>
+        <button class="icon-btn" id="btn-clean-reload" title="Reset tab cache & clear highlights">🔄</button>
         <div class="backend-badge" id="backend-status" title="Local backend connectivity">
           <span class="status-dot"></span>
           <span id="backend-text">Connecting...</span>
@@ -22,20 +25,8 @@
       </div>
     </header>
 
-    <!-- Website Origin & Timings -->
-    <div class="site-bar">
-      <span class="site-icon">🌐</span>
-      <span class="site-domain" id="site-domain">Inspecting page...</span>
-    </div>
-
-    <!-- Scan Duration & AI Timings -->
-    <div class="timings-bar" id="timings-bar">
-      <span class="timing-badge" id="timing-scan">⏱️ Scan: Not Started</span>
-      <span class="timing-badge" id="timing-ai">⚡ Deep Scan: Ready</span>
-    </div>
-
-    <!-- Risk Score Section -->
-    <div class="risk-card" id="risk-card">
+    <!-- Risk Score Overview Card -->
+    <section class="risk-card" id="risk-card">
       <div class="gauge-container">
         <svg class="gauge-svg" viewBox="0 0 100 50">
           <path class="gauge-bg" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke="#1e293b" stroke-width="8" stroke-linecap="round" />
@@ -43,26 +34,23 @@
         </svg>
         <div class="gauge-center">
           <span class="score-number" id="risk-score">--</span>
-          <span class="score-label">RISK SCORE</span>
+          <span class="score-label">RISK</span>
         </div>
       </div>
       <div class="risk-info">
-        <div class="risk-level-badge" id="risk-level-badge">READY TO SCAN</div>
-        <div class="risk-summary" id="risk-summary">Click 'Start Scan' to audit entire page (text, buttons, ads, banners, & footers).</div>
+        <div class="risk-header-row">
+          <div class="risk-level-badge" id="risk-level-badge">READY TO SCAN</div>
+          <div class="timings-inline" id="timings-bar">
+            <span class="timing-chip" id="timing-scan">⏱️ Ready</span>
+            <span class="timing-chip" id="timing-ai">⚡ AI Ready</span>
+          </div>
+        </div>
+        <div class="risk-summary" id="risk-summary">Click Start Scan to audit this page for deceptive patterns.</div>
       </div>
-    </div>
-
-    <!-- Executive Summary Section -->
-    <div class="executive-summary-card" id="executive-summary-section" style="display: none;">
-      <div class="exec-summary-header">
-        <span class="exec-icon">🛡️</span>
-        <span class="exec-title">Site Deceptive Pattern Summary</span>
-      </div>
-      <p class="exec-summary-text" id="executive-summary-text"></p>
-    </div>
+    </section>
 
     <!-- Quick Stats -->
-    <div class="stats-row">
+    <section class="stats-row">
       <div class="stat-box">
         <span class="stat-val" id="findings-count">0</span>
         <span class="stat-lbl">Findings</span>
@@ -75,18 +63,21 @@
         <span class="stat-val" id="confidence-val">--</span>
         <span class="stat-lbl">Avg Confidence</span>
       </div>
-    </div>
+    </section>
 
-    <!-- Findings Category Pills -->
-    <div class="categories-section" id="categories-section" style="display: none;">
-      <div class="section-title">Detected Categories</div>
-      <div class="category-pills" id="category-pills"></div>
-    </div>
+    <!-- Executive Summary (shown after scan when available) -->
+    <section class="executive-summary-card" id="executive-summary-section" style="display: none;">
+      <div class="exec-summary-header">
+        <span class="exec-icon">🛡️</span>
+        <span class="exec-title">Summary</span>
+      </div>
+      <p class="exec-summary-text" id="executive-summary-text"></p>
+    </section>
 
-    <!-- Multi-Stage Pipeline Findings Preview -->
-    <div class="findings-preview-section">
+    <!-- Findings & Filters -->
+    <section class="findings-preview-section">
       <div class="section-header">
-        <span class="section-title">Multi-Stage Findings</span>
+        <span class="section-title">Detected Patterns</span>
         <label class="toggle-container" title="Toggle on-page highlight outlines">
           <input type="checkbox" id="toggle-highlights" checked>
           <span class="toggle-slider"></span>
@@ -94,61 +85,84 @@
         </label>
       </div>
 
+      <!-- Severity Filter Pills -->
+      <div class="severity-filter-bar" id="severity-filter-bar">
+        <button class="sev-filter-btn active-sev-filter" data-severity="all" id="sev-btn-all">
+          All <span class="sev-count" id="sev-count-all">0</span>
+        </button>
+        <button class="sev-filter-btn sev-high" data-severity="high" id="sev-btn-high" title="Show Critical / High severity patterns">
+          <span class="sev-dot dot-high"></span> Critical / High <span class="sev-count" id="sev-count-high">0</span>
+        </button>
+        <button class="sev-filter-btn sev-medium" data-severity="medium" id="sev-btn-medium" title="Show Medium severity patterns">
+          <span class="sev-dot dot-medium"></span> Medium <span class="sev-count" id="sev-count-medium">0</span>
+        </button>
+        <button class="sev-filter-btn sev-low" data-severity="low" id="sev-btn-low" title="Show Low severity patterns">
+          <span class="sev-dot dot-low"></span> Low <span class="sev-count" id="sev-count-low">0</span>
+        </button>
+      </div>
+
       <!-- Stage Selection Tabs -->
       <div class="stage-tabs-container" id="stage-tabs-container">
         <button class="stage-tab-btn active-stage-tab" data-tab="all" id="tab-all">
           All <span class="tab-badge" id="tab-count-all">0</span>
         </button>
-        <button class="stage-tab-btn" data-tab="stage1" id="tab-stage1" title="Stage 1: Textual NLP (DistilBERT INT8 + Semantic Rules)">
-          Stage 1: Text <span class="tab-badge" id="tab-count-stage1">0</span>
+        <button class="stage-tab-btn" data-tab="stage1" id="tab-stage1" title="Stage 1: Textual NLP">
+          Text <span class="tab-badge" id="tab-count-stage1">0</span>
         </button>
-        <button class="stage-tab-btn" data-tab="stage2" id="tab-stage2" title="Stage 2: UI & Ad Engine (DOM Structure, Ad Networks, GBT)">
-          Stage 2: UI &amp; Ads <span class="tab-badge" id="tab-count-stage2">0</span>
+        <button class="stage-tab-btn" data-tab="stage2" id="tab-stage2" title="Stage 2: UI & Ad Engine">
+          UI &amp; Ads <span class="tab-badge" id="tab-count-stage2">0</span>
         </button>
-        <button class="stage-tab-btn" data-tab="stage3" id="tab-stage3" title="Stage 3: Deep Vision AI (Llama 3.2 / Nemotron / Local)">
-          Stage 3: Vision <span class="tab-badge" id="tab-count-stage3">0</span>
+        <button class="stage-tab-btn" data-tab="stage3" id="tab-stage3" title="Stage 3: Deep Vision AI">
+          Vision <span class="tab-badge" id="tab-count-stage3">0</span>
         </button>
       </div>
 
-      <!-- Stage Details Banner -->
+      <!-- Optional Category Filter Pills -->
+      <div class="categories-section" id="categories-section" style="display: none;">
+        <div class="category-pills" id="category-pills"></div>
+      </div>
+
+      <!-- Hidden stage banner kept for JS compatibility -->
       <div class="stage-info-banner" id="stage-info-banner" style="display:none;">
-        <span id="stage-banner-desc">Unified Multi-Stage View</span>
+        <span id="stage-banner-desc">Unified View</span>
         <span class="stage-model-chip" id="stage-banner-model">All Models</span>
       </div>
 
       <div class="findings-list" id="findings-list">
-        <div class="empty-state">Click "Start Scan" below to audit the entire webpage.</div>
+        <div class="empty-state">Click "Start Scan" below to audit this webpage.</div>
       </div>
-    </div>
+    </section>
 
-    <!-- Deep Scan AI Model Selector -->
-    <div class="model-select-bar">
-      <label class="model-select-label" for="deep-scan-model">Deep Model:</label>
-      <select class="model-select-dropdown" id="deep-scan-model" title="Select Deep Scan Visual AI Model">
-        <option value="nvidia_llama_11b" selected>⚡ NVIDIA Llama 3.2 11B Vision (Cloud Fast)</option>
-        <option value="openrouter_gemma_26b">🌟 Google Gemma 4 26B A4B (OpenRouter Free)</option>
-        <option value="nvidia_nemotron_30b">🧠 NVIDIA Nemotron 30B Omni (Cloud Reasoning)</option>
-        <option value="local_qwen">💻 Local Qwen SLM (Offline CPU)</option>
-      </select>
-      <button class="icon-btn-settings" id="btn-config-key" title="Configure Cloud Vision API Keys (OpenRouter &amp; NVIDIA NIM)">🔑</button>
-    </div>
-
-    <!-- Operating Mode Selector -->
-    <div class="mode-bar">
-      <label class="mode-label" for="operating-mode">Mode:</label>
-      <select class="mode-select" id="operating-mode" title="Adjust threshold strictness">
-        <option value="balanced" selected>Balanced Mode</option>
-        <option value="high_precision">High-Precision (Strict)</option>
-        <option value="high_recall">High-Recall (Deep Audit)</option>
-      </select>
-    </div>
+    <!-- Compact Scan Controls Grid -->
+    <section class="controls-grid">
+      <div class="control-item">
+        <label class="control-label" for="operating-mode">Sensitivity</label>
+        <select class="control-select" id="operating-mode" title="Adjust detection strictness">
+          <option value="balanced" selected>Balanced</option>
+          <option value="high_precision">High Precision</option>
+          <option value="high_recall">High Recall</option>
+        </select>
+      </div>
+      <div class="control-item">
+        <label class="control-label" for="deep-scan-model">Deep Vision AI</label>
+        <div class="control-select-row">
+          <select class="control-select" id="deep-scan-model" title="Select Deep Scan Visual AI Model">
+            <option value="nvidia_llama_11b" selected>Llama 3.2 11B (Fast)</option>
+            <option value="openrouter_gemma_26b">Gemma 4 26B (Free)</option>
+            <option value="nvidia_nemotron_30b">Nemotron 30B</option>
+            <option value="local_qwen">Local Qwen (CPU)</option>
+          </select>
+          <button class="icon-btn-settings" id="btn-config-key" title="Configure Cloud Vision API Keys">🔑</button>
+        </div>
+      </div>
+    </section>
 
     <!-- Action Buttons -->
     <footer class="footer-actions">
-      <button class="btn btn-start-scan" id="btn-rescan" title="Audit entire webpage (text, buttons, ads, & footers)">
+      <button class="btn btn-start-scan" id="btn-rescan" title="Audit webpage (text, buttons, ads, & footers)">
         <span class="btn-icon" id="scan-btn-icon">▶</span> <span id="scan-btn-text">Start Scan</span>
       </button>
-      <button class="btn btn-accent" id="btn-multimodal-scan" title="Capture screenshot and run Deep AI Visual Analysis (Click again to cancel)">
+      <button class="btn btn-accent" id="btn-multimodal-scan" title="Capture screenshot and run Deep AI Visual Analysis">
         <span class="btn-icon" id="multimodal-btn-icon">⚡</span> <span id="multimodal-btn-text">Deep Scan</span>
       </button>
       <button class="btn btn-primary" id="btn-dashboard" title="Open analytics dashboard">
@@ -170,8 +184,8 @@
           <span class="status-indicator-dot" id="api-status-dot"></span>
           <span id="api-status-text">Checking status...</span>
         </div>
-        <div style="display:flex; gap:6px; margin-bottom:8px;">
-          <select id="select-key-provider" class="model-select-dropdown" style="font-size:11px; padding:4px 8px; flex:1;">
+        <div style="display:flex; gap:6px; margin-bottom:4px;">
+          <select id="select-key-provider" class="control-select" style="flex:1;">
             <option value="auto">Auto-Detect Key Type</option>
             <option value="openrouter">OpenRouter (sk-or-...)</option>
             <option value="nvidia_nim">NVIDIA NIM (nvapi-...)</option>

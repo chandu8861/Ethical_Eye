@@ -2,7 +2,7 @@
 Pydantic Request and Response Schemas for Ethical Eye Backend API.
 """
 from typing import List, Dict, Any, Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 class DOMElement(BaseModel):
     selector: Optional[str] = Field(None, description="CSS selector or unique identifier")
@@ -20,6 +20,17 @@ class DOMElement(BaseModel):
     contrast_ratio: Optional[float] = Field(21.0, description="Calculated text contrast ratio")
     opacity: Optional[float] = Field(1.0, description="Computed element opacity")
     has_strikethrough: Optional[bool] = Field(False, description="Whether element has strikethrough styling")
+
+    @field_validator("class_name", mode="before")
+    @classmethod
+    def coerce_class_name(cls, v: Any) -> Optional[str]:
+        """Coerce SVGAnimatedString objects (e.g. {'baseVal': '...'}) to plain strings."""
+        if v is None:
+            return None
+        if isinstance(v, dict):
+            val = v.get("baseVal") or v.get("animVal") or ""
+            return str(val) if val else None
+        return str(v) if v != "" else None
 
 class TextBlock(BaseModel):
     selector: Optional[str] = Field(None, description="CSS selector for textual container")
